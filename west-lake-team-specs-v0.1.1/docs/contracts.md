@@ -1,0 +1,71 @@
+# 接口、字段与命名契约
+
+本文约定模块交界处的 Kotlin 签名与 JSON 含义。表内返回类型按成功值简写。
+
+## 公共方法
+
+下表冻结方法、参数名、成功返回类型和职责。一次性 I/O 方法使用 suspend，表内写出成功值；可能失败的一次性入口统一返回 Outcome<T>（Success(value) 或 Failure(code)）。observe 方法直接返回 Flow<T>。纯规则方法同步执行。接口背后的类名、私有函数和页面布局由各成员决定。
+
+| 所属接口 | 方法签名简写 | 调用时机及结果 |
+|---|---|---|
+| ScenePackRepository | loadScenePack(scenePackId: String, scenePackVersion: Int): ScenePack | 首页或恢复时加载指定版本，校验 ID 唯一和引用有效 |
+| RouteService | planRoute(request: RouteRequest): RoutePlan | 游客预览路线，返回起终点、有序任务站、步行与游览总时长 |
+| RouteService | observeArrivals(target: RouteStop): Flow<ArrivalCandidate> | 地图页前台订阅当前目标范围；切换站点取消旧订阅。权限拒绝显示手动入口 |
+| TripService | startTrip(command: StartTripCommand): TripSnapshot | 路线确认时创建游览并调用 generateScript；剧本校验且保存后开放第一站 |
+| StoryService | generateScript(request: ScriptRequest): StoryScript | 输入身份、主题、有序站点和固定文化资料；校验分支和引用；在线失败走同主题备用剧本 |
+| TripService | observeTrip(tripId: String): Flow<TripSnapshot> | 页面共享同一持久化状态；重启按该 ID 恢复 |
+| TripService | reportArrival(command: ArrivalCommand): TripSnapshot | GPS、手动、演示共用；只接受当前目标。重复到站复用已有记录 |
+| TripService | selectChoice(command: ChoiceCommand): TripSnapshot | 验证当前节点允许此选项，记录 choiceId 并前往既定后继；遇到任务节点必须等待真实提交 |
+| StoryService | getDialogue(script: StoryScript, context: DialogueContext): DialogueNode | 纯查询。按节点、已记录选择和任务标签匹配本地分支；trip 将结果暴露在快照中 |
+| MediaService | importPhoto(input: PhotoInput): MediaAsset | 将拍照或相册结果转换为可持续读取的素材，分配 assetId；暂存照片不代表任务完成 |
+| MediaService | playDialectSample(phraseId: String): Unit | 播放对应短句的示范音频；成功值表示播毕，失败可重试 |
+| MediaService | saveRecording(input: RecordingInput): MediaAsset | 游客自愿录制后保存；没有录音也可提交方言任务 |
+| MediaService | setCardConsent(assetId: String, allowed: Boolean): Unit | 记录单项素材能否用于成果；渲染前重新读取 |
+| TaskRules | validateTaskResult(definition: TaskDefinition, result: TaskResult): Unit | 检查结果类型、必填项、标签或短句归属和素材有效性。读取素材需要 I/O 时使用 suspend |
+| TripService | submitTaskResult(command: TaskCommand): TripSnapshot | 调用规则校验，在同一数据库事务中写任务结果、更新节点及站点进度 |
+| StoryCardService | generateStoryCard(tripId: String): StoryCard | 从已结束的游览读取结局与获准素材，生成 PNG，返回成果引用 |
+
+对接网络时，由各服务内部使用 Retrofit/OkHttp。以上方法属于 Android 模块间接口，无需为每个方法搭建 HTTP 路由。
+
+
+## 共享数据字典
+
+ID 首版均用 String；跨模块调用保留具体参数名。下列字段为最低契约，问号表示可空。版本为 Int。静态配置的 ID 在所属内容包版本内唯一；tripId、assetId、commandId 由客户端生成，不能用界面文字或数组下标代替。
+
+| 对象 | 公共字段及语义 |
+|---|---|
+| ScenePack | scenePackId、scenePackVersion、schemaVersion、places、npcs、taskDefinitions、storyThemes、dialectPhrases。资料与人物风格由内容配置维护 |
+| Place / RouteStop | Place 使用 placeId、displayName、latitude、longitude、coordinateSystem、triggerRadiusMeters；RouteStop 使用 stopId、placeId、taskId。stopId 标识路线上的一次停靠，placeId 标识现实地点 |
+| RouteRequest / RoutePlan | 请求含 scenePackId、scenePackVersion、startPoint、endPoint；结果含 startPoint、endPoint、stops（有序）、walkingDurationMinutes、estimatedTotalMinutes。首版故事要求两站顺序有效，调整起终点仍需校验 |
+| StartTripCommand | tripId、scenePackId、scenePackVersion、roleId、themeId、routePlan。开始请求重试沿用同一 tripId |
+| ScriptRequest / StoryScript | 请求含 roleId、themeId、routePlan、scenePack。返回 scriptId、schemaVersion、scriptSource、openingNodeId、nodes、endingNodeIds。scriptSource 取 ONLINE 或 FALLBACK |
+| DialogueNode / DialogueContext | 节点含 nodeId、npcId、text、choices，各选项含 choiceId 和后继节点引用；上下文含 currentNodeId、selectedChoiceIds、taskResults。剧本分支须覆盖每个合法标签及任务结果 |
+| ArrivalCandidate / ArrivalCommand | 候选只给 stopId。命令含 commandId、tripId、stopId、arrivalSource；来源取 GPS、MANUAL、DEMO |
+| ChoiceCommand / TaskCommand | 选择命令含 commandId、tripId、nodeId、choiceId；任务命令含 commandId、tripId、stopId、taskId、result |
+| TaskDefinition / TaskResult | 定义含 taskId、taskType 和允许的选项。结果使用有类型的变体。PhotoResult 含 assetId、sceneryTagId；DialectResult 含 phraseId、samplePlayed、recordingAssetId?。提交动作本身表示游客确认 |
+| MediaAsset | assetId、tripId、mediaType、allowStoryCardUse。PhotoInput、RecordingInput 均含 tripId 和系统媒体来源，来源的读取细节封装在 media 内部 |
+| TripSnapshot | tripId、roleId、themeId、scenePackId、scenePackVersion、routePlan、scriptId?、tripStatus、currentStopId?、currentNodeId?、activeDialogue?、stopStates、taskResults、selectedChoiceIds、endingNodeId? |
+| StoryCard | cardId、tripId、imageUri、createdAtEpochMillis。imageUri 供预览、保存和分享；录音不嵌入 PNG |
+| 错误 | code 使用稳定枚举，例如 INVALID_INPUT、INVALID_STATE、NOT_FOUND、PERMISSION_DENIED、SERVICE_UNAVAILABLE、INVALID_SCRIPT、ASSET_UNAVAILABLE、STORAGE_FAILURE。页面按 code 决定提示和重试方式 |
+
+布尔值用 is/has 或含义明确的过去分词，时长、半径、时间戳带单位。Kotlin 类型用 PascalCase，属性、方法和 JSON 字段用 lowerCamelCase；内容 ID 和 Android 资源名用小写下划线。配置坐标须声明坐标系并在 route 边界统一。只有内容包和测试样例使用 west_lake 等具体景区标识。
+
+
+## Kotlin 调用约定
+
+| 方法种类 | 实际返回约定 | 调用方处理 |
+|---|---|---|
+| startTrip 等一次性读写、媒体播放及成果生成 | suspend，返回 Outcome<T> | Success 后刷新或观察快照；Failure 按错误码提供动作 |
+| validateTaskResult | suspend，返回 Outcome<Unit> | 允许检查本地素材，失败时不得提交进度 |
+| getDialogue | 同步返回 Outcome<DialogueNode> | 无匹配分支按 INVALID_SCRIPT 处理；不得临场编造分支 |
+| observeTrip、observeArrivals | 返回表中 Flow<T> | 取消订阅释放资源；读取异常由调用方捕获并显示错误。空流不会构造“已到站”事件 |
+
+失败返回 code；可追加用于排查的非敏感说明。协程取消继续向上传播。观察已有行程时，tripId 不存在应显式报告 NOT_FOUND，不能创建空行程。加载内容包时按 schemaVersion 识别格式，若指定内容版缺失应报告 NOT_FOUND 并保留旧记录。
+
+## 字段与兼容性
+
+- 文本使用 UTF-8。必填数组允许为空的时机按业务状态决定，例如 PREPARING 时还没有任务结果。未知必填枚举、重复稳定 ID、断开的跨表引用均视为无效输入。
+- sceneryTagId 来自游客选择；用作剧情条件时按 ID 匹配。游客素材必须属于本次 tripId。samplePlayed 由播放完成回调提供，页面点击播放时尚不能标记为 true。
+- schemaVersion 表示格式，scenePackVersion 表示具体内容修订。恢复游览须能读取开始时绑定的资料和剧本，或给出明确的恢复失败状态。新增可选字段须提供旧数据默认行为，改变必填字段或枚举语义须更新格式版本与迁移说明。
+- 线上生成请求仅包含创作所需的配置和路线。服务商密钥、完整定位轨迹及游客原始媒体不属于 ScriptRequest。返回后检查字段、场景引用、选项后继、任务顺序、可达结局和可用标签的分支覆盖。
+- 方言示范使用已核实的 phraseId。占位短句与示范音频只用于开发，内容负责人核实前不得用于正式场景。

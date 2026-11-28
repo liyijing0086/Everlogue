@@ -1,0 +1,10 @@
+# 西湖共享样例
+
+同一组输入供地图、任务、剧本和成果模块联调使用。这里给出契约投影，只列本用例用到的字段。scene.json 省略真实坐标、音频和文化资料；expected-record.json 省略只供 UI 的派生字段。两份剧本用于离线联调，示范对白属于虚构任务文本。样例不适合作为正式景区内容包发布。
+
+1. 加载 [场景定义](scene.json)，选用 [故人重逢](old_friend.json) 或 [江湖送信](jianghu_letter.json)。按 openingNodeId 显示开场。接受委托后仍须到站才可展示第一站任务。
+2. 以 DEMO 上报 stop_willow，提交 asset_01 与标签 willow。上报 stop_hefang 后，arrivalBranches 中的 stopId 和 sceneryTagId 应合取匹配到 market_willow；标签换为 water 应命中 market_water。
+3. 方言示范播毕、确认后提交 phrase_01，recordingAssetId 为 null。用 [预期记录](expected-record.json) 核对故人线结果；江湖线保留其自身的 themeId 和 scriptId。
+4. 只改第一站标签再跑一次，然后只改主题再跑一次。两次对照分别核验“游客前一站的行为”和“游客出发前的主题选择”怎样改变同一站的回应。
+
+arrivalBranches 是样例中表达按到站及标签派发对白的字段。nextNodeId 指向的现场节点需满足到站门槛。expected-record.json 对应两项任务完成后的断言，与页面滚动位置、按钮加载状态无关。

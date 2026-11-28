@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "scriptId": "old_friend_demo",
+  "themeId": "old_friend",
+  "scriptSource": "FALLBACK",
+  "openingNodeId": "opening",
+  "endingNodeIds": [
+    "ending"
+  ],
+  "nodes": [
+    {
+      "nodeId": "opening",
+      "npcId": "master",
+      "text": "替我捎一眼故乡的春色。",
+      "choices": [
+        {
+          "choiceId": "accept",
+          "nextNodeId": "willow_task"
+        }
+      ]
+    },
+    {
+      "nodeId": "willow_task",
+      "npcId": "gardener",
+      "text": "挑一处想让故人看见的风景。",
+      "choices": []
+    },
+    {
+      "nodeId": "market_willow",
+      "npcId": "merchant",
+      "text": "你带来了柳影，再捎上一句乡音吧。",
+      "choices": []
+    },
+    {
+      "nodeId": "market_water",
+      "npcId": "merchant",
+      "text": "你带来了湖光，再捎上一句乡音吧。",
+      "choices": []
+    },
+    {
+      "nodeId": "ending",
+      "npcId": "master",
+      "text": "故乡的风景和问候都收到了。",
+      "choices": []
+    }
+  ],
+  "arrivalBranches": [
+    {
+      "stopId": "stop_willow",
+      "nodeId": "willow_task"
+    },
+    {
+      "stopId": "stop_hefang",
+      "sceneryTagId": "willow",
+      "nodeId": "market_willow"
+    },
+    {
+      "stopId": "stop_hefang",
+      "sceneryTagId": "water",
+      "nodeId": "market_water"
+    }
+  ]
+}

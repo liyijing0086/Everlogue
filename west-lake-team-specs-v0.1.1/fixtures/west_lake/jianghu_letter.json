@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "scriptId": "jianghu_letter_demo",
+  "themeId": "jianghu_letter",
+  "scriptSource": "FALLBACK",
+  "openingNodeId": "opening",
+  "endingNodeIds": [
+    "ending"
+  ],
+  "nodes": [
+    {
+      "nodeId": "opening",
+      "npcId": "master",
+      "text": "带回一处可辨认的会合标记。",
+      "choices": [
+        {
+          "choiceId": "accept",
+          "nextNodeId": "willow_task"
+        }
+      ]
+    },
+    {
+      "nodeId": "willow_task",
+      "npcId": "gardener",
+      "text": "选一处水边景物作记号。",
+      "choices": []
+    },
+    {
+      "nodeId": "market_willow",
+      "npcId": "merchant",
+      "text": "你选了柳影作记号，给信里再添一句口信。",
+      "choices": []
+    },
+    {
+      "nodeId": "market_water",
+      "npcId": "merchant",
+      "text": "你选了水面作记号，给信里再添一句口信。",
+      "choices": []
+    },
+    {
+      "nodeId": "ending",
+      "npcId": "master",
+      "text": "会合的标记和口信都齐了。",
+      "choices": []
+    }
+  ],
+  "arrivalBranches": [
+    {
+      "stopId": "stop_willow",
+      "nodeId": "willow_task"
+    },
+    {
+      "stopId": "stop_hefang",
+      "sceneryTagId": "willow",
+      "nodeId": "market_willow"
+    },
+    {
+      "stopId": "stop_hefang",
+      "sceneryTagId": "water",
+      "nodeId": "market_water"
+    }
+  ]
+}

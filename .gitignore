@@ -1,0 +1,36 @@
+# Local Android configuration and caches
+local.properties
+.gradle/
+.kotlin/
+**/build/
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Credentials and signing material
+.env
+.env.*
+!.env.example
+!.env.sample
+secrets.properties
+keystore.properties
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+
+# Local IDE and operating system files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+
+# Keep the Gradle Wrapper in version control
+!gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.jar

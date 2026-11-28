@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scenePackId": "west_lake",
+  "scenePackVersion": 1,
+  "places": [
+    {
+      "placeId": "liulang_wenying",
+      "displayName": "柳浪闻莺"
+    },
+    {
+      "placeId": "qinghefang",
+      "displayName": "清河坊"
+    }
+  ],
+  "npcs": [
+    {
+      "npcId": "master"
+    },
+    {
+      "npcId": "gardener"
+    },
+    {
+      "npcId": "merchant"
+    }
+  ],
+  "storyThemes": [
+    {
+      "themeId": "old_friend"
+    },
+    {
+      "themeId": "jianghu_letter"
+    }
+  ],
+  "dialectPhrases": [
+    {
+      "phraseId": "phrase_01",
+      "displayName": "联调占位短句"
+    }
+  ],
+  "taskDefinitions": [
+    {
+      "taskId": "photo_01",
+      "taskType": "PHOTO",
+      "allowedTagIds": [
+        "willow",
+        "water"
+      ]
+    },
+    {
+      "taskId": "dialect_01",
+      "taskType": "DIALECT",
+      "allowedPhraseIds": [
+        "phrase_01"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "stopId": "stop_willow",
+      "placeId": "liulang_wenying",
+      "taskId": "photo_01"
+    },
+    {
+      "stopId": "stop_hefang",
+      "placeId": "qinghefang",
+      "taskId": "dialect_01"
+    }
+  ]
+}
