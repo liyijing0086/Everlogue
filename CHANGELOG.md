@@ -1,5 +1,23 @@
 # 代码修改日志
 
+## 2026-11-29 · B 分支按任务 ID 校验对白上下文
+
+### 修改范围与主要改动
+
+- `StoryScript` 增加可选序列化字段 `taskIdsByStopId`。`parseScript` 按绑定路线与内容包生成并校验该映射；`getDialogue` 只读取首站 `taskId` 下的照片标签和末站 `taskId` 下的方言结果，错误任务键、缺失或歧义分支返回 `INVALID_SCRIPT`。`FixtureTripService` 在开始时核对映射。
+- 同步更新 `contracts.md`、两份备用剧本、样例说明及 `B-to-A-handoff.md`。旧剧本 JSON 未带此字段时，从已绑定内容包推导；公共方法签名与既有游览事件不变，A 的页面及工程依赖版本未改。
+- 验收新增错误任务键、剧本映射冲突和旧剧本 JSON 恢复用例。
+
+### 实际验证及结果
+
+- 在 B 分支运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，两主题、`willow`/`water`、在线回退与恢复等四套验收全部输出 `PASS`。
+- 运行 `git diff --check`，通过（仅 Git 提示工作区 LF 将按配置转为 CRLF）。
+- 尝试 `.\gradlew.bat :app:compileDebugKotlin --no-daemon` 及 `--offline --no-daemon`；两次均停留在 Wrapper 下载 Gradle 8.7，等待后仍无发行包而中止。**Gradle 项目配置、Android SDK 检查和 Kotlin 源码编译均未启动**，不能归类为代码编译失败。本机未配置 `ANDROID_HOME` / `ANDROID_SDK_ROOT`，仓库无 `local.properties`，常见 SDK 路径未发现安装。
+
+### 尚未验证
+
+- Android 工程与 Room 的联合编译、设备落盘、A 页面接线和真实在线模型仍待具备 Gradle 发行包、Android SDK 与依赖缓存的环境验证。此次验证使用本地 Kotlin 编译器、样例、DEMO 到站和本机 HTTP 替身。
+
 ## 2026-11-29 · B 分支 getDialogue 上下文校验修正
 
 ### 修改范围与主要改动

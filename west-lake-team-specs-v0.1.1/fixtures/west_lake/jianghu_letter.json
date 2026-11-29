@@ -7,6 +7,10 @@
   "endingNodeIds": [
     "ending"
   ],
+  "taskIdsByStopId": {
+    "stop_willow": "photo_01",
+    "stop_hefang": "dialect_01"
+  },
   "nodes": [
     {
       "nodeId": "opening",

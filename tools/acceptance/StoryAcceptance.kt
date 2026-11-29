@@ -46,6 +46,10 @@ fun main(args: Array<String>) = runBlocking {
             fixtureStory.getDialogue(fixtureScript, context.copy(taskResults = emptyMap())).invalidScript()
             fixtureStory.getDialogue(fixtureScript, context.copy(taskResults =
                 mapOf("photo_01" to PublicPhotoResult("asset_01", "unknown")))).invalidScript()
+            fixtureStory.getDialogue(fixtureScript, context.copy(taskResults =
+                mapOf("foreign_task" to PublicPhotoResult("asset_01", tag)))).invalidScript()
+            fixtureStory.getDialogue(fixtureScript, context.copy(currentNodeId = "ending",
+                taskResults = photoResults + ("foreign_task" to DialectResult("phrase_01", true)))).invalidScript()
             check(fixtureStory.getDialogue(fixtureScript, context.copy(currentNodeId = "ending",
                 taskResults = photoResults + ("dialect_01" to DialectResult("phrase_01", true)))).success().nodeId == "ending")
         }
@@ -54,6 +58,10 @@ fun main(args: Array<String>) = runBlocking {
             mapOf("photo_01" to PublicPhotoResult("asset_01", "water")))).invalidScript()
         val ambiguousBranch = fixtureScript.copy(arrivalBranches = fixtureScript.arrivalBranches + fixtureScript.arrivalBranches.last())
         fixtureStory.getDialogue(ambiguousBranch, DialogueContext("market_water", listOf("accept"),
+            mapOf("photo_01" to PublicPhotoResult("asset_01", "water")))).invalidScript()
+        val mismatchedTasks = fixtureScript.copy(taskIdsByStopId =
+            fixtureScript.taskIdsByStopId + ("stop_willow" to "foreign_task"))
+        fixtureStory.getDialogue(mismatchedTasks, DialogueContext("market_water", listOf("accept"),
             mapOf("photo_01" to PublicPhotoResult("asset_01", "water")))).invalidScript()
         val fallback = JSONObject(scripts.getValue(theme))
         val online = JSONObject(fallback.toString()).put("scriptSource", "ONLINE")
@@ -139,6 +147,11 @@ fun main(args: Array<String>) = runBlocking {
             .generateScript(request).success().scriptSource == ScriptSource.FALLBACK)
         val missingEnding = JSONObject(online.toString()).put("endingNodeIds", org.json.JSONArray())
         check(ValidatingStoryService(ScriptModelClient { PublicOutcome.Success(missingEnding.toString()) }, scripts)
+            .generateScript(request).success().scriptSource == ScriptSource.FALLBACK)
+        val wrongTaskBinding = JSONObject(online.toString()).also {
+            it.getJSONObject("taskIdsByStopId").put("stop_willow", "foreign_task")
+        }.toString()
+        check(ValidatingStoryService(ScriptModelClient { PublicOutcome.Success(wrongTaskBinding) }, scripts)
             .generateScript(request).success().scriptSource == ScriptSource.FALLBACK)
         val wrongOrder = request.copy(routePlan = route.copy(stops = route.stops.reversed()))
         check(ValidatingStoryService(null, scripts).generateScript(wrongOrder) is PublicOutcome.Failure)

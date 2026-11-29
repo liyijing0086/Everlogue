@@ -4,6 +4,8 @@
 
 ## 当前交付状态
 
+- 2026-11-29 本轮在 `StoryScript` 增加可选 `taskIdsByStopId`，由 B 在解析已绑定内容包时校验并填充。`getDialogue` 只接受首站 `taskId` 下的 `PhotoResult`、末站 `taskId` 下的 `DialectResult`；错误键、缺失或歧义分支返回 `INVALID_SCRIPT`。两份西湖样例已同步。旧剧本 JSON 缺失此字段时，B 从该游览绑定的场景版本重建，无需 A 迁移旧记录。
+
 - B 分支已有 `everlogue.contracts` 类型与 `TripService`、`StoryService`、`TaskRules`、`ScenePackRepository` 接口。
 - `FixtureTripService` 用西湖样例和备用剧本完成离线流程。`PersistedTripService` 与 `RoomTripStore` 已写入 B 工作区，尚未完成 Android 构建和真机落盘验证。
 - 在线剧本客户端及校验器已写入 B 工作区，使用替身通过离线验收，真实模型服务未验证。
@@ -26,12 +28,15 @@
 ## 接入时需要对齐的事项
 
 1. **实例创建**：在 A 的 `AppGraph` 中创建或注入 `RoomTripStore`、内容包读取器、`StoryService`、`TaskRules` 和 `PersistedTripService`。使用本次 `tripId` 绑定内容包版本与剧本。演示到站可使用备用剧本。
+   `AppGraph` 目前仍返回 `DemoTrip`，A 接入正式接口时需改为把上述依赖交给 `TripViewModel`；B 本轮未改 A 的这两个文件。
 2. **媒体归属**：A 的 media 模块负责照片和可选录音的持久化、归属及成果授权。传给 B 的 `assetId` 必须属于当前 `tripId`。未取得有效素材时不要提交 `PhotoResult`。
 3. **播放完成**：点击播放按钮不等于播毕。A 仅在示范音频完成回调后允许以 `samplePlayed=true` 提交方言结果；播放失败时提供重试。
 4. **错误处理**：一次性调用返回 `Outcome.Success` 或 `Outcome.Failure(code)`。A 按错误码提示并允许重试，不凭按钮点击自行推进剧情。重复点击使用稳定 `commandId` 重试；新动作使用新 ID。
+   如果 A 直接调用 `StoryService.getDialogue`，必须传当前快照的 `currentNodeId`、按发生顺序保存的 `selectedChoiceIds`，以及以真实 `taskId` 为键的 `taskResults`。不要以 `stopId` 或界面标签作结果键；`INVALID_SCRIPT` 表示上下文与绑定剧本不匹配，应停止推进并提示恢复或排查。
 5. **恢复**：保存或查询正在进行的 `tripId`。重开 App 后订阅原行程，显示已保存的剧本、标签、站点与结局。不要在恢复时重新生成剧本或创建新行程。
 6. **在线模型**：若 A 接入 HTTP 客户端，Android Manifest 需配置网络权限；地址与凭据由运行环境提供。无网络时使用同主题备用剧本。正式上线前核对模型服务的真实响应格式。
 7. **依赖和构建**：Room、Kotlin kapt 与 Gradle 修改涉及双方共用的 `app/build.gradle.kts`。合并时检查依赖冲突，并实际运行 Android 编译。
+   本轮没有调整依赖版本。B 尝试 `:app:compileDebugKotlin` 时 Wrapper 未取得 Gradle 8.7，且本机未检测到 Android SDK，尚未进入源码编译；A 在可用 SDK 的开发机上需看到 `BUILD SUCCESSFUL` 后再接页面。
 
 ## 联调验收
 

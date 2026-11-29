@@ -95,6 +95,8 @@ class FixtureTripService(
             is PublicOutcome.Failure -> return@withLock generated
             is PublicOutcome.Success -> generated.value
         }
+        if (script.taskIdsByStopId != pack.stops.associate { it.stopId to it.taskId })
+            return@withLock PublicOutcome.Failure(PublicErrorCode.INVALID_SCRIPT)
         val local = try { LocalPhotoTrip.open(command.tripId, LocalArrivalScript.from(pack, script), ownsPhoto) } catch (_: Exception) {
             return@withLock PublicOutcome.Failure(PublicErrorCode.INVALID_SCRIPT)
         }
