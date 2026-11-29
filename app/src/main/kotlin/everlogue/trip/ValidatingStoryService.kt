@@ -1,0 +1,169 @@
+package everlogue.trip
+
+import everlogue.contracts.*
+import everlogue.contracts.DialogueNode as ScriptDialogueNode
+import everlogue.contracts.Choice as ScriptChoice
+import everlogue.contracts.PhotoResult as ScriptPhotoResult
+import everlogue.contracts.Outcome as ScriptOutcome
+import everlogue.contracts.ErrorCode as ScriptErrorCode
+import kotlinx.coroutines.CancellationException
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Implementations own HTTP, credentials and timeouts; the story layer only sees a JSON response. */
+fun interface ScriptModelClient {
+    suspend fun generate(request: ScriptRequest): ScriptOutcome<String>
+}
+
+class ValidatingStoryService(
+    private val model: ScriptModelClient?,
+    private val fallbackByTheme: Map<String, String>,
+    private val maxOnlineAttempts: Int = 2,
+) : StoryService {
+    init { require(maxOnlineAttempts in 1..3) }
+
+    override suspend fun generateScript(request: ScriptRequest): ScriptOutcome<StoryScript> {
+        if (model != null) repeat(maxOnlineAttempts) {
+            val response = try { model.generate(request) }
+                catch (e: CancellationException) { throw e }
+                catch (_: Exception) { ScriptOutcome.Failure(ScriptErrorCode.SERVICE_UNAVAILABLE) }
+            if (response is ScriptOutcome.Success) {
+                val online = runCatching { parseScript(response.value, request, ScriptSource.ONLINE) }.getOrNull()
+                if (online != null) return ScriptOutcome.Success(online)
+            }
+        }
+        val fallback = fallbackByTheme[request.themeId] ?: return ScriptOutcome.Failure(ScriptErrorCode.NOT_FOUND)
+        return try { ScriptOutcome.Success(parseScript(fallback, request, ScriptSource.FALLBACK)) }
+            catch (_: Exception) { ScriptOutcome.Failure(ScriptErrorCode.INVALID_SCRIPT) }
+    }
+
+    override fun getDialogue(script: StoryScript, context: DialogueContext): ScriptOutcome<ScriptDialogueNode> =
+        resolveDialogue(script, context)
+}
+
+/** The same arrivalBranches lookup is used by the trip's local arrival adapter. */
+internal fun branchNode(script: StoryScript, stopId: String, sceneryTagId: String?): String? =
+    script.arrivalBranches.singleOrNull { it.stopId == stopId && it.sceneryTagId == sceneryTagId }?.nodeId
+
+internal fun resolveDialogue(script: StoryScript, context: DialogueContext): ScriptOutcome<ScriptDialogueNode> {
+    fun invalid() = ScriptOutcome.Failure(ScriptErrorCode.INVALID_SCRIPT)
+    val nodes = script.nodes.associateBy { it.nodeId }
+    if (nodes.size != script.nodes.size || context.taskResults.keys.any(String::isBlank)) return invalid()
+    val opening = nodes[script.openingNodeId] ?: return invalid()
+    val endings = script.endingNodeIds.toSet()
+    if (endings.isEmpty() || endings.size != script.endingNodeIds.size || endings.any { it !in nodes }) return invalid()
+    val untagged = script.arrivalBranches.filter { it.sceneryTagId == null }
+    if (untagged.size != 1 || script.arrivalBranches.any { it.nodeId !in nodes }) return invalid()
+    val first = untagged.single()
+    val tagged = script.arrivalBranches.filter { it.sceneryTagId != null }
+    if (tagged.isEmpty() || tagged.map { it.stopId }.distinct().size != 1 || tagged.first().stopId == first.stopId)
+        return invalid()
+    if (tagged.map { it.sceneryTagId }.distinct().size != tagged.size) return invalid()
+    var selectedNode = opening
+    for (choiceId in context.selectedChoiceIds) {
+        val choice = selectedNode.choices.singleOrNull { it.choiceId == choiceId } ?: return invalid()
+        selectedNode = nodes[choice.nextNodeId] ?: return invalid()
+    }
+    val photo = context.taskResults.values.filterIsInstance<ScriptPhotoResult>().singleOrNull()
+    val dialect = context.taskResults.values.filterIsInstance<DialectResult>().singleOrNull()
+    if (context.taskResults.size != (if (photo == null) 0 else 1) + (if (dialect == null) 0 else 1)) return invalid()
+    val requested = nodes[context.currentNodeId] ?: return invalid()
+    if (photo == null) {
+        if (dialect != null) return invalid()
+        val openingOrSelected = context.currentNodeId == selectedNode.nodeId &&
+            context.currentNodeId != first.nodeId && context.currentNodeId !in endings &&
+            tagged.none { it.nodeId == context.currentNodeId }
+        val firstArrival = context.currentNodeId == branchNode(script, first.stopId, null) &&
+            (context.selectedChoiceIds.isEmpty() || selectedNode.nodeId == first.nodeId)
+        return if (openingOrSelected || firstArrival) ScriptOutcome.Success(requested) else invalid()
+    }
+    if (photo.assetId.isBlank() || photo.sceneryTagId.isBlank()) return invalid()
+    if (context.selectedChoiceIds.isNotEmpty() && selectedNode.nodeId != first.nodeId) return invalid()
+    val secondNodeId = branchNode(script, tagged.first().stopId, photo.sceneryTagId) ?: return invalid()
+    if (dialect == null) return if (context.currentNodeId == secondNodeId)
+        ScriptOutcome.Success(requested) else invalid()
+    if (!dialect.samplePlayed || dialect.phraseId.isBlank()) return invalid()
+    return if (context.currentNodeId in endings) ScriptOutcome.Success(requested) else invalid()
+}
+
+internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSource): StoryScript {
+    val pack = request.scenePack
+    val stops = request.routePlan.stops
+    require(pack.schemaVersion == 1 && stops == pack.stops && stops.size == 2)
+    require(request.themeId in pack.storyThemes && stops.map { stop ->
+        pack.taskDefinitions.single { it.taskId == stop.taskId }.taskType
+    } == listOf(TaskType.PHOTO, TaskType.DIALECT))
+    val tags = pack.taskDefinitions.single { it.taskId == stops.first().taskId }.allowedTagIds
+    require(tags.isNotEmpty())
+    val root = JSONObject(json)
+    require(root.getInt("schemaVersion") == 1 && root.id("themeId") == request.themeId)
+    require(root.id("scriptSource") == source.name)
+    val scriptId = root.id("scriptId")
+    val nodes = root.rows("nodes").map { row ->
+        val choices = row.rows("choices").map { ScriptChoice(it.id("choiceId"), it.id("nextNodeId")) }
+        require(choices.map { it.choiceId }.distinct().size == choices.size)
+        ScriptDialogueNode(row.id("nodeId"), row.id("npcId"), row.id("text"), choices)
+    }
+    val nodeById = nodes.associateBy { it.nodeId }
+    require(nodes.isNotEmpty() && nodeById.size == nodes.size && nodes.all { it.npcId in pack.npcs })
+    require(nodes.all { n -> n.choices.all { it.nextNodeId in nodeById } })
+    val opening = root.id("openingNodeId")
+    val endingIds = root.ids("endingNodeIds")
+    require(endingIds.size == 1 && opening in nodeById && endingIds.single() in nodeById)
+    val branches = root.rows("arrivalBranches").map {
+        ArrivalBranch(it.id("stopId"), it.id("nodeId"),
+            if (it.has("sceneryTagId")) it.id("sceneryTagId") else null)
+    }
+    val first = branches.filter { it.stopId == stops.first().stopId }
+    val second = branches.filter { it.stopId == stops.last().stopId }
+    require(branches.size == 1 + tags.size && first.size == 1 && first.single().sceneryTagId == null)
+    require(second.mapNotNull { it.sceneryTagId }.toSet() == tags && second.size == tags.size)
+    require(branches.all { it.nodeId in nodeById })
+    val firstNode = first.single().nodeId
+    val secondNodes = second.map { it.nodeId }.toSet()
+    val ending = endingIds.single()
+    require(opening != firstNode && firstNode !in secondNodes && ending !in secondNodes && ending != firstNode)
+    fun reachable(start: String): Set<String> {
+        val seen = mutableSetOf<String>()
+        val queue = ArrayDeque<String>()
+        queue.add(start)
+        while (queue.isNotEmpty()) {
+            val id = queue.removeFirst()
+            if (seen.add(id)) nodeById.getValue(id).choices.forEach { queue.add(it.nextNodeId) }
+        }
+        return seen
+    }
+    require(firstNode in reachable(opening))
+    require(nodeById.getValue(opening).choices.isNotEmpty() && nodeById.getValue(opening).choices.all {
+        firstNode in reachable(it.nextNodeId)
+    })
+    require(secondNodes.none { it in reachable(opening) } && ending !in reachable(opening))
+    require(secondNodes.none { it in reachable(firstNode) } && ending !in reachable(firstNode))
+    // The photo and dialect submissions supply the two implicit graph edges.
+    require(nodeById.getValue(firstNode).choices.isEmpty())
+    require(secondNodes.all { nodeById.getValue(it).choices.isEmpty() })
+    require(nodeById.getValue(ending).choices.isEmpty())
+    return StoryScript(scriptId, 1, source, opening, nodes, endingIds, branches)
+}
+
+internal fun scriptJson(script: StoryScript, themeId: String): String = JSONObject()
+    .put("schemaVersion", script.schemaVersion).put("scriptId", script.scriptId).put("themeId", themeId)
+    .put("scriptSource", script.scriptSource.name).put("openingNodeId", script.openingNodeId)
+    .put("endingNodeIds", JSONArray(script.endingNodeIds))
+    .put("nodes", JSONArray().also { array -> script.nodes.forEach { node -> array.put(JSONObject()
+        .put("nodeId", node.nodeId).put("npcId", node.npcId).put("text", node.text)
+        .put("choices", JSONArray().also { a -> node.choices.forEach { a.put(JSONObject()
+            .put("choiceId", it.choiceId).put("nextNodeId", it.nextNodeId)) } })) } })
+    .put("arrivalBranches", JSONArray().also { array -> script.arrivalBranches.forEach { b -> array.put(JSONObject()
+        .put("stopId", b.stopId).put("nodeId", b.nodeId).also { if (b.sceneryTagId != null) it.put("sceneryTagId", b.sceneryTagId) }) } })
+    .toString()
+
+private fun JSONObject.id(key: String): String =
+    (get(key) as? String)?.takeIf { it.isNotBlank() } ?: throw IllegalArgumentException("Invalid $key")
+private fun JSONObject.rows(key: String): List<JSONObject> =
+    getJSONArray(key).let { array -> List(array.length()) { array.getJSONObject(it) } }
+private fun JSONObject.ids(key: String): List<String> =
+    getJSONArray(key).let { array -> List(array.length()) {
+        (array.get(it) as? String)?.takeIf(String::isNotBlank)
+            ?: throw IllegalArgumentException("Invalid $key")
+    } }

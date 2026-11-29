@@ -1,0 +1,75 @@
+package everlogue.trip
+
+import everlogue.contracts.*
+import java.io.File
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
+
+private fun <T> everlogue.contracts.Outcome<T>.value(): T = when (this) {
+    is everlogue.contracts.Outcome.Success -> value
+    is everlogue.contracts.Outcome.Failure -> error("Unexpected $code")
+}
+
+fun main(args: Array<String>) = runBlocking {
+    val fixture = File(args.single())
+    val scene = File(fixture, "scene.json").readText()
+    val scripts = listOf("old_friend", "jianghu_letter").associateWith { File(fixture, "$it.json").readText() }
+    val repository: ScenePackRepository = FixtureScenePackRepository(scene)
+    val pack = repository.loadScenePack("west_lake", 1).value()
+    check(repository.loadScenePack("west_lake", 2) is everlogue.contracts.Outcome.Failure)
+    for (theme in scripts.keys) for (tag in listOf("willow", "water")) {
+        val story: StoryService = FixtureStoryService(scene, scripts)
+        val rules: TaskRules = FixtureTaskRules { it == "asset_01" }
+        val service: TripService = FixtureTripService(repository, story, rules, scene, scripts) { trip, asset ->
+            trip == "trip_demo_01" && asset == "asset_01"
+        }
+        val route = RoutePlan("liulang_wenying", "qinghefang", pack.stops, 20, 45)
+        val command = StartTripCommand("trip_demo_01", "west_lake", 1, "painter_apprentice", theme, route)
+        val start = service.startTrip(command).value()
+        check(start.scriptId == JSONObject(scripts.getValue(theme)).getString("scriptId"))
+        check(start.activeDialogue?.nodeId == "opening")
+        check(service.startTrip(command).value() == start)
+        check(service.reportArrival(everlogue.contracts.ArrivalCommand("early", command.tripId, "stop_hefang", everlogue.contracts.ArrivalSource.DEMO))
+            is everlogue.contracts.Outcome.Failure)
+        service.selectChoice(ChoiceCommand("choice", command.tripId, "opening", "accept")).value()
+        val first = service.reportArrival(everlogue.contracts.ArrivalCommand("arrival1", command.tripId, "stop_willow", everlogue.contracts.ArrivalSource.DEMO)).value()
+        check(first.activeDialogue?.npcId == "gardener")
+        val photo = everlogue.contracts.TaskCommand("photo", command.tripId, "stop_willow", "photo_01", everlogue.contracts.PhotoResult("asset_01", tag))
+        check(service.submitTaskResult(photo.copy(commandId = "missing-asset", result = everlogue.contracts.PhotoResult("missing", tag)))
+            is everlogue.contracts.Outcome.Failure)
+        check(service.submitTaskResult(photo).value().currentStopId == "stop_hefang")
+        check(service.submitTaskResult(photo).value().taskResults.size == 1)
+        check(service.submitTaskResult(photo.copy(result = everlogue.contracts.PhotoResult("asset_01", "unknown")))
+            is everlogue.contracts.Outcome.Failure)
+        val second = service.reportArrival(everlogue.contracts.ArrivalCommand("arrival2", command.tripId, "stop_hefang", everlogue.contracts.ArrivalSource.DEMO)).value()
+        check(second.activeDialogue?.nodeId == "market_$tag")
+        val dialect = everlogue.contracts.TaskCommand("dialect", command.tripId, "stop_hefang", "dialect_01", DialectResult("phrase_01", true))
+        for (invalid in listOf(
+            dialect.copy(commandId = "not-played", result = DialectResult("phrase_01", false)),
+            dialect.copy(commandId = "wrong-phrase", result = DialectResult("unknown", true)),
+            dialect.copy(commandId = "wrong-type", result = everlogue.contracts.PhotoResult("asset_01", tag)),
+        )) {
+            check(service.submitTaskResult(invalid) is everlogue.contracts.Outcome.Failure)
+            check(service.observeTrip(command.tripId).first() == second)
+        }
+        val done = service.submitTaskResult(dialect).value()
+        check(done.tripStatus == TripStatus.COMPLETED && done.endingNodeId == "ending" && done.currentStopId == null)
+        check(done.activeDialogue?.nodeId == "ending")
+        check(done.activeDialogue.text == JSONObject(scripts.getValue(theme)).getJSONArray("nodes")
+            .getJSONObject(4).getString("text"))
+        check(done.taskResults["dialect_01"] == DialectResult("phrase_01", true, null))
+        check(done.stopStates["stop_hefang"] == StopStatus.COMPLETED)
+        check(service.observeTrip(command.tripId).first() == done)
+        check(service.submitTaskResult(dialect).value() == done)
+        check(service.submitTaskResult(dialect.copy(commandId = "second-click")).value() == done)
+        check(service.submitTaskResult(dialect.copy(commandId = "overwrite", result = DialectResult("phrase_01", false)))
+            is everlogue.contracts.Outcome.Failure)
+        check(service.submitTaskResult(dialect.copy(result = DialectResult("unknown", true)))
+            is everlogue.contracts.Outcome.Failure)
+        check(service.observeTrip(command.tripId).first() == done)
+        check(done.taskResults.size == 2 && done.stopStates.values.all { it == StopStatus.COMPLETED })
+        check(runCatching { service.observeTrip("missing") }.exceptionOrNull() is TripNotFoundException)
+    }
+    println("PASS: contract two-theme endings, dialect validation, replay, and observeTrip; 4 fixture routes")
+}
