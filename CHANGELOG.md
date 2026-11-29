@@ -1,5 +1,89 @@
 # 代码修改日志
 
+## 2026-11-29 · B 分支 getDialogue 上下文校验修正
+
+### 修改范围与主要改动
+
+- `ValidatingStoryService` 与 `FixtureStoryService` 的 `getDialogue` 统一校验 `currentNodeId`、已保存的 `selectedChoiceIds`、照片与方言 `taskResults`。第二站按已有 `arrivalBranches` 与 `sceneryTagId` 匹配；缺失、重复或与当前节点冲突的分支返回 `INVALID_SCRIPT`。
+- `LocalArrivalScript` 与 `FixtureTripService` 复用同一分支查询；TripService 在到站及结局写入前核对 StoryService 结果。公共签名、持久化格式与旧存档均未改变；现有调用方继续传原 `DialogueContext`。
+- 验收覆盖两个主题的 `willow`/`water`、错误选择、错误节点或标签、缺失与歧义分支，并断言错误码为 `INVALID_SCRIPT`。
+
+### 实际验证及结果
+
+- 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，四套离线验收均输出 `PASS`；运行 `git diff --check`，无空白错误。
+- 尝试 `.\gradlew.bat :app:compileDebugKotlin --offline --no-daemon`，Gradle Wrapper 下载 8.7 发行包连接超时，**未进入 Android/Kotlin 源码编译**。本机 Wrapper 缓存只有 `.zip.part` 与锁文件，未发现 `ANDROID_HOME`、`ANDROID_SDK_ROOT`、`local.properties` 或常见位置的 Android SDK。
+
+### 尚未验证
+
+- Android/Room 编译与真机、真实在线模型仍待 Gradle 发行包、Android SDK 和依赖可用后验证。此次使用离线样例、DEMO 到站及本机 HTTP 模型替身。
+
+## 2026-11-29 · B 分支在线剧本校验与同主题回退
+
+### 修改范围与主要改动
+
+- 新增 `ScriptModelClient` 和 `HttpScriptModelClient`：在线地址与可选凭据由调用方注入；请求仅含身份、主题、路线及内容包，仓库不保存密钥或游客媒体。网关返回原始剧本 JSON，由 `ValidatingStoryService` 校验。
+- 在线响应最多尝试两次；无效 JSON、未知 NPC、断开的站点或选项引用、标签分支缺失、错误任务顺序及缺失结局均被拒绝，再按原 `themeId` 选用备用剧本。已采用剧本的 `scriptSource` 为 `ONLINE` 或 `FALLBACK`。
+- TripService 的到站对白改从已校验 `StoryScript` 读取。`PersistedTripService` 在数据库事务外请求模型，只保存校验通过的剧本；同一 `tripId` 重试及恢复读取已绑定内容，不再次调用模型。旧存档格式未变，仍按已存的内容包和剧本读取；调用方继续使用原 `StoryService`、`TripService` 公共签名。
+
+### 实际验证及结果
+
+- 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`：旧到站、契约、存储恢复和在线剧本四套验收均输出 `PASS`。在线验收使用可替换模型替身，覆盖有效剧本、无效 JSON、未知 NPC、站点/选项/标签错误、服务失败、同主题回退、两主题差异及恢复不重生剧本。
+- HTTP 客户端用本机回环服务器验证 POST 请求与原始 JSON 响应；未向真实模型服务发送请求。
+
+### 尚未验证
+
+- 真实在线模型的鉴权、响应格式、时延和重试表现尚未验证；Android/Room 编译受本机缺少 Gradle 8.7 发行包影响，仍待可用构建环境验证。A 页面与媒体实现未改。
+
+## 2026-11-29 · B 分支 Room 游览记录与恢复准备
+
+### 修改范围与主要改动
+
+- 新增 `TripStore` 与 `PersistedTripService`，保持既有 `TripService` 签名。开始时保存原始内容包、选定备用剧本、内容版与路线；成功命令按顺序保存为事件，恢复时重放出站点进度、选择、照片标签、方言结果和结局。恢复旧照片任务时不因素材后来删除而撤销已完成进度。
+- 新增 Android `TripDatabase`、`TripRecordDao`、`RoomTripStore`，通过 Room 事务写入同一行程的事件与绑定内容。`tripId` 为主键；同一 `commandId` 重试按命令内容判定，业务重复仍由 TripService 规则处理。A 的页面和媒体代码未改，现有 UI 尚未接入此服务。
+- 增加 Kotlin kapt 和 Room 2.6.1 依赖；新增存储恢复验收。旧内存游览没有磁盘数据可迁移；新库从版本 1 开始，未来改表需显式迁移。影响的调用方继续使用 `TripService` 和原 `tripId`。
+
+### 实际验证及结果
+
+- 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`：旧到站、正式接口及存储恢复三套验收均输出 `PASS`。存储验收用内存 `TripStore` 模拟事务边界，在服务重建且当前剧本目录为空后验证两主题、`willow`/`water` 的第二站对白、结局和重复命令。
+- 尝试 `./gradlew.bat :app:compileDebugKotlin --offline`：Wrapper 本机缺少 Gradle 8.7 发行包，开始下载后因无法完成而中断；Android/Room 编译未通过验证。
+
+### 尚未验证
+
+- Room 真正落盘、进程重启和多实例并发、Android 编译、真机流程尚未验证；需可用 Gradle 8.7、Room 依赖和 Android SDK。当前实现使用本地备用剧本，在线生成剧本与 A 页面接线仍待后续集成。
+
+## 2026-11-29 · B 分支清河坊方言结局校验
+
+### 修改范围与主要改动
+
+- `FixtureScenePackRepository` 校验方言任务允许的短句确实属于内容包；`FixtureTripService` 明确只由末站有效 `DialectResult` 触发结局。TripService 在同一次快照更新中写入结果、站点完成状态、`endingNodeId` 与 `COMPLETED`。
+- 扩展正式接口验收：两份备用剧本各用两种照片标签，检查无效短句、未播毕、错误结果类型均不推进；检查无录音提交、主题对应结局、重复命令和不同命令 ID 双击只生效一次，以及覆盖已提交结果失败。调用方仍通过 `TripService` 提交并观察快照；内存记录不涉及旧存档迁移。
+
+### 实际验证及结果
+
+- 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，Kotlin 编译及旧到站验收通过；新增契约验收输出 `PASS: contract two-theme endings, dialect validation, replay, and observeTrip; 4 fixture routes`。
+- 运行 `git diff --check`，无空白差异错误。
+
+### 尚未验证
+
+- 方言播放完成回调、录音真实素材、Room 事务与进程重启恢复、真机及在线服务仍未验证；本次验收使用 DEMO 到站和 FALLBACK 剧本。
+
+## 2026-11-29 · B 分支共享契约与两站正式入口
+
+### 修改
+
+- 新增 `everlogue.contracts` 共享类型及 ScenePackRepository、StoryService、TaskRules、TripService 接口，保留契约的参数名、`Outcome` 与 `Flow` 返回约定。
+- 新增样例专用的内容包、备用剧本、任务规则和内存 TripService 实现。通过既有 `LocalPhotoTrip` 处理到站、照片提交及第二站标签分支，并补上方言提交、结局、快照观察和命令去重。
+- 扩展离线验收脚本，使用正式接口跑两个主题、两种景物标签的完整两站流程；未修改 A 成员页面。
+
+### 验证
+
+- 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，Kotlin 编译成功，旧验收和新契约验收均输出 `PASS`。使用 DEMO 到站、西湖 v1 样例和 FALLBACK 剧本。
+
+### 尚未验证及实现
+
+- 仅在内存保存游览；尚无 Room 持久化、进程重启恢复、在线剧本生成、真实媒体校验、地图定位和真机验证。
+- `getDialogue` 目前仅按节点 ID 查询；复杂选择与任务条件分支尚未实现。RouteService、MediaService、StoryCardService 和对应的成果导出不在本轮实现范围。
+
 ## 2026-11-28 · B 分支首项两站剧情流程
 
 ### 修改

@@ -1,5 +1,7 @@
 package everlogue.trip
 
+import everlogue.contracts.ScenePack
+import everlogue.contracts.StoryScript
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -13,6 +15,18 @@ internal class LocalArrivalScript private constructor(
     val secondArrivalByTag: Map<String, DialogueNode>,
 ) {
     companion object {
+        fun from(pack: ScenePack, script: StoryScript): LocalArrivalScript {
+            val first = pack.stops.first()
+            val second = pack.stops.last()
+            val nodes = script.nodes.associateBy { it.nodeId }
+            fun node(id: String) = requireNotNull(nodes[id])
+            val firstBranch = requireNotNull(branchNode(script, first.stopId, null))
+            val byTag = script.arrivalBranches.filter { it.stopId == second.stopId }
+                .associate { it.sceneryTagId!! to node(requireNotNull(branchNode(script, second.stopId, it.sceneryTagId))).local() }
+            return LocalArrivalScript(first.stopId, second.stopId, first.taskId,
+                node(script.openingNodeId).local(), node(firstBranch).local(), byTag)
+        }
+
         fun read(themeId: String, sceneJson: String, scriptJson: String): LocalArrivalScript {
             try {
                 return parse(themeId, JSONObject(sceneJson), JSONObject(scriptJson))
@@ -23,7 +37,7 @@ internal class LocalArrivalScript private constructor(
 
         private fun parse(themeId: String, scene: JSONObject, script: JSONObject): LocalArrivalScript {
             require(scene.getInt("schemaVersion") == 1 && script.getInt("schemaVersion") == 1)
-            require(script.id("scriptSource") == "FALLBACK" && script.id("themeId") == themeId)
+            require(script.id("scriptSource") in setOf("FALLBACK", "ONLINE") && script.id("themeId") == themeId)
             require(themeId in scene.objects("storyThemes").index("themeId"))
 
             val stops = scene.objects("stops")
@@ -64,6 +78,9 @@ internal class LocalArrivalScript private constructor(
         }
     }
 }
+
+private fun everlogue.contracts.DialogueNode.local() = DialogueNode(nodeId, npcId, text,
+    choices.map { Choice(it.choiceId, it.nextNodeId) })
 
 private fun JSONObject.id(key: String): String =
     (get(key) as? String)?.takeIf { it.isNotBlank() } ?: throw IllegalArgumentException("Invalid $key")

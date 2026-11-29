@@ -13,6 +13,12 @@ internal class LocalPhotoTrip private constructor(
     private val ownsPhoto: (tripId: String, assetId: String) -> Boolean,
 ) {
     companion object {
+        fun open(tripId: String, script: LocalArrivalScript,
+                 ownsPhoto: (String, String) -> Boolean): LocalPhotoTrip {
+            require(tripId.isNotBlank())
+            return LocalPhotoTrip(tripId, script, ownsPhoto)
+        }
+
         fun open(tripId: String, themeId: String, sceneJson: String, scriptJson: String,
                  ownsPhoto: (String, String) -> Boolean): LocalPhotoTrip {
             require(tripId.isNotBlank())

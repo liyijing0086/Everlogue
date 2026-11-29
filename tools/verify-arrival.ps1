@@ -43,8 +43,12 @@ $JsonJar = (Resolve-Path -LiteralPath $JsonJar).Path
 $java = (Get-Command java -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 $sourceDir = Join-Path $repo 'app/src/main/kotlin/everlogue/trip'
 $sources = @(Get-ChildItem -LiteralPath $sourceDir -Filter '*.kt' -File | ForEach-Object FullName)
+$sources += @(Get-ChildItem -LiteralPath (Join-Path $repo 'app/src/main/kotlin/everlogue/contracts') -Filter '*.kt' -File | ForEach-Object FullName)
 if ($sources.Count -eq 0) { throw "No Kotlin sources in $sourceDir" }
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/ArrivalAcceptance.kt')).Path
+$sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/ContractAcceptance.kt')).Path
+$sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/PersistenceAcceptance.kt')).Path
+$sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/StoryAcceptance.kt')).Path
 $fixtures = (Resolve-Path -LiteralPath (Join-Path $repo 'west-lake-team-specs-v0.1.1/fixtures/west_lake')).Path
 $libs = @((Join-Path $kotlinLib 'kotlin-stdlib.jar'), (Join-Path $kotlinLib 'kotlinx-coroutines-core-jvm.jar'), $JsonJar) -join ';'
 $jar = Join-Path ([IO.Path]::GetTempPath()) ("everlogue-arrival-{0}.jar" -f [guid]::NewGuid())
@@ -57,6 +61,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Kotlin compilation failed (exit $LASTEXITCODE)." }
     & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.ArrivalAcceptanceKt $fixtures
     if ($LASTEXITCODE -ne 0) { throw "Arrival acceptance failed (exit $LASTEXITCODE)." }
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.ContractAcceptanceKt $fixtures
+    if ($LASTEXITCODE -ne 0) { throw "Contract acceptance failed (exit $LASTEXITCODE)." }
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.PersistenceAcceptanceKt $fixtures
+    if ($LASTEXITCODE -ne 0) { throw "Persistence acceptance failed (exit $LASTEXITCODE)." }
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.StoryAcceptanceKt $fixtures
+    if ($LASTEXITCODE -ne 0) { throw "Story acceptance failed (exit $LASTEXITCODE)." }
 } finally {
     [Console]::OutputEncoding = $previousEncoding
     if (Test-Path -LiteralPath $jar -PathType Leaf) { Remove-Item -LiteralPath $jar }
