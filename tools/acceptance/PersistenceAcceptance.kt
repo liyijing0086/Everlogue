@@ -50,6 +50,10 @@ fun main(args: Array<String>) = runBlocking {
         val saved = store.read(tripId)!!
         check(saved.sceneJson == scene && JSONObject(saved.scriptJson).getString("scriptSource") == "FALLBACK")
         check(JSONObject(saved.scriptJson).getString("scriptId") == "${theme}_demo")
+        // Records written before taskIdsByStopId was serialized still recover from the bound scene.
+        store.write(saved.copy(scriptJson = JSONObject(saved.scriptJson).apply {
+            remove("taskIdsByStopId")
+        }.toString()))
         trip = service(emptyMap()) // Restore uses the bound script, not the current content catalog.
         check(trip.observeTrip(tripId).first().currentStopId == "stop_hefang")
         check(trip.startTrip(start).ok().scriptId == "${theme}_demo")

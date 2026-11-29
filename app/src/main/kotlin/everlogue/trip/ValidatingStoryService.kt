@@ -59,14 +59,21 @@ internal fun resolveDialogue(script: StoryScript, context: DialogueContext): Scr
     if (tagged.isEmpty() || tagged.map { it.stopId }.distinct().size != 1 || tagged.first().stopId == first.stopId)
         return invalid()
     if (tagged.map { it.sceneryTagId }.distinct().size != tagged.size) return invalid()
+    val firstTaskId = script.taskIdsByStopId[first.stopId] ?: return invalid()
+    val secondTaskId = script.taskIdsByStopId[tagged.first().stopId] ?: return invalid()
+    if (firstTaskId.isBlank() || secondTaskId.isBlank() || firstTaskId == secondTaskId ||
+        script.taskIdsByStopId.keys != setOf(first.stopId, tagged.first().stopId)) return invalid()
     var selectedNode = opening
     for (choiceId in context.selectedChoiceIds) {
         val choice = selectedNode.choices.singleOrNull { it.choiceId == choiceId } ?: return invalid()
         selectedNode = nodes[choice.nextNodeId] ?: return invalid()
     }
-    val photo = context.taskResults.values.filterIsInstance<ScriptPhotoResult>().singleOrNull()
-    val dialect = context.taskResults.values.filterIsInstance<DialectResult>().singleOrNull()
-    if (context.taskResults.size != (if (photo == null) 0 else 1) + (if (dialect == null) 0 else 1)) return invalid()
+    val photo = context.taskResults[firstTaskId] as? ScriptPhotoResult
+    val dialect = context.taskResults[secondTaskId] as? DialectResult
+    if (context.taskResults.keys != buildSet {
+        if (photo != null) add(firstTaskId)
+        if (dialect != null) add(secondTaskId)
+    }) return invalid()
     val requested = nodes[context.currentNodeId] ?: return invalid()
     if (photo == null) {
         if (dialect != null) return invalid()
@@ -90,12 +97,18 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
     val pack = request.scenePack
     val stops = request.routePlan.stops
     require(pack.schemaVersion == 1 && stops == pack.stops && stops.size == 2)
+    val taskIdsByStopId = stops.associate { it.stopId to it.taskId }
+    require(taskIdsByStopId.size == stops.size && taskIdsByStopId.values.toSet().size == stops.size)
     require(request.themeId in pack.storyThemes && stops.map { stop ->
         pack.taskDefinitions.single { it.taskId == stop.taskId }.taskType
     } == listOf(TaskType.PHOTO, TaskType.DIALECT))
     val tags = pack.taskDefinitions.single { it.taskId == stops.first().taskId }.allowedTagIds
     require(tags.isNotEmpty())
     val root = JSONObject(json)
+    if (root.has("taskIdsByStopId")) {
+        val supplied = root.getJSONObject("taskIdsByStopId")
+        require(supplied.keys().asSequence().map { it as String }.associateWith { supplied.id(it) } == taskIdsByStopId)
+    }
     require(root.getInt("schemaVersion") == 1 && root.id("themeId") == request.themeId)
     require(root.id("scriptSource") == source.name)
     val scriptId = root.id("scriptId")
@@ -143,12 +156,13 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
     require(nodeById.getValue(firstNode).choices.isEmpty())
     require(secondNodes.all { nodeById.getValue(it).choices.isEmpty() })
     require(nodeById.getValue(ending).choices.isEmpty())
-    return StoryScript(scriptId, 1, source, opening, nodes, endingIds, branches)
+    return StoryScript(scriptId, 1, source, opening, nodes, endingIds, branches, taskIdsByStopId)
 }
 
 internal fun scriptJson(script: StoryScript, themeId: String): String = JSONObject()
     .put("schemaVersion", script.schemaVersion).put("scriptId", script.scriptId).put("themeId", themeId)
     .put("scriptSource", script.scriptSource.name).put("openingNodeId", script.openingNodeId)
+    .put("taskIdsByStopId", JSONObject(script.taskIdsByStopId))
     .put("endingNodeIds", JSONArray(script.endingNodeIds))
     .put("nodes", JSONArray().also { array -> script.nodes.forEach { node -> array.put(JSONObject()
         .put("nodeId", node.nodeId).put("npcId", node.npcId).put("text", node.text)

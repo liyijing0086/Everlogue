@@ -19,7 +19,7 @@ data class ScriptRequest(val roleId: String, val themeId: String, val routePlan:
 enum class ScriptSource { ONLINE, FALLBACK }
 data class Choice(val choiceId: String, val nextNodeId: String)
 data class DialogueNode(val nodeId: String, val npcId: String, val text: String, val choices: List<Choice>)
-data class StoryScript(val scriptId: String, val schemaVersion: Int, val scriptSource: ScriptSource, val openingNodeId: String, val nodes: List<DialogueNode>, val endingNodeIds: List<String>, val arrivalBranches: List<ArrivalBranch>)
+data class StoryScript(val scriptId: String, val schemaVersion: Int, val scriptSource: ScriptSource, val openingNodeId: String, val nodes: List<DialogueNode>, val endingNodeIds: List<String>, val arrivalBranches: List<ArrivalBranch>, val taskIdsByStopId: Map<String, String> = emptyMap())
 data class ArrivalBranch(val stopId: String, val nodeId: String, val sceneryTagId: String? = null)
 data class DialogueContext(val currentNodeId: String, val selectedChoiceIds: List<String>, val taskResults: Map<String, TaskResult>)
 enum class ArrivalSource { GPS, MANUAL, DEMO }
