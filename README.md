@@ -13,12 +13,8 @@
 
 APK 路径：`app/build/outputs/apk/debug/app-debug.apk`。namespace 与 applicationId 暂用 `com.everlogue.app`，待团队确认。
 
-## 演示路径
+## 演示与联调
 
-开始西湖演示 → 接受师傅委托 → 柳浪闻莺“演示到站” → 选择演示景物“柳影”或“湖光”并确认 → 清河坊“演示到站” → 阅读摊主回应 → 模拟播放方言示范 → 确认方言体验 → 结局 → 重新体验。重新走一遍并更换景物，摊主对白随样例 `arrivalBranches` 改变。
+Debug 版支持两个西湖主题，页面通过 AppGraph 调用 B 的 TripService，Room 保存进度。重新打开时读取最近一次行程。到站、景物素材、方言播放均使用演示输入。原 DemoTrip 仅用于历史回归测试。
 
-样例 `scene.json`、`old_friend.json` 只作为 Debug assets 和单元测试资源，不进入 release assets。演示进度仅在内存中，杀进程后不可恢复；到站、景物素材和播放均为模拟，未使用定位、相机、麦克风或真实音频。
-
-## A/B 对接
-
-`app/src/main/java/com/everlogue/app/di/AppGraph.kt` 是替换演示实现的装配点。`demo/DemoTrip.kt` 为 A 端私有适配层，承接 `startTrip`、`observeTrip`、`reportArrival`、`selectChoice`、`submitTaskResult` 对应动作；不定义公共 TripService 或 TripSnapshot。成员 B 提供 `TripService` 与命令/快照/Outcome 类型、剧本和任务规则、Room 持久化后，A 在装配层及 ViewModel 映射正式快照，保留 Compose 页面动作。真实媒体与地图后续由 A 接入。共享契约详见 `west-lake-team-specs-v0.1.1/docs/contracts.md`。
+两人分工、P0/P1/P2 出口条件与设备验收步骤见 [阶段计划](ROADMAP.md)。

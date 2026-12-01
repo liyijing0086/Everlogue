@@ -1,5 +1,13 @@
 # 代码修改日志
 
+## 2026-12-01 · A 端 P0 跨模块接入
+
+- 以 main 8905dd7 为基线。Debug 页面经 AppGraph 接入 RoomTripStore、PersistedTripService 和两个主题的备用剧本，读取公共快照；最近的 tripId 单独保存在本地。
+- 用项目指定的 Kotlin 2.0.21 复现并修复 PersistedTripService.startTrip 表达式函数体中的提前 return 编译错误。公共签名、数据格式与事件存储语义保持兼容。
+- JDK 17 + Kotlin 2.0.21 编译核心代码通过。利用仓库现有四个验收入口、JSON-java 20240303 和真实样例运行，四组均 PASS（模拟存储与本地服务）。git diff --check 通过。
+- 初始化 Wrapper 下载受限；此次未验证 APK、Compose 点按和 Room 真机恢复。Debug 演示素材及模拟播放仅供联调。阶段出口与责任分配见 ROADMAP.md。
+
+
 ## 2026-11-29 · B 分支按任务 ID 校验对白上下文
 
 ### 修改范围与主要改动
