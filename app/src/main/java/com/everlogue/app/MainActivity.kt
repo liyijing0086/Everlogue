@@ -1,18 +1,29 @@
 package com.everlogue.app
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.os.Bundle
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import everlogue.contracts.*
 import com.everlogue.app.di.AppGraph
+import com.everlogue.app.recap.StoryCardContent
+import com.everlogue.app.recap.StoryCardRenderer
 import com.everlogue.app.ui.TripViewModel
 import com.everlogue.app.ui.theme.EverlogueTheme
 
@@ -33,6 +44,25 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun TripScreen(vm: TripViewModel) {
     val trip = vm.trip
+    val context = LocalContext.current
+    val card = remember(trip) { trip?.let(StoryCardContent::fromTrip) }
+    val cardBitmap = remember(card) { card?.let(StoryCardRenderer::render) }
+    var exportMessage by remember(trip?.tripId) { mutableStateOf<String?>(null) }
+    val exportCard = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
+        if (uri == null) {
+            exportMessage = "已取消导出。"
+        } else {
+            exportMessage = try {
+                context.contentResolver.openOutputStream(uri)?.use { output ->
+                    check(cardBitmap?.compress(Bitmap.CompressFormat.PNG, 100, output) == true)
+                } ?: error("Cannot open selected file")
+                "故事卡 PNG 已保存。"
+            } catch (_: Exception) { "保存失败，请重新选择位置。" }
+        }
+    }
+    val locationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
+        if (permissions.values.any { it }) vm.gpsArrive() else vm.locationPermissionDenied()
+    }
     var tag by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf<String?>(null) }
     var played by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf(false) }
     Scaffold { padding ->
@@ -62,7 +92,16 @@ private fun TripScreen(vm: TripViewModel) {
             }
             if (trip == null || trip.tripStatus == TripStatus.COMPLETED) {
                 Text(if (trip == null) "选择本次西湖委托" else "委托已完成，可选择新委托重新体验")
-                Button(onClick = { vm.start("old_friend") }) { Text("故人重逢") }
+                if (cardBitmap != null) {
+                    Text("本次行程故事卡", style = MaterialTheme.typography.titleLarge)
+                    Image(cardBitmap.asImageBitmap(), contentDescription = "本次行程故事卡预览",
+                        modifier = Modifier.fillMaxWidth().height(340.dp), contentScale = ContentScale.Fit)
+                    Button(onClick = { exportCard.launch("入景-${trip?.tripId?.take(8)}.png") }) {
+                        Text("导出 PNG")
+                    }
+                    exportMessage?.let { Text(it) }
+                }
+                Button(onClick = { vm.start("old_friend") }) { Text(if (trip == null) "开始西湖演示 · 故人重逢" else "重新体验 · 故人重逢") }
                 OutlinedButton(onClick = { vm.start("jianghu_letter") }) { Text("江湖送信") }
                 return@Column
             }
@@ -74,7 +113,17 @@ private fun TripScreen(vm: TripViewModel) {
             val first = stop == trip.routePlan.stops.first()
             val name = if (first) "柳浪闻莺" else "清河坊"
             if (trip.stopStates[stop.stopId] == StopStatus.PENDING) {
-                Button(onClick = vm::arrive) { Text("演示到站 · $name") }
+                Text("下一站：$name", style = MaterialTheme.typography.headlineSmall)
+                Button(onClick = { vm.arrive(ArrivalSource.DEMO) }) { Text("演示到站 · $name") }
+                OutlinedButton(onClick = { vm.arrive(ArrivalSource.MANUAL) }) { Text("手动到站 · $name") }
+                OutlinedButton(onClick = {
+                    val granted = listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+                        .any { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+                    if (granted) vm.gpsArrive() else locationPermission.launch(arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+                }) { Text("使用当前位置到站") }
+                Text("GPS 到站需景区提供已核实的坐标和半径；演示到站无需定位。",
+                    style = MaterialTheme.typography.bodySmall)
             } else if (first) {
                 Text("演示素材 · 选择景物")
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

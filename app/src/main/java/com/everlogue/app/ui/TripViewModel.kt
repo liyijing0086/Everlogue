@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.everlogue.app.di.AppGraph
+import com.everlogue.app.route.LocationArrivalPolicy
 import everlogue.contracts.*
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
@@ -94,10 +95,57 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
             current.tripId, node.nodeId, choice.choiceId)) }
     }
 
-    fun arrive() {
+    fun arrive(source: ArrivalSource) {
         val current = trip ?: return
         val stop = current.currentStopId ?: return
-        runCommand { it.trips.reportArrival(ArrivalCommand("demo/$stop", current.tripId, stop, ArrivalSource.DEMO)) }
+        runCommand { it.trips.reportArrival(ArrivalCommand("${source.name.lowercase()}/$stop", current.tripId, stop, source)) }
+    }
+
+    fun gpsArrive() {
+        val services = graph ?: return
+        val current = trip ?: return
+        val stop = current.routePlan.stops.firstOrNull { it.stopId == current.currentStopId } ?: return
+        if (busy || current.stopStates[stop.stopId] != StopStatus.PENDING) return
+        busy = true
+        error = null
+        viewModelScope.launch {
+            try {
+                val pack = when (val result = services.scenes.loadScenePack(current.scenePackId, current.scenePackVersion)) {
+                    is Outcome.Success -> result.value
+                    is Outcome.Failure -> { error = "站点资料不可用（${result.code}）"; return@launch }
+                }
+                val place = pack.places.firstOrNull { it.placeId == stop.placeId }
+                if (place == null || place.latitude == null || place.longitude == null ||
+                    place.triggerRadiusMeters == null || place.coordinateSystem != "WGS84") {
+                    error = "本站尚无已核实的 WGS84 坐标和到站半径，可使用手动或演示到站。"
+                    return@launch
+                }
+                val point = services.location.current()
+                if (point == null) {
+                    error = "暂时无法取得位置，请检查定位开关后重试。"
+                    return@launch
+                }
+                if (LocationArrivalPolicy.isAtStop(place, point) != true) {
+                    error = "当前位置尚未进入 $stop 的到站范围。"
+                    return@launch
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: SecurityException) {
+                error = "定位权限不可用，可使用手动到站。"
+                return@launch
+            } catch (_: Exception) {
+                error = "获取位置失败，请重试或手动到站。"
+                return@launch
+            } finally {
+                busy = false
+            }
+            arrive(ArrivalSource.GPS)
+        }
+    }
+
+    fun locationPermissionDenied() {
+        error = "未授予定位权限，可使用手动或演示到站。"
     }
 
     fun submit(result: TaskResult) {

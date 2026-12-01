@@ -1,5 +1,19 @@
 # 代码修改日志
 
+## 2026-12-02 · A 端改动保存与设备检查
+
+- 审查上一轮 P0 集成测试、P1 到站、P2 故事卡及阶段计划；仅修正粗略定位授权时的位置提供方选择，并补齐旧 Android 版本的位置监听回调。
+- 验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --console=plain` 成功，4 项 JVM 测试通过；`git diff --check` 通过。
+- `adb devices -l` 无设备，本机未发现可用 AVD 或模拟器命令。APK 安装、Room 退出重开、PNG 实际导出与打开、GPS 实地到站仍未验证。详见 ROADMAP.md。
+
+## 2026-12-01 · A 分支同步及 P0/P1/P2 推进
+
+- 同步：本地 `dev-a-android` 快进纳入 `origin/main` 的 8905dd7；从另一份本地仓库核实并接回旧 P0 的 c46489a（本地新提交 ddc3168）。未合并 B 的整条开发分支，未推送。
+- P0：补充直接运行 PersistedTripService 的 Android JVM 测试，覆盖柳影/湖光、无效提交、重建服务后的恢复、结局和新行程清空。AppGraph 继续装配 B 的 TripService 与 Room。
+- P1：新增手动/GPS 到站入口、Android 定位权限与一次性定位获取；仅当已核实 WGS84 坐标和半径存在且当前位置在范围内才上报 GPS 到站。当前样例缺坐标，提示使用手动/演示到站。
+- P2：从完成快照提取故事卡内容，预览并通过系统文件选择器导出 PNG；模拟照片不进入卡片。
+- 验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` 成功，4 项测试通过；`adb devices` 无设备。仍需 Android 设备点按、Room 实际落盘、GPS 实地触发与 PNG 文件打开验收。
+
 ## 2026-12-01 · A 端 P0 跨模块接入
 
 - 以 main 8905dd7 为基线。Debug 页面经 AppGraph 接入 RoomTripStore、PersistedTripService 和两个主题的备用剧本，读取公共快照；最近的 tripId 单独保存在本地。
