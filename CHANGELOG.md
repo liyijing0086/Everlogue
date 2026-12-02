@@ -1,5 +1,11 @@
 # 代码修改日志
 
+## 2026-12-02 · A 端剧本准备与路线确认
+
+- 修改范围：AppGraph 显式装配 B 的 `ValidatingStoryService`，预留 `ScriptModelClient` 注入点及独立备用服务；ViewModel 增加路线准备、同一 `StartTripCommand` 重试和生成状态；Compose 增加路线确认、内置剧本说明、失败重试与显式备用入口，并显示本次 `scriptId`。不改 B 公共契约、剧本 JSON 或 Room 结构。
+- 验证：`git fetch origin` 后核对 B/main 提交；`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain` 成功，5 项 JVM 测试通过。新增测试模型用例验证返回对白驱动服务快照且恢复后不再调用模型。API 35 模拟器核对故人/江湖两主题固定柳影、江湖剧本柳影/湖光分支、故人行程强制停止后恢复及带照片 PNG 在系统查看器打开。逐项见 ROADMAP.md。
+- 尚未验证：真实模型调用与在线生成对白上屏、失败时双重降级的设备异常路径。B 尚需正式网关与已核实的景区/NPC 资料；供应商密钥不放入 Android 工程。
+
 ## 2026-12-02 · A 端本地照片与故事卡
 
 - 修改范围：柳浪闻莺 Compose 任务页、TripViewModel、A 端私有 TripPhotoStore、AppGraph 和故事卡绘制。系统 `OpenDocument` 选图，按 `tripId` 保存 URI 与持久读取授权；缩略图可替换，取消不覆盖；按需降采样，读取失败时回退文字卡。照片不代替景物标签确认，原 TripService 分支规则不变。

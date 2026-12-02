@@ -23,6 +23,15 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         private set
     var photoUri by mutableStateOf<Uri?>(null)
         private set
+    var pendingStart by mutableStateOf<StartTripCommand?>(null)
+        private set
+    var pendingRouteNames by mutableStateOf<List<String>>(emptyList())
+        private set
+    var generating by mutableStateOf(false)
+        private set
+    var startFailed by mutableStateOf(false)
+        private set
+    val hasOnlineModel get() = graph?.hasOnlineModel == true
     private var watcher: Job? = null
 
     init {
@@ -50,7 +59,8 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         }
     }
 
-    private fun runCommand(action: suspend (AppGraph) -> Outcome<TripSnapshot>) {
+    private fun runCommand(onSuccess: () -> Unit = {}, onFailure: () -> Unit = {},
+        onFinished: () -> Unit = {}, action: suspend (AppGraph) -> Outcome<TripSnapshot>) {
         val services = graph ?: return
         if (busy) return
         busy = true
@@ -67,29 +77,74 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
                         }
                         trip = result.value
                         photoUri = services.photos.uri(result.value.tripId)
+                        onSuccess()
                     }
-                    is Outcome.Failure -> error = "操作未完成（${result.code}），请重试。"
+                    is Outcome.Failure -> {
+                        error = "操作未完成（${result.code}），请重试。"
+                        onFailure()
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 error = "操作失败，请重试。"
+                onFailure()
             } finally {
                 if (!awaitingSnapshot) busy = false
+                onFinished()
             }
         }
     }
 
-    fun start(theme: String) = runCommand { services ->
-        when (val pack = services.scenes.loadScenePack("west_lake", 1)) {
-            is Outcome.Failure -> pack
-            is Outcome.Success -> {
-                val stops = pack.value.stops
-                val plan = RoutePlan(stops.first().placeId, stops.last().placeId, stops, 20, 45)
-                services.trips.startTrip(StartTripCommand(UUID.randomUUID().toString(), pack.value.scenePackId,
-                    pack.value.scenePackVersion, "painter_apprentice", theme, plan))
+    fun prepare(theme: String) {
+        val services = graph ?: return
+        if (busy) return
+        busy = true
+        error = null
+        startFailed = false
+        viewModelScope.launch {
+            try {
+                when (val pack = services.scenes.loadScenePack("west_lake", 1)) {
+                    is Outcome.Failure -> error = "路线资料不可用（${pack.code}），请重试。"
+                    is Outcome.Success -> {
+                        val stops = pack.value.stops
+                        val plan = RoutePlan(stops.first().placeId, stops.last().placeId, stops, 20, 45)
+                        pendingRouteNames = stops.map { stop ->
+                            pack.value.places.first { it.placeId == stop.placeId }.displayName
+                        }
+                        pendingStart = StartTripCommand(UUID.randomUUID().toString(), pack.value.scenePackId,
+                            pack.value.scenePackVersion, "painter_apprentice", theme, plan)
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                error = "准备路线失败，请重试。"
+            } finally {
+                busy = false
             }
         }
+    }
+
+    fun cancelPreparation() {
+        if (busy) return
+        pendingStart = null
+        pendingRouteNames = emptyList()
+        startFailed = false
+        error = null
+    }
+
+    fun startPrepared(useBuiltIn: Boolean = false) {
+        val command = pendingStart ?: return
+        if (busy) return
+        generating = true
+        startFailed = false
+        runCommand(action = { services ->
+            (if (useBuiltIn) services.fallbackTrips else services.trips).startTrip(command)
+        }, onSuccess = {
+            pendingStart = null
+            pendingRouteNames = emptyList()
+        }, onFailure = { startFailed = true }, onFinished = { generating = false })
     }
 
     fun accept() {

@@ -85,11 +85,32 @@ private fun TripScreen(vm: TripViewModel) {
             }
             vm.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             if (vm.busy) {
+                Text(if (vm.generating) "正在为本次行程准备完整剧本…" else "正在处理…")
                 CircularProgressIndicator()
+                return@Column
+            }
+            vm.pendingStart?.let { pending ->
+                Text("确认西湖路线", style = MaterialTheme.typography.headlineSmall)
+                Text("身份：画坊学徒")
+                Text("主题：${if (pending.themeId == "old_friend") "故人重逢" else "江湖送信"}")
+                Text("路线：${vm.pendingRouteNames.joinToString(" → ")}")
+                Text("确认后将为本次行程准备开场、两站对白、景物分支与结局。")
+                Text(if (vm.hasOnlineModel) "在线生成失败时使用同主题内置剧本。" else
+                    "当前未配置在线模型，使用同主题内置示例剧本。",
+                    style = MaterialTheme.typography.bodySmall)
+                Button(onClick = { vm.startPrepared() }) {
+                    Text(if (vm.startFailed) "重试准备剧本" else "确认路线并开始")
+                }
+                if (vm.startFailed) OutlinedButton(onClick = { vm.startPrepared(useBuiltIn = true) }) {
+                    Text("使用内置剧本继续")
+                }
+                OutlinedButton(onClick = vm::cancelPreparation) { Text("返回主题选择") }
                 return@Column
             }
             if (trip != null) {
                 Text(if (trip.themeId == "old_friend") "西湖 · 故人重逢" else "西湖 · 江湖送信")
+                Text("本次剧本：${trip.scriptId ?: "准备中"}" +
+                    if (vm.hasOnlineModel) "" else "（内置示例）", style = MaterialTheme.typography.bodySmall)
                 trip.activeDialogue?.let { node ->
                     val speaker = when (node.npcId) {
                         "master" -> "画坊师傅"
@@ -111,8 +132,8 @@ private fun TripScreen(vm: TripViewModel) {
                     }
                     exportMessage?.let { Text(it) }
                 }
-                Button(onClick = { vm.start("old_friend") }) { Text(if (trip == null) "开始西湖演示 · 故人重逢" else "重新体验 · 故人重逢") }
-                OutlinedButton(onClick = { vm.start("jianghu_letter") }) { Text("江湖送信") }
+                Button(onClick = { vm.prepare("old_friend") }) { Text(if (trip == null) "开始西湖演示 · 故人重逢" else "重新体验 · 故人重逢") }
+                OutlinedButton(onClick = { vm.prepare("jianghu_letter") }) { Text("江湖送信") }
                 return@Column
             }
             if (trip.activeDialogue?.choices?.isNotEmpty() == true) {

@@ -60,6 +60,23 @@ Debug 演示在柳浪闻莺用系统 `OpenDocument` 选择单张图片，取得�
 
 这轮因本机调试签名位置变化，旧 APK 与新 APK 签名不兼容，先卸载旧模拟器安装再安装新 APK；上述强制停止恢复验证发生在新 APK 的第一趟行程中，未清除该趟数据。测试图片与导出 PNG 均只在模拟器/系统临时目录，未进入仓库。
 
+### 2026-12-02 A 端剧本入口与主题对照
+
+`git fetch origin` 后，`origin/main` 仍为 `8905dd7`，`origin/B` 为 `8f191ff`；没有尚未合入 main 的 B 模型接入提交。计划书要求出发前一次生成完整剧本，游览中由程序管理分支。当前调用链为：主题选择 → A 端路线确认 → `TripViewModel.startPrepared` → `TripService.startTrip(StartTripCommand)` → B 的 `ValidatingStoryService.generateScript(ScriptRequest)` → `PersistedTripService` 将校验通过的剧本 JSON 与 tripId 写入 Room → `observeTrip` 将绑定剧本中的对白送到 NPC 页面。恢复和到站不会再次请求模型。A 的 `AppGraph.demoTrip(context, model)` 已留 `ScriptModelClient` 注入点；当前传 `null`，明确使用内置示例剧本。失败时路线页保留同一 `StartTripCommand` 供重试，并提供显式内置剧本入口。在线失败且同主题备用剧本可用时，B 的 `ValidatingStoryService` 会自动降级。
+
+| 验收项 | 结果 | 实际观察 |
+|---|---|---|
+| Debug 构建与 JVM 测试 | 通过 | `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain` 成功；5 项测试通过，新增用例用测试 `ScriptModelClient` 返回不同柳影对白，验证保存的 `scriptSource=ONLINE`、屏幕所依赖的服务快照读取到该对白，重建服务后模型调用次数仍为 1 |
+| A 端路线确认 | 通过 | API 35 模拟器显示画坊学徒、所选主题、柳浪闻莺 → 清河坊及“当前未配置在线模型”提示；确认后开场绑定 `old_friend_demo` 或 `jianghu_letter_demo` |
+| 固定柳影，对照两主题 | 通过（内置示例） | 故人重逢的师傅说“捎一眼故乡的春色”，摊主说“你带来了柳影”；江湖送信的师傅要求“会合标记”，摊主说“你选了柳影作记号” |
+| 同一剧本的柳影/湖光分支 | 通过（内置示例） | 两趟 `jianghu_letter_demo` 分别选柳影、湖光；清河坊对应“柳影作记号”和“水面作记号”两句，不由页面判断中文文案 |
+| 强制停止与绑定剧本恢复 | 通过（内置示例） | 故人线 tripId `c7a13d66-c045-4c20-ad01-1583a2a08e6f` 在 `am force-stop` 后重开，仍显示 `old_friend_demo` 和清河坊；到站后仍读出柳影对白 |
+| 带照片导出 | 通过（内置示例） | 同一故人行程选择模拟器内的 `PHOTO A` 图片，系统文件选择器保存 `入景-c7a13d66.png`；系统图片查看器打开，900×1200，柳影、结局和照片可读 |
+| 真实模型调用、在线对白上屏 | 未测 | 当前没有正式模型网关地址、凭据配置或可注入的在线客户端实例；测试模型的 JVM 用例不能算真实模型或模拟器在线验收 |
+| 生成失败时重试/显式备用按钮 | 未测设备异常路径 | 页面入口已实现；当前两份内置剧本有效，模拟器未制造双重失败。B 需提供可控网关失败样例联调 |
+
+B 对接：沿用 `ScriptModelClient.generate(ScriptRequest): Outcome<String>`、`ValidatingStoryService` 与 `PersistedTripService`，由 B 提供安全配置的模型网关客户端并在 A 的 `AppGraph.demoTrip` 首次装配时注入；输入含 roleId、themeId、RoutePlan 和 ScenePack（NPC ID、景点与任务配置），输出为符合当前 `StoryScript` JSON 契约的完整两站剧本，含开场、柳影/湖光分支和结局。B 的服务负责结构校验、有限重试、同主题备用剧本与 Room 绑定保存。当前 `scene.json` 只有景点名、NPC ID 和任务标签，缺正式景区文化资料与 NPC 设定；需 B 补入已核实内容并维护输入结构。客户端不保存供应商密钥。若在线/备用来源需在重启后准确展示，B 还需提供只读的本次 `scriptSource` 元数据；现有 `TripSnapshot` 只含 `scriptId`。
+
 ## P0 复验（仓库根目录，PowerShell）
 
 1. 执行 `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`。使用项目 Wrapper、JDK 17 和 Android SDK 35。
