@@ -44,6 +44,22 @@ A 在 AppGraph 装配 B 的 PersistedTripService、RoomTripStore 与备用剧本
 
 模拟器两趟均为 `old_friend` 主题，备用剧本、DEMO/手动到站及模拟媒体。此次未重新运行单元测试；上一轮 4 项 JVM 测试通过的记录仍见上文。导出的图片和屏幕截图仅保留在模拟器及系统临时目录，不作为代码提交。
 
+### 2026-12-02 A 端本地选图与故事卡复验
+
+Debug 演示在柳浪闻莺用系统 `OpenDocument` 选择单张图片，取得持久读取授权；A 端私有 `TripPhotoStore` 按 `tripId` 记录 URI 并按需降采样。照片暂存不等于任务提交，仍由游客选择 `willow` / `water` 并确认；照片不可读时用文字卡继续。预览和 PNG 共用 `StoryCardRenderer` 的同一张已解码照片。公共契约已有 `PhotoResult.assetId` 和 `MediaAsset`，但目前没有可调用的 `MediaService` 实现来登记真实资产、归属及故事卡用途授权；正式接入时应由 B 提供或明确这部分服务与 `TaskRules` 的归属校验，替换 `AppGraph` 中的演示素材判断和 A 端私有 URI 存储。本轮不改变公共契约、Room 事件格式或旧行程；旧行程无照片映射时继续生成文字卡。
+
+| 检查项 | 结果 | API 35 模拟器实际观察 |
+|---|---|---|
+| 构建及 JVM 测试 | 通过 | `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain` 成功，4 项 JVM 测试通过；Debug APK 位于 `app/build/outputs/apk/debug/app-debug.apk` |
+| 选图、缩略图、取消替换 | 通过 | 系统文件选择器选入仅在模拟器 Downloads 中的红底黄圆 `PHOTO A` 图片；柳浪闻莺显示缩略图和“替换照片”。打开替换选择器后取消，旧缩略图保留 |
+| 柳影提交及重启恢复 | 通过 | 选择柳影并确认，`am force-stop` 后保留数据重开，仍在清河坊；摊主说“你带来了柳影”。新 APK 覆盖安装及模拟器重启后也能读取该照片 |
+| 柳影预览及导出 | 通过 | 预览包含完整 `PHOTO A` 图片；系统文件选择器保存 `入景-669c4a30.png`，在系统图片查看器打开，柳影和照片均清楚可读，900×1200 |
+| 重新体验、跳过选图、湖光分支 | 通过 | 新 `tripId` 为 `5ef920ea-3973-4f9b-8e5b-0abaa43ce77c`；首站显示“本次行程尚无照片”。跳过选图选湖光后摊主说“你带来了湖光” |
+| 湖光预览及导出 | 通过 | 预览与系统图片查看器打开的 `入景-5ef920ea.png` 均显示湖光，且不含上一趟照片；两张 PNG 的 SHA-256 不同 |
+| 照片丢失/授权撤销、真机与真实 GPS | 未测 | 代码会在读取失败时回退文字卡；尚未在设备上人为撤销授权或删除源文件。GPS 仍缺 B 的正式坐标、坐标系和半径；真机未测 |
+
+这轮因本机调试签名位置变化，旧 APK 与新 APK 签名不兼容，先卸载旧模拟器安装再安装新 APK；上述强制停止恢复验证发生在新 APK 的第一趟行程中，未清除该趟数据。测试图片与导出 PNG 均只在模拟器/系统临时目录，未进入仓库。
+
 ## P0 复验（仓库根目录，PowerShell）
 
 1. 执行 `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`。使用项目 Wrapper、JDK 17 和 Android SDK 35。

@@ -7,6 +7,7 @@ import com.everlogue.app.di.AppGraph
 import com.everlogue.app.route.LocationArrivalPolicy
 import everlogue.contracts.*
 import java.util.UUID
+import android.net.Uri
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collect
@@ -19,6 +20,8 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     var busy by mutableStateOf(false)
         private set
     var error by mutableStateOf<String?>(null)
+        private set
+    var photoUri by mutableStateOf<Uri?>(null)
         private set
     private var watcher: Job? = null
 
@@ -35,6 +38,7 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
             try {
                 services.trips.observeTrip(id).collect {
                     trip = it
+                    photoUri = services.photos.uri(it.tripId)
                     if (initial) { busy = false; initial = false }
                 }
             } catch (e: CancellationException) {
@@ -62,6 +66,7 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
                             watch(result.value.tripId)
                         }
                         trip = result.value
+                        photoUri = services.photos.uri(result.value.tripId)
                     }
                     is Outcome.Failure -> error = "操作未完成（${result.code}），请重试。"
                 }
@@ -147,6 +152,17 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     fun locationPermissionDenied() {
         error = "未授予定位权限，可使用手动或演示到站。"
     }
+
+    fun selectPhoto(selected: Uri) {
+        val services = graph ?: return
+        val id = trip?.tripId ?: return
+        if (services.photos.select(id, selected)) {
+            photoUri = selected
+            error = null
+        } else error = "无法读取这张照片，请重选；仍可跳过照片继续。"
+    }
+
+    fun decodePhoto(tripId: String) = graph?.photos?.decode(tripId)
 
     fun submit(result: TaskResult) {
         val current = trip ?: return

@@ -6,13 +6,14 @@ import com.everlogue.app.BuildConfig
 import com.everlogue.app.trip.RoomTripStore
 import com.everlogue.app.trip.TripDatabase
 import com.everlogue.app.route.AndroidLocationSource
+import com.everlogue.app.media.TripPhotoStore
 import everlogue.contracts.*
 import everlogue.trip.FixtureScenePackRepository
 import everlogue.trip.FixtureTaskRules
 import everlogue.trip.PersistedTripService
 
 class AppGraph private constructor(val trips: TripService, val scenes: ScenePackRepository,
-    val session: SharedPreferences, val location: AndroidLocationSource) {
+    val session: SharedPreferences, val location: AndroidLocationSource, val photos: TripPhotoStore) {
     companion object {
         private var instance: AppGraph? = null
         @Synchronized fun demoTrip(context: Context): AppGraph? {
@@ -27,7 +28,7 @@ class AppGraph private constructor(val trips: TripService, val scenes: ScenePack
                 tripId, assetId -> assetId == "demo-photo/$tripId"
             }
             return AppGraph(service, FixtureScenePackRepository(scene),
-                app.getSharedPreferences("debug-session", Context.MODE_PRIVATE), AndroidLocationSource(app))
+                app.getSharedPreferences("debug-session", Context.MODE_PRIVATE), AndroidLocationSource(app), TripPhotoStore(app))
                 .also { instance = it }
         }
     }

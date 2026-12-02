@@ -1,5 +1,11 @@
 # 代码修改日志
 
+## 2026-12-02 · A 端本地照片与故事卡
+
+- 修改范围：柳浪闻莺 Compose 任务页、TripViewModel、A 端私有 TripPhotoStore、AppGraph 和故事卡绘制。系统 `OpenDocument` 选图，按 `tripId` 保存 URI 与持久读取授权；缩略图可替换，取消不覆盖；按需降采样，读取失败时回退文字卡。照片不代替景物标签确认，原 TripService 分支规则不变。
+- 验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain` 成功，4 项 JVM 测试通过。API 35 模拟器实际选图、取消替换、强制停止后恢复、柳影与湖光两趟及系统文件选择器导出均通过；系统图片查看器打开两张 900×1200 PNG，第一张包含测试照片，第二张无照片。逐项记录见 ROADMAP.md。
+- 未验证：照片源文件删除或授权撤销后的设备回退、真机及真实 GPS。正式媒体资产登记、归属校验和用途授权仍需 B 提供接口实现；现有演示适配只随本机 Debug 行程保存 URI。
+
 ## 2026-12-02 · A 端 Android 模拟器验收
 
 - 本轮只更新验收记录，无应用源码变更。临时安装 Android Emulator 37.4.2 与 API 35 x86_64 镜像，启动 `emulator-5554`，安装 e43f6ca 的现有 Debug APK，`adb install -r` 返回 `Success`。

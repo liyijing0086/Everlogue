@@ -8,9 +8,9 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 
-/** Renders only the completed trip snapshot. Synthetic demo photos are never embedded. */
+/** Renders a completed trip with its optional, currently readable photo. */
 object StoryCardRenderer {
-    fun render(content: StoryCardContent): Bitmap {
+    fun render(content: StoryCardContent, photo: Bitmap? = null): Bitmap {
         val bitmap = Bitmap.createBitmap(900, 1200, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.drawColor(Color.rgb(247, 245, 239))
@@ -35,9 +35,28 @@ object StoryCardRenderer {
         canvas.drawRect(110f, 345f, 790f, 348f, paint)
         line("这一程，你带去了", 410, 32f, Color.DKGRAY)
         line(content.scenery, 475, 88f)
-        line("清河坊 · 乡音 ${content.phrase}", 645, 32f)
-        line(content.ending, 735, 42f, Color.DKGRAY)
-        line("游览故事卡", 1035, 26f, Color.GRAY)
+        if (photo != null) {
+            val left = 110f
+            val top = 600f
+            val width = 680f
+            val height = 330f
+            canvas.save()
+            canvas.clipRect(left, top, left + width, top + height)
+            canvas.drawColor(Color.rgb(244, 242, 236))
+            val scale = minOf(width / photo.width, height / photo.height)
+            val drawnWidth = photo.width * scale
+            val drawnHeight = photo.height * scale
+            canvas.drawBitmap(photo, null, android.graphics.RectF(
+                left + (width - drawnWidth) / 2, top + (height - drawnHeight) / 2,
+                left + (width + drawnWidth) / 2, top + (height + drawnHeight) / 2), paint)
+            canvas.restore()
+            line("清河坊 · 乡音 ${content.phrase}", 960, 30f)
+            line(content.ending, 1020, 32f, Color.DKGRAY)
+        } else {
+            line("清河坊 · 乡音 ${content.phrase}", 645, 32f)
+            line(content.ending, 735, 42f, Color.DKGRAY)
+        }
+        line("游览故事卡", 1100, 24f, Color.GRAY)
         return bitmap
     }
 }

@@ -19,6 +19,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import everlogue.contracts.*
 import com.everlogue.app.di.AppGraph
@@ -46,7 +48,15 @@ private fun TripScreen(vm: TripViewModel) {
     val trip = vm.trip
     val context = LocalContext.current
     val card = remember(trip) { trip?.let(StoryCardContent::fromTrip) }
-    val cardBitmap = remember(card) { card?.let(StoryCardRenderer::render) }
+    val photo by produceState<Bitmap?>(null, trip?.tripId, vm.photoUri) {
+        value = null
+        val id = trip?.tripId
+        if (id != null && vm.photoUri != null) value = withContext(Dispatchers.IO) { vm.decodePhoto(id) }
+    }
+    val cardBitmap = remember(card, photo) { card?.let { StoryCardRenderer.render(it, photo) } }
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) vm.selectPhoto(uri)
+    }
     var exportMessage by remember(trip?.tripId) { mutableStateOf<String?>(null) }
     val exportCard = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
         if (uri == null) {
@@ -125,7 +135,18 @@ private fun TripScreen(vm: TripViewModel) {
                 Text("GPS 到站需景区提供已核实的坐标和半径；演示到站无需定位。",
                     style = MaterialTheme.typography.bodySmall)
             } else if (first) {
-                Text("演示素材 · 选择景物")
+                Text("选择一张本地照片（可跳过）")
+                if (photo != null) {
+                    Image(photo!!.asImageBitmap(), contentDescription = "本次行程选择的照片",
+                        modifier = Modifier.fillMaxWidth().height(180.dp), contentScale = ContentScale.Crop)
+                } else if (vm.photoUri != null) {
+                    Text("照片暂时无法读取，仍可继续并导出文字故事卡。")
+                } else Text("本次行程尚无照片")
+                OutlinedButton(onClick = { pickPhoto.launch(arrayOf("image/*")) }) {
+                    Text(if (vm.photoUri == null) "从设备选图" else "替换照片")
+                }
+                Text("也可跳过照片，继续选择景物。", style = MaterialTheme.typography.bodySmall)
+                Text("选择景物")
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     listOf("willow", "water").forEach { id ->
                         FilterChip(selected = tag == id, onClick = { tag = id }, label = { Text(tagName(id)) })
