@@ -27,6 +27,23 @@ A 在 AppGraph 装配 B 的 PersistedTripService、RoomTripStore 与备用剧本
 - 审查时修正了仅授予粗略定位时仍优先选择 GPS 提供方的问题。GPS 真实到站仍需 B 提供已核实坐标、坐标系、半径并填充 `Place`；当前样例不含坐标，不执行虚假到站。
 - 有设备后按下文 P0 复验步骤走完柳影与湖光两趟：首站提交后强制停止并从桌面重开；结局页分别导出 PNG 并用系统图片应用打开；无坐标时检查 GPS 提示及手动/演示到站回退。不要清除应用数据。
 
+### 2026-12-02 Android 模拟器复验（覆盖上面的“无设备”记录）
+
+本机临时 SDK 安装 Android Emulator 37.4.2 和 API 35 x86_64 AOSP 镜像；`emulator -accel-check` 报告 WHPX 可用。命令行工具未识别手动安装的 emulator 包，`avdmanager create avd` 报 `"emulator" package must be installed`，遂在临时目录建立 AVD 配置并以无窗口模式启动。`adb devices -l` 显示 `emulator-5554 device`，`sys.boot_completed=1`。`adb install -r app/build/outputs/apk/debug/app-debug.apk` 返回 `Success`。使用上一轮已构建的 e43f6ca Debug APK，SHA-256 为 `ADBD54A81DD0E703B8F296FB59837E403CE69B3A609F38F516B77B6876D97038`。所有脚本和镜像留在系统临时目录，未入库。
+
+| 检查项 | 结果 | 模拟器上实际观察 |
+|---|---|---|
+| 安装、启动、师傅委托 | 通过 | 首页选择“故人重逢”后显示师傅开场，接受后目标为柳浪闻莺 |
+| 样例无坐标的 GPS 入口 | 通过 | 授予定位权限后提示“本站尚无已核实的 WGS84 坐标和到站半径，可使用手动或演示到站”，没有推进站点 |
+| 手动到站及未选标签 | 通过 | 手动到站显示花匠对白；未选择时“确认景物并提交任务”禁用，选择柳影后启用 |
+| 柳影提交、强制停止和恢复 | 通过 | 提交后目标为清河坊；执行 `adb shell am force-stop com.everlogue.app`，不清数据，从系统应用抽屉重开仍为清河坊。Room 数据库文件存在 |
+| 柳影对白、结局与 PNG | 通过 | 清河坊演示到站后摊主说“你带来了柳影”；完成方言模拟后通过系统文件选择器保存 `入景-04aa36fd.png`，在系统图片查看器打开，900×1200，文字和柳影可读 |
+| 重新体验、湖光对白 | 通过 | 新 `tripId` 为 `6004a178-950e-44c0-803c-68be2e51ac45`，第一站未选时按钮再次禁用；改选湖光后摊主说“你带来了湖光” |
+| 湖光 PNG 与两张卡对照 | 通过 | 导出并在图片查看器打开 `入景-6004a178.png`，显示“湖光”。两张 PNG 均可打开且 SHA-256 不同 |
+| 真实 GPS、真实照片与音频 | 未测 | 样例缺坐标与半径；照片素材和方言播放仍是演示输入。需 B 提供已核实内容后另做实地/真机验收 |
+
+模拟器两趟均为 `old_friend` 主题，备用剧本、DEMO/手动到站及模拟媒体。此次未重新运行单元测试；上一轮 4 项 JVM 测试通过的记录仍见上文。导出的图片和屏幕截图仅保留在模拟器及系统临时目录，不作为代码提交。
+
 ## P0 复验（仓库根目录，PowerShell）
 
 1. 执行 `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`。使用项目 Wrapper、JDK 17 和 Android SDK 35。
