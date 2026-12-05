@@ -34,6 +34,20 @@ enum class TripStatus { PREPARING, ACTIVE, COMPLETED }
 enum class StopStatus { PENDING, IN_PROGRESS, COMPLETED }
 data class TripSnapshot(val tripId: String, val roleId: String, val themeId: String, val scenePackId: String, val scenePackVersion: Int, val routePlan: RoutePlan, val scriptId: String?, val tripStatus: TripStatus, val currentStopId: String?, val currentNodeId: String?, val activeDialogue: DialogueNode?, val stopStates: Map<String, StopStatus>, val taskResults: Map<String, TaskResult>, val selectedChoiceIds: List<String>, val endingNodeId: String?)
 data class MediaAsset(val assetId: String, val tripId: String, val mediaType: String, val allowStoryCardUse: Boolean)
+data class PhotoInput(val tripId: String, val sourceRef: String)
+data class RecordingInput(val tripId: String, val sourceRef: String)
+
+interface MediaService {
+    suspend fun importPhoto(input: PhotoInput): Outcome<MediaAsset>
+    suspend fun playDialectSample(phraseId: String): Outcome<Unit>
+    suspend fun saveRecording(input: RecordingInput): Outcome<MediaAsset>
+    suspend fun setCardConsent(assetId: String, allowed: Boolean): Outcome<Unit>
+}
+
+/** Returns the registration only if its media can currently be read. */
+fun interface MediaAssetReader {
+    suspend fun findReadableAsset(assetId: String): Outcome<MediaAsset>
+}
 
 interface ScenePackRepository { suspend fun loadScenePack(scenePackId: String, scenePackVersion: Int): Outcome<ScenePack> }
 interface StoryService {

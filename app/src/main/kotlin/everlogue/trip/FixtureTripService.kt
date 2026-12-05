@@ -66,6 +66,33 @@ class FixtureTaskRules(private val ownsAsset: (String) -> Boolean) : TaskRules {
     }
 }
 
+internal class RegisteredMediaTaskRules(
+    private val tripId: String,
+    private val assets: MediaAssetReader,
+) : TaskRules {
+    private val inputRules = FixtureTaskRules(String::isNotBlank)
+
+    override suspend fun validateTaskResult(definition: TaskDefinition, result: TaskResult): PublicOutcome<Unit> {
+        val input = inputRules.validateTaskResult(definition, result)
+        if (input is PublicOutcome.Failure) return input
+        return when (result) {
+            is PublicPhotoResult -> checkAsset(result.assetId, "PHOTO")
+            is DialectResult -> result.recordingAssetId?.let { checkAsset(it, "RECORDING") }
+                ?: PublicOutcome.Success(Unit)
+        }
+    }
+
+    private suspend fun checkAsset(assetId: String, mediaType: String): PublicOutcome<Unit> =
+        when (val found = assets.findReadableAsset(assetId)) {
+            is PublicOutcome.Failure -> found
+            is PublicOutcome.Success -> with(found.value) {
+                if (this.assetId == assetId && this.tripId == this@RegisteredMediaTaskRules.tripId &&
+                    this.mediaType == mediaType) PublicOutcome.Success(Unit)
+                else PublicOutcome.Failure(PublicErrorCode.ASSET_UNAVAILABLE)
+            }
+        }
+}
+
 /** In-memory implementation for fixture acceptance; one mutex covers command replay and state publication. */
 class FixtureTripService(
     private val scenes: ScenePackRepository,
