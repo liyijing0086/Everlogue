@@ -1,5 +1,18 @@
 # 代码修改日志
 
+## 2026-12-05 · B 端 P0 媒体对接
+
+- 修改范围：补齐 `MediaService` 既有签名与输入类型，新增只读 `MediaAssetReader`。`PersistedTripService` 增加真实素材接线，校验新提交的照片及可选录音的编号、行程归属、媒体类型与可读性。保留演示接线和历史事件回放，旧行程无需 Room 迁移。
+- 交接：同步 `contracts.md`、西湖样例说明和 `B-to-A-handoff.md`。写明 A 的素材登记、持久位置、用途授权、`demo-photo` 切换、故事卡读取键和旧记录处理，并提供 Kotlin 调用示例。
+- 实际验证：运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，五组均输出 `PASS`。新增媒体组以 A 侧内存实现调用 B 的服务，验证错误素材不推进、授权不阻塞任务及旧事件恢复。提取交接文档的 Kotlin 片段并与项目源码一起编译，成功。`git diff --check` 通过。
+- 尚未验证：Android 构建和设备上的 URI 权限、真实素材读取、故事卡授权及本地音频播毕回调。设备联调依赖 A 的素材库与页面接线。
+
+## 2026-12-05 · B 分支开发前基线检查
+
+- 检查范围：`B` 分支 `ad1e3b3`，初始工作区干净。Android 默认入口使用内置剧本；清河坊仍使用模拟播放事件，仓库未跟踪本地示范音频。本次仅记录基线。
+- 实际验证：运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，四组均输出 `PASS`，覆盖两主题与两标签、方言任务校验、记录恢复，以及模型替身校验和备用剧本回退。
+- 尚未验证：Android 构建和设备播放。本轮真实 AI 服务暂不接入。
+
 ## 2026-12-02 · A 端剧本准备与路线确认
 
 - 修改范围：AppGraph 显式装配 B 的 `ValidatingStoryService`，预留 `ScriptModelClient` 注入点及独立备用服务；ViewModel 增加路线准备、同一 `StartTripCommand` 重试和生成状态；Compose 增加路线确认、内置剧本说明、失败重试与显式备用入口，并显示本次 `scriptId`。不改 B 公共契约、剧本 JSON 或 Room 结构。

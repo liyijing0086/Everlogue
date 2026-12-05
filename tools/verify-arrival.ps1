@@ -49,6 +49,7 @@ $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/Arriva
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/ContractAcceptance.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/PersistenceAcceptance.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/StoryAcceptance.kt')).Path
+$sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/MediaAcceptance.kt')).Path
 $fixtures = (Resolve-Path -LiteralPath (Join-Path $repo 'west-lake-team-specs-v0.1.1/fixtures/west_lake')).Path
 $libs = @((Join-Path $kotlinLib 'kotlin-stdlib.jar'), (Join-Path $kotlinLib 'kotlinx-coroutines-core-jvm.jar'), $JsonJar) -join ';'
 $jar = Join-Path ([IO.Path]::GetTempPath()) ("everlogue-arrival-{0}.jar" -f [guid]::NewGuid())
@@ -67,6 +68,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Persistence acceptance failed (exit $LASTEXITCODE)." }
     & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.StoryAcceptanceKt $fixtures
     if ($LASTEXITCODE -ne 0) { throw "Story acceptance failed (exit $LASTEXITCODE)." }
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.MediaAcceptanceKt $fixtures
+    if ($LASTEXITCODE -ne 0) { throw "Media acceptance failed (exit $LASTEXITCODE)." }
 } finally {
     [Console]::OutputEncoding = $previousEncoding
     if (Test-Path -LiteralPath $jar -PathType Leaf) { Remove-Item -LiteralPath $jar }

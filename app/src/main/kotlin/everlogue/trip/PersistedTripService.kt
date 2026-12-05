@@ -23,14 +23,32 @@ interface TripStore {
 }
 
 /** The Room-backed store is passed here by Android composition code. */
-class PersistedTripService(
+class PersistedTripService private constructor(
     private val store: TripStore,
     private val sceneJson: String,
     private val scriptsByTheme: Map<String, String>,
-    private val rules: TaskRules,
-    private val stories: StoryService = FixtureStoryService(sceneJson, scriptsByTheme),
+    private val rulesForTrip: (String) -> TaskRules,
+    private val stories: StoryService,
     private val ownsPhoto: (String, String) -> Boolean,
 ) : TripService {
+    constructor(
+        store: TripStore,
+        sceneJson: String,
+        scriptsByTheme: Map<String, String>,
+        rules: TaskRules,
+        stories: StoryService = FixtureStoryService(sceneJson, scriptsByTheme),
+        ownsPhoto: (String, String) -> Boolean,
+    ) : this(store, sceneJson, scriptsByTheme, { rules }, stories, ownsPhoto)
+
+    constructor(
+        store: TripStore,
+        sceneJson: String,
+        scriptsByTheme: Map<String, String>,
+        mediaAssets: MediaAssetReader,
+        stories: StoryService = FixtureStoryService(sceneJson, scriptsByTheme),
+    ) : this(store, sceneJson, scriptsByTheme, { tripId -> RegisteredMediaTaskRules(tripId, mediaAssets) },
+        stories, { _, _ -> true }) // The rules already check registered photo ownership before the local transition.
+
     override suspend fun startTrip(command: StartTripCommand): TripOutcome<TripSnapshot> {
         return try {
             val existing = store.transaction { read(command.tripId) }
@@ -127,6 +145,7 @@ class PersistedTripService(
 
     private fun fresh(tripId: String, scene: String, script: String, history: List<JSONObject>): TripService {
         val theme = JSONObject(script).getString("themeId")
+        val rules = rulesForTrip(tripId)
         val photos = history.filter { it.getString("kind") == "task" && it.getString("resultType") == "photo" }
             .map { it.getString("assetId") }.toSet()
         val results = history.filter { it.getString("kind") == "task" }.map { decodeTask(it).result }.toSet()

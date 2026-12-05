@@ -1,8 +1,70 @@
 # Everlogue B 到 A 对接说明
 
-更新日期：2026-11-29。本文供 A 接入 B 的游览流程时使用。公共签名以 `west-lake-team-specs-v0.1.1/docs/contracts.md` 为准，状态变化以 `docs/state-machine.md` 为准。B 每次修改影响 A 的接口、字段、状态或调用顺序时，应先更新本文，再交付改动。
+更新日期：2026-12-05。本文供 A 接入 B 的游览流程时使用。公共签名以 `west-lake-team-specs-v0.1.1/docs/contracts.md` 为准，状态变化以 `docs/state-machine.md` 为准。B 每次修改影响 A 的接口、字段、状态或调用顺序时，应先更新本文，再交付改动。
 
-## 当前交付状态
+## 2026-12-05 · P0 媒体登记与任务校验
+
+当前 Android 的 `AppGraph` 已装配 `RoomTripStore` 与 `PersistedTripService`。`TripPhotoStore` 以 `tripId` 保存选图 URI 和持久读权限，页面用 `demo-photo/<tripId>` 提交首站，故事卡按 `tripId` 读取照片。下文 2026-11-29 的条目保留为历史记录，P0 媒体接线以本节为准。
+
+| 负责人 | 交付和接入点 |
+|---|---|
+| B | 补齐 `everlogue.contracts.MediaService` 的四个既定方法及 `PhotoInput`、`RecordingInput` 类型。新增只读 `MediaAssetReader.findReadableAsset`。`PersistedTripService` 新构造入口接收 `mediaAssets`，按当前 tripId 装配 `TaskRules` 并核对素材编号、归属、类型及可读性。原演示构造入口仍可编译。 |
+| A · `TripPhotoStore` / media | 实现同一个持久化素材库上的 `MediaService` 和 `MediaAssetReader`。选图或录音保存时生成稳定 `assetId`，以 `assetId` 为键保存 `tripId`、`PHOTO` / `RECORDING`、位置和默认 `false` 的故事卡授权。先取得持久读取位置并确认可读，再提交素材登记；替换时生成新编号。A 可保留 `tripId` 到待确认素材的索引以恢复预览。`findReadableAsset` 查登记并探测位置可读，返回元数据；只做短时读取，不回调 TripService。 |
+| A · `AppGraph` | 两处 `PersistedTripService` 装配共用 A 的只读读取器。切换真实媒体时用 `mediaAssets = reader` 替换 `FixtureTaskRules` 的编号前缀判断和 `ownsPhoto` 谓词；剧本用 `ValidatingStoryService(null, scripts)`。演示到站来源可以继续使用 `DEMO`。 |
+| A · `TripViewModel` / `MainActivity` | 通过 `importPhoto` 暂存所选素材。游客确认后从当前快照取 `tripId`、`stopId`、`taskId`，提交登记返回的 `assetId` 和游客选择的标签。同一载荷重试沿用 commandId，改图或改标签后使用新的 commandId。真实媒体模式下，未登记照片或素材不可读时允许重选，确认保持禁用或显示 `ASSET_UNAVAILABLE`。清河坊调用 `playDialectSample` 播放本地音频，播毕后允许提交，游客不录音时传 `null`。 |
+| A · recap | 从完成快照的 `taskResults[photoTaskId]` 取 `PhotoResult.assetId`，使用 A 的素材库重新检查归属、可读性和 `allowStoryCardUse`。预览、导出都执行检查，授权变化后重新生成预览，文件或授权不可用时生成文字卡。游客同意时调用 `setCardConsent`。 |
+
+### 调用示例
+
+`contentUri` 可传系统选图结果的 `uri.toString()`。选图和确认在不同的交互事件中调用。`commandId` 由调用方生成，并为同一载荷保留到重试完成。
+
+```kotlin
+import everlogue.contracts.*
+import everlogue.trip.PersistedTripService
+import everlogue.trip.TripStore
+import everlogue.trip.ValidatingStoryService
+
+fun assembleTripService(
+    store: TripStore,
+    scene: String,
+    scripts: Map<String, String>,
+    reader: MediaAssetReader,
+): TripService = PersistedTripService(
+    store, scene, scripts, mediaAssets = reader,
+    stories = ValidatingStoryService(null, scripts),
+)
+
+suspend fun stagePhoto(
+    media: MediaService, trip: TripSnapshot, contentUri: String,
+): Outcome<MediaAsset> = media.importPhoto(PhotoInput(trip.tripId, contentUri))
+
+suspend fun confirmPhoto(
+    trips: TripService,
+    trip: TripSnapshot,
+    photo: MediaAsset,
+    sceneryTagId: String,
+    commandId: String,
+): Outcome<TripSnapshot> {
+    val stop = trip.routePlan.stops.singleOrNull { it.stopId == trip.currentStopId }
+        ?: return Outcome.Failure(ErrorCode.INVALID_STATE)
+    if (photo.tripId != trip.tripId) return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+    return trips.submitTaskResult(TaskCommand(
+        commandId, trip.tripId, stop.stopId, stop.taskId,
+        PhotoResult(photo.assetId, sceneryTagId),
+    ))
+}
+```
+
+可执行的 Kotlin 示例在 [`tools/acceptance/MediaAcceptance.kt`](tools/acceptance/MediaAcceptance.kt)。它以同一个内存素材库实现 A 的两个接口，并调用 B 的真实持久化服务，游览事务使用内存替身。
+
+### 切换与旧行程
+
+1. A 完成真实素材登记、读取与故事卡授权检查后，在同一次 Android 接线中切换 AppGraph、首站确认入口和故事卡的读取键。真实模式提交由登记返回的 `assetId`；现有演示模式可以单独保留，继续走原演示构造入口。
+2. 已提交的 `demo-photo/<tripId>` 和真实编号均按历史事件恢复。B 在恢复时不重新核对历史素材。旧 `TripPhotoStore` 里的按行程 URI 没有素材级授权，也无法证明是原任务确认的照片，因此旧演示记录在真实模式下生成文字卡。此前尚未确认的行程可重新选图登记；如复用旧 URI，A 须重新检查可读性并经游客确认，授权仍默认关闭。无需改写 Room 记录或提升样例版本。
+3. A 联调时用内置剧本分别走一趟柳影和湖光。选图后缩略图可见、任务尚未推进；确认后到清河坊，强制停止并保留数据重开。确认清河坊对白仍匹配标签，音频完整播毕前提交禁用。再检查无录音也能完成。授权后重新预览和导出的 PNG 有本次照片，撤销授权或删除源文件后重新渲染变为文字卡。另用一条旧演示记录覆盖安装检查行程恢复和文字卡。
+4. B 在仓库根目录运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，预期五组 `PASS`。媒体验收覆盖跨行程、错类型、不可读、旧编号恢复，以及历史素材失效后重放。Android 构建及上述设备操作随 A 的真实实现联调。
+
+## 2026-11-29 · 初始交付状态
 
 - 2026-11-29 本轮在 `StoryScript` 增加可选 `taskIdsByStopId`，由 B 在解析已绑定内容包时校验并填充。`getDialogue` 只接受首站 `taskId` 下的 `PhotoResult`、末站 `taskId` 下的 `DialectResult`；错误键、缺失或歧义分支返回 `INVALID_SCRIPT`。两份西湖样例已同步。旧剧本 JSON 缺失此字段时，B 从该游览绑定的场景版本重建，无需 A 迁移旧记录。
 
