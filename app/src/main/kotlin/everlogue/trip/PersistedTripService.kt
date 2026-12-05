@@ -31,43 +31,45 @@ class PersistedTripService(
     private val stories: StoryService = FixtureStoryService(sceneJson, scriptsByTheme),
     private val ownsPhoto: (String, String) -> Boolean,
 ) : TripService {
-    override suspend fun startTrip(command: StartTripCommand): TripOutcome<TripSnapshot> = try {
-        val existing = store.transaction { read(command.tripId) }
-        if (existing != null) return if (decodeStart(existing.startJson) == command)
-            TripOutcome.Success(restore(existing).observeTrip(command.tripId).first())
-            else TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
-        val pack = when (val loaded = FixtureScenePackRepository(sceneJson)
-            .loadScenePack(command.scenePackId, command.scenePackVersion)) {
-            is TripOutcome.Failure -> return loaded
-            is TripOutcome.Success -> loaded.value
-        }
-        if (command.routePlan.stops != pack.stops || command.themeId !in pack.storyThemes)
-            return TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
-        // The model call and validation happen before entering the database transaction.
-        val adopted = when (val generated = stories.generateScript(
-            ScriptRequest(command.roleId, command.themeId, command.routePlan, pack))) {
-            is TripOutcome.Failure -> return generated
-            is TripOutcome.Success -> generated.value
-        }
-        val boundJson = scriptJson(adopted, command.themeId)
-        store.transaction {
-            val old = read(command.tripId)
-            if (old != null) {
-                if (decodeStart(old.startJson) != command) TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
-                else TripOutcome.Success(restore(old).observeTrip(command.tripId).first())
-            } else {
-                val service = fresh(command.tripId, sceneJson, boundJson, emptyList())
-                when (val started = service.startTrip(command)) {
-                    is TripOutcome.Failure -> started
-                    is TripOutcome.Success -> {
-                        write(StoredTrip(command.tripId, sceneJson, boundJson, encodeStart(command).toString(), "[]"))
-                        started
+    override suspend fun startTrip(command: StartTripCommand): TripOutcome<TripSnapshot> {
+        return try {
+            val existing = store.transaction { read(command.tripId) }
+            if (existing != null) return if (decodeStart(existing.startJson) == command)
+                TripOutcome.Success(restore(existing).observeTrip(command.tripId).first())
+                else TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
+            val pack = when (val loaded = FixtureScenePackRepository(sceneJson)
+                .loadScenePack(command.scenePackId, command.scenePackVersion)) {
+                is TripOutcome.Failure -> return loaded
+                is TripOutcome.Success -> loaded.value
+            }
+            if (command.routePlan.stops != pack.stops || command.themeId !in pack.storyThemes)
+                return TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
+            // The model call and validation happen before entering the database transaction.
+            val adopted = when (val generated = stories.generateScript(
+                ScriptRequest(command.roleId, command.themeId, command.routePlan, pack))) {
+                is TripOutcome.Failure -> return generated
+                is TripOutcome.Success -> generated.value
+            }
+            val boundJson = scriptJson(adopted, command.themeId)
+            store.transaction {
+                val old = read(command.tripId)
+                if (old != null) {
+                    if (decodeStart(old.startJson) != command) TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
+                    else TripOutcome.Success(restore(old).observeTrip(command.tripId).first())
+                } else {
+                    val service = fresh(command.tripId, sceneJson, boundJson, emptyList())
+                    when (val started = service.startTrip(command)) {
+                        is TripOutcome.Failure -> started
+                        is TripOutcome.Success -> {
+                            write(StoredTrip(command.tripId, sceneJson, boundJson, encodeStart(command).toString(), "[]"))
+                            started
+                        }
                     }
                 }
             }
-        }
-    } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-      catch (_: Exception) { TripOutcome.Failure(TripErrorCode.STORAGE_FAILURE) }
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+          catch (_: Exception) { TripOutcome.Failure(TripErrorCode.STORAGE_FAILURE) }
+    }
 
     override fun observeTrip(tripId: String): Flow<TripSnapshot> = store.observe(tripId).map { row ->
         restore(row ?: throw TripNotFoundException(tripId)).observeTrip(tripId).first()

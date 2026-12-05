@@ -1,5 +1,45 @@
 # 代码修改日志
 
+## 2026-12-02 · A 端剧本准备与路线确认
+
+- 修改范围：AppGraph 显式装配 B 的 `ValidatingStoryService`，预留 `ScriptModelClient` 注入点及独立备用服务；ViewModel 增加路线准备、同一 `StartTripCommand` 重试和生成状态；Compose 增加路线确认、内置剧本说明、失败重试与显式备用入口，并显示本次 `scriptId`。不改 B 公共契约、剧本 JSON 或 Room 结构。
+- 验证：`git fetch origin` 后核对 B/main 提交；`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain` 成功，5 项 JVM 测试通过。新增测试模型用例验证返回对白驱动服务快照且恢复后不再调用模型。API 35 模拟器核对故人/江湖两主题固定柳影、江湖剧本柳影/湖光分支、故人行程强制停止后恢复及带照片 PNG 在系统查看器打开。逐项见 ROADMAP.md。
+- 尚未验证：真实模型调用与在线生成对白上屏、失败时双重降级的设备异常路径。B 尚需正式网关与已核实的景区/NPC 资料；供应商密钥不放入 Android 工程。
+
+## 2026-12-02 · A 端本地照片与故事卡
+
+- 修改范围：柳浪闻莺 Compose 任务页、TripViewModel、A 端私有 TripPhotoStore、AppGraph 和故事卡绘制。系统 `OpenDocument` 选图，按 `tripId` 保存 URI 与持久读取授权；缩略图可替换，取消不覆盖；按需降采样，读取失败时回退文字卡。照片不代替景物标签确认，原 TripService 分支规则不变。
+- 验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain` 成功，4 项 JVM 测试通过。API 35 模拟器实际选图、取消替换、强制停止后恢复、柳影与湖光两趟及系统文件选择器导出均通过；系统图片查看器打开两张 900×1200 PNG，第一张包含测试照片，第二张无照片。逐项记录见 ROADMAP.md。
+- 未验证：照片源文件删除或授权撤销后的设备回退、真机及真实 GPS。正式媒体资产登记、归属校验和用途授权仍需 B 提供接口实现；现有演示适配只随本机 Debug 行程保存 URI。
+
+## 2026-12-02 · A 端 Android 模拟器验收
+
+- 本轮只更新验收记录，无应用源码变更。临时安装 Android Emulator 37.4.2 与 API 35 x86_64 镜像，启动 `emulator-5554`，安装 e43f6ca 的现有 Debug APK，`adb install -r` 返回 `Success`。
+- 设备实测：柳影行程在强制停止且不清数据后恢复清河坊，摊主对白含柳影；重新体验后旧选择清空，湖光行程对白改为湖光。两张 PNG 经系统文件选择器导出、图片查看器打开且内容可读。无坐标时 GPS 提示与手动到站回退通过。逐项证据见 ROADMAP.md。
+- 真实 GPS 到站、真实照片/音频和真机验收未测，仍需 B 的正式坐标、坐标系和触发半径。上一轮 4 项 JVM 测试与 Debug 构建结果独立于本轮设备实测。
+
+## 2026-12-02 · A 端改动保存与设备检查
+
+- 审查上一轮 P0 集成测试、P1 到站、P2 故事卡及阶段计划；仅修正粗略定位授权时的位置提供方选择，并补齐旧 Android 版本的位置监听回调。
+- 验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --console=plain` 成功，4 项 JVM 测试通过；`git diff --check` 通过。
+- `adb devices -l` 无设备，本机未发现可用 AVD 或模拟器命令。APK 安装、Room 退出重开、PNG 实际导出与打开、GPS 实地到站仍未验证。详见 ROADMAP.md。
+
+## 2026-12-01 · A 分支同步及 P0/P1/P2 推进
+
+- 同步：本地 `dev-a-android` 快进纳入 `origin/main` 的 8905dd7；从另一份本地仓库核实并接回旧 P0 的 c46489a（本地新提交 ddc3168）。未合并 B 的整条开发分支，未推送。
+- P0：补充直接运行 PersistedTripService 的 Android JVM 测试，覆盖柳影/湖光、无效提交、重建服务后的恢复、结局和新行程清空。AppGraph 继续装配 B 的 TripService 与 Room。
+- P1：新增手动/GPS 到站入口、Android 定位权限与一次性定位获取；仅当已核实 WGS84 坐标和半径存在且当前位置在范围内才上报 GPS 到站。当前样例缺坐标，提示使用手动/演示到站。
+- P2：从完成快照提取故事卡内容，预览并通过系统文件选择器导出 PNG；模拟照片不进入卡片。
+- 验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` 成功，4 项测试通过；`adb devices` 无设备。仍需 Android 设备点按、Room 实际落盘、GPS 实地触发与 PNG 文件打开验收。
+
+## 2026-12-01 · A 端 P0 跨模块接入
+
+- 以 main 8905dd7 为基线。Debug 页面经 AppGraph 接入 RoomTripStore、PersistedTripService 和两个主题的备用剧本，读取公共快照；最近的 tripId 单独保存在本地。
+- 用项目指定的 Kotlin 2.0.21 复现并修复 PersistedTripService.startTrip 表达式函数体中的提前 return 编译错误。公共签名、数据格式与事件存储语义保持兼容。
+- JDK 17 + Kotlin 2.0.21 编译核心代码通过。利用仓库现有四个验收入口、JSON-java 20240303 和真实样例运行，四组均 PASS（模拟存储与本地服务）。git diff --check 通过。
+- 初始化 Wrapper 下载受限；此次未验证 APK、Compose 点按和 Room 真机恢复。Debug 演示素材及模拟播放仅供联调。阶段出口与责任分配见 ROADMAP.md。
+
+
 ## 2026-11-29 · B 分支按任务 ID 校验对白上下文
 
 ### 修改范围与主要改动
