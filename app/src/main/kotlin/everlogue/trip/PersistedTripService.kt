@@ -30,7 +30,7 @@ class PersistedTripService private constructor(
     private val rulesForTrip: (String) -> TaskRules,
     private val stories: StoryService,
     private val ownsPhoto: (String, String) -> Boolean,
-) : TripService {
+) : TripService, StoryCardDataReader {
     constructor(
         store: TripStore,
         sceneJson: String,
@@ -50,6 +50,7 @@ class PersistedTripService private constructor(
         stories, { _, _ -> true }) // The rules already check registered photo ownership before the local transition.
 
     override suspend fun startTrip(command: StartTripCommand): TripOutcome<TripSnapshot> {
+        if (command.tripId.isBlank() || command.roleId.isBlank()) return TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
         return try {
             val existing = store.transaction { read(command.tripId) }
             if (existing != null) return if (decodeStart(existing.startJson) == command)
@@ -93,6 +94,16 @@ class PersistedTripService private constructor(
         restore(row ?: throw TripNotFoundException(tripId)).observeTrip(tripId).first()
     }
 
+    override suspend fun readStoryCardData(tripId: String): TripOutcome<StoryCardData> {
+        if (tripId.isBlank()) return TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
+        return try {
+            val row = store.read(tripId) ?: return TripOutcome.Failure(TripErrorCode.NOT_FOUND)
+            check(row.tripId == tripId)
+            restore(row).readStoryCardData(tripId)
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+          catch (_: Exception) { TripOutcome.Failure(TripErrorCode.STORAGE_FAILURE) }
+    }
+
     override suspend fun reportArrival(command: TripArrivalCommand): TripOutcome<TripSnapshot> =
         mutate(command.tripId, command.commandId, encodeArrival(command)) { it.reportArrival(command) }
 
@@ -114,9 +125,11 @@ class PersistedTripService private constructor(
                 TripOutcome.Success(restore(row).observeTrip(tripId).first())
                 else TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
             val service = restore(row)
+            val previous = service.observeTrip(tripId).first()
             when (val applied = action(service)) {
                 is TripOutcome.Failure -> applied
                 is TripOutcome.Success -> {
+                    if (previous.endingNodeId == null) applied.value.endingNodeId?.let { event.put("endingNodeId", it) }
                     events.put(event)
                     write(row.copy(eventsJson = events.toString()))
                     applied
@@ -126,24 +139,27 @@ class PersistedTripService private constructor(
     } catch (e: kotlinx.coroutines.CancellationException) { throw e }
       catch (_: Exception) { TripOutcome.Failure(TripErrorCode.STORAGE_FAILURE) }
 
-    private suspend fun restore(row: StoredTrip): TripService {
+    private suspend fun restore(row: StoredTrip): FixtureTripService {
         val events = JSONArray(row.eventsJson).let { a -> List(a.length()) { a.getJSONObject(it) } }
         val service = fresh(row.tripId, row.sceneJson, row.scriptJson, events)
         val start = decodeStart(row.startJson)
         check(service.startTrip(start) is TripOutcome.Success)
         for (event in events) {
             val outcome = when (event.getString("kind")) {
-                "arrival" -> service.reportArrival(decodeArrival(event))
+                "arrival" -> service.replayArrival(decodeArrival(event))
                 "choice" -> service.selectChoice(decodeChoice(event))
                 "task" -> service.submitTaskResult(decodeTask(event))
                 else -> error("Unknown event kind")
             }
             check(outcome is TripOutcome.Success) { "Stored trip cannot be replayed" }
+            if (event.has("endingNodeId")) {
+                check(event.getString("endingNodeId") == outcome.value.endingNodeId) { "Stored ending differs from the bound script" }
+            }
         }
         return service
     }
 
-    private fun fresh(tripId: String, scene: String, script: String, history: List<JSONObject>): TripService {
+    private fun fresh(tripId: String, scene: String, script: String, history: List<JSONObject>): FixtureTripService {
         val theme = JSONObject(script).getString("themeId")
         val rules = rulesForTrip(tripId)
         val photos = history.filter { it.getString("kind") == "task" && it.getString("resultType") == "photo" }
@@ -198,7 +214,7 @@ private fun decodeTask(o: JSONObject): TripTaskCommand {
     val result = when (o.getString("resultType")) {
         "photo" -> everlogue.contracts.PhotoResult(o.getString("assetId"), o.getString("sceneryTagId"))
         "dialect" -> DialectResult(o.getString("phraseId"), o.getBoolean("samplePlayed"),
-            o.optString("recordingAssetId").ifBlank { null })
+            if (o.isNull("recordingAssetId")) null else o.getString("recordingAssetId"))
         else -> error("Unknown task result")
     }
     return TripTaskCommand(o.getString("commandId"), o.getString("tripId"), o.getString("stopId"),

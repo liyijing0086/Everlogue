@@ -11,10 +11,10 @@
 | ScenePackRepository | loadScenePack(scenePackId: String, scenePackVersion: Int): ScenePack | 首页或恢复时加载指定版本，校验 ID 唯一和引用有效 |
 | RouteService | planRoute(request: RouteRequest): RoutePlan | 游客预览路线，返回起终点、有序任务站、步行与游览总时长 |
 | RouteService | observeArrivals(target: RouteStop): Flow<ArrivalCandidate> | 地图页前台订阅当前目标范围；切换站点取消旧订阅。权限拒绝显示手动入口 |
-| TripService | startTrip(command: StartTripCommand): TripSnapshot | 路线确认时创建游览并调用 generateScript；剧本校验且保存后开放第一站 |
+| TripService | startTrip(command: StartTripCommand): TripSnapshot | 路线确认时准备剧本。P0 将路线、内容包版本和采用的剧本一起保存，再返回开场。相同 tripId 和请求读取已绑定行程，使用相同 tripId 更改请求返回 INVALID_INPUT |
 | StoryService | generateScript(request: ScriptRequest): StoryScript | 输入身份、主题、有序站点和固定文化资料；校验分支和引用；在线失败走同主题备用剧本 |
 | TripService | observeTrip(tripId: String): Flow<TripSnapshot> | 页面共享同一持久化状态；重启按该 ID 恢复 |
-| TripService | reportArrival(command: ArrivalCommand): TripSnapshot | GPS、手动、演示共用；只接受当前目标。重复到站复用已有记录 |
+| TripService | reportArrival(command: ArrivalCommand): TripSnapshot | GPS、手动、演示共用。接受委托后才能上报首站，提交首站任务后才能上报末站。重复到站复用已有记录 |
 | TripService | selectChoice(command: ChoiceCommand): TripSnapshot | 验证当前节点允许此选项，记录 choiceId 并前往既定后继；遇到任务节点必须等待真实提交 |
 | StoryService | getDialogue(script: StoryScript, context: DialogueContext): DialogueNode | 纯查询。按节点、已记录选择和任务标签匹配本地分支；trip 将结果暴露在快照中 |
 | MediaService | importPhoto(input: PhotoInput): MediaAsset | 将拍照或相册结果转换为可持续读取的素材，分配 assetId；暂存照片不代表任务完成 |
@@ -28,6 +28,8 @@
 对接网络时，由各服务内部使用 Retrofit/OkHttp。以上方法属于 Android 模块间接口，无需为每个方法搭建 HTTP 路由。
 
 P0 增补一个只读接口 `MediaAssetReader`，供 B 在任务提交时查询 A 登记的素材。A 可以让同一个实现同时提供 `MediaService` 和 `MediaAssetReader`。`suspend fun findReadableAsset(assetId: String): Outcome<MediaAsset>` 只在素材已登记且当前位置可读时返回 `Success`。未知编号、文件丢失或读取授权失效返回 `ASSET_UNAVAILABLE`，读取登记库失败返回 `STORAGE_FAILURE`。探测应短时、可取消，且不写媒体或游览数据。该入口只返回素材元数据。
+
+P0 使用 `StoryCardDataReader` 向 A 的成果模块读取已完成游览。`suspend fun readStoryCardData(tripId: String): Outcome<StoryCardData>` 读取该 ID 对应的单条持久化记录，通过绑定内容和事件重建完成快照。空白 ID 返回 `INVALID_INPUT`，未找到记录返回 `NOT_FOUND`，行程未完成返回 `INVALID_STATE`，记录读取失败或损坏返回 `STORAGE_FAILURE`。查询不写游览、不重新生成剧本，`StoryCardService.generateStoryCard(tripId)` 的公共签名保持原样。
 
 
 ## 共享数据字典
@@ -47,6 +49,7 @@ ID 首版均用 String；跨模块调用保留具体参数名。下列字段为�
 | TaskDefinition / TaskResult | 定义含 taskId、taskType 和允许的选项。结果使用有类型的变体。PhotoResult 含 assetId、sceneryTagId；DialectResult 含 phraseId、samplePlayed、recordingAssetId?。提交动作本身表示游客确认 |
 | MediaAsset | assetId、tripId、mediaType、allowStoryCardUse。P0 的 `mediaType` 为 `PHOTO` 或 `RECORDING`。`PhotoInput` 和 `RecordingInput` 均含 `tripId`、`sourceRef`，例如系统选图返回的 URI 字符串。media 负责解析来源和持久化读取位置 |
 | TripSnapshot | tripId、roleId、themeId、scenePackId、scenePackVersion、routePlan、scriptId?、tripStatus、currentStopId?、currentNodeId?、activeDialogue?、stopStates、taskResults、selectedChoiceIds、endingNodeId? |
+| StoryCardData | tripId、themeId、places（绑定场景中的地点，按任务站顺序）、photoAssetId、sceneryTagId、phraseId、phraseDisplayName?（绑定场景可选显示名）、endingNodeId、endingText。标签与短句取自该行程已提交任务，结局取自该行程绑定剧本。照片编号保留历史引用。 |
 | StoryCard | cardId、tripId、imageUri、createdAtEpochMillis。imageUri 供预览、保存和分享；录音不嵌入 PNG |
 | 错误 | code 使用稳定枚举，例如 INVALID_INPUT、INVALID_STATE、NOT_FOUND、PERMISSION_DENIED、SERVICE_UNAVAILABLE、INVALID_SCRIPT、ASSET_UNAVAILABLE、STORAGE_FAILURE。页面按 code 决定提示和重试方式 |
 
@@ -68,6 +71,7 @@ ID 首版均用 String；跨模块调用保留具体参数名。下列字段为�
 
 - 文本使用 UTF-8。必填数组允许为空的时机按业务状态决定，例如 PREPARING 时还没有任务结果。未知必填枚举、重复稳定 ID、断开的跨表引用均视为无效输入。
 - sceneryTagId 来自游客选择；用作剧情条件时按 ID 匹配。游客素材必须属于本次 tripId。samplePlayed 由播放完成回调提供，页面点击播放时尚不能标记为 true。
+- `recordingAssetId` 可省略或传 `null`，提供时必须是非空白素材 ID。新任务提交在存储事务成功后返回快照。末站完成时在事件中一并保存 `endingNodeId`，恢复时核对它与绑定剧本计算出的结局一致。旧末站事件无该字段时使用绑定剧本推导的结局，事件和 Room 表无需迁移。
 - `getDialogue` 必须按 `taskIdsByStopId` 读取 `DialogueContext.taskResults`：照片结果只能位于首站任务 ID，方言结果只能位于末站任务 ID。错误任务键、缺失或歧义的到站标签分支返回 `INVALID_SCRIPT`。`taskIdsByStopId` 是从绑定内容包和路线推导的可选序列化字段；旧剧本 JSON 缺失时由已绑定内容包重建，若提供则必须与路线一致。无需提升 schemaVersion；原公共方法签名和旧游览事件无需迁移。
 - `endingTextBySceneryTagId` 是可选序列化对象。提供时必须恰好覆盖绑定照片任务的全部 `allowedTagIds`，每一项都是非空白字符串。末站任务校验通过后，`getDialogue` 依据已提交的 `PhotoResult.sceneryTagId` 解析结局台词。结局 `nodeId`、`npcId` 和选项沿用原节点。缺少此字段时使用原结局节点的 `text`。所采用的台词映射随剧本保存，恢复时只读本行程的绑定剧本。原方法签名、快照、游览事件和 `schemaVersion` 继续使用现有格式。
 - schemaVersion 表示格式，scenePackVersion 表示具体内容修订。恢复游览须能读取开始时绑定的资料和剧本，或给出明确的恢复失败状态。新增可选字段须提供旧数据默认行为，改变必填字段或枚举语义须更新格式版本与迁移说明。
@@ -77,6 +81,6 @@ ID 首版均用 String；跨模块调用保留具体参数名。下列字段为�
 ## P0 媒体登记、任务与故事卡
 
 1. A 在导入照片或保存录音时生成全局唯一、稳定的 `assetId`，持久保存 `assetId`、归属 `tripId`、`mediaType`、可持续读取的位置和 `allowStoryCardUse`。位置为 A 私有文件引用或已获持久读权限的 URI。先取得可重开的来源并校验可读，再持久保存登记，全部成功后才返回 `MediaAsset`。取消或导入失败时保留原有选择，替换素材使用新的 `assetId`。位置、访问权限和文件均由 A 管理。
-2. A 默认将 `allowStoryCardUse` 保存为 `false`，经游客明确授权后用 `setCardConsent` 按 `assetId` 更新。授权只影响成果渲染。A 从完成快照的 `PhotoResult` 取已提交的 `assetId`，在每次生成预览或导出前重新检查归属、可读性及当前授权，然后通过自己的存储读取文件。条件不满足时用文字卡；已导出的 PNG 保持原样。
+2. A 默认将 `allowStoryCardUse` 保存为 `false`，经游客明确授权后用 `setCardConsent` 按 `assetId` 更新。授权只影响成果渲染。A 通过 `StoryCardDataReader` 取得已提交的 `photoAssetId`，在每次生成预览或导出前通过 `MediaAssetReader` 重新检查编号、行程归属、类型、可读性及当前授权，然后通过自己的存储读取文件。素材不可用时用文字卡，保留景物标签、短句和结局；已导出的 PNG 保持原样。
 3. A 待游客确认后提交 `PhotoResult(assetId, sceneryTagId)`。末站继续用 `DialectResult(phraseId, samplePlayed, recordingAssetId?)`，由本地音频完整播毕后设置 `samplePlayed=true`，录音可空。B 先检查当前站、任务和结果字段，再查询本次结果引用的素材，核对返回的 `assetId`、当前 `tripId` 和 `mediaType`。未知、不可读、跨行程或类型不符均返回 `ASSET_UNAVAILABLE`，游览进度不写入。B 只写通过校验的结果和进度，游览记录只保存素材编号。
 4. 已成功提交的结果以游览事件为准。恢复、重放及同一已提交结果的重试均无需重新读取媒体。旧 `demo-photo/<tripId>` 继续从历史记录恢复；没有真实素材登记时故事卡使用文字版式。切换后还未提交照片的行程按新规则登记并确认真实素材。无需迁移游览数据库或样例剧本 JSON。

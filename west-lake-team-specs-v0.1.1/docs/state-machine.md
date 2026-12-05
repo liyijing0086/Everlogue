@@ -3,11 +3,11 @@
 
 | 收到的动作 | 允许的条件 | 持久化后的结果 |
 |---|---|---|
-| startTrip | 路线与主题已确认 | 先登记 PREPARING；保存可用剧本后进入 ACTIVE，第一站为 PENDING。失败可用同一 tripId 恢复 |
-| reportArrival | 当前站 PENDING 且属本次行程 | 站点进入 IN_PROGRESS，呈现该站对白；重复事件返回现有状态 |
+| startTrip | 路线与主题已确认 | P0 将开始命令、内容包和校验通过的剧本在同一事务中保存，持久状态从 ACTIVE 开始。第一站为 PENDING，先呈现师傅委托。失败可用原开始命令重试 |
+| reportArrival | 当前站 PENDING 且属本次行程。首站需已接受委托，末站需已完成首站 | 站点进入 IN_PROGRESS，呈现该站对白。重复事件返回现有状态 |
 | selectChoice | ACTIVE 且 nodeId、choiceId 与当前可选项相符 | 保存选择与后继节点。选择不会替代到站、拍照或方言提交 |
 | submitTaskResult | 当前站 IN_PROGRESS；任务匹配且实际结果完整 | 本站进入 COMPLETED。若有下一站，更新 currentStopId 并等待到站；末站完成后进入师傅结局节点 |
-| 展示结局 | 末站完成且本地剧本存在匹配结局 | trip 在末站提交事务中确定 endingNodeId，游览进入 COMPLETED、currentStopId 置空。快照的 activeDialogue 来自绑定剧本和本次已提交结果，页面重开仍可重读同一结局 |
+| 展示结局 | 末站完成且本地剧本存在匹配结局 | trip 将 endingNodeId 与末站提交事件一并保存，游览进入 COMPLETED、currentStopId 置空。快照的 activeDialogue 来自绑定剧本和本次已提交结果，页面重开仍可重读同一结局 |
 | generateStoryCard | 游览 COMPLETED，存在结局 | 生成该次游览的成果。导出失败可单独重试，不重复完成末站 |
 
 首版默认两站核心任务均须完成，跟读录音可选。若团队启用“跳过核心任务”，先增加 SKIPPED 的后继分支、结局与样例，再开放按钮。抵达第二站但第一站尚未完成时，提示当前委托。完成提交后的结果在 v0.1 中锁定。
@@ -19,7 +19,7 @@
 
 | 对象 | 状态或表达 | 写入依据 |
 |---|---|---|
-| TripSession | PREPARING → ACTIVE → COMPLETED | 剧本就绪、最后一个必做任务提交 |
+| TripSession | PREPARING → ACTIVE → COMPLETED | P0 准备阶段由调用方显示。保存采用的剧本后建立 ACTIVE 记录，最后一个必做任务提交后持久化 COMPLETED |
 | 每个 RouteStop | PENDING → IN_PROGRESS → COMPLETED | 当前站到达、本站有效任务提交 |
 | 页面临时操作 | 媒体挑选中、播放中、录音中、等待确认 | 仅用于交互。TaskResult 在用户确认后进入业务记录 |
 
@@ -33,4 +33,6 @@
 
 ### 恢复与素材授权
 
-应用需在本地保留可恢复的 tripId，例如从最近游览记录读取。PREPARING 恢复同一个开始请求；ACTIVE 使用已保存的节点、站点和结果；COMPLETED 直接重读结局。暂存素材在确认前不计入任务。授权变化不改写历史任务，重新渲染卡片时使用当前授权。原图片已缺失且任务尚未提交时提示补选；已完成行程的卡片则使用无照片版式。PNG 中只展示获准的静态内容，录音不嵌入图片。
+应用需在本地保留可恢复的 `tripId`。开始写入失败时用原 `StartTripCommand` 重试。已有 ACTIVE 或 COMPLETED 的行程按原 `tripId` 读取绑定的内容包、剧本和事件，恢复保存的选择、站点、任务和结局。旧存档中已保存但缺少委托选择的首站到站照常回放；仍停留在开场的旧行程须先接受委托。旧末站事件缺少 `endingNodeId` 时，从绑定剧本和已提交结果恢复。Room 继续使用现有表结构。
+
+暂存素材在确认前不计入任务。授权变化不改写历史任务，重新渲染卡片时使用当前授权。原图片已缺失且任务尚未提交时提示补选；已完成行程的卡片则使用无照片版式。PNG 中只展示获准的静态内容，录音不嵌入图片。

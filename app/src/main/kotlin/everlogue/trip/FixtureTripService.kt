@@ -61,7 +61,8 @@ class FixtureTaskRules(private val ownsAsset: (String) -> Boolean) : TaskRules {
         definition.taskType == TaskType.PHOTO && result is PublicPhotoResult &&
             result.sceneryTagId in definition.allowedTagIds && result.assetId.isNotBlank() -> PublicOutcome.Failure(PublicErrorCode.ASSET_UNAVAILABLE)
         definition.taskType == TaskType.DIALECT && result is DialectResult && result.phraseId in definition.allowedPhraseIds &&
-            result.samplePlayed && (result.recordingAssetId == null || ownsAsset(result.recordingAssetId)) -> PublicOutcome.Success(Unit)
+            result.samplePlayed && (result.recordingAssetId == null ||
+                (result.recordingAssetId.isNotBlank() && ownsAsset(result.recordingAssetId))) -> PublicOutcome.Success(Unit)
         else -> PublicOutcome.Failure(PublicErrorCode.INVALID_INPUT)
     }
 }
@@ -139,7 +140,38 @@ class FixtureTripService(
     override fun observeTrip(tripId: String): Flow<TripSnapshot> =
         sessions[tripId]?.state?.asStateFlow() ?: throw TripNotFoundException(tripId)
 
-    override suspend fun reportArrival(command: PublicArrivalCommand): PublicOutcome<TripSnapshot> = mutex.withLock {
+    internal suspend fun readStoryCardData(tripId: String): PublicOutcome<StoryCardData> = mutex.withLock {
+        val session = sessions.getValue(tripId)
+        val trip = session.state.value
+        if (trip.tripStatus != TripStatus.COMPLETED) return@withLock PublicOutcome.Failure(PublicErrorCode.INVALID_STATE)
+
+        val stops = trip.routePlan.stops
+        val photo = trip.taskResults.getValue(stops.first().taskId) as PublicPhotoResult
+        val dialect = trip.taskResults.getValue(stops.last().taskId) as DialectResult
+        val ending = checkNotNull(trip.activeDialogue)
+        check(ending.nodeId == trip.endingNodeId)
+        val phrase = JSONObject(sceneJson).rows("dialectPhrases").single { it.getString("phraseId") == dialect.phraseId }
+        PublicOutcome.Success(StoryCardData(
+            tripId = trip.tripId,
+            themeId = trip.themeId,
+            places = stops.map { stop -> session.pack.places.single { it.placeId == stop.placeId } },
+            photoAssetId = photo.assetId,
+            sceneryTagId = photo.sceneryTagId,
+            phraseId = dialect.phraseId,
+            phraseDisplayName = (phrase.opt("displayName") as? String)?.takeIf(String::isNotBlank),
+            endingNodeId = ending.nodeId,
+            endingText = ending.text,
+        ))
+    }
+
+    override suspend fun reportArrival(command: PublicArrivalCommand): PublicOutcome<TripSnapshot> =
+        applyArrival(command, replaying = false)
+
+    // Earlier versions could save a first arrival without an accepted opening choice.
+    internal suspend fun replayArrival(command: PublicArrivalCommand): PublicOutcome<TripSnapshot> =
+        applyArrival(command, replaying = true)
+
+    private suspend fun applyArrival(command: PublicArrivalCommand, replaying: Boolean): PublicOutcome<TripSnapshot> = mutex.withLock {
         execute(command.tripId, command.commandId, command) { session, current ->
             if (current.stopStates[command.stopId] != StopStatus.PENDING) {
                 if (current.stopStates[command.stopId] != null && current.stopStates[command.stopId] != StopStatus.PENDING)
@@ -147,6 +179,8 @@ class FixtureTripService(
                 return@execute PublicOutcome.Failure(PublicErrorCode.INVALID_STATE)
             }
             if (command.stopId != current.currentStopId) return@execute PublicOutcome.Failure(PublicErrorCode.INVALID_STATE)
+            if (!replaying && command.stopId == session.pack.stops.first().stopId && current.selectedChoiceIds.isEmpty())
+                return@execute PublicOutcome.Failure(PublicErrorCode.INVALID_STATE)
             when (val arrived = session.local.reportArrival(everlogue.trip.ArrivalCommand(command.commandId,
                 command.tripId, command.stopId, everlogue.trip.ArrivalSource.valueOf(command.arrivalSource.name)))) {
                 is Outcome.Failure -> PublicOutcome.Failure(PublicErrorCode.valueOf(arrived.code.name))

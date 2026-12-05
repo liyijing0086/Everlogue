@@ -47,7 +47,7 @@ fun main(args: Array<String>) = runBlocking {
     val registry = InMemoryMedia()
     val media: MediaService = registry
     val reader: MediaAssetReader = registry
-    fun service(): TripService = PersistedTripService(
+    fun service() = PersistedTripService(
         store, scene, scripts, mediaAssets = reader, stories = ValidatingStoryService(null, scripts),
     )
 
@@ -56,6 +56,7 @@ fun main(args: Array<String>) = runBlocking {
         RoutePlan("liulang_wenying", "qinghefang", pack.stops, 20, 45))
     suspend fun firstStop(trips: TripService, command: StartTripCommand): TripSnapshot {
         trips.startTrip(command).value()
+        trips.selectChoice(ChoiceCommand("accept", command.tripId, "opening", "accept")).value()
         return trips.reportArrival(PublicArrivalCommand("first", command.tripId, "stop_willow",
             everlogue.contracts.ArrivalSource.DEMO)).value()
     }
@@ -108,6 +109,16 @@ fun main(args: Array<String>) = runBlocking {
     registry.registrations.clear()
     val lookupsAfterRecording = registry.lookups
     check(service().observeTrip(tripId).first() == done)
+    check(registry.lookups == lookupsAfterRecording)
+    check(service().readStoryCardData(tripId).value().photoAssetId == photo.assetId)
+    check(registry.lookups == lookupsAfterRecording)
+
+    trips.reportArrival(PublicArrivalCommand("second", "legacy", "stop_hefang",
+        everlogue.contracts.ArrivalSource.DEMO)).value()
+    trips.submitTaskResult(PublicTaskCommand("dialect", "legacy", "stop_hefang", "dialect_01",
+        DialectResult("phrase_01", true))).value()
+    val legacyCard = service().readStoryCardData("legacy").value()
+    check(legacyCard.photoAssetId == "demo-photo/legacy" && legacyCard.sceneryTagId == "willow")
     check(registry.lookups == lookupsAfterRecording)
     println("PASS: media service wiring, asset ownership/type/readability, consent and legacy replay")
 }
