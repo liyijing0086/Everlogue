@@ -89,8 +89,11 @@ internal fun resolveDialogue(script: StoryScript, context: DialogueContext): Scr
     val secondNodeId = branchNode(script, tagged.first().stopId, photo.sceneryTagId) ?: return invalid()
     if (dialect == null) return if (context.currentNodeId == secondNodeId)
         ScriptOutcome.Success(requested) else invalid()
-    if (!dialect.samplePlayed || dialect.phraseId.isBlank()) return invalid()
-    return if (context.currentNodeId in endings) ScriptOutcome.Success(requested) else invalid()
+    if (!dialect.samplePlayed || dialect.phraseId.isBlank() || context.currentNodeId !in endings) return invalid()
+    val endingTexts = script.endingTextBySceneryTagId
+    if (endingTexts.isEmpty()) return ScriptOutcome.Success(requested)
+    val text = endingTexts[photo.sceneryTagId]?.takeIf(String::isNotBlank) ?: return invalid()
+    return ScriptOutcome.Success(requested.copy(text = text))
 }
 
 internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSource): StoryScript {
@@ -105,6 +108,11 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
     val tags = pack.taskDefinitions.single { it.taskId == stops.first().taskId }.allowedTagIds
     require(tags.isNotEmpty())
     val root = JSONObject(json)
+    val endingTextBySceneryTagId = if (root.has("endingTextBySceneryTagId")) {
+        val texts = root.getJSONObject("endingTextBySceneryTagId")
+        require(texts.keys().asSequence().toSet() == tags)
+        tags.associateWith { texts.id(it) }
+    } else emptyMap()
     if (root.has("taskIdsByStopId")) {
         val supplied = root.getJSONObject("taskIdsByStopId")
         require(supplied.keys().asSequence().map { it as String }.associateWith { supplied.id(it) } == taskIdsByStopId)
@@ -156,13 +164,19 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
     require(nodeById.getValue(firstNode).choices.isEmpty())
     require(secondNodes.all { nodeById.getValue(it).choices.isEmpty() })
     require(nodeById.getValue(ending).choices.isEmpty())
-    return StoryScript(scriptId, 1, source, opening, nodes, endingIds, branches, taskIdsByStopId)
+    return StoryScript(scriptId, 1, source, opening, nodes, endingIds, branches,
+        taskIdsByStopId, endingTextBySceneryTagId)
 }
 
 internal fun scriptJson(script: StoryScript, themeId: String): String = JSONObject()
     .put("schemaVersion", script.schemaVersion).put("scriptId", script.scriptId).put("themeId", themeId)
     .put("scriptSource", script.scriptSource.name).put("openingNodeId", script.openingNodeId)
     .put("taskIdsByStopId", JSONObject(script.taskIdsByStopId))
+    .also { root ->
+        if (script.endingTextBySceneryTagId.isNotEmpty()) {
+            root.put("endingTextBySceneryTagId", JSONObject(script.endingTextBySceneryTagId))
+        }
+    }
     .put("endingNodeIds", JSONArray(script.endingNodeIds))
     .put("nodes", JSONArray().also { array -> script.nodes.forEach { node -> array.put(JSONObject()
         .put("nodeId", node.nodeId).put("npcId", node.npcId).put("text", node.text)

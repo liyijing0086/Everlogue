@@ -1,5 +1,19 @@
 # 代码修改日志
 
+## 2026-12-05 · B 端 P0 内置基准剧本落地
+
+- 修改范围：将确认稿的完整委托、花匠引导、四条摊主对白及四条师傅回话写入两份内置 JSON。新增可选 `endingTextBySceneryTagId`，末站有效提交后按已保存的照片标签解析台词。现有节点、任务 ID 与公开方法继续使用，旧绑定剧本保留原文，无需迁移游览数据库。
+- 接入：同步契约、状态机、样例说明、设计稿和 A 端交接。现有 Android 页面和 `StoryCardContent` 继续读完成快照，卡面使用同次行程的标签与结局。
+- 实际验证：`powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` 五组均输出 `PASS`，覆盖四条新路线及卡片数据、未到站或未播毕的提交限制、四条旧路线在新版素材下的绑定内容恢复与无效结局映射。逐字对照设计稿核对 14 段台词并检查稳定 ID，通过。`git diff --check` 通过。
+- Android：执行 `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain`，停在 Wrapper 下载 Gradle 8.7，且本机未找到 Android SDK，已中止下载。尚未进入 Android 编译或 Gradle 单测，也未验证手机点按、PNG 版式和正式方言音频。在线剧本相关测试使用替身和本机回环服务，未调用真实 AI。
+
+## 2026-12-05 · B 端 P0 基准剧本设计
+
+- 交付 [STORY-DESIGN.md](STORY-DESIGN.md)。完成故人重逢与江湖送信的两站游玩稿、四条摊主分支、各主题可直接承载的师傅结局与按标签细化的备稿。列出单结局运行限制、`phrase_01` 的拟用语义及待核资料。
+- 同步 [B 到 A 交接](B-to-A-handoff.md)，写明虚构标识、对白与任务卡、播放确认、旧行程恢复和故事卡的显示及联调约定。本轮交付为文档，沿用当前应用和 JSON 样例。
+- 实际验证：用 PowerShell 将设计稿对照 `scene.json` 与两份现有剧本，确认两线各四步、四条标签分支节点、一条短句和引用链接。`git diff --check` 通过。
+- 尚未验证：正式方言原句、发音、授权本地音频及景区文化资料，新对白上屏和手机端实测。此次未调用在线模型。
+
 ## 2026-12-05 · B 端 P0 媒体对接
 
 - 修改范围：补齐 `MediaService` 既有签名与输入类型，新增只读 `MediaAssetReader`。`PersistedTripService` 增加真实素材接线，校验新提交的照片及可选录音的编号、行程归属、媒体类型与可读性。保留演示接线和历史事件回放，旧行程无需 Room 迁移。

@@ -206,7 +206,8 @@ class FixtureTripService(
                     ?: return@execute PublicOutcome.Failure(PublicErrorCode.INVALID_SCRIPT)
                 val resolved = stories.getDialogue(session.script, DialogueContext(ending,
                     current.selectedChoiceIds, results))
-                if (resolved !is PublicOutcome.Success || resolved.value != dialogue)
+                if (resolved !is PublicOutcome.Success || resolved.value.text.isBlank() ||
+                    resolved.value.copy(text = dialogue.text) != dialogue)
                     return@execute PublicOutcome.Failure(PublicErrorCode.INVALID_SCRIPT)
                 PublicOutcome.Success(current.copy(tripStatus = TripStatus.COMPLETED, currentStopId = null,
                     currentNodeId = ending, activeDialogue = resolved.value, stopStates = states,
