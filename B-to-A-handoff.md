@@ -2,6 +2,49 @@
 
 更新日期：2026-12-05。本文供 A 接入 B 的游览流程时使用。公共签名以 `west-lake-team-specs-v0.1.1/docs/contracts.md` 为准，状态变化以 `docs/state-machine.md` 为准。B 每次修改影响 A 的接口、字段、状态或调用顺序时，应先更新本文，再交付改动。
 
+## 2026-12-05 · 故事卡只读成果数据
+
+B 的 `PersistedTripService` 同时实现 `TripService` 和 `StoryCardDataReader`。A 在 `AppGraph` 中用已装配的同一个 `PersistedTripService` 实例作为读取器传给 `StoryCardService`。结局页传当前快照的 `tripId`。生成、预览和重新导出均按该 ID 读取成果、复核照片、再渲染。页面继续调用服务与观察快照，Room DAO 和存储实现留在 B。
+
+`StoryCardData` 返回该次的主题 ID、有序地点和显示名、已提交的照片编号及景物标签、短句 ID 及可选显示名、结局 ID 和绑定剧本的结局文字。`phrase_01` 的显示名仍是联调占位。A 可用已有主题和景物标签显示映射。`INVALID_STATE` 表示行程未完成，`NOT_FOUND` 表示无此记录，`STORAGE_FAILURE` 表示读取失败或记录损坏。
+
+```kotlin
+import everlogue.contracts.MediaAssetReader
+import everlogue.contracts.Outcome
+import everlogue.contracts.StoryCardData
+import everlogue.contracts.StoryCardDataReader
+
+suspend fun <T> prepareStoryCard(
+    tripId: String,
+    trips: StoryCardDataReader,
+    media: MediaAssetReader,
+    render: suspend (data: StoryCardData, readablePhotoId: String?) -> Outcome<T>,
+): Outcome<T> {
+    val data = when (val result = trips.readStoryCardData(tripId)) {
+        is Outcome.Success -> result.value
+        is Outcome.Failure -> return result
+    }
+    val photoId = when (val result = media.findReadableAsset(data.photoAssetId)) {
+        is Outcome.Success -> result.value.takeIf {
+            it.assetId == data.photoAssetId && it.tripId == data.tripId &&
+                it.mediaType == "PHOTO" && it.allowStoryCardUse
+        }?.assetId
+        is Outcome.Failure -> null
+    }
+    return render(data, photoId)
+}
+```
+
+`render` 由 A 调用自己的媒体读取与绘制实现。当收到空照片编号或实际解码失败时，使用文字版式，仍显示原景物标签、短句和结局。旧行程里的 `demo-photo/<tripId>`、已删除的源文件、失效的读取权限或已撤销的展示授权，都保留原历史引用，不补用该行程后来选过的其他照片。早期纯内存演示没有 Room 记录时返回 `NOT_FOUND`。如果存档缺少必需的照片任务事件，无法确认该行程已完成，读取报告存档错误。
+
+联调时在同一安装中完成故人重逢柳影与江湖送信湖光两趟，来回读取两个 `tripId`，逐条核对主题、地点顺序、照片编号、标签和师傅结局。再撤销一张照片的故事卡授权或删除源文件，重新生成应得到文字版式，原行程的成果数据保持原样。离线验收用同一存储检查四条新路线和四条旧路线，媒体授权和 PNG 渲染由 A 做设备验收。
+
+## 2026-12-05 · P0 离线顺序与事务恢复
+
+B 在 `TripService` 增加首站到站的接受委托门槛，并将 `endingNodeId` 随清河坊有效任务提交一起写入现有 Room 事件。A 沿用 `startTrip` → `selectChoice(accept)` → `reportArrival` → 首站 `submitTaskResult` → `reportArrival` → 末站 `submitTaskResult`。提前调用返回 `INVALID_STATE`，继续依据 `observeTrip` 的原进度渲染。遇到 `STORAGE_FAILURE`，同一输入沿用原 tripId 与命令 ID 重试；更改照片、标签等载荷时使用新命令 ID，已提交结果保持锁定。
+
+A 继续在开始成功后保存 `tripId`，进程重启订阅该 ID。旧行程已保存的首站到站照常重放，停在开场的仍需接受委托。旧结局从绑定剧本恢复，无需清除应用数据或迁移 Room。离线验收使用事务存储替身模拟提交失败；设备联调时在首站提交后执行 `adb shell am force-stop com.everlogue.app` 并从桌面重开，确认仍在原行程清河坊，随后完成并再次重开核对原结局。
+
 ## 2026-12-05 · P0 内置基准剧本落地
 
 B 已把 [STORY-DESIGN.md](STORY-DESIGN.md) 的完整委托、花匠引导、摊主分支和四条师傅回话写入 `old_friend.json` 和 `jianghu_letter.json`。两份剧本保留原 `scriptId`、节点 ID 和任务 ID。`endingTextBySceneryTagId` 由 B 在末站有效提交后按 `photo_01` 的已保存标签选取。旧绑定剧本缺少此字段时继续显示原 `ending.text`，升级保留同一个 tripId 即可读取旧记录。

@@ -43,6 +43,24 @@ data class TaskCommand(val commandId: String, val tripId: String, val stopId: St
 enum class TripStatus { PREPARING, ACTIVE, COMPLETED }
 enum class StopStatus { PENDING, IN_PROGRESS, COMPLETED }
 data class TripSnapshot(val tripId: String, val roleId: String, val themeId: String, val scenePackId: String, val scenePackVersion: Int, val routePlan: RoutePlan, val scriptId: String?, val tripStatus: TripStatus, val currentStopId: String?, val currentNodeId: String?, val activeDialogue: DialogueNode?, val stopStates: Map<String, StopStatus>, val taskResults: Map<String, TaskResult>, val selectedChoiceIds: List<String>, val endingNodeId: String?)
+
+data class StoryCardData(
+    val tripId: String,
+    val themeId: String,
+    val places: List<Place>,
+    val photoAssetId: String,
+    val sceneryTagId: String,
+    val phraseId: String,
+    val phraseDisplayName: String?,
+    val endingNodeId: String,
+    val endingText: String,
+)
+
+/** Reads the completed trip and its bound content. The photo ID is a historical reference. */
+fun interface StoryCardDataReader {
+    suspend fun readStoryCardData(tripId: String): Outcome<StoryCardData>
+}
+
 data class MediaAsset(val assetId: String, val tripId: String, val mediaType: String, val allowStoryCardUse: Boolean)
 data class PhotoInput(val tripId: String, val sourceRef: String)
 data class RecordingInput(val tripId: String, val sourceRef: String)

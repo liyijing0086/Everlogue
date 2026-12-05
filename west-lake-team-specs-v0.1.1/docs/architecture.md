@@ -19,7 +19,7 @@ flowchart TD
   TR --> TASK["task · TaskRules"]
   TR --> STORE["游览存储 · Room"]
   TASK --> MEDIA
-  RECAP --> STORE
+  RECAP -->|StoryCardDataReader| TR
   RECAP --> MEDIA
   STORY --> MODEL["在线模型或本地备用剧本"]
   MEDIA --> DEVICE["系统媒体与方言音频"]
@@ -27,7 +27,7 @@ flowchart TD
 
 - 页面只向 ViewModel 发动作并渲染 UiState。ViewModel 负责把 GPS、手动、演示产生的到站动作交给同一个 reportArrival。
 - route 提供路线和到站候选事件。trip 判断该站是否可进入。story 提供已校验的剧本和对白查询。task 提供任务校验。游览进度、选择和已提交结果统一由 trip 写入。
-- recap 从游览存储的只读接口读取已完成的记录，通过 media 获取可用于故事卡的素材。Room DAO、媒体 URI、HTTP DTO 和第三方 SDK 类型留在各实现内部。
+- recap 通过 trip 提供的 `StoryCardDataReader` 读取已完成游览的成果数据，通过 media 获取当前可用于故事卡的素材。Room DAO、媒体 URI、HTTP DTO 和第三方 SDK 类型留在各实现内部。
 - scene 维护静态内容。生成剧本、生成故事卡和恢复游览均使用本次绑定的内容包版本。公共 ID 与不可变消息类型放在共享契约包 contracts，避免模块循环依赖。
 
 
