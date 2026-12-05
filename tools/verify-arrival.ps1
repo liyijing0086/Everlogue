@@ -45,6 +45,7 @@ $sourceDir = Join-Path $repo 'app/src/main/kotlin/everlogue/trip'
 $sources = @(Get-ChildItem -LiteralPath $sourceDir -Filter '*.kt' -File | ForEach-Object FullName)
 $sources += @(Get-ChildItem -LiteralPath (Join-Path $repo 'app/src/main/kotlin/everlogue/contracts') -Filter '*.kt' -File | ForEach-Object FullName)
 if ($sources.Count -eq 0) { throw "No Kotlin sources in $sourceDir" }
+$sources += (Resolve-Path -LiteralPath (Join-Path $repo 'app/src/main/java/com/everlogue/app/recap/StoryCardContent.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/ArrivalAcceptance.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/ContractAcceptance.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/PersistenceAcceptance.kt')).Path

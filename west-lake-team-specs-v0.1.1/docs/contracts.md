@@ -40,7 +40,7 @@ ID 首版均用 String；跨模块调用保留具体参数名。下列字段为�
 | Place / RouteStop | Place 使用 placeId、displayName、latitude、longitude、coordinateSystem、triggerRadiusMeters；RouteStop 使用 stopId、placeId、taskId。stopId 标识路线上的一次停靠，placeId 标识现实地点 |
 | RouteRequest / RoutePlan | 请求含 scenePackId、scenePackVersion、startPoint、endPoint；结果含 startPoint、endPoint、stops（有序）、walkingDurationMinutes、estimatedTotalMinutes。首版故事要求两站顺序有效，调整起终点仍需校验 |
 | StartTripCommand | tripId、scenePackId、scenePackVersion、roleId、themeId、routePlan。开始请求重试沿用同一 tripId |
-| ScriptRequest / StoryScript | 请求含 roleId、themeId、routePlan、scenePack。返回 scriptId、schemaVersion、scriptSource、openingNodeId、nodes、endingNodeIds，以及从已校验路线绑定的 taskIdsByStopId（stopId → taskId）。scriptSource 取 ONLINE 或 FALLBACK |
+| ScriptRequest / StoryScript | 请求含 roleId、themeId、routePlan、scenePack。返回 scriptId、schemaVersion、scriptSource、openingNodeId、nodes、endingNodeIds，以及从已校验路线绑定的 taskIdsByStopId（stopId → taskId）。可选 `endingTextBySceneryTagId` 按照片标签提供同一结局节点的台词。scriptSource 取 ONLINE 或 FALLBACK |
 | DialogueNode / DialogueContext | 节点含 nodeId、npcId、text、choices，各选项含 choiceId 和后继节点引用；上下文含 currentNodeId、selectedChoiceIds、taskResults。剧本分支须覆盖每个合法标签及任务结果 |
 | ArrivalCandidate / ArrivalCommand | 候选只给 stopId。命令含 commandId、tripId、stopId、arrivalSource；来源取 GPS、MANUAL、DEMO |
 | ChoiceCommand / TaskCommand | 选择命令含 commandId、tripId、nodeId、choiceId；任务命令含 commandId、tripId、stopId、taskId、result |
@@ -69,6 +69,7 @@ ID 首版均用 String；跨模块调用保留具体参数名。下列字段为�
 - 文本使用 UTF-8。必填数组允许为空的时机按业务状态决定，例如 PREPARING 时还没有任务结果。未知必填枚举、重复稳定 ID、断开的跨表引用均视为无效输入。
 - sceneryTagId 来自游客选择；用作剧情条件时按 ID 匹配。游客素材必须属于本次 tripId。samplePlayed 由播放完成回调提供，页面点击播放时尚不能标记为 true。
 - `getDialogue` 必须按 `taskIdsByStopId` 读取 `DialogueContext.taskResults`：照片结果只能位于首站任务 ID，方言结果只能位于末站任务 ID。错误任务键、缺失或歧义的到站标签分支返回 `INVALID_SCRIPT`。`taskIdsByStopId` 是从绑定内容包和路线推导的可选序列化字段；旧剧本 JSON 缺失时由已绑定内容包重建，若提供则必须与路线一致。无需提升 schemaVersion；原公共方法签名和旧游览事件无需迁移。
+- `endingTextBySceneryTagId` 是可选序列化对象。提供时必须恰好覆盖绑定照片任务的全部 `allowedTagIds`，每一项都是非空白字符串。末站任务校验通过后，`getDialogue` 依据已提交的 `PhotoResult.sceneryTagId` 解析结局台词。结局 `nodeId`、`npcId` 和选项沿用原节点。缺少此字段时使用原结局节点的 `text`。所采用的台词映射随剧本保存，恢复时只读本行程的绑定剧本。原方法签名、快照、游览事件和 `schemaVersion` 继续使用现有格式。
 - schemaVersion 表示格式，scenePackVersion 表示具体内容修订。恢复游览须能读取开始时绑定的资料和剧本，或给出明确的恢复失败状态。新增可选字段须提供旧数据默认行为，改变必填字段或枚举语义须更新格式版本与迁移说明。
 - 线上生成请求仅包含创作所需的配置和路线。服务商密钥、完整定位轨迹及游客原始媒体不属于 ScriptRequest。返回后检查字段、场景引用、选项后继、任务顺序、可达结局和可用标签的分支覆盖。
 - 方言示范使用已核实的 phraseId。占位短句与示范音频只用于开发，内容负责人核实前不得用于正式场景。

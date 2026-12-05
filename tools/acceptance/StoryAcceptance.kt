@@ -64,6 +64,17 @@ fun main(args: Array<String>) = runBlocking {
         fixtureStory.getDialogue(mismatchedTasks, DialogueContext("market_water", listOf("accept"),
             mapOf("photo_01" to PublicPhotoResult("asset_01", "water")))).invalidScript()
         val fallback = JSONObject(scripts.getValue(theme))
+        for (change in listOf<(JSONObject) -> Unit>(
+            { it.remove("willow") },
+            { it.put("extra", "unexpected") },
+            { it.put("willow", " ") },
+            { it.put("willow", 42) },
+        )) {
+            val invalidEnding = JSONObject(fallback.toString())
+            change(invalidEnding.getJSONObject("endingTextBySceneryTagId"))
+            FixtureStoryService(scene, mapOf(theme to invalidEnding.toString()))
+                .generateScript(request).invalidScript()
+        }
         val online = JSONObject(fallback.toString()).put("scriptSource", "ONLINE")
             .put("scriptId", "${theme}_online")
         online.getJSONArray("nodes").getJSONObject(2).put("text", "online $theme willow")

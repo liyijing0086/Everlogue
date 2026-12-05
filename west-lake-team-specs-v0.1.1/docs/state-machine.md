@@ -7,7 +7,7 @@
 | reportArrival | 当前站 PENDING 且属本次行程 | 站点进入 IN_PROGRESS，呈现该站对白；重复事件返回现有状态 |
 | selectChoice | ACTIVE 且 nodeId、choiceId 与当前可选项相符 | 保存选择与后继节点。选择不会替代到站、拍照或方言提交 |
 | submitTaskResult | 当前站 IN_PROGRESS；任务匹配且实际结果完整 | 本站进入 COMPLETED。若有下一站，更新 currentStopId 并等待到站；末站完成后进入师傅结局节点 |
-| 展示结局 | 末站完成且本地剧本存在匹配结局 | trip 在末站提交事务中保存 endingNodeId，游览进入 COMPLETED、currentStopId 置空。页面重开仍可重读结局 |
+| 展示结局 | 末站完成且本地剧本存在匹配结局 | trip 在末站提交事务中确定 endingNodeId，游览进入 COMPLETED、currentStopId 置空。快照的 activeDialogue 来自绑定剧本和本次已提交结果，页面重开仍可重读同一结局 |
 | generateStoryCard | 游览 COMPLETED，存在结局 | 生成该次游览的成果。导出失败可单独重试，不重复完成末站 |
 
 首版默认两站核心任务均须完成，跟读录音可选。若团队启用“跳过核心任务”，先增加 SKIPPED 的后继分支、结局与样例，再开放按钮。抵达第二站但第一站尚未完成时，提示当前委托。完成提交后的结果在 v0.1 中锁定。
