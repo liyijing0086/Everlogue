@@ -4,10 +4,14 @@ import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.everlogue.app.di.AppGraph
+import com.everlogue.app.media.DialectPlaybackGate
+import com.everlogue.app.media.PlaybackStatus
+import com.everlogue.app.recap.StoryCardContent
 import com.everlogue.app.route.LocationArrivalPolicy
 import everlogue.contracts.*
 import java.util.UUID
 import android.net.Uri
+import android.graphics.Bitmap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collect
@@ -21,7 +25,15 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         private set
     var error by mutableStateOf<String?>(null)
         private set
-    var photoUri by mutableStateOf<Uri?>(null)
+    var photoAsset by mutableStateOf<MediaAsset?>(null)
+        private set
+    var photoRevision by mutableIntStateOf(0)
+        private set
+    var dialectPhraseId by mutableStateOf<String?>(null)
+        private set
+    var playbackStatus by mutableStateOf(PlaybackStatus.IDLE)
+        private set
+    var debugFailureArmed by mutableStateOf(false)
         private set
     var pendingStart by mutableStateOf<StartTripCommand?>(null)
         private set
@@ -33,6 +45,8 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         private set
     val hasOnlineModel get() = graph?.hasOnlineModel == true
     private var watcher: Job? = null
+    private var playbackJob: Job? = null
+    private val playbackGate = DialectPlaybackGate()
 
     init {
         graph?.session?.getString("tripId", null)?.let { watch(it) }
@@ -46,8 +60,18 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
             var initial = true
             try {
                 services.trips.observeTrip(id).collect {
+                    val playing = playbackGate.current
+                    if (playing != null && (playing.tripId != it.tripId || playing.stopId != it.currentStopId ||
+                            it.stopStates[playing.stopId] != StopStatus.IN_PROGRESS)) cancelDialectPlayback()
                     trip = it
-                    photoUri = services.photos.uri(it.tripId)
+                    photoAsset = services.photos.selected(it.tripId)
+                    val stop = it.routePlan.stops.lastOrNull()?.takeIf { candidate ->
+                        candidate.stopId == it.currentStopId && it.stopStates[candidate.stopId] == StopStatus.IN_PROGRESS
+                    }
+                    dialectPhraseId = if (stop == null) null else
+                        (services.scenes.loadScenePack(it.scenePackId, it.scenePackVersion) as? Outcome.Success)
+                            ?.value?.taskDefinitions?.singleOrNull { task -> task.taskId == stop.taskId }
+                            ?.allowedPhraseIds?.singleOrNull()
                     if (initial) { busy = false; initial = false }
                 }
             } catch (e: CancellationException) {
@@ -76,7 +100,10 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
                             watch(result.value.tripId)
                         }
                         trip = result.value
-                        photoUri = services.photos.uri(result.value.tripId)
+                        val playing = playbackGate.current
+                        if (playing != null && (playing.tripId != result.value.tripId ||
+                                playing.stopId != result.value.currentStopId)) cancelDialectPlayback()
+                        photoAsset = services.photos.selected(result.value.tripId)
                         onSuccess()
                     }
                     is Outcome.Failure -> {
@@ -211,21 +238,131 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     fun selectPhoto(selected: Uri) {
         val services = graph ?: return
         val id = trip?.tripId ?: return
-        if (services.photos.select(id, selected)) {
-            photoUri = selected
-            error = null
-        } else error = "无法读取这张照片，请重选；仍可跳过照片继续。"
+        if (busy) return
+        busy = true
+        error = null
+        viewModelScope.launch {
+            try {
+                when (val imported = services.photos.importPhoto(PhotoInput(id, selected.toString()))) {
+                    is Outcome.Success -> {
+                        if (trip?.tripId == id) {
+                            photoAsset = imported.value
+                            photoRevision++
+                        }
+                    }
+                    is Outcome.Failure -> error = "照片登记失败（${imported.code}），原照片仍可使用。"
+                }
+            } catch (e: CancellationException) { throw e }
+              catch (_: Exception) { error = "照片登记失败，原照片仍可使用。" }
+            finally { busy = false }
+        }
     }
 
-    fun decodePhoto(tripId: String) = graph?.photos?.decode(tripId)
+    suspend fun decodeSelectedPhoto(tripId: String): Bitmap? = graph?.photos?.decodeSelected(tripId)
 
-    fun submit(result: TaskResult) {
+    suspend fun decodeCardPhoto(tripId: String, assetId: String): Bitmap? =
+        graph?.photos?.decodeForCard(tripId, assetId)
+
+    /** B owns completed-trip data; A resolves the currently permitted photo for rendering. */
+    suspend fun loadStoryCard(tripId: String): Pair<StoryCardContent, Bitmap?>? {
+        val services = graph ?: return null
+        val data = (services.cards.readStoryCardData(tripId) as? Outcome.Success)?.value ?: return null
+        if (data.tripId != tripId) return null
+        return StoryCardContent.fromData(data) to services.photos.decodeForCard(tripId, data.photoAssetId)
+    }
+
+    suspend fun legacyPhotoReadable(tripId: String, assetId: String): Boolean =
+        graph?.photos?.legacyReadable(tripId, assetId) == true
+
+    fun setCardConsent(allowed: Boolean) {
+        val services = graph ?: return
+        val asset = photoAsset ?: return
+        if (busy || asset.tripId != trip?.tripId) return
+        busy = true
+        viewModelScope.launch {
+            try {
+                when (val updated = services.photos.setCardConsent(asset.assetId, allowed)) {
+                    is Outcome.Success -> {
+                        photoAsset = asset.copy(allowStoryCardUse = allowed)
+                        photoRevision++
+                        error = null
+                    }
+                    is Outcome.Failure -> error = "照片用途授权未保存（${updated.code}），请重试。"
+                }
+            } catch (e: CancellationException) { throw e }
+              catch (_: Exception) { error = "照片用途授权未保存，请重试。" }
+            finally { busy = false }
+        }
+    }
+
+    fun submitPhoto(tag: String) {
+        val current = trip ?: return
+        val asset = photoAsset ?: return
+        val stop = current.routePlan.stops.singleOrNull { it.stopId == current.currentStopId } ?: return
+        if (asset.tripId != current.tripId) return
+        runCommand { services ->
+            when (val found = services.photos.findReadableAsset(asset.assetId)) {
+                is Outcome.Failure -> found
+                is Outcome.Success -> services.trips.submitTaskResult(TaskCommand(
+                    "${stop.stopId}/$tag/${asset.assetId}", current.tripId, stop.stopId, stop.taskId,
+                    PhotoResult(asset.assetId, tag)))
+            }
+        }
+    }
+
+    fun playDialectSample() {
+        val services = graph ?: return
+        val current = trip ?: return
+        val phraseId = dialectPhraseId ?: return
+        val stop = current.routePlan.stops.lastOrNull() ?: return
+        if (busy || current.currentStopId != stop.stopId ||
+            current.stopStates[stop.stopId] != StopStatus.IN_PROGRESS || playbackStatus == PlaybackStatus.PLAYING ||
+            playbackStatus == PlaybackStatus.READY) return
+        val injectFailure = debugFailureArmed
+        cancelDialectPlayback()
+        if (injectFailure) services.photos.failNextPlaybackForDebug()
+        val request = playbackGate.begin(current.tripId, stop.stopId, phraseId)
+        playbackStatus = PlaybackStatus.PLAYING
+        debugFailureArmed = false
+        playbackJob = viewModelScope.launch {
+            try {
+                val result = services.photos.playDialectSample(phraseId)
+                if (trip?.tripId != request.tripId || trip?.currentStopId != request.stopId ||
+                    dialectPhraseId != request.phraseId) return@launch
+                when (result) {
+                    is Outcome.Success -> if (playbackGate.complete(request)) playbackStatus = PlaybackStatus.READY
+                    is Outcome.Failure -> if (playbackGate.fail(request)) playbackStatus = PlaybackStatus.FAILED
+                }
+            } catch (e: CancellationException) { throw e }
+              catch (_: Exception) {
+                if (playbackGate.fail(request)) playbackStatus = PlaybackStatus.FAILED
+            }
+        }
+    }
+
+    fun cancelDialectPlayback() {
+        playbackGate.cancel()
+        playbackJob?.cancel()
+        playbackJob = null
+        playbackStatus = PlaybackStatus.IDLE
+        debugFailureArmed = false
+        graph?.photos?.clearDebugPlaybackFailure()
+    }
+
+    fun armDebugPlaybackFailure() {
+        if (playbackStatus == PlaybackStatus.PLAYING || playbackStatus == PlaybackStatus.READY) return
+        graph?.photos?.failNextPlaybackForDebug()
+        debugFailureArmed = true
+    }
+
+    fun submitDialect() {
         val current = trip ?: return
         val stop = current.routePlan.stops.singleOrNull { it.stopId == current.currentStopId } ?: return
-        val key = when (result) {
-            is PhotoResult -> result.sceneryTagId
-            is DialectResult -> result.phraseId
+        val phraseId = dialectPhraseId ?: return
+        if (!playbackGate.canSubmit(current.tripId, stop.stopId, phraseId)) return
+        runCommand(onSuccess = { cancelDialectPlayback() }) {
+            it.trips.submitTaskResult(TaskCommand("${stop.stopId}/$phraseId", current.tripId, stop.stopId,
+                stop.taskId, DialectResult(phraseId, true, null)))
         }
-        runCommand { it.trips.submitTaskResult(TaskCommand("${stop.stopId}/$key", current.tripId, stop.stopId, stop.taskId, result)) }
     }
 }

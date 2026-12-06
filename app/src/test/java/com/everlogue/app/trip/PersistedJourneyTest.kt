@@ -64,7 +64,14 @@ class PersistedJourneyTest {
                 DialectResult("phrase_01", true))).success()
             assertEquals(TripStatus.COMPLETED, ending.tripStatus)
             assertEquals("ending", ending.endingNodeId)
-            cards[tag] = StoryCardContent.fromTrip(ending)!!
+            val cardData = trips.readStoryCardData(id).success()
+            assertEquals("demo-photo/$id", cardData.photoAssetId)
+            assertEquals(tag, cardData.sceneryTagId)
+            assertEquals("phrase_01", cardData.phraseId)
+            assertEquals(ending.activeDialogue?.text, cardData.endingText)
+            cards[tag] = StoryCardContent.fromData(cardData)
+            assertEquals("柳浪闻莺 → 清河坊", cards[tag]?.places)
+            assertEquals("开发提示音（非正式方言）", cards[tag]?.phrase)
             assertEquals(ending, service().observeTrip(id).first())
 
             val newId = "new-$tag"
@@ -76,5 +83,36 @@ class PersistedJourneyTest {
         assertEquals("柳影", cards["willow"]?.scenery)
         assertEquals("湖光", cards["water"]?.scenery)
         assertNotEquals(cards["willow"], cards["water"])
+    }
+
+    @Test fun registeredPhotoMustBeReadableAndBelongToCurrentTrip() = runBlocking {
+        val scene = fixture("scene")
+        val scripts = mapOf("old_friend" to fixture("old_friend"), "jianghu_letter" to fixture("jianghu_letter"))
+        val pack = FixtureScenePackRepository(scene).loadScenePack("west_lake", 1).success()
+        val store = MemoryStore()
+        val assets = mutableMapOf<String, MediaAsset>()
+        val reader = MediaAssetReader { id ->
+            assets[id]?.let { Outcome.Success(it) } ?: Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+        }
+        fun service() = PersistedTripService(store, scene, scripts, mediaAssets = reader)
+        val id = "registered-trip"
+        val start = StartTripCommand(id, "west_lake", 1, "painter_apprentice", "old_friend",
+            RoutePlan(pack.stops.first().placeId, pack.stops.last().placeId, pack.stops, 20, 45))
+        val trips = service()
+        trips.startTrip(start).success()
+        trips.selectChoice(ChoiceCommand("accept", id, "opening", "accept")).success()
+        trips.reportArrival(ArrivalCommand("arrival", id, "stop_willow", ArrivalSource.DEMO)).success()
+        suspend fun submit(assetId: String) = trips.submitTaskResult(TaskCommand("photo/$assetId", id,
+            "stop_willow", "photo_01", PhotoResult(assetId, "willow")))
+        assets["foreign"] = MediaAsset("foreign", "another-trip", "PHOTO", true)
+        assets["recording"] = MediaAsset("recording", id, "RECORDING", true)
+        for (assetId in listOf("demo-photo/$id", "foreign", "recording", "missing")) {
+            assertEquals(Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE), submit(assetId))
+            assertEquals(StopStatus.IN_PROGRESS, trips.observeTrip(id).first().stopStates["stop_willow"])
+        }
+        assets["real-photo"] = MediaAsset("real-photo", id, "PHOTO", false)
+        assertEquals("stop_hefang", submit("real-photo").success().currentStopId)
+        assets.clear() // A completed task must replay even if its source later disappears.
+        assertEquals("stop_hefang", service().observeTrip(id).first().currentStopId)
     }
 }

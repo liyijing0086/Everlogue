@@ -1,5 +1,50 @@
 # 入景｜双人阶段计划（2026-12-01）
 
+### 2026-12-06 AB0-1 · P0 联合验收 A 端设备记录
+
+固定版本：本地 `dev-a-android@8172732` 加 A0-1～A0-3 未暂存改动；使用同一 Debug APK，SHA-256 `A0214BBB3EAAF94D260615206420CDD484E18330583C44AE4B1B69402AFF0825`，`adb install -r` 保留数据。设备为 `Android SDK built for x86_64`、API 35、`Everlogue_API_35` 模拟器，启动参数含 `-no-audio`。因此只核对本地 `demo_dialect_tone.wav` 的 `MediaPlayer` 回调和页面状态，不评价扬声器听感；剧本均为内置示例，非在线模型。整合版已强制重跑 Debug 构建、Release Kotlin 编译和 7 项 JVM 测试，均通过；本轮未重建 APK。
+
+| 本轮新行程 | 设备实际通过 | PNG（系统文件选择器保存、系统图库打开） |
+|---|---|---|
+| 故人重逢 × 柳影 `eb2a7aaa…` | 真实照片 `cf3d07b0…`、用图授权 true；第一站后 force-stop 不清数据，重开同一 tripId、assetId，仍待清河坊到站；摊主说柳影是她认得出的岸，播毕后进入柳影故人结局 | `入景-eb2a7aaa.png`：红底 `PHOTO A`、柳影、开发提示音说明和故人结局可读 |
+| 故人重逢 × 湖光 `a85206ae…` | 首次取消系统选图后仍在任务页、无有效素材；再次选竖图 `08695289…`、授权 false 仍可提交；摊主说她从前画水，结局写先给她看水面 | `入景-a85206ae.png`：湖光文字卡，无上一趟照片 |
+| 江湖送信 × 柳影 `80636f3b…` | 竖图 `64b220c9…`、授权 true；摊主说先找垂枝再对岸边；播放中回桌面再返回后确认不能推进，Debug 注入一次失败显示重试，重播毕才完成柳影指路结局 | `入景-80636f3b.png`：本趟竖图、柳影、指路结局可读 |
+| 江湖送信 × 湖光 `c445118f…` | 新行程开始时无照片，另选红底 `PHOTO A` 的 `a7c394f0…`、授权 true；摊主说先看开阔水面再沿岸线对图；照片及方言确认各连点两次，Room 仍各只有一条任务事件，进入湖光指路结局 | `入景-c445118f.png`：本趟红底照片、湖光、指路结局可读，无上一趟竖图 |
+
+四趟的 Room 事件均为接受委托、两次到站、两次任务提交，共 5 条；方言事件均记录 `phrase_01`、`samplePlayed=true`，客户端以 `recordingAssetId=null` 提交。四张 PNG 均由系统图库以 `content://media/external/downloads/<id>` 打开并目视核对。`StoryCardDataReader.readStoryCardData(tripId)` 是结局页预览及保存的正式入口；A 已核对页面、Room 事件和素材记录，B 需复核该接口返回的完整字段及旧行程处理，精确 ID 和步骤见 `B-to-A-handoff.md`。
+
+旧数据单列：安装前 Room 已有 20 条行程；保留应用数据安装后，按旧 tripId 分别恢复 `669c4a30…`（故人柳影、旧 `demo-photo`，可读旧映射但无用途授权，文字卡）、`4ea10c7f…`（故人湖光、文字卡）、`d2cb04dc…`（江湖柳影、文字卡）、`cdbf7d07…`（江湖湖光、授权照片预览）。四条均显示已完成结局及故事卡预览；这是旧记录恢复检查，不计入本轮新行程的强停恢复。检查后恢复当前会话到 `c445118f…`。B 的 `tools/verify-arrival.ps1` 本轮执行仍在编译前报 `Set -KotlinHome to the Kotlin compiler distribution directory.`，未取得离线脚本 PASS。尚待 B 复核正式成果查询和旧 `phrase_01` 兼容；真机声音、正式音频、在线模型与实地 GPS 未测。
+
+### 2026-12-06 A0-3 简版故事卡（HEAD `c59535d` + 未提交工作区）
+
+B0-3 已交付 `PersistedTripService.readStoryCardData(tripId)`，返回本趟已完成行程绑定的 `StoryCardData`（主题、按站顺序的地点、已提交 photoAssetId / sceneryTagId / phraseId、结局 ID 与原文）。A 的结局预览与系统文件选择器导出现在均从此入口重新组装，照片由 `TripPhotoStore.findReadableAsset` 核对当前 tripId、类型、可读性和用途授权后解码。`StoryCardRenderer` 共用排版，竖横图等比例放入卡片，长结局通过 `StaticLayout` 换行并增加卡片高度。`phrase_01` 固定标成“开发提示音（非正式方言）”，未当作已核实杭州方言。历史 `demo-photo/<tripId>` 仍保留 B 的结果引用，无明确授权时用文字卡，无 Room 或公共字段迁移。
+
+| 检查项 | 结果 | API 35 模拟器实际观察 |
+|---|---|---|
+| 授权照片的保存与打开 | 通过 | `old_friend` + willow，新登记的纵向 `a03-portrait.png` 获本趟用图授权；最终工作区 APK 导出 `入景-177ca3e1.png`（85,858 B），系统图片应用打开：竖图方向、柳浪闻莺 → 清河坊、柳影、开发提示音说明和故人结局可读，照片与大字标签间距正常。上一版同一逻辑导出的 `入景-d0a0c173 (1).png` 也已打开对照。 |
+| 拒绝用图的另一趟 | 通过 | 新 `jianghu_letter` + water 行程登记横图 `a03-landscape.png`，保持授权 false；游览仍完成。`入景-cdbf7d07.png`（79,174 B）在系统图片应用打开，仅有湖光、开发提示音说明、江湖送信结局，没有上一趟照片。 |
+| 横图比例与撤回授权 | 通过 | 第二趟完成后暂时同意用图，结局预览显示横图按比例居中；第一趟完成后撤回授权，当前预览立即变为文字卡。授权不改写已提交任务或此前导出的 PNG。 |
+| 取消保存、失败重试 | 通过 | 在系统选择器按返回，仍在结局页并提示已取消；Debug 一次写入失败注入显示“保存失败，请重试”，没有“已保存”，最终 APK 清理了选择器创建的空文件；再次保存成功才提示已保存。外部提供方真实写入故障未测。 |
+| 源图丢失 | 通过 | 仅删除本轮放入模拟器的横向测试图，force-stop 后不清数据重开，同一 tripId、已完成结局和授权记录保留，预览自动回退文字卡；再次保存的 `入景-cdbf7d07 (1).png` 无照片。 |
+| 构建与自动化 | 通过／阻塞 | `:app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 成功，7 项 JVM 测试通过；`git diff --check` 通过。B 的 `.\tools\verify-arrival.ps1` 仍因缺独立 KotlinHome 在编译前报 `Set -KotlinHome to the Kotlin compiler distribution directory.` |
+
+仍待验收：真机、带 EXIF 旋转的 JPEG、长于内置结局的在线生成文案及其他文档提供方真实写入失败；本轮仍使用内置剧本和无声模拟器上的 Debug 提示音。A0-2 的四主题×标签路线已验收；本轮未改变分支规则或进度状态，AB0-1 四趟联合验收待双方代码整合。
+
+### 2026-12-05 A0-2 本地验收（HEAD `c59535d` + 未提交工作区）
+
+`origin/main@8172732` 已包含 B 的 `42f5871`（B0-2）和 `7c5a3ee` 剧本修正；本工作区仅取入相应团队文件，没有合并 main。AppGraph 装配 `PersistedTripService`、Room、同一 `TripPhotoStore`；页面从正式快照显示站点、任务和结局，第一站提交真实 assetId。短句由本趟绑定场景的末站任务给出，目前仅 `phrase_01` 占位。A 的播放门按 tripId、stopId、phraseId 和请求 ID 校验完成回调，暂停、离页、失败均不能解锁，确认提交正式 `DialectResult(phrase_01, true, null)`。
+
+| API 35 模拟器路线 | 第一站与清河坊 | 本地音频与结局 | 结果 |
+|---|---|---|---|
+| 故人重逢 × 柳影 | 真实照片 `4ad38026-cfe5-4d42-9a20-b6b8713598dd` + willow；摊主说“她从前一眼就能从画里认出那段岸” | 播毕后结局从柳影那段岸写回信 | 通过；第一站后 force-stop，不清数据重开仍为 tripId `62261f44-1cf8-4f15-a5b2-027c89a98507`、同一 assetId、下一站清河坊 |
+| 故人重逢 × 湖光 | 本趟新登记照片 + water；摊主说“她从前画水，画到收摊还舍不得走” | 播毕后结局先给她看水面 | 通过 |
+| 江湖送信 × 柳影 | 本趟新登记照片 + willow；摊主要求“先找垂枝，再对岸边” | 播毕后结局按柳影指路 | 通过 |
+| 江湖送信 × 湖光 | 本趟新登记照片 + water；摊主要求“先看哪边开阔，再沿岸线对图” | 播毕后结局按湖光指路 | 通过 |
+
+每趟都从系统选图器选取模拟器 Downloads 的 `everlogue-photo-a.png`，首次照片登记来自 A0-1 的正式 assetId 流程。清河坊使用 APK 内 `app/src/debug/assets/demo_dialect_tone.wav`（2.5 秒提示音），模拟器以 `-no-audio` 启动，验证的是 `MediaPlayer` 实际完成回调与页面状态，不代表扬声器听感。柳影首趟播放中回桌面再返回，确认未解锁；Debug 一次失败注入显示重试，重播毕才可确认；连续点击确认只推进一次。旧 `phrase_01` 行程继续用原绑定场景恢复，无公共字段、事件或 Room 迁移。
+
+构建：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 成功，7 项 JVM 测试通过；`git diff --check` 通过。B 的 `.\tools\verify-arrival.ps1` 在本机执行后因缺独立 Kotlin 编译器发行目录于编译前报 `Set -KotlinHome to the Kotlin compiler distribution directory.`。待验收：正式短句及音频映射（B）、真机声音输出；真实 AI 和 GPS 本轮不接入。测试脚本滚动后偶尔点不到标签，经检查确认按钮仍禁用，定点点选并提交后四趟均正常推进。
+
 团队基线为 main 的 8905dd7，A 分支已接入旧 P0。A 负责 Android 页面、地图、媒体、故事卡与设备验证；B 负责场景、剧本、业务状态与 Room。以下阶段按验收依赖排序。
 
 | 优先级 | A 的交付 | B 的交付与交接 | 阶段出口 |
@@ -82,4 +127,34 @@ B 对接：沿用 `ScriptModelClient.generate(ScriptRequest): Outcome<String>`�
 1. 执行 `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`。使用项目 Wrapper、JDK 17 和 Android SDK 35。
 2. 在满足脚本所列 Kotlin 编译器及 JSON 库依赖的开发机执行 `.\tools\verify-arrival.ps1`，检查 B 的四组离线验收。
 3. 安装 Debug APK。选择故人重逢、确认柳影；到清河坊前执行 `adb shell am force-stop com.everlogue.app`，从桌面重开并演示到站，观察摊主提到柳影。
-4. 完成方言模拟操作，在结局开始新行程，检查先前选择已清除。再分别覆盖另一主题和标签，核对各自剧本。
+4. 播放本地联调提示音，等待播毕后确认方言体验；在结局开始新行程，检查先前选择已清除。再分别覆盖另一主题和标签，核对各自剧本。
+
+### 2026-12-05 A 端本地音频播放验收
+
+本轮继续使用内置剧本，真实 AI 服务未接入。`phrase_01` 仍是联调占位 ID。A 在 Debug assets 中加入 2.5 秒提示音，经 `DemoDialectPlayer` 的 `MediaPlayer` 完成回调才允许页面提交 `DialectResult(phrase_01, true)`；播放失败显示重试提示，离开当前行程或站点时释放播放器。没有修改公共字段、Room 事件、样例剧本或旧数据格式；已完成的旧行程照常恢复。
+
+| 检查项 | 结果 | 实际观察 |
+|---|---|---|
+| Debug 构建和 JVM 测试 | 通过 | `:app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain` 成功，原有 5 项 JVM 测试通过；`:app:compileReleaseKotlin` 成功；APK 含 Debug 专用提示音 |
+| 本地音频与提交门禁 | 通过（API 35 模拟器） | 安装新 APK，使用内置 `old_friend_demo` 走柳影路线到清河坊；播放前和播放中的“确认方言体验”均不可用，播毕显示提示且按钮启用，确认后进入结局 |
+| 播放失败重试、真实方言录音、真机听感 | 未测 | 未在设备上制造媒体解码失败，也未取得经核实的方言短句及音频；模拟器以 `-no-audio` 启动，只验证播放完成事件与页面状态，不代表扬声器听感 |
+| 真实 AI 与 GPS 到站 | 未测 | 本轮按要求使用内置剧本；真实 GPS 仍缺已核实坐标、坐标系和半径 |
+
+B 需确认 `phrase_01` 后续正式短句 ID、内容和可用的音频文件或媒体映射。A 的替换点是 `app/src/main/java/com/everlogue/app/media/DemoDialectPlayer.kt` 与 Debug assets；正式资源接入后仍应由播放完成回调触发 `samplePlayed=true`。具体交接见 `B-to-A-handoff.md`。
+
+### 2026-12-05 A0-1 照片登记、归属与故事卡授权
+
+本地 `dev-a-android` 保留上一轮未提交音频改动。`git fetch origin --prune` 后，`origin/main` 为 `4d5de60`，其中 B 的 A0-0 提交 `4c301c2` 已定义 `PhotoInput`、`MediaService`、`MediaAssetReader` 与按 tripId 校验的持久化任务规则。A 将这些已合并文件原样取入工作区，未合并 main。新照片由 A 的 `TripPhotoStore` 登记真实 assetId 与持久 URI；B 的 `PersistedTripService(mediaAssets=...)` 负责新任务的素材核验，故事卡只读取已提交的 assetId，并在预览、导出时重查用途授权。旧 `demo-photo/<tripId>` 已提交事件仍可恢复；旧 URI 映射即使可读，因缺明确用途授权，重新导出为文字卡；映射缺失或不可读时同样保留行程、回退文字卡。
+
+| 检查项 | 结果 | API 35 模拟器与测试实际观察 |
+|---|---|---|
+| 构建与单测 | 通过 | `:app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 成功；6 项 JVM 测试通过，新增用例对 B 的正式任务规则验证未知、跨行程、非照片素材被拒绝，旧事件在素材消失后仍可恢复 |
+| 首次取消、标签门禁 | 通过（模拟器） | 行程 `96e2bdbb-9dc9-4d39-857b-9d3ad9e870cd` 首次打开系统选图器后取消；无新 asset 登记，仍在柳浪闻莺，未选标签时确认禁用 |
+| 登记、取消替换、重启 | 通过（模拟器） | 选模拟器 Downloads 的 `everlogue-photo-a.png`，得到 `f61b8a8b-f48c-4ac6-814d-e72d2f2b2da3`，默认授权 false；开启授权并取消替换后编号及授权不变。提交柳影，强制停止且不清数据后重开，保留相同 tripId、assetId 和 true 授权，恢复清河坊 |
+| 同意用图的故事卡 | 通过（模拟器） | 柳影结局预览显示红底黄圆 `PHOTO A`；系统文件选择器导出 `入景-96e2bdbb.png`，系统图片查看器打开，照片、柳影和结局可读。首次预览曾因状态更新条件遗漏显示文字卡，补入结局内容依赖后重新构建并复验通过 |
+| 拒绝用图的故事卡 | 通过（模拟器） | 新行程 `4ea10c7f-6a58-489c-991d-f953b22f0a40` 开始时无照片；选图后保持授权 false，选湖光仍能提交，清河坊对白改为湖光。结局预览与导出 `入景-4ea10c7f.png` 在系统查看器均为湖光文字卡，没有上一趟照片 |
+| 失败替换与成功切换 | 通过（模拟器，损坏图片注入） | 第三趟先登记 `2c25b662-85b7-4845-9732-5655c32123c0` 并同意用图；从系统选择器选入仅在模拟器 Downloads 的无效 PNG，页面报 `ASSET_UNAVAILABLE`，原 assetId、授权和选中索引不变。随后选有效新图才切换到 `63efd7e2-a3b3-4237-b066-95490f72b383`，新素材授权从 false 开始，旧登记仍在 |
+| 完成后更改用途授权 | 通过（模拟器） | 第三趟完成后，在结局页打开“同意故事卡用图”，预览出现本趟已提交的照片；关闭后预览立即回到文字版。导出时另行重查授权，不复用旧预览位图 |
+| 权限撤销、源文件删除、旧 `demo-photo` 页面及真机 | 未测 | 代码在故事卡读取失败时回退文字卡；尚未在设备上删除源文件、撤销系统授权或打开旧 `demo-photo` 行程。正式媒体录音、真实 AI 和 GPS 不在本轮范围 |
+
+B 的离线 `tools/verify-arrival.ps1` 本机尝试执行，但缺独立 `KotlinHome` 编译器发行目录，脚本在编译前提示 `Set -KotlinHome`；项目 Wrapper 的 Debug 编译和 JVM 测试已成功。双方交接、查询入口和旧数据处理见 `B-to-A-handoff.md`。
