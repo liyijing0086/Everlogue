@@ -1,6 +1,52 @@
 # Everlogue B 到 A 对接说明
 
-更新日期：2026-12-05。本文供 A 接入 B 的游览流程时使用。公共签名以 `west-lake-team-specs-v0.1.1/docs/contracts.md` 为准，状态变化以 `docs/state-machine.md` 为准。B 每次修改影响 A 的接口、字段、状态或调用顺序时，应先更新本文，再交付改动。
+更新日期：2026-12-06。本文供 A 接入 B 的游览流程时使用。公共签名以 `west-lake-team-specs-v0.1.1/docs/contracts.md` 为准，状态变化以 `docs/state-machine.md` 为准。B 每次修改影响 A 的接口、字段、状态或调用顺序时，应先更新本文，再交付改动。
+
+## 2026-12-06 AB0-1 · A 端设备结果与 B 复核（A → B）
+
+- A 已交付：`dev-a-android@8172732` 加未暂存 A0-1～A0-3，在 API 35 `Android SDK built for x86_64` 模拟器以保留数据的 `adb install -r` 安装 SHA-256 `A0214BBB3EAAF94D260615206420CDD484E18330583C44AE4B1B69402AFF0825` 的 Debug APK。四趟均用正式 `TripService`、Room、内置剧本、A 的 `TripPhotoStore` 和 Debug `demo_dialect_tone.wav`；每趟导出 PNG 并由系统图库打开。模拟器 `-no-audio`，只证实播放完成回调和门禁，不证实听感。设备经过和文件名见 `ROADMAP.md`。
+- B 接入点：`AppGraph.cards` 与 `trips` 使用同一 `PersistedTripService`；结局页 `TripViewModel.loadStoryCard(tripId)` 调用 `StoryCardDataReader.readStoryCardData(tripId)`，随后 A 以已提交 `photoAssetId` 调用 `TripPhotoStore.decodeForCard`，经 `MediaAssetReader.findReadableAsset` 检查 tripId、PHOTO、可读性和用图授权。A 无需新公共字段。本轮设备卡片来自该调用链，但未增加直接显示完整 `StoryCardData` 的调试页面；B 应独立复核精确返回值。
+
+| 新行程 tripId | themeId / sceneryTagId | 已提交 photoAssetId / 故事卡授权 | 方言结果 / 结局 | PNG 文件名 |
+|---|---|---|---|---|
+| `eb2a7aaa-45ad-477c-b35c-cf56ba406f59` | `old_friend` / `willow` | `cf3d07b0-0e60-4155-b74e-3c94c76300d4` / true | `phrase_01`、`samplePlayed=true`、`recordingAssetId=null`；从柳影那段岸写回信 | `入景-eb2a7aaa.png`（有 `PHOTO A`） |
+| `a85206ae-6752-4f9e-bf4a-db9b12e20eb5` | `old_friend` / `water` | `08695289-f082-4f59-9211-f456bd765724` / false | 同一占位短句，播毕；先给她看水面 | `入景-a85206ae.png`（文字卡） |
+| `80636f3b-5366-46a5-a356-b080f307e4b6` | `jianghu_letter` / `willow` | `64b220c9-139d-4624-b290-b844eb42a506` / true | 同一占位短句，失败重试后播毕；先找垂枝再对岸边 | `入景-80636f3b.png`（有竖图） |
+| `c445118f-30e9-4ca0-b631-9eb3bff26d7f` | `jianghu_letter` / `water` | `a7c394f0-c00d-4724-819d-56252b8a356c` / true | 同一占位短句，播毕；先看水面再沿岸线对图 | `入景-c445118f.png`（有 `PHOTO A`） |
+
+- A 的设备及持久记录核对：第一趟柳浪闻莺提交后强停重开，仍为同一 tripId、assetId，清河坊待到站；第二趟取消选图后无新增有效素材；第三趟播放中离页及注入失败均未推进，重试播毕才可确认；第四趟两处确认连点后 Room 仍各只有一次任务提交。四趟均为 5 条事件（委托选择、两次到站、两次任务）；末站事件 `samplePlayed=true`，序列化未写 `recordingAssetId` 字段，客户端实际提交 null。照片的所属 tripId、类型 PHOTO、用途授权已由 A 的媒体记录逐条核对。以上为 A 端观察；请 B 用正式快照及成果查询复核，而非以 PNG 文案倒推任务状态。
+- B 待复核：对表中四个 tripId 分别调用 `observeTrip(tripId)`，确认 `COMPLETED`、两站已完成、photo 和 dialect 结果各一次；调用 `readStoryCardData(tripId)`，核对 themeId、按柳浪闻莺 → 清河坊排序的地点、photoAssetId、sceneryTagId、phraseId、phraseDisplayName、endingNodeId 和绑定剧本的 endingText；查询前后 Room 事件数不变。通过 `MediaAssetReader.findReadableAsset(assetId)` 核对归属，其他 tripId 的照片不能用于本趟卡片。正式音频短句及旧 `phrase_01` 映射仍待 B 交付，本轮真实 AI 未接入。
+- 旧数据单独复核：安装前 Room 的 20 条记录中，A 抽取 `669c4a30-2766-4db4-9b30-7d8e182a0762`（故人柳影，旧 `demo-photo`，旧 URI 可读但无用途授权，文字卡）、`4ea10c7f-6a58-489c-991d-f953b22f0a40`（故人湖光，文字卡）、`d2cb04dc-124e-45b6-bbc3-4cfa2670dbbf`（江湖柳影，文字卡）、`cdbf7d07-f771-419e-8083-aafaad6e02a8`（江湖湖光，授权照片预览）。A 在不清数据的安装后，逐个把 Debug 会话指向该 tripId、重开 App，均看到原主题、完成结局和故事卡预览；最后恢复当前会话。B 需按已绑定旧剧本重放，复核 `readStoryCardData` 对这四条的结果、旧 photoAssetId 不被重登记、旧 `phrase_01` 不误称正式方言。此检查独立于本轮新建行程的强停恢复。
+- 环境与复查：A 的 Gradle Debug、Release Kotlin 和 7 项 JVM 测试已在整合版通过，四趟共用上述 APK。B 的 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` 本轮实际执行仍在编译前报 `Set -KotlinHome to the Kotlin compiler distribution directory.`，尚无脚本 PASS；B 在有独立 Kotlin 编译器发行目录时传 `-KotlinHome` 重跑五组检查。手机端按四种主题×标签完成任务并导出，特别检查第二趟取消选图、第三趟离页重播和失败重试、第四趟重复确认；PNG 用系统图库打开。真机声音和现场 GPS 仍未测。
+
+## 2026-12-06 A0-3 故事卡查询接线（A → B）
+
+- B 已交付与接入点：本地对齐的 B0-3 `PersistedTripService` 实现 `StoryCardDataReader.readStoryCardData(tripId)`；它从已完成的持久行程及绑定剧本返回 `StoryCardData`，包含 themeId、地点顺序、已提交 photoAssetId / sceneryTagId / phraseId、可选 phraseDisplayName、endingNodeId / endingText，不重新生成剧本。A 在 `AppGraph.cards` 装配与 `trips` 同一个实例，`TripViewModel.loadStoryCard` 按 tripId 查询，页面已停止用快照临时拼故事卡；进度及 NPC 仍由正式 `TripService.observeTrip` 的快照显示。
+- A 已交付：`StoryCardContent.fromData` 组装显示字段；旧 `phrase_01` 统一显示“开发提示音（非正式方言）”。预览与每次保存共用 `StoryCardRenderer`，根据已提交 assetId 调用 `TripPhotoStore.decodeForCard`，其中重新执行 `MediaAssetReader.findReadableAsset`，校验当前 tripId、PHOTO、可读及 `allowStoryCardUse`。授权撤回或文件丢失时退回文字卡，保存失败不重提末站任务，可再次用系统 `CreateDocument` 保存。横竖照片保留比例，按 EXIF 朝向读取；结局文字按行换行并可增加卡片高度。
+- B 后续依赖与旧数据：B 继续保证 `readStoryCardData` 对旧行程返回历史 photoAssetId 和绑定剧本结局，对未完成行程返回 `INVALID_STATE`；当前接口字段已足够，A0-3 不需新增公共字段、样例 JSON 或 Room 迁移。旧 `demo-photo/<tripId>` 即使有 URI 映射，也没有明确故事卡用途授权，A 仍显示文字卡。正式短句、获许可音频及 `phrase_01` 版本处理仍按 A0-2 交接；真实 AI 本轮不接入。
+- 联调复查：完成一趟后允许用图，结局预览和 PNG 应显示同一张本趟照片、标签、地点和结局；另一趟选图但拒绝用图，PNG 应为文字卡。结局页取消系统保存仍可再保存；撤回授权或源图失效时预览与新导出都应退回文字卡，已导出文件不改。A 的 API 35 模拟器及 7 项 JVM 测试结果见 ROADMAP；B 离线脚本本机因 KotlinHome 缺失停在编译前。AB0-1 四趟联合验收等整合后执行。
+
+## 2026-12-05 A0-2 播放完成约束与 B0-2 对接（A → B）
+
+- B 已交付：`origin/main@8172732` 包含 B0-2 `42f5871` 及四分支修正 `7c5a3ee`。`PersistedTripService` 仍是 `AppGraph` 中的正式 `TripService`，并提供 `StoryCardDataReader.readStoryCardData(tripId)`；内置剧本已覆盖两主题 × 两标签的摊主对白与结局，第一站到站需已接受委托。A 已将这些团队文件按原样取入本地工作区，没有合并 main。`StoryCardDataReader` 已可供 A 的故事卡后续接线；当前结局仍按 `TripSnapshot.activeDialogue` 展示，素材按已提交 taskResult 查找并由 A 的 `MediaAssetReader` 复核。
+- A 已交付：柳浪闻莺继续使用 A0-1 登记的真实 assetId 提交 `PhotoResult`；清河坊从绑定 `ScenePack` 的末站 `TaskDefinition.allowedPhraseIds` 读取短句 ID。`TripPhotoStore.playDialectSample(phraseId)` 暂由 Debug `DemoDialectPlayer` 播放 `demo_dialect_tone.wav`，只有当前 tripId、stopId、phraseId、播放请求 ID 的 `MediaPlayer` 播毕结果才解锁 `TripViewModel.submitDialect`。该方法仍调用正式 `TripService.submitTaskResult(TaskCommand(..., DialectResult(phraseId, true, null)))`，不以按钮模拟播放结果。播放中暂停、离页、失败、过期回调均不提交；Debug 故障注入可测一次失败后重试。页面明显标注“开发样例”。
+- B 待交付：可正式使用的短句 ID、文字、音频文件及使用许可，`phraseId → 本地音频` 映射和旧 `phrase_01` 行程恢复规则。目前团队场景仅有 `phrase_01` / “联调占位短句”，没有正式音频；A 没有假定新 ID，也没有调整公共契约、样例字段或 Room 旧数据。B 交付时维护场景 `dialectPhrases`、任务 `allowedPhraseIds`、剧本引用及旧行程绑定版本的一致性；A 在 `DemoDialectPlayer` 的资源定位和页面短句显示处替换 Debug 提示音，保留播放门与正式提交调用顺序。
+- 联调复查：用本工作区 Debug APK 分别跑故人重逢/江湖送信 × 柳影/湖光，第一站登记照片并提交真实 assetId，清河坊核对相应摊主对白；未播放及播放中确认不可用，离页返回要重播，注入一次失败后可重试，播毕再确认进入对应结局。第一站后 force-stop 不清数据重开，应保留 tripId、assetId 和第二站进度。API 35 模拟器四趟及中断/重试已通过，声音输出未测；B 的离线脚本本机因缺 KotlinHome 未跑到验收逻辑，Gradle JVM 测试和 Debug/Release Kotlin 构建已通过。详见 ROADMAP.md。
+
+## 2026-12-05 A0-1 照片素材接线（A → B）
+
+- 对齐基线：`origin/main` 已合入 B 的 `4c301c2`（A0-0）；A 在本地工作区取回该提交的媒体契约和任务规则，未合并 main、未提交。公共入口为 `MediaService.importPhoto(PhotoInput(tripId, sourceRef))`、`setCardConsent(assetId, allowed)` 和 `MediaAssetReader.findReadableAsset(assetId)`；`MediaAsset` 含 assetId、tripId、mediaType、allowStoryCardUse。公共字段和样例 JSON 本轮无新增。
+- A 已交付：`TripPhotoStore` 同时实现媒体服务与只读查询，登记 UUID、行程归属、系统选图 URI 和默认 `false` 的用途授权；选图成功并校验可解码后原子切换本趟待确认引用。`TripViewModel.submitPhoto` 将真实 assetId 与标签交给 B 的 `TripService.submitTaskResult`。`MainActivity` 的缩略图、授权开关、故事卡预览和 PNG 导出按已提交素材重新核对授权、归属与可读性。`AppGraph` 的正式及内置备用服务装配都用同一 `MediaAssetReader`。
+- B 已交付及接入点：B 的 `PersistedTripService(store, scene, scripts, mediaAssets = reader, stories = ...)` 在新提交时查 `findReadableAsset`，拒绝未知、跨行程、非 PHOTO 和不可读素材；历史事件重放不重新要求源文件。B 后续保持此校验语义，提供正式内容与旧行程处理所需的版本资料。A 的 `playDialectSample`、`saveRecording` 在本轮媒体实现中返回 `SERVICE_UNAVAILABLE`，现有清河坊 Debug 本地播放器单独工作，录音暂不接入。
+- 旧数据：既有 `demo-photo/<tripId>` 只由 B 的已保存任务事件恢复；A 仅在该编号与旧 tripId 对应且旧 URI 可读取时提示映射存在。旧记录没有明确故事卡用途授权，因此预览和重新导出的 PNG 使用文字版；旧编号不会被登记成新素材。新行程按真实 assetId 规则执行，不迁移 Room 事件或剧本 JSON。
+- 联调复查：在 Debug 版开始新行程，柳浪闻莺取消选图应留在任务页；选图未选标签不能提交。选有效图并保持授权关闭仍可提交标签，清河坊完成后导出文字卡；另一趟同意授权应在预览和 PNG 中显示照片。强制停止并重开检查同一 tripId、assetId 与授权。跨行程、类型错误和不可读素材须返回 `ASSET_UNAVAILABLE`，当前站保持 `IN_PROGRESS`。真实 AI 本轮不接入。
+
+## 2026-12-05 本地音频联调交接（A → B）
+
+- A 已交付：清河坊页面调用 A 端 `DemoDialectPlayer` 播放 `app/src/debug/assets/demo_dialect_tone.wav`；只有 `MediaPlayer` 播毕回调后才能确认并经 `TripViewModel.submit` 调用 B 的 `TripService.submitTaskResult`，提交 `DialectResult("phrase_01", true)`。失败可重试，提示音明确标为联调素材；未请求麦克风权限。
+- B 需交付：核实正式短句的 `phraseId`、文字内容、音频来源与使用许可，维护场景 `dialectPhrases` 及任务 `allowedPhraseIds` 的一致性，并约定 `phraseId` 到本地音频的映射。当前 `phrase_01` 是旧样例占位 ID；修改 ID 时须同步场景、剧本、任务规则和旧行程恢复策略。
+- A 接入点：替换 `app/src/main/java/com/everlogue/app/media/DemoDialectPlayer.kt` 的占位资源定位及 `MainActivity.kt` 方言任务调用；保留播毕后才能提交的语义，正式媒体资源和映射不要放在 Debug 占位目录。旧 Room 行程结果与剧本仍按原 ID 恢复，需 B 确认正式内容与旧 ID 的兼容处理。
+- 联调验收：选任一内置主题，经柳浪闻莺提交 `willow` 或 `water`，到清河坊；播放前与播放中确认按钮不可用，音频播毕后启用，播放失败可重试，确认后 `TripSnapshot.tripStatus` 为 `COMPLETED`。再重开 App 检查原行程恢复。真实 AI 服务本轮不接入。
 
 ## 2026-12-05 · 故事卡只读成果数据
 
@@ -132,14 +178,14 @@ suspend fun confirmPhoto(
 3. A 联调时用内置剧本分别走一趟柳影和湖光。选图后缩略图可见、任务尚未推进；确认后到清河坊，强制停止并保留数据重开。确认清河坊对白仍匹配标签，音频完整播毕前提交禁用。再检查无录音也能完成。授权后重新预览和导出的 PNG 有本次照片，撤销授权或删除源文件后重新渲染变为文字卡。另用一条旧演示记录覆盖安装检查行程恢复和文字卡。
 4. B 在仓库根目录运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，预期五组 `PASS`。媒体验收覆盖跨行程、错类型、不可读、旧编号恢复，以及历史素材失效后重放。Android 构建及上述设备操作随 A 的真实实现联调。
 
-## 2026-11-29 · 初始交付状态
+## 当前交付状态
 
 - 2026-11-29 本轮在 `StoryScript` 增加可选 `taskIdsByStopId`，由 B 在解析已绑定内容包时校验并填充。`getDialogue` 只接受首站 `taskId` 下的 `PhotoResult`、末站 `taskId` 下的 `DialectResult`；错误键、缺失或歧义分支返回 `INVALID_SCRIPT`。两份西湖样例已同步。旧剧本 JSON 缺失此字段时，B 从该游览绑定的场景版本重建，无需 A 迁移旧记录。
 
 - B 分支已有 `everlogue.contracts` 类型与 `TripService`、`StoryService`、`TaskRules`、`ScenePackRepository` 接口。
 - `FixtureTripService` 用西湖样例和备用剧本完成离线流程。`PersistedTripService` 与 `RoomTripStore` 已写入 B 工作区，尚未完成 Android 构建和真机落盘验证。
 - 在线剧本客户端及校验器已写入 B 工作区，使用替身通过离线验收，真实模型服务未验证。
-- A 当前 `AppGraph`、`TripViewModel` 仍使用 `DemoTrip`。正式接口尚未接入 A 页面。本文件描述接入目标，不表示当前 App 已实现这些行为。
+- A 当前 `AppGraph` 已装配 B 的 `PersistedTripService`、`RoomTripStore` 与内置剧本；`TripViewModel` 读取 `TripSnapshot` 并调用公共 `TripService`。`DemoTrip` 仅留作历史回归测试。真实模型网关、正式方言音频与素材归属服务仍待接入。
 
 ## A 调用 B 的边界
 
@@ -158,7 +204,7 @@ suspend fun confirmPhoto(
 ## 接入时需要对齐的事项
 
 1. **实例创建**：在 A 的 `AppGraph` 中创建或注入 `RoomTripStore`、内容包读取器、`StoryService`、`TaskRules` 和 `PersistedTripService`。使用本次 `tripId` 绑定内容包版本与剧本。演示到站可使用备用剧本。
-   `AppGraph` 目前仍返回 `DemoTrip`，A 接入正式接口时需改为把上述依赖交给 `TripViewModel`；B 本轮未改 A 的这两个文件。
+   当前 `AppGraph` 已将这些依赖和 A 的 `MediaAssetReader` 交给 `TripViewModel` 使用，Debug 演示到站继续走相同的 `TripService`。
 2. **媒体归属**：A 的 media 模块负责照片和可选录音的持久化、归属及成果授权。传给 B 的 `assetId` 必须属于当前 `tripId`。未取得有效素材时不要提交 `PhotoResult`。
 3. **播放完成**：点击播放按钮不等于播毕。A 仅在示范音频完成回调后允许以 `samplePlayed=true` 提交方言结果；播放失败时提供重试。
 4. **错误处理**：一次性调用返回 `Outcome.Success` 或 `Outcome.Failure(code)`。A 按错误码提示并允许重试，不凭按钮点击自行推进剧情。重复点击使用稳定 `commandId` 重试；新动作使用新 ID。
@@ -166,7 +212,7 @@ suspend fun confirmPhoto(
 5. **恢复**：保存或查询正在进行的 `tripId`。重开 App 后订阅原行程，显示已保存的剧本、标签、站点与结局。不要在恢复时重新生成剧本或创建新行程。
 6. **在线模型**：若 A 接入 HTTP 客户端，Android Manifest 需配置网络权限；地址与凭据由运行环境提供。无网络时使用同主题备用剧本。正式上线前核对模型服务的真实响应格式。
 7. **依赖和构建**：Room、Kotlin kapt 与 Gradle 修改涉及双方共用的 `app/build.gradle.kts`。合并时检查依赖冲突，并实际运行 Android 编译。
-   本轮没有调整依赖版本。B 尝试 `:app:compileDebugKotlin` 时 Wrapper 未取得 Gradle 8.7，且本机未检测到 Android SDK，尚未进入源码编译；A 在可用 SDK 的开发机上需看到 `BUILD SUCCESSFUL` 后再接页面。
+   本轮没有调整依赖版本。A 已在 JDK 17、SDK 35 上运行 Wrapper 的 Debug 构建与 JVM 测试，结果为 `BUILD SUCCESSFUL`；真机仍待验收。
 
 ## 联调验收
 

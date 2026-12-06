@@ -1,5 +1,47 @@
 # 代码修改日志
 
+## 2026-12-06 · AB0-1 P0 联合验收 A 端设备部分
+
+- 修改范围：本轮未改应用源码、公共契约或 APK。使用本地 `dev-a-android@8172732` 加未暂存 A0-1～A0-3 工作区生成的固定 Debug APK（SHA-256 `A0214BBB3EAAF94D260615206420CDD484E18330583C44AE4B1B69402AFF0825`），`adb install -r` 保留 API 35 模拟器数据；将四趟新行程、四条旧行程恢复与 B 复核字段写入 `ROADMAP.md`、`B-to-A-handoff.md`。ZIP 备份和 stash 保留，未暂存、未提交、未推送。
+- 实际验证：同一 AVD `Android SDK built for x86_64` 上完成故人重逢×柳影、故人重逢×湖光、江湖送信×柳影、江湖送信×湖光；四趟照片均有真实 assetId，Room 各 5 条事件，方言事件 `samplePlayed=true`，客户端 `recordingAssetId=null`。首趟第一站后强停重开恢复原 tripId、assetId 和清河坊进度；第二趟取消选图后仍在任务页，无新增素材，拒绝用图仍完成文字卡；第三趟播放中离页和 Debug 注入失败均不推进，重试播毕后完成；第四趟两处确认连点各只提交一次且新行程未继承竖图。四张 PNG 经系统文件选择器保存，并由系统图库打开核对主题、标签、照片授权、开发提示音说明与结局。安装前已有 20 条 Room 旧行程，另抽四条覆盖两主题两标签重新指向会话并恢复结局与预览；旧 `demo-photo` 无授权时为文字卡。既有整合版 Debug/Release 编译及 7 项 JVM 测试通过，本轮 APK 未重建；`git diff --check` 通过。B 离线脚本实际执行后仍在编译前因缺 KotlinHome 报错。
+- 尚未验证：B 独立调用 `observeTrip`、`readStoryCardData` 和媒体查询逐字段复核；真机音频听感、正式方言音频、在线模型与实地 GPS。模拟器以 `-no-audio` 运行，本轮只能验证本地 Debug 提示音的播放回调和页面状态。
+
+## 2026-12-06 · 本机 Android SDK 35 修复与整合版复验
+
+- 修改范围：仅处理本机 SDK 构建环境；项目的 `compileSdk`、Gradle 版本、A0-1～A0-3 工作区代码均未调整。核对发现 `local.properties` 原不存在、SDK 环境变量未设置，前次 Gradle 明确使用 `C:\Users\z1033\AppData\Local\Temp\everlogue-sdk`。该 SDK 的 Platform 35 有 `android.jar`，Build Tools 35.0.0 缺少 `aapt.exe`。损坏目录移至临时备份 `everlogue-sdk-repair-backup-20261206`；下载并校验 Google 官方命令行工具，在使用者确认许可后以 `sdkmanager` 安装原版本。新建被 Git 忽略的 `local.properties`，将 `sdk.dir` 指向修复后的 SDK。
+- 实际验证：官方命令行工具 ZIP 的 SHA-256 与发布页一致；修复后检查 `aapt.exe`、`android.jar` 和 `build.prop` 均存在。执行 `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` 成功（64 个任务命中缓存）；追加 `--rerun-tasks --no-daemon` 强制重跑成功（64 个任务执行）。JVM 报告为 5 个 suite、7 项测试、0 失败、0 错误、0 跳过。Debug APK `app/build/outputs/apk/debug/app-debug.apk` SHA-256 为 `A0214BBB3EAAF94D260615206420CDD484E18330583C44AE4B1B69402AFF0825`。`git diff --check` 通过；工作区仍未暂存、未提交。
+- 尚未验证：本轮不做 AB0-1 四趟设备验收；B 的独立 KotlinHome 脚本本轮未运行，先前因无独立 KotlinHome 停在编译前。构建仅有 SDK XML、Kapt 和弃用定位 API 的兼容性警告。
+
+## 2026-12-06 · A 分支本地基线整合
+
+- 修改范围：确认 `dev-a-android@c59535d` 是团队提交 `8172732` 的祖先；备份并核验含未跟踪文件和 Debug WAV 的 31 个本地文件后，将本地分支快进到 `8172732`。恢复 A0-1～A0-3 源码、资源、测试与文档；合并本文件及 `B-to-A-handoff.md` 中 A、B 双方条目。原先未跟踪的 `STORY-DESIGN.md`、`MediaAcceptance.kt` 与团队版本内容一致，未重复覆盖。全部 A 改动保持未暂存、未提交；保留 ZIP 和 stash 备份。
+- 实际验证：备份 ZIP CRC 与文件哈希核验通过；恢复后 29 个非合并文档文件与备份内容一致（其中 7 个仅换行符不同）；`git merge-base --is-ancestor 8172732 HEAD` 与 `git diff --check` 通过。Gradle Debug 构建、JVM 测试、Release Kotlin 编译在 SDK 环境检查阶段受阻：临时 SDK 35 的 Build Tools 35.0.0 缺少 `aapt.exe`，报 `Installed Build Tools revision 35.0.0 is corrupted`，尚未进入源码编译或测试执行。
+- 尚未验证：本次整合后的 APK 与设备 AB0-1 联合流程；需安装完整 Android SDK Platform 35 和 Build Tools 35.0.0 后重跑 Gradle 与设备验收。
+
+## 2026-12-06 · A0-3 简版故事卡
+
+- 修改范围：A 的成果预览与保存改从 B0-3 `StoryCardDataReader.readStoryCardData(tripId)` 读取同一已完成行程的主题、地点、提交标签、短句 ID 和实际结局。按已提交 photoAssetId 在每次预览及保存时重新核对素材归属、可读性和故事卡授权。复用系统 `CreateDocument`，保存取消保留结局页、写入失败可重试；预览与 PNG 共用同一内容组装和绘制。照片采用等比例适配及 EXIF 朝向，长结局自动增加卡片高度；旧 `phrase_01` 明示为开发提示音。
+- 验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 最终成功，7 项 JVM 测试通过；`git diff --check` 通过。API 35 模拟器上用本工作区 APK 完成授权竖图柳影卡 `入景-177ca3e1.png` 和拒绝用图的湖光文字卡 `入景-cdbf7d07.png`，均由系统图片应用打开，地点、标签、开发音频说明和各自结局可读。另观察横图授权预览比例正常、撤回授权立即切换文字预览、取消保存保留结局、Debug 注入写入失败显示重试且清理空文件、源图删除并强制停止后仍恢复结局及文字预览，重新保存文字 PNG 成功。B 的离线脚本仍在 KotlinHome 检查处失败，未执行其验收逻辑。
+- 尚未验证：真机、正式方言音频、长于内置结局的在线生成文案、外部文档提供方写入失败、系统撤销 URI 授权；EXIF 旋转分支已实现但本轮设备图为普通 PNG，尚未用带 EXIF 旋转的 JPEG 验证。没有修改公共字段、样例 JSON 或 Room 事件，旧 `demo-photo/<tripId>` 由 B 读取为历史引用，A 无用途授权时继续生成文字卡。
+
+## 2026-12-05 · A0-2 正式行程接线与本地播放约束
+
+- 修改范围：保留 A0-1、播放器、Debug 资源及文档的既有未提交改动；从 `origin/main@8172732` 对齐 B 已合并的四分支内置剧本、`StoryCardDataReader` 和任务规则文件，没有合并分支或创建提交。A 端清河坊短句从绑定场景的末站任务读取；本地提示音通过可取消的 `MediaPlayer` 播放，按 tripId、stopId、phraseId、播放请求 ID 限定播毕回调。播放中离页、暂停、失败或过期回调不解锁确认，失败可重试；Debug 增加一次失败注入入口。确认仍调用正式 `TripService.submitTaskResult`，`recordingAssetId=null`，公共字段和 Room 结构未变。
+- 验证：`./gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 成功，7 项 JVM 测试通过；`git diff --check` 通过。API 35 模拟器安装本工作区 APK，故人重逢×柳影、故人重逢×湖光、江湖送信×柳影、江湖送信×湖光均使用真实登记照片，完成两站、对应摊主对白、本地播放及各自结局。柳影行程第一站提交后强制停止并重开，恢复同一 tripId、assetId 与清河坊进度；播放中回桌面再进入保持未播毕，Debug 注入失败后重试播毕才可确认，连续点击只完成一次。
+- 尚未验证：模拟器以 `-no-audio` 启动，未验证扬声器听感；正式短句 ID、文字及音频映射仍由 B 交付，`phrase_01` 只是开发占位。B 的 `tools/verify-arrival.ps1` 实际执行后在编译前因缺独立 KotlinHome 报 `Set -KotlinHome to the Kotlin compiler distribution directory.`；真机和在线 AI 未测。
+
+## 2026-12-05 · A0-1 真实照片登记与故事卡授权
+
+- 修改范围：从远端 `origin/main` 的 B 提交 `4c301c2` 取回已合并的 `MediaService`、`MediaAssetReader`、素材任务规则和契约说明，未合并分支。A 的 `TripPhotoStore` 按真实 UUID 登记照片、tripId、持久 URI 与默认拒绝的故事卡用途授权；AppGraph 将同一读取器交给 B 的 `PersistedTripService`。页面在照片与标签齐备后提交真实 assetId；预览和导出按已提交结果重新检查归属、可读性及授权。旧 `demo-photo/<tripId>` 结果沿 B 的历史事件恢复，只有匹配旧 URI 的映射才显示可读提示，未获明确用途授权的旧卡片显示文字版。保留上一轮未提交的本地音频改动。
+- 验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 成功，6 项 JVM 测试通过；新增用例检查未知、跨行程、类型错误素材被 B 规则拒绝，成功提交后源文件不可用仍能恢复旧进度。API 35 模拟器上完成取消初选、未选标签禁用确认、取消替换、真实 assetId 提交、强制停止后恢复、同意用图的柳影预览与 PNG、拒绝用图的湖光文字卡与 PNG、损坏 PNG 替换失败保护及结局页授权切换。两张 PNG 均在系统图片查看器打开。详情见 ROADMAP.md。
+- 尚未验证：真机、系统撤销 URI 权限及源文件删除后的交互；真实 AI 与正式方言音频不在本轮范围。
+
+## 2026-12-05 · A 端本地提示音播放
+
+- 修改范围：增加仅随 Debug 打包的联调提示音和 A 端 `DemoDialectPlayer`；清河坊页面以真实播放完成回调开放方言任务确认，播放中禁止重复触发，失败可重试。同步更新 README、ROADMAP 和 B-to-A-handoff。内置剧本及 `phrase_01` 占位 ID 不变；公共契约、样例 JSON、Room 旧数据无需迁移。
+- 验证：`git diff --check` 通过；`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --offline --no-daemon --console=plain` 成功，5 项 JVM 测试通过；`:app:compileReleaseKotlin` 成功。API 35 模拟器安装 Debug APK，内置故人重逢柳影路线到清河坊；确认按钮在播放前及播放中不可用，播毕启用，提交后进入结局。
+- 尚未验证：媒体解码失败时的设备重试路径、真机听感与正式方言短句。模拟器以无音频输出模式启动；真实 AI 与 GPS 不在本轮范围内。
+
 ## 2026-12-05 · B 端故事卡只读成果数据
 
 - 修改范围：`PersistedTripService` 实现 `StoryCardDataReader`，按 `tripId` 复用 Room 单条记录和绑定内容回放，返回主题、有序地点、照片历史编号、景物标签、短句及结局。未完成返回 `INVALID_STATE`；读取失败时保留原记录。Room 表结构和现有游览方法继续使用。

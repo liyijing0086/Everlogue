@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
+import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
@@ -21,9 +22,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import everlogue.contracts.*
 import com.everlogue.app.di.AppGraph
+import com.everlogue.app.media.PlaybackStatus
 import com.everlogue.app.recap.StoryCardContent
 import com.everlogue.app.recap.StoryCardRenderer
 import com.everlogue.app.ui.TripViewModel
@@ -47,34 +53,73 @@ class MainActivity : ComponentActivity() {
 private fun TripScreen(vm: TripViewModel) {
     val trip = vm.trip
     val context = LocalContext.current
-    val card = remember(trip) { trip?.let(StoryCardContent::fromTrip) }
-    val photo by produceState<Bitmap?>(null, trip?.tripId, vm.photoUri) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var cardRefresh by remember { mutableIntStateOf(0) }
+    DisposableEffect(lifecycleOwner, vm) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) vm.cancelDialectPlayback()
+            if (event == Lifecycle.Event.ON_RESUME) cardRefresh++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer); vm.cancelDialectPlayback() }
+    }
+    DisposableEffect(trip?.tripId, trip?.currentStopId) {
+        onDispose { vm.cancelDialectPlayback() }
+    }
+    val scope = rememberCoroutineScope()
+    val card by produceState<Pair<StoryCardContent, Bitmap?>?>(null, trip?.tripId,
+        trip?.tripStatus, vm.photoRevision, cardRefresh) {
+        value = if (trip?.tripStatus == TripStatus.COMPLETED) vm.loadStoryCard(trip.tripId) else null
+    }
+    val photo by produceState<Bitmap?>(null, trip?.tripId, vm.photoAsset?.assetId, vm.photoRevision) {
         value = null
         val id = trip?.tripId
-        if (id != null && vm.photoUri != null) value = withContext(Dispatchers.IO) { vm.decodePhoto(id) }
+        if (id != null && vm.photoAsset != null) value = vm.decodeSelectedPhoto(id)
     }
-    val cardBitmap = remember(card, photo) { card?.let { StoryCardRenderer.render(it, photo) } }
+    val committedPhotoId = trip?.routePlan?.stops?.firstOrNull()?.taskId?.let { taskId ->
+        (trip.taskResults[taskId] as? PhotoResult)?.assetId
+    }
+    val legacyPhotoReadable by produceState<Boolean?>(null, trip?.tripId, committedPhotoId) {
+        value = if (trip != null && committedPhotoId != null && committedPhotoId == "demo-photo/${trip.tripId}")
+            vm.legacyPhotoReadable(trip.tripId, committedPhotoId) else null
+    }
+    val cardBitmap = remember(card) { card?.let { StoryCardRenderer.render(it.first, it.second) } }
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.selectPhoto(uri)
     }
     var exportMessage by remember(trip?.tripId) { mutableStateOf<String?>(null) }
+    var exporting by remember(trip?.tripId) { mutableStateOf(false) }
+    var failNextExport by remember(trip?.tripId) { mutableStateOf(false) }
     val exportCard = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
         if (uri == null) {
             exportMessage = "已取消导出。"
-        } else {
+        } else scope.launch {
+            exporting = true
+            val injectFailure = failNextExport
+            failNextExport = false
             exportMessage = try {
-                context.contentResolver.openOutputStream(uri)?.use { output ->
-                    check(cardBitmap?.compress(Bitmap.CompressFormat.PNG, 100, output) == true)
-                } ?: error("Cannot open selected file")
+                val journey = checkNotNull(trip)
+                val latest = vm.loadStoryCard(journey.tripId) ?: error("Completed trip unavailable")
+                withContext(Dispatchers.IO) {
+                    if (injectFailure) error("Debug write failure")
+                    val rendered = StoryCardRenderer.render(latest.first, latest.second)
+                    context.contentResolver.openOutputStream(uri)?.use { output ->
+                        check(rendered.compress(Bitmap.CompressFormat.PNG, 100, output))
+                        output.flush()
+                    } ?: error("Cannot open selected file")
+                }
                 "故事卡 PNG 已保存。"
-            } catch (_: Exception) { "保存失败，请重新选择位置。" }
+            } catch (_: Exception) {
+                runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
+                    .onFailure { runCatching { context.contentResolver.delete(uri, null, null) } }
+                "保存失败，请重试。"
+            } finally { exporting = false }
         }
     }
     val locationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
         if (permissions.values.any { it }) vm.gpsArrive() else vm.locationPermissionDenied()
     }
     var tag by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf<String?>(null) }
-    var played by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf(false) }
     Scaffold { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -125,10 +170,24 @@ private fun TripScreen(vm: TripViewModel) {
                 Text(if (trip == null) "选择本次西湖委托" else "委托已完成，可选择新委托重新体验")
                 if (cardBitmap != null) {
                     Text("本次行程故事卡", style = MaterialTheme.typography.titleLarge)
+                    if (committedPhotoId != null && vm.photoAsset?.assetId == committedPhotoId) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Switch(checked = vm.photoAsset?.allowStoryCardUse == true,
+                                onCheckedChange = vm::setCardConsent)
+                            Text(if (vm.photoAsset?.allowStoryCardUse == true) "同意故事卡用图" else "故事卡不使用照片")
+                        }
+                    }
+                    if (legacyPhotoReadable != null) Text(if (legacyPhotoReadable == true)
+                        "旧行程照片可读取，但无故事卡用途授权；本次显示文字卡。" else
+                        "旧行程照片映射缺失或不可读；本次显示文字卡。",
+                        style = MaterialTheme.typography.bodySmall)
                     Image(cardBitmap.asImageBitmap(), contentDescription = "本次行程故事卡预览",
                         modifier = Modifier.fillMaxWidth().height(340.dp), contentScale = ContentScale.Fit)
-                    Button(onClick = { exportCard.launch("入景-${trip?.tripId?.take(8)}.png") }) {
+                    Button(enabled = !exporting, onClick = { exportCard.launch("入景-${trip?.tripId?.take(8)}.png") }) {
                         Text("导出 PNG")
+                    }
+                    if (BuildConfig.DEBUG) OutlinedButton(onClick = { failNextExport = true }) {
+                        Text(if (failNextExport) "下一次保存将模拟失败" else "开发测试：下次保存失败")
                     }
                     exportMessage?.let { Text(it) }
                 }
@@ -156,30 +215,51 @@ private fun TripScreen(vm: TripViewModel) {
                 Text("GPS 到站需景区提供已核实的坐标和半径；演示到站无需定位。",
                     style = MaterialTheme.typography.bodySmall)
             } else if (first) {
-                Text("选择一张本地照片（可跳过）")
+                Text("选择一张本地照片")
                 if (photo != null) {
                     Image(photo!!.asImageBitmap(), contentDescription = "本次行程选择的照片",
                         modifier = Modifier.fillMaxWidth().height(180.dp), contentScale = ContentScale.Crop)
-                } else if (vm.photoUri != null) {
-                    Text("照片暂时无法读取，仍可继续并导出文字故事卡。")
-                } else Text("本次行程尚无照片")
+                } else if (vm.photoAsset != null) {
+                    Text("照片暂时无法读取，请重新选图；已完成的行程仍可导出文字故事卡。")
+                } else Text("本次行程尚无照片，请先选图")
                 OutlinedButton(onClick = { pickPhoto.launch(arrayOf("image/*")) }) {
-                    Text(if (vm.photoUri == null) "从设备选图" else "替换照片")
+                    Text(if (vm.photoAsset == null) "从设备选图" else "替换照片")
                 }
-                Text("也可跳过照片，继续选择景物。", style = MaterialTheme.typography.bodySmall)
+                vm.photoAsset?.let { asset ->
+                    Text("照片编号：${asset.assetId.take(8)}", style = MaterialTheme.typography.bodySmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Switch(checked = asset.allowStoryCardUse, onCheckedChange = vm::setCardConsent)
+                        Text(if (asset.allowStoryCardUse) "同意用于本趟故事卡" else "不用于故事卡（可随时同意）")
+                    }
+                }
+                Text("也可取消选图后重选；故事卡授权不影响任务完成。", style = MaterialTheme.typography.bodySmall)
                 Text("选择景物")
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     listOf("willow", "water").forEach { id ->
                         FilterChip(selected = tag == id, onClick = { tag = id }, label = { Text(tagName(id)) })
                     }
                 }
-                Button(enabled = tag != null, onClick = {
-                    tag?.let { vm.submit(PhotoResult("demo-photo/${trip.tripId}", it)) }
+                Button(enabled = tag != null && photo != null, onClick = {
+                    tag?.let(vm::submitPhoto)
                 }) { Text("确认景物并提交任务") }
             } else {
-                Text("方言演示使用模拟播放事件。")
-                Button(onClick = { played = true }, enabled = !played) { Text("模拟播放完成") }
-                Button(enabled = played, onClick = { vm.submit(DialectResult("phrase_01", true)) }) {
+                val phraseId = vm.dialectPhraseId
+                Text("开发样例 · ${phraseId ?: "短句待配置"}：本地提示音不是正式方言录音。")
+                Button(onClick = vm::playDialectSample,
+                    enabled = phraseId != null && !vm.busy &&
+                        vm.playbackStatus != PlaybackStatus.PLAYING && vm.playbackStatus != PlaybackStatus.READY) {
+                    Text(if (vm.playbackStatus == PlaybackStatus.PLAYING) "正在播放…" else
+                        if (vm.playbackStatus == PlaybackStatus.FAILED) "重试本地提示音" else "播放本地提示音")
+                }
+                if (vm.playbackStatus == PlaybackStatus.FAILED)
+                    Text("播放失败，请重试。", color = MaterialTheme.colorScheme.error)
+                if (vm.playbackStatus == PlaybackStatus.READY) Text("本次提示音已播毕，可以确认体验。")
+                OutlinedButton(onClick = vm::armDebugPlaybackFailure,
+                    enabled = vm.playbackStatus != PlaybackStatus.PLAYING && vm.playbackStatus != PlaybackStatus.READY) {
+                    Text(if (vm.debugFailureArmed) "下一次播放将模拟失败" else "开发测试：下次播放失败")
+                }
+                Button(enabled = phraseId != null && vm.playbackStatus == PlaybackStatus.READY && !vm.busy,
+                    onClick = vm::submitDialect) {
                     Text("确认方言体验")
                 }
             }

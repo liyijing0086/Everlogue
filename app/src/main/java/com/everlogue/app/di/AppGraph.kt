@@ -9,14 +9,13 @@ import com.everlogue.app.route.AndroidLocationSource
 import com.everlogue.app.media.TripPhotoStore
 import everlogue.contracts.*
 import everlogue.trip.FixtureScenePackRepository
-import everlogue.trip.FixtureTaskRules
 import everlogue.trip.PersistedTripService
 import everlogue.trip.ScriptModelClient
 import everlogue.trip.ValidatingStoryService
 
 class AppGraph private constructor(val trips: TripService, val scenes: ScenePackRepository,
     val session: SharedPreferences, val location: AndroidLocationSource, val photos: TripPhotoStore,
-    val fallbackTrips: TripService, val hasOnlineModel: Boolean) {
+    val fallbackTrips: TripService, val cards: StoryCardDataReader, val hasOnlineModel: Boolean) {
     companion object {
         private var instance: AppGraph? = null
         @Synchronized fun demoTrip(context: Context, model: ScriptModelClient? = null): AppGraph? {
@@ -27,13 +26,13 @@ class AppGraph private constructor(val trips: TripService, val scenes: ScenePack
             val scene = asset("scene")
             val scripts = listOf("old_friend", "jianghu_letter").associateWith { asset(it) }
             val store = RoomTripStore(TripDatabase.open(app))
-            val rules = FixtureTaskRules { it.startsWith("demo-photo/") }
-            val ownsPhoto: (String, String) -> Boolean = { tripId, assetId -> assetId == "demo-photo/$tripId" }
+            val photos = TripPhotoStore(app)
             fun service(client: ScriptModelClient?) = PersistedTripService(
-                store, scene, scripts, rules, ValidatingStoryService(client, scripts), ownsPhoto)
-            return AppGraph(service(model), FixtureScenePackRepository(scene),
+                store, scene, scripts, mediaAssets = photos, stories = ValidatingStoryService(client, scripts))
+            val trips = service(model)
+            return AppGraph(trips, FixtureScenePackRepository(scene),
                 app.getSharedPreferences("debug-session", Context.MODE_PRIVATE), AndroidLocationSource(app),
-                TripPhotoStore(app), service(null), model != null)
+                photos, service(null), trips, model != null)
                 .also { instance = it }
         }
     }
