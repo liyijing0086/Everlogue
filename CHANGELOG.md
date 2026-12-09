@@ -1,5 +1,19 @@
 # 代码修改日志
 
+## 2026-12-08 · B 端西湖版本 2 与八组合剧本
+
+- 场景资料：新增三个虚构 NPC 设定、文化背景出处及核验范围、两项待核短句候选和释义。两站缺可靠任务点坐标与坐标系，定位字段留空；80 米半径单列为待实测建议。来源与缺口写入 CONTENT-SOURCES.md 和场景 JSON。
+- 剧情：新增 endingBranches，完整校验标签×短句的组合，末站提交按两站实际选择进入对应结局。序列化采用的分支并复用 Room 回放与成果查询；旧单结局和标签台词格式继续读取。场景内容升级为 2，保留 v1 样例，当前 A 单短句页暂读取 v1 包，交接列出切换版本、选择与播放、卡面文案所需改动。
+- 验证：执行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，五组 v1 回归及新增八组合组均 PASS。固定标签改变 phraseId 可得到不同结局，覆盖保存后重建、无效提交、结局分支漏项/重复/未知引用及 v1 半途行程恢复到旧结局。独立 Kotlin/JUnit 执行七项既有 JVM 测试通过，原单短句测试明确绑定 v1 样例。`git diff --check` 通过。
+- 尚未验证：真实坐标与触发半径、经核实方言原句和授权音频、A 的 v2 选项页面及设备播放。未接入真实 AI。
+
+## 2026-12-06 · B 对当前合并版本的 P0 验收
+
+- 基线与范围：`B@a25a952`，初始工作区干净。核对 app、构建配置与 tools 同 A 交付 `0d74e5a` 完全一致。更新 ROADMAP 的 P0 结论和 B 到 A 交接，保留 A 原有四趟设备记录的来源、设备、输入与 APK 哈希。
+- 验收修正：B 离线脚本首次在故事卡短句显示断言失败。将旧 `phrase_01` 显示断言同步为 A 的“开发提示音（非正式方言）”，并在八条新旧行程检查中增加正式 `StoryCardContent.fromData` 的主题、地点、标签、短句说明及结局核对。
+- 实际结果：重跑 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` 五组均 `PASS`；直接使用现有 Kotlin 编译器与 JUnit 4.13.2 执行现有五个测试类，`OK (7 tests)`；`git diff --check` 通过。JVM 所需小型依赖和编译结果位于系统临时目录。
+- 构建与未验证项：执行 Android Debug 构建、Gradle 单测及 Release Kotlin 编译命令，Wrapper 只下载到部分 Gradle 8.7 发行包，随后中止，未进入 Android 项目配置或编译。本机无 A 的 SDK、APK、adb 或模拟器，本轮未独立完成四趟设备、强停恢复、真实选图/播放、PNG 打开和异常操作复验。既有 A 设备记录为复用证据；本轮 P0 不记为全项通过。正式方言及声音听感仍待验收。
+
 ## 2026-12-06 · AB0-1 P0 联合验收 A 端设备部分
 
 - 修改范围：本轮未改应用源码、公共契约或 APK。使用本地 `dev-a-android@8172732` 加未暂存 A0-1～A0-3 工作区生成的固定 Debug APK（SHA-256 `A0214BBB3EAAF94D260615206420CDD484E18330583C44AE4B1B69402AFF0825`），`adb install -r` 保留 API 35 模拟器数据；将四趟新行程、四条旧行程恢复与 B 复核字段写入 `ROADMAP.md`、`B-to-A-handoff.md`。ZIP 备份和 stash 保留，未暂存、未提交、未推送。

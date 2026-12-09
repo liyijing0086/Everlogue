@@ -60,6 +60,12 @@ private fun requestJson(request: ScriptRequest): String = JSONObject()
         .put("npcs", JSONArray(request.scenePack.npcs))
         .put("storyThemes", JSONArray(request.scenePack.storyThemes))
         .put("dialectPhrases", JSONArray(request.scenePack.dialectPhrases))
+        .put("phraseDetails", JSONArray().also { array -> request.scenePack.phraseDetails.forEach { phrase ->
+            array.put(JSONObject().put("phraseId", phrase.phraseId).put("displayName", phrase.displayName)
+                .put("mandarinMeaning", phrase.mandarinMeaning).put("dialectText", phrase.dialectText)
+                .put("verificationStatus", phrase.verificationStatus).put("sourceUrls", JSONArray(phrase.sourceUrls))
+                .put("sourceGap", phrase.sourceGap))
+        } })
         .put("taskDefinitions", JSONArray().also { array -> request.scenePack.taskDefinitions.forEach { task ->
             array.put(JSONObject().put("taskId", task.taskId).put("taskType", task.taskType.name)
                 .put("allowedTagIds", JSONArray(task.allowedTagIds.toList()))

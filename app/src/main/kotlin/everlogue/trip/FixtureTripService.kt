@@ -23,7 +23,16 @@ class FixtureScenePackRepository(private val sceneJson: String) : ScenePackRepos
             PublicOutcome.Failure(PublicErrorCode.NOT_FOUND)
         else {
             require(root.getInt("schemaVersion") == 1)
-            val places = root.rows("places").map { Place(it.getString("placeId"), it.getString("displayName")) }
+            val places = root.rows("places").map {
+                val verified = it.optString("coordinateStatus") == "VERIFIED"
+                val latitude = if (verified) it.getDouble("latitude") else null
+                val longitude = if (verified) it.getDouble("longitude") else null
+                val radius = if (verified) it.getDouble("triggerRadiusMeters") else null
+                val system = if (verified) it.getString("coordinateSystem") else null
+                if (verified) require(latitude!! in -90.0..90.0 && longitude!! in -180.0..180.0 &&
+                    radius!!.isFinite() && radius > 0 && system in setOf("WGS84", "GCJ02"))
+                Place(it.getString("placeId"), it.getString("displayName"), latitude, longitude, system, radius)
+            }
             val tasks = root.rows("taskDefinitions").map {
                 TaskDefinition(it.getString("taskId"), TaskType.valueOf(it.getString("taskType")),
                     it.idsOrEmpty("allowedTagIds"), it.idsOrEmpty("allowedPhraseIds"))
@@ -38,7 +47,14 @@ class FixtureScenePackRepository(private val sceneJson: String) : ScenePackRepos
             require(tasks.filter { it.taskType == TaskType.DIALECT }.all { task ->
                 task.allowedPhraseIds.isNotEmpty() && phrases.containsAll(task.allowedPhraseIds)
             })
-            PublicOutcome.Success(ScenePack(scenePackId, scenePackVersion, 1, places, npcs, tasks, themes, phrases, stops))
+            val details = root.rows("dialectPhrases").map {
+                DialectPhrase(it.getString("phraseId"), it.optString("displayName", it.getString("phraseId")),
+                    it.opt("mandarinMeaning") as? String, it.opt("dialectText") as? String,
+                    it.optString("verificationStatus", "PENDING"),
+                    if (it.has("sourceUrls")) it.getJSONArray("sourceUrls").let { a -> List(a.length()) { n -> a.getString(n) } } else emptyList(),
+                    it.opt("sourceGap") as? String)
+            }
+            PublicOutcome.Success(ScenePack(scenePackId, scenePackVersion, 1, places, npcs, tasks, themes, phrases, stops, details))
         }
     } catch (_: Exception) { PublicOutcome.Failure(PublicErrorCode.INVALID_INPUT) }
 }
@@ -234,7 +250,7 @@ class FixtureTripService(
                         currentNodeId = null, activeDialogue = null, stopStates = states, taskResults = results))
                 }
             } else if (command.result is DialectResult && command.stopId == session.pack.stops.last().stopId) {
-                val ending = session.script.endingNodeIds.singleOrNull()
+                val ending = endingNode(session.script, results)
                     ?: return@execute PublicOutcome.Failure(PublicErrorCode.INVALID_SCRIPT)
                 val dialogue = session.script.nodes.singleOrNull { it.nodeId == ending }
                     ?: return@execute PublicOutcome.Failure(PublicErrorCode.INVALID_SCRIPT)

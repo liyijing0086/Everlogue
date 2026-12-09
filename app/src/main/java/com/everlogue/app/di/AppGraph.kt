@@ -22,7 +22,8 @@ class AppGraph private constructor(val trips: TripService, val scenes: ScenePack
             if (!BuildConfig.DEBUG) return null
             instance?.let { return it }
             val app = context.applicationContext
-            fun asset(name: String) = app.assets.open("$name.json").bufferedReader().use { it.readText() }
+            // The current page/player supports one phrase. A switches this bundle after adding the two-option UI.
+            fun asset(name: String) = app.assets.open("v1/$name.json").bufferedReader().use { it.readText() }
             val scene = asset("scene")
             val scripts = listOf("old_friend", "jianghu_letter").associateWith { asset(it) }
             val store = RoomTripStore(TripDatabase.open(app))

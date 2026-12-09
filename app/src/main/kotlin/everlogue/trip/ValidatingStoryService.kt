@@ -45,6 +45,17 @@ class ValidatingStoryService(
 internal fun branchNode(script: StoryScript, stopId: String, sceneryTagId: String?): String? =
     script.arrivalBranches.singleOrNull { it.stopId == stopId && it.sceneryTagId == sceneryTagId }?.nodeId
 
+internal fun endingNode(script: StoryScript, results: Map<String, TaskResult>): String? {
+    if (script.endingBranches.isEmpty()) return script.endingNodeIds.singleOrNull()
+    val first = script.arrivalBranches.singleOrNull { it.sceneryTagId == null } ?: return null
+    val second = script.arrivalBranches.firstOrNull { it.sceneryTagId != null } ?: return null
+    val photo = results[script.taskIdsByStopId[first.stopId]] as? ScriptPhotoResult ?: return null
+    val dialect = results[script.taskIdsByStopId[second.stopId]] as? DialectResult ?: return null
+    return script.endingBranches.singleOrNull {
+        it.sceneryTagId == photo.sceneryTagId && it.phraseId == dialect.phraseId
+    }?.nodeId
+}
+
 internal fun resolveDialogue(script: StoryScript, context: DialogueContext): ScriptOutcome<ScriptDialogueNode> {
     fun invalid() = ScriptOutcome.Failure(ScriptErrorCode.INVALID_SCRIPT)
     val nodes = script.nodes.associateBy { it.nodeId }
@@ -90,6 +101,9 @@ internal fun resolveDialogue(script: StoryScript, context: DialogueContext): Scr
     if (dialect == null) return if (context.currentNodeId == secondNodeId)
         ScriptOutcome.Success(requested) else invalid()
     if (!dialect.samplePlayed || dialect.phraseId.isBlank() || context.currentNodeId !in endings) return invalid()
+    if (script.endingBranches.isNotEmpty()) {
+        return if (context.currentNodeId == endingNode(script, context.taskResults)) ScriptOutcome.Success(requested) else invalid()
+    }
     val endingTexts = script.endingTextBySceneryTagId
     if (endingTexts.isEmpty()) return ScriptOutcome.Success(requested)
     val text = endingTexts[photo.sceneryTagId]?.takeIf(String::isNotBlank) ?: return invalid()
@@ -130,7 +144,19 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
     require(nodes.all { n -> n.choices.all { it.nextNodeId in nodeById } })
     val opening = root.id("openingNodeId")
     val endingIds = root.ids("endingNodeIds")
-    require(endingIds.size == 1 && opening in nodeById && endingIds.single() in nodeById)
+    require(endingIds.isNotEmpty() && endingIds.distinct().size == endingIds.size &&
+        opening in nodeById && endingIds.all { it in nodeById })
+    val endingBranches = if (root.has("endingBranches")) root.rows("endingBranches").map {
+        EndingBranch(it.id("sceneryTagId"), it.id("phraseId"), it.id("nodeId"))
+    } else emptyList()
+    if (root.has("endingBranches")) {
+        val phrases = pack.taskDefinitions.single { it.taskId == stops.last().taskId }.allowedPhraseIds
+        val combinations = tags.flatMap { tag -> phrases.map { phrase -> tag to phrase } }.toSet()
+        require(endingBranches.size == combinations.size &&
+            endingBranches.map { it.sceneryTagId to it.phraseId }.toSet() == combinations)
+        require(endingBranches.map { it.nodeId }.toSet() == endingIds.toSet())
+        require(endingTextBySceneryTagId.isEmpty())
+    } else require(endingIds.size == 1)
     val branches = root.rows("arrivalBranches").map {
         ArrivalBranch(it.id("stopId"), it.id("nodeId"),
             if (it.has("sceneryTagId")) it.id("sceneryTagId") else null)
@@ -142,8 +168,9 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
     require(branches.all { it.nodeId in nodeById })
     val firstNode = first.single().nodeId
     val secondNodes = second.map { it.nodeId }.toSet()
-    val ending = endingIds.single()
-    require(opening != firstNode && firstNode !in secondNodes && ending !in secondNodes && ending != firstNode)
+    require(opening != firstNode && firstNode !in secondNodes && endingIds.none {
+        it == opening || it == firstNode || it in secondNodes
+    })
     fun reachable(start: String): Set<String> {
         val seen = mutableSetOf<String>()
         val queue = ArrayDeque<String>()
@@ -158,14 +185,14 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
     require(nodeById.getValue(opening).choices.isNotEmpty() && nodeById.getValue(opening).choices.all {
         firstNode in reachable(it.nextNodeId)
     })
-    require(secondNodes.none { it in reachable(opening) } && ending !in reachable(opening))
-    require(secondNodes.none { it in reachable(firstNode) } && ending !in reachable(firstNode))
+    require(secondNodes.none { it in reachable(opening) } && endingIds.none { it in reachable(opening) })
+    require(secondNodes.none { it in reachable(firstNode) } && endingIds.none { it in reachable(firstNode) })
     // The photo and dialect submissions supply the two implicit graph edges.
     require(nodeById.getValue(firstNode).choices.isEmpty())
     require(secondNodes.all { nodeById.getValue(it).choices.isEmpty() })
-    require(nodeById.getValue(ending).choices.isEmpty())
+    require(endingIds.all { nodeById.getValue(it).choices.isEmpty() })
     return StoryScript(scriptId, 1, source, opening, nodes, endingIds, branches,
-        taskIdsByStopId, endingTextBySceneryTagId)
+        taskIdsByStopId, endingTextBySceneryTagId, endingBranches)
 }
 
 internal fun scriptJson(script: StoryScript, themeId: String): String = JSONObject()
@@ -178,6 +205,12 @@ internal fun scriptJson(script: StoryScript, themeId: String): String = JSONObje
         }
     }
     .put("endingNodeIds", JSONArray(script.endingNodeIds))
+    .also { root ->
+        if (script.endingBranches.isNotEmpty()) root.put("endingBranches", JSONArray().also { array ->
+            script.endingBranches.forEach { array.put(JSONObject().put("sceneryTagId", it.sceneryTagId)
+                .put("phraseId", it.phraseId).put("nodeId", it.nodeId)) }
+        })
+    }
     .put("nodes", JSONArray().also { array -> script.nodes.forEach { node -> array.put(JSONObject()
         .put("nodeId", node.nodeId).put("npcId", node.npcId).put("text", node.text)
         .put("choices", JSONArray().also { a -> node.choices.forEach { a.put(JSONObject()

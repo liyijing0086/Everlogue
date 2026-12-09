@@ -5,8 +5,8 @@ import org.junit.Test
 
 class DemoTripTest {
     private fun trip(): DemoTrip {
-        val scene = javaClass.classLoader!!.getResourceAsStream("scene.json")!!.bufferedReader().use { it.readText() }
-        val script = javaClass.classLoader!!.getResourceAsStream("old_friend.json")!!.bufferedReader().use { it.readText() }
+        val scene = javaClass.classLoader!!.getResourceAsStream("v1/scene.json")!!.bufferedReader().use { it.readText() }
+        val script = javaClass.classLoader!!.getResourceAsStream("v1/old_friend.json")!!.bufferedReader().use { it.readText() }
         return DemoTrip(scene, script)
     }
 

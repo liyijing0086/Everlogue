@@ -1,5 +1,6 @@
 package everlogue.trip
 
+import com.everlogue.app.recap.StoryCardContent
 import everlogue.contracts.ArrivalCommand as PublicArrivalCommand
 import everlogue.contracts.ErrorCode as PublicErrorCode
 import everlogue.contracts.TaskCommand as PublicTaskCommand
@@ -172,7 +173,13 @@ fun main(args: Array<String>) = runBlocking {
     check(cards.readStoryCardData("unknown-trip") == PublicOutcome.Failure(PublicErrorCode.NOT_FOUND))
     for ((tripId, expected) in expectedCards.entries.reversed()) {
         val beforeRead = store.read(tripId)
-        check(cards.readStoryCardData(tripId).ok() == expected)
+        val data = cards.readStoryCardData(tripId).ok()
+        check(data == expected)
+        val content = StoryCardContent.fromData(data)
+        check(content.theme == if (expected.themeId == "old_friend") "故人重逢" else "江湖送信")
+        check(content.scenery == if (expected.sceneryTagId == "willow") "柳影" else "湖光")
+        check(content.places == "柳浪闻莺 → 清河坊")
+        check(content.phrase == "开发提示音（非正式方言）" && content.ending == expected.endingText)
         check(store.read(tripId) == beforeRead)
     }
     val wrongTripStore = object : TripStore by store {

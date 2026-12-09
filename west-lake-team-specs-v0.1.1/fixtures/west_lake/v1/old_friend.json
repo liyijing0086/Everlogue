@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "scriptId": "old_friend_demo",
+  "themeId": "old_friend",
+  "scriptSource": "FALLBACK",
+  "openingNodeId": "opening",
+  "endingNodeIds": [
+    "ending"
+  ],
+  "endingTextBySceneryTagId": {
+    "willow": "你挑了她认得出的柳影，也听过那声招呼。我就从那段岸写起。等她回来，我们再坐一回。",
+    "water": "你挑了湖光，也听过那声招呼。我想先给她看看水面如今的样子，再问她哪天回来。"
+  },
+  "taskIdsByStopId": {
+    "stop_willow": "photo_01",
+    "stop_hefang": "dialect_01"
+  },
+  "nodes": [
+    {
+      "nodeId": "opening",
+      "npcId": "master",
+      "text": "从前和我共用一张画案的朋友来信，问湖边如今是什么样。我写了三回，纸上还是只有「一切都好」。\n\n替我去柳浪闻莺挑一景，再到清河坊找摊主。他记得我们见面时怎么打招呼。",
+      "choices": [
+        {
+          "choiceId": "accept",
+          "nextNodeId": "willow_task"
+        }
+      ]
+    },
+    {
+      "nodeId": "willow_task",
+      "npcId": "gardener",
+      "text": "他们以前一起来画，你师傅爱看柳枝，他朋友常盯着水面。今天轮到你选。拍下让她认得出的柳影，或留一张你想给她看的湖光。",
+      "choices": []
+    },
+    {
+      "nodeId": "market_willow",
+      "npcId": "merchant",
+      "text": "你选了柳影。她从前一眼就能从画里认出那段岸。回信就从这张图说起，我再给你听听他们见面时的一声招呼。",
+      "choices": []
+    },
+    {
+      "nodeId": "market_water",
+      "npcId": "merchant",
+      "text": "你选了湖光。她从前画水，画到收摊还舍不得走。这回给她看看你今天留意到的样子。来，听一句他们见面时的招呼。",
+      "choices": []
+    },
+    {
+      "nodeId": "ending",
+      "npcId": "master",
+      "text": "你替我选好了风景，也听过摊主那声招呼。回信有开头了。我这就写一句「等你回来，咱们还去湖边坐坐」。",
+      "choices": []
+    }
+  ],
+  "arrivalBranches": [
+    {
+      "stopId": "stop_willow",
+      "nodeId": "willow_task"
+    },
+    {
+      "stopId": "stop_hefang",
+      "sceneryTagId": "willow",
+      "nodeId": "market_willow"
+    },
+    {
+      "stopId": "stop_hefang",
+      "sceneryTagId": "water",
+      "nodeId": "market_water"
+    }
+  ]
+}
