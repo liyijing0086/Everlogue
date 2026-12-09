@@ -1,5 +1,7 @@
 # 西湖共享样例
 
+当前根目录为版本 2，含两景物标签 × 两短句候选，每主题四个结局。数据出处、坐标与短句缺口见 [CONTENT-SOURCES.md](CONTENT-SOURCES.md)。`v1/` 保留单短句回归样例，旧行程继续使用其绑定版本。当前 Android 单短句页面暂用 v1，切换 v2 的工作见根目录交接说明。
+
 同一组输入供地图、任务、剧本和成果模块联调使用。这里给出契约投影，只列本用例用到的字段。scene.json 省略真实坐标、音频和文化资料；expected-record.json 省略只供 UI 的派生字段。两份剧本用于离线联调，示范对白属于虚构任务文本。样例不适合作为正式景区内容包发布。
 
 1. 加载 [场景定义](scene.json)，选用 [故人重逢](old_friend.json) 或 [江湖送信](jianghu_letter.json)。按 `openingNodeId` 显示开场。先提交 `accept`，再上报首站到达。提前上报应返回 `INVALID_STATE`，站点仍待到达。

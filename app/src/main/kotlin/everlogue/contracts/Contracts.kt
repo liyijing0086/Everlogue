@@ -12,7 +12,8 @@ data class Place(val placeId: String, val displayName: String, val latitude: Dou
 data class RouteStop(val stopId: String, val placeId: String, val taskId: String)
 data class TaskDefinition(val taskId: String, val taskType: TaskType, val allowedTagIds: Set<String> = emptySet(), val allowedPhraseIds: Set<String> = emptySet())
 enum class TaskType { PHOTO, DIALECT }
-data class ScenePack(val scenePackId: String, val scenePackVersion: Int, val schemaVersion: Int, val places: List<Place>, val npcs: List<String>, val taskDefinitions: List<TaskDefinition>, val storyThemes: List<String>, val dialectPhrases: List<String>, val stops: List<RouteStop>)
+data class ScenePack(val scenePackId: String, val scenePackVersion: Int, val schemaVersion: Int, val places: List<Place>, val npcs: List<String>, val taskDefinitions: List<TaskDefinition>, val storyThemes: List<String>, val dialectPhrases: List<String>, val stops: List<RouteStop>, val phraseDetails: List<DialectPhrase> = emptyList())
+data class DialectPhrase(val phraseId: String, val displayName: String, val mandarinMeaning: String?, val dialectText: String?, val verificationStatus: String, val sourceUrls: List<String>, val sourceGap: String?)
 data class RoutePlan(val startPoint: String, val endPoint: String, val stops: List<RouteStop>, val walkingDurationMinutes: Int, val estimatedTotalMinutes: Int)
 data class StartTripCommand(val tripId: String, val scenePackId: String, val scenePackVersion: Int, val roleId: String, val themeId: String, val routePlan: RoutePlan)
 data class ScriptRequest(val roleId: String, val themeId: String, val routePlan: RoutePlan, val scenePack: ScenePack)
@@ -29,7 +30,9 @@ data class StoryScript(
     val arrivalBranches: List<ArrivalBranch>,
     val taskIdsByStopId: Map<String, String> = emptyMap(),
     val endingTextBySceneryTagId: Map<String, String> = emptyMap(),
+    val endingBranches: List<EndingBranch> = emptyList(),
 )
+data class EndingBranch(val sceneryTagId: String, val phraseId: String, val nodeId: String)
 data class ArrivalBranch(val stopId: String, val nodeId: String, val sceneryTagId: String? = null)
 data class DialogueContext(val currentNodeId: String, val selectedChoiceIds: List<String>, val taskResults: Map<String, TaskResult>)
 enum class ArrivalSource { GPS, MANUAL, DEMO }

@@ -1,12 +1,12 @@
 {
   "tripId": "trip_demo_01",
   "scenePackId": "west_lake",
-  "scenePackVersion": 1,
+  "scenePackVersion": 2,
   "themeId": "old_friend",
   "scriptId": "old_friend_demo",
   "tripStatus": "COMPLETED",
   "currentStopId": null,
-  "endingNodeId": "ending",
+  "endingNodeId": "ending_willow_phrase_01",
   "selectedChoiceIds": [
     "accept"
   ],

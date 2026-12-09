@@ -1,69 +1,146 @@
 {
-  "schemaVersion": 1,
-  "scenePackId": "west_lake",
-  "scenePackVersion": 1,
-  "places": [
-    {
-      "placeId": "liulang_wenying",
-      "displayName": "柳浪闻莺"
-    },
-    {
-      "placeId": "qinghefang",
-      "displayName": "清河坊"
-    }
-  ],
-  "npcs": [
-    {
-      "npcId": "master"
-    },
-    {
-      "npcId": "gardener"
-    },
-    {
-      "npcId": "merchant"
-    }
-  ],
-  "storyThemes": [
-    {
-      "themeId": "old_friend"
-    },
-    {
-      "themeId": "jianghu_letter"
-    }
-  ],
-  "dialectPhrases": [
-    {
-      "phraseId": "phrase_01",
-      "displayName": "联调占位短句"
-    }
-  ],
-  "taskDefinitions": [
-    {
-      "taskId": "photo_01",
-      "taskType": "PHOTO",
-      "allowedTagIds": [
-        "willow",
-        "water"
-      ]
-    },
-    {
-      "taskId": "dialect_01",
-      "taskType": "DIALECT",
-      "allowedPhraseIds": [
-        "phrase_01"
-      ]
-    }
-  ],
-  "stops": [
-    {
-      "stopId": "stop_willow",
-      "placeId": "liulang_wenying",
-      "taskId": "photo_01"
-    },
-    {
-      "stopId": "stop_hefang",
-      "placeId": "qinghefang",
-      "taskId": "dialect_01"
-    }
-  ]
+    "schemaVersion":  1,
+    "scenePackId":  "west_lake",
+    "scenePackVersion":  2,
+    "places":  [
+                   {
+                       "placeId":  "liulang_wenying",
+                       "displayName":  "柳浪闻莺",
+                       "coordinateSystem":  null,
+                       "longitude":  null,
+                       "triggerRadiusMeters":  null,
+                       "initialTriggerRadiusMeters":  80,
+                       "radiusStatus":  "PROPOSED",
+                       "sourceUrls":  [
+                                          "https://z.hangzhou.com.cn/2021/syjy/content/content_8148543.html"
+                                      ],
+                       "sourceGap":  "缺明确入口或任务点、坐标系、测量来源与定位误差实测。80米为开发初始建议，尚未启用。",
+                       "coordinateStatus":  "PENDING",
+                       "latitude":  null
+                   },
+                   {
+                       "placeId":  "qinghefang",
+                       "displayName":  "清河坊",
+                       "coordinateSystem":  null,
+                       "longitude":  null,
+                       "triggerRadiusMeters":  null,
+                       "initialTriggerRadiusMeters":  80,
+                       "radiusStatus":  "PROPOSED",
+                       "sourceUrls":  [
+                                          "https://z.hangzhou.com.cn/2021/syjy/content/content_8159571.html"
+                                      ],
+                       "sourceGap":  "缺明确入口或任务点、坐标系、测量来源与定位误差实测。80米为开发初始建议，尚未启用。",
+                       "coordinateStatus":  "PENDING",
+                       "latitude":  null
+                   }
+               ],
+    "npcs":  [
+                 {
+                     "npcId":  "master",
+                     "personality":  "寡言、认真，谈起旧友会迟疑",
+                     "background":  "虚构画坊的师傅，教游客取景。故人线托学徒准备回信，送信线托学徒补齐会合信息。",
+                     "displayName":  "画坊师傅",
+                     "isFictional":  true
+                 },
+                 {
+                     "npcId":  "gardener",
+                     "personality":  "耐心、善于观察，给出具体取景建议",
+                     "background":  "虚构园中人物。故人线记得师傅与朋友取景，送信线帮助学徒选取容易辨认的景物。",
+                     "displayName":  "柳园花匠",
+                     "isFictional":  true
+                 },
+                 {
+                     "npcId":  "merchant",
+                     "personality":  "爽朗、说话简短，重视把意思说清楚",
+                     "background":  "虚构街边人物。故人线承接风景与问候，送信线协助转交信息；引导听读短句。",
+                     "displayName":  "老街摊主",
+                     "isFictional":  true
+                 }
+             ],
+    "storyThemes":  [
+                        {
+                            "themeId":  "old_friend"
+                        },
+                        {
+                            "themeId":  "jianghu_letter"
+                        }
+                    ],
+    "dialectPhrases":  [
+                           {
+                               "sourceGap":  "沿用旧占位ID。缺杭州话原句、语音专家或母语者复核、音频及许可。普通话释义为创作意图。",
+                               "dialectText":  null,
+                               "phraseId":  "phrase_01",
+                               "mandarinMeaning":  "你来啦",
+                               "displayName":  "招呼候选（待核实）",
+                               "sourceUrls":  [
+
+                                              ],
+                               "verificationStatus":  "PENDING",
+                               "audioRef":  null
+                           },
+                           {
+                               "sourceGap":  "报道出现杭州话“再会”的文字用例，发音、具体使用语境和可用录音仍待复核及授权。",
+                               "dialectText":  "再会",
+                               "phraseId":  "phrase_02",
+                               "mandarinMeaning":  "再见，期待再会",
+                               "displayName":  "告别候选（待核实）",
+                               "sourceUrls":  [
+                                                  "https://hznews.hangzhou.com.cn/wghz/content/2023-01/16/content_8449527.htm"
+                                              ],
+                               "verificationStatus":  "PENDING",
+                               "audioRef":  null
+                           }
+                       ],
+    "taskDefinitions":  [
+                            {
+                                "taskId":  "photo_01",
+                                "taskType":  "PHOTO",
+                                "allowedTagIds":  [
+                                                      "willow",
+                                                      "water"
+                                                  ]
+                            },
+                            {
+                                "taskId":  "dialect_01",
+                                "taskType":  "DIALECT",
+                                "allowedPhraseIds":  [
+                                                         "phrase_01",
+                                                         "phrase_02"
+                                                     ]
+                            }
+                        ],
+    "stops":  [
+                  {
+                      "stopId":  "stop_willow",
+                      "placeId":  "liulang_wenying",
+                      "taskId":  "photo_01"
+                  },
+                  {
+                      "stopId":  "stop_hefang",
+                      "placeId":  "qinghefang",
+                      "taskId":  "dialect_01"
+                  }
+              ],
+    "cultureNotes":  [
+                         {
+                             "checkedOn":  "2026-12-08",
+                             "sourceGap":  "已核对页面基本表述，坐标和现场任务点尚待实测。",
+                             "sourceUrl":  "https://z.hangzhou.com.cn/2021/syjy/content/content_8148543.html",
+                             "summary":  "柳浪闻莺是西湖十景之一，公园位于南山路一侧。",
+                             "sourceDate":  "2022-01-18",
+                             "publisher":  "杭州网，文内来源为水域管理处",
+                             "verificationStatus":  "SOURCE_CHECKED",
+                             "placeId":  "liulang_wenying"
+                         },
+                         {
+                             "checkedOn":  "2026-12-08",
+                             "sourceGap":  "此资料仅支持街区介绍，未提供可启用的任务点坐标。",
+                             "sourceUrl":  "https://z.hangzhou.com.cn/2021/syjy/content/content_8159571.html",
+                             "summary":  "清河坊历史文化街区以河坊街和南宋御街交叉处为核心骨架。",
+                             "sourceDate":  "2022-01-30",
+                             "publisher":  "杭州网，文内来源为上城发布",
+                             "verificationStatus":  "SOURCE_CHECKED",
+                             "placeId":  "qinghefang"
+                         }
+                     ]
 }

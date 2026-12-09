@@ -17,7 +17,7 @@ import org.junit.Test
 
 /** Uses the same persisted service and fixture scripts that AppGraph wires into Debug. */
 class PersistedJourneyTest {
-    private fun fixture(name: String) = javaClass.classLoader!!.getResourceAsStream("$name.json")!!
+    private fun fixture(name: String) = javaClass.classLoader!!.getResourceAsStream("v1/$name.json")!!
         .bufferedReader().use { it.readText() }
 
     private class MemoryStore : TripStore {

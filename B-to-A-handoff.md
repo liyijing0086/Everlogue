@@ -1,6 +1,29 @@
 # Everlogue B 到 A 对接说明
 
-更新日期：2026-12-06。本文供 A 接入 B 的游览流程时使用。公共签名以 `west-lake-team-specs-v0.1.1/docs/contracts.md` 为准，状态变化以 `docs/state-machine.md` 为准。B 每次修改影响 A 的接口、字段、状态或调用顺序时，应先更新本文，再交付改动。
+## 2026-12-08 · 西湖版本 2 与双短句结局
+
+B 交付根目录西湖 `scene.json` 版本 2 和两份四结局备用剧本。坐标与坐标系仍待核实，公开 `Place` 定位字段为空；80 米初始半径是内容 JSON 中的开发建议。三位 NPC 的背景和性格均标记虚构。两项短句候选的释义、来源缺口和 PENDING 状态位于 `ScenePack.phraseDetails`，完整资料见样例目录 `CONTENT-SOURCES.md`。
+
+`endingBranches` 按 `sceneryTagId` 和 `phraseId` 指向 `nodeId`，首站标签与末站短句都来自实际提交。`TripService` 的签名沿用当前实现，A 继续提交 `DialectResult(phraseId, true, recordingAssetId?)`。末站完成后从快照或 `StoryCardData` 读取对应结局和短句，页面无需拼接结局。B 校验组合覆盖、节点引用和后继门槛，八条服务路线含重建服务与故事卡查询均有验收。
+
+当前 `AppGraph` 暂时读取 `v1/scene.json` 与 `v1` 的两主题剧本，以配合 A 现有单短句页。A 切换 v2 时需要在同一次接线中完成以下动作。
+
+1. `AppGraph` 将内容资源读取路径切回根目录；`TripViewModel.prepare` 的新行程加载改为 `scenePackVersion=2`。旧行程继续使用绑定内容，恢复时查询场景版本 1 应从 `v1/scene.json` 读取，不能让 v2 替换旧数据。
+2. `TripViewModel` 中 `allowedPhraseIds.singleOrNull()` 改为两项列表，页面显示候选名称、释义及待核实状态。切换短句时取消播放器与已有播毕状态，以新 phraseId 开始播放请求，只有当前选中项播毕才能提交。
+3. `DemoDialectPlayer` 当前只支持 phrase_01。phrase_02 无正式音频，需补齐经许可本地音频映射后再开放真实听读。开发模式如使用普通话试音，应明显标为试音，分别绑定两种语义；服务验收的成功播放输入不能当作设备音频通过。
+4. `StoryCardContent` 的 phrase_01 固定“开发提示音”映射需按绑定版本更新。v2 使用 B 返回的候选显示名和核验状态，v1 继续标为原开发提示音。PNG 重新检查照片授权，结局按 B 返回正文显示。
+
+旧版场景与剧本备份在 `v1/`，旧 Room 事件缺 `endingBranches` 时保持单一结局，缺 taskIdsByStopId 时按原绑定场景重建。结局 ID 在新版为 ending_willow_phrase_01 等组合 ID，A 不应写死 ending。纯内存旧 DemoTrip 仅作为 v1 回归，当前页面通过正式 TripService 接线。数据库无需迁移，版本 1 的照片与短句记录不改写为版本 2。
+
+联调固定一个标签先选招呼，再开新行程选告别。故人线应分别落在回信开头的招呼与信末再会，江湖线应分别落在会合开口与下回约定；两种标签还应各自保留柳岸或水面线索。两主题 × 两标签 × 两短句共八趟，逐趟检查 PNG 与完成快照一致。坐标与正式方言资料未核实，GPS 和正式音频设备验收仍待补。
+
+更新日期：2026-12-08。本文供 A 接入 B 的游览流程时使用。公共签名以 `west-lake-team-specs-v0.1.1/docs/contracts.md` 为准，状态变化以 `docs/state-machine.md` 为准。B 每次修改影响 A 的接口、字段、状态或调用顺序时，应先更新本文，再交付改动。
+
+## 2026-12-06 · B 对合并版本的验收复核
+
+B 在 `a25a952` 核对合并应用与 A 交付 `0d74e5a` 一致。修正离线验收中仍期待原始 `phrase_01` 的显示断言，补查正式成果数据到 `StoryCardContent.fromData` 的转换，五组离线检查及现有七项 JVM 单测通过。A 已有设备记录在 ROADMAP 保留来源；本机缺少 A 的 SDK、APK 和模拟器，Android 构建停在 Wrapper 下载并中止，本轮未执行独立设备复验。
+
+A 重新核验时使用合并版本构建 APK，保留数据安装并记录提交和 APK 哈希。用真实选图、本地 WAV 分别完成两主题 × 两标签四趟，至少一趟首站后强停重开，逐张导出 PNG 并在系统图库打开，再复查取消选图、播放失败和连续确认。正式方言素材仍按既定交接待补。P0 的当前结论与未验证项见 ROADMAP 顶部。
 
 ## 2026-12-06 AB0-1 · A 端设备结果与 B 复核（A → B）
 

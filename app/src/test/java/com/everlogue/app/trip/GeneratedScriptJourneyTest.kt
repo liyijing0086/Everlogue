@@ -18,7 +18,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GeneratedScriptJourneyTest {
-    private fun fixture(name: String) = javaClass.classLoader!!.getResourceAsStream("$name.json")!!
+    private fun fixture(name: String) = javaClass.classLoader!!.getResourceAsStream("v1/$name.json")!!
         .bufferedReader().use { it.readText() }
 
     private class MemoryStore : TripStore {

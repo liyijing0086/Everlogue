@@ -42,7 +42,7 @@ ID 首版均用 String；跨模块调用保留具体参数名。下列字段为�
 | Place / RouteStop | Place 使用 placeId、displayName、latitude、longitude、coordinateSystem、triggerRadiusMeters；RouteStop 使用 stopId、placeId、taskId。stopId 标识路线上的一次停靠，placeId 标识现实地点 |
 | RouteRequest / RoutePlan | 请求含 scenePackId、scenePackVersion、startPoint、endPoint；结果含 startPoint、endPoint、stops（有序）、walkingDurationMinutes、estimatedTotalMinutes。首版故事要求两站顺序有效，调整起终点仍需校验 |
 | StartTripCommand | tripId、scenePackId、scenePackVersion、roleId、themeId、routePlan。开始请求重试沿用同一 tripId |
-| ScriptRequest / StoryScript | 请求含 roleId、themeId、routePlan、scenePack。返回 scriptId、schemaVersion、scriptSource、openingNodeId、nodes、endingNodeIds，以及从已校验路线绑定的 taskIdsByStopId（stopId → taskId）。可选 `endingTextBySceneryTagId` 按照片标签提供同一结局节点的台词。scriptSource 取 ONLINE 或 FALLBACK |
+| ScriptRequest / StoryScript | 请求含 roleId、themeId、routePlan、scenePack。返回 scriptId、schemaVersion、scriptSource、openingNodeId、nodes、endingNodeIds，以及从已校验路线绑定的 taskIdsByStopId（stopId → taskId）。可选 `endingBranches` 按照片标签和短句 ID 选择结局节点；旧 `endingTextBySceneryTagId` 提供按照片标签的单节点台词。scriptSource 取 ONLINE 或 FALLBACK |
 | DialogueNode / DialogueContext | 节点含 nodeId、npcId、text、choices，各选项含 choiceId 和后继节点引用；上下文含 currentNodeId、selectedChoiceIds、taskResults。剧本分支须覆盖每个合法标签及任务结果 |
 | ArrivalCandidate / ArrivalCommand | 候选只给 stopId。命令含 commandId、tripId、stopId、arrivalSource；来源取 GPS、MANUAL、DEMO |
 | ChoiceCommand / TaskCommand | 选择命令含 commandId、tripId、nodeId、choiceId；任务命令含 commandId、tripId、stopId、taskId、result |
@@ -69,6 +69,10 @@ ID 首版均用 String；跨模块调用保留具体参数名。下列字段为�
 
 ## 字段与兼容性
 
+- 西湖内容版本 2 的 `endingBranches` 是可选新增字段，元素含 `sceneryTagId`、`phraseId`、`nodeId`。提供时必须完整且唯一地覆盖首站 `allowedTagIds` × 末站 `allowedPhraseIds`，分支的节点集合须等于 `endingNodeIds`。所有结局必须存在且无普通选项后继，开场或任务节点不能通过选项直达结局。此模式与 `endingTextBySceneryTagId` 互斥。`TripService` 在末站提交事务中以真实照片标签和短句 ID 选结局，并将 `endingNodeId` 随事件保存。
+- 未提供 `endingBranches` 的历史剧本仍要求单一 `endingNodeIds`，继续支持原节点文字和可选 `endingTextBySceneryTagId`。新行程绑定西湖版本 2，旧行程按保存的版本、场景 JSON 和剧本回放，Room 表结构及命令签名继续使用。
+- `ScenePack.phraseDetails` 是可选补充列表，元素含 phraseId、displayName、mandarinMeaning?、dialectText?、verificationStatus、sourceUrls、sourceGap?。旧 JSON 缺核验数据时默认 PENDING，原 `dialectPhrases` ID 列表继续使用。候选内容不得展示为已核实方言。
+- 场景源 JSON 的 NPC 设定和 `cultureNotes` 保存在绑定内容中。地点 `coordinateStatus=VERIFIED` 时必须提供有效经纬度、WGS84/GCJ02 坐标系和正数触发半径；PENDING 时公开 `Place` 的定位字段为空。`initialTriggerRadiusMeters` 为待实测建议，不用于 GPS 到站。来源细目见西湖 `CONTENT-SOURCES.md`。
 - 文本使用 UTF-8。必填数组允许为空的时机按业务状态决定，例如 PREPARING 时还没有任务结果。未知必填枚举、重复稳定 ID、断开的跨表引用均视为无效输入。
 - sceneryTagId 来自游客选择；用作剧情条件时按 ID 匹配。游客素材必须属于本次 tripId。samplePlayed 由播放完成回调提供，页面点击播放时尚不能标记为 true。
 - `recordingAssetId` 可省略或传 `null`，提供时必须是非空白素材 ID。新任务提交在存储事务成功后返回快照。末站完成时在事件中一并保存 `endingNodeId`，恢复时核对它与绑定剧本计算出的结局一致。旧末站事件无该字段时使用绑定剧本推导的结局，事件和 Room 表无需迁移。

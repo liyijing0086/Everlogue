@@ -1,5 +1,33 @@
 # 入景｜双人阶段计划（2026-12-01）
 
+### 2026-12-06 P0 合并版本验收结论（B 复核）
+
+验收基线为本地 `B@a25a952998650e3ef4206ca5b21110a1af0f8c9f`，开始时工作区干净。本轮核对 `git diff --exit-code 0d74e5a HEAD -- app build.gradle.kts settings.gradle.kts gradle gradlew gradlew.bat tools` 返回 0，合并版本的应用、构建配置和工具与 A 的交付提交相同。下列设备结果复用本文件原有 AB0-1 记录，其 APK SHA-256 为 `A0214BBB3EAAF94D260615206420CDD484E18330583C44AE4B1B69402AFF0825`。本机未取得该 APK、原设备或原始 Room 数据，未独立重现那四趟设备操作。
+
+**P0 当前结论为自动化检查通过，合并版本重新构建及设备复验待完成。** A 已记录同源码的四趟设备通过，当前环境无法重新确认安装包、设备数据与操作结果。正式方言音频仍待核实，现有真实本地播放资源为开发 WAV 提示音。
+
+| 检查 | 本轮实际执行与结果 |
+|---|---|
+| Android 构建及 Gradle 单测 | 执行 `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain`，Wrapper 仍尝试下载 Gradle 8.7。等待后仅取得部分发行包，主动中止，退出码 1。未进入 Android 项目配置、编译或 Gradle 单测。 |
+| 相关 JVM 单测 | 复用现有 5 个测试类，以 JDK 17、IDE 内 Kotlin 编译器及 JUnit 4.13.2 直接编译执行，结果 `OK (7 tests)`。覆盖 DemoTrip、播放门、定位规则、绑定剧本恢复、持久化标签/故事卡。此结果单列为 JVM 执行。 |
+| B 离线验收 | 首次运行通过第一组后在 `ContractAcceptance.kt` 的旧显示断言失败。A 已将 `phrase_01` 改为“开发提示音（非正式方言）”，同步该断言并增加 `StoryCardContent.fromData` 的主题、地点、标签、短句说明和结局检查后，重跑五组全部 `PASS`。覆盖四条新路线、八条新旧记录的成果隔离、提前到站、幂等、覆盖拒绝、事务失败回滚及恢复。 |
+| 差异检查 | `git diff --check` 通过。应用源码沿用合并基线，本轮只更新 B 验收断言和验收文档。 |
+
+本机环境为 Windows、JDK `17.0.20`。A 记录使用的 `C:\Users\z1033\AppData\Local\Temp\everlogue-sdk` 在本机不存在；未设置 SDK 环境变量，无 `local.properties`、完整 Gradle 发行包或 Android 依赖缓存，PATH 无 `adb` / `emulator`，也无 `app/build/outputs/apk/debug/app-debug.apk`。当前用户为 huawei。设备安装与点按受到这些具体环境条件阻塞。
+
+下表复用 A 的 API 35 `Everlogue_API_35` 模拟器记录。输入是真实系统选图、真实素材登记、内置剧本和 `demo_dialect_tone.wav`；模拟器 `-no-audio`，播放完成回调及门禁有记录，声音听感未验证。
+
+| 输入路线 / tripId 前缀 | A 既有设备观测与输出 | B 本轮复验状态 |
+|---|---|---|
+| 故人重逢 × willow / `eb2a7aaa` | 真实照片、授权 true；首站后强停且不清数据，重开同 tripId、assetId，继续清河坊；柳影回信结局；`入景-eb2a7aaa.png` 经系统图库打开，有本趟照片。 | 未在当前设备重跑，沿用 A 记录。 |
+| 故人重逢 × water / `a85206ae` | 首次取消选图无素材且不推进；再选竖图、授权 false，得到湖光回信结局；`入景-a85206ae.png` 在图库打开为文字卡。 | 未在当前设备重跑，沿用 A 记录。 |
+| 江湖送信 × willow / `80636f3b` | 本趟竖图、授权 true；播放中离页和 Debug 注入失败均不推进，重播毕才进入指路结局；`入景-80636f3b.png` 在图库打开。 | 未在当前设备重跑，沿用 A 记录。 |
+| 江湖送信 × water / `c445118f` | 新行程无上一趟状态；确认连点后两项任务各一条事件；本趟照片与湖光指路结局；`入景-c445118f.png` 在图库打开。 | 未在当前设备重跑，沿用 A 记录。 |
+
+尚未完成的本轮项目包括合并提交的 Android 构建、Gradle 任务下的单测、当前 APK 四趟设备流程、真实选图/本地播放、首站强停恢复、系统图库打开 PNG、新行程清空、取消选图、播放失败及连点的独立设备复验。A 的故障记录使用 Debug 注入，真实音频解码故障和真机声音听感均未验证。上述缺口不以服务或存储替身的 PASS 抵销。
+
+本机自动化复查在仓库根目录运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，预期五行 `PASS`。JVM 测试的依赖和编译结果仅保留在 `%TEMP%\everlogue-p0-jvm-20261206`，使用原有测试源码、Kotlin 编译器和 JUnitCore 执行。Android 环境可用后，先运行上表构建命令并确认 `BUILD SUCCESSFUL`，保留应用数据安装生成的 APK，再按下文四趟步骤逐项核验；APK 签名须与原安装兼容以保留旧行程。
+
 ### 2026-12-06 AB0-1 · P0 联合验收 A 端设备记录
 
 固定版本：本地 `dev-a-android@8172732` 加 A0-1～A0-3 未暂存改动；使用同一 Debug APK，SHA-256 `A0214BBB3EAAF94D260615206420CDD484E18330583C44AE4B1B69402AFF0825`，`adb install -r` 保留数据。设备为 `Android SDK built for x86_64`、API 35、`Everlogue_API_35` 模拟器，启动参数含 `-no-audio`。因此只核对本地 `demo_dialect_tone.wav` 的 `MediaPlayer` 回调和页面状态，不评价扬声器听感；剧本均为内置示例，非在线模型。整合版已强制重跑 Debug 构建、Release Kotlin 编译和 7 项 JVM 测试，均通过；本轮未重建 APK。

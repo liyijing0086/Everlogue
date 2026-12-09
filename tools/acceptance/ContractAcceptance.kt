@@ -78,7 +78,7 @@ fun main(args: Array<String>) = runBlocking {
         val card = checkNotNull(StoryCardContent.fromTrip(done))
         check(card.theme == if (theme == "old_friend") "故人重逢" else "江湖送信")
         check(card.scenery == if (tag == "willow") "柳影" else "湖光")
-        check(card.phrase == "phrase_01" && card.ending == endingText)
+        check(card.phrase == "开发提示音（非正式方言）" && card.ending == endingText)
         check(done.taskResults["dialect_01"] == DialectResult("phrase_01", true, null))
         check(done.stopStates["stop_hefang"] == StopStatus.COMPLETED)
         check(service.observeTrip(command.tripId).first() == done)

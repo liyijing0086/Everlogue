@@ -51,7 +51,9 @@ $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/Contra
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/PersistenceAcceptance.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/StoryAcceptance.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/MediaAcceptance.kt')).Path
+$sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/SceneV2Acceptance.kt')).Path
 $fixtures = (Resolve-Path -LiteralPath (Join-Path $repo 'west-lake-team-specs-v0.1.1/fixtures/west_lake')).Path
+$legacyFixtures = Join-Path $fixtures 'v1'
 $libs = @((Join-Path $kotlinLib 'kotlin-stdlib.jar'), (Join-Path $kotlinLib 'kotlinx-coroutines-core-jvm.jar'), $JsonJar) -join ';'
 $jar = Join-Path ([IO.Path]::GetTempPath()) ("everlogue-arrival-{0}.jar" -f [guid]::NewGuid())
 
@@ -61,16 +63,18 @@ try {
     $encodingFlags = @('-Dfile.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Dsun.stderr.encoding=UTF-8')
     & $java @encodingFlags -cp "$kotlinLib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -kotlin-home $KotlinHome -jvm-target 17 -classpath $libs -d $jar @sources
     if ($LASTEXITCODE -ne 0) { throw "Kotlin compilation failed (exit $LASTEXITCODE)." }
-    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.ArrivalAcceptanceKt $fixtures
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.ArrivalAcceptanceKt $legacyFixtures
     if ($LASTEXITCODE -ne 0) { throw "Arrival acceptance failed (exit $LASTEXITCODE)." }
-    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.ContractAcceptanceKt $fixtures
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.ContractAcceptanceKt $legacyFixtures
     if ($LASTEXITCODE -ne 0) { throw "Contract acceptance failed (exit $LASTEXITCODE)." }
-    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.PersistenceAcceptanceKt $fixtures
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.PersistenceAcceptanceKt $legacyFixtures
     if ($LASTEXITCODE -ne 0) { throw "Persistence acceptance failed (exit $LASTEXITCODE)." }
-    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.StoryAcceptanceKt $fixtures
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.StoryAcceptanceKt $legacyFixtures
     if ($LASTEXITCODE -ne 0) { throw "Story acceptance failed (exit $LASTEXITCODE)." }
-    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.MediaAcceptanceKt $fixtures
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.MediaAcceptanceKt $legacyFixtures
     if ($LASTEXITCODE -ne 0) { throw "Media acceptance failed (exit $LASTEXITCODE)." }
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.SceneV2AcceptanceKt $fixtures
+    if ($LASTEXITCODE -ne 0) { throw "Scene v2 acceptance failed (exit $LASTEXITCODE)." }
 } finally {
     [Console]::OutputEncoding = $previousEncoding
     if (Test-Path -LiteralPath $jar -PathType Leaf) { Remove-Item -LiteralPath $jar }
