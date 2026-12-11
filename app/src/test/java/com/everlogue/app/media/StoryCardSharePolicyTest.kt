@@ -23,4 +23,14 @@ class StoryCardSharePolicyTest {
         assertFalse(a1 == b)
         assertTrue(a1.endsWith(".png"))
     }
+
+    @Test
+    fun exportIsReusedOnlyWhileConsentIsUnchanged() {
+        assertTrue(StoryCardSharePolicy.shouldReuseExport(true, true, true))
+        assertTrue(StoryCardSharePolicy.shouldReuseExport(true, false, false))
+        assertFalse(StoryCardSharePolicy.shouldReuseExport(true, true, false))
+        assertFalse(StoryCardSharePolicy.shouldReuseExport(true, false, true))
+        assertFalse(StoryCardSharePolicy.shouldReuseExport(false, true, true))
+        assertFalse(StoryCardSharePolicy.shouldReuseExport(true, null, true))
+    }
 }

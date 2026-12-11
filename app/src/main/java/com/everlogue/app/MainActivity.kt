@@ -156,6 +156,7 @@ private fun TripScreen(vm: TripViewModel) {
     var exporting by remember(trip?.tripId) { mutableStateOf(false) }
     var failNextExport by remember(trip?.tripId) { mutableStateOf(false) }
     var exportedUri by remember(trip?.tripId) { mutableStateOf<Uri?>(null) }
+    var exportedConsent by remember(trip?.tripId) { mutableStateOf<Boolean?>(null) }
     var shareMessage by remember(trip?.tripId) { mutableStateOf<String?>(null) }
     var previewOpen by remember(trip?.tripId) { mutableStateOf(false) }
     val exportCard = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
@@ -177,6 +178,7 @@ private fun TripScreen(vm: TripViewModel) {
                     } ?: error("Cannot open selected file")
                 }
                 exportedUri = uri
+                exportedConsent = vm.photoAsset?.allowStoryCardUse == true
                 "故事卡 PNG 已保存。"
             } catch (_: Exception) {
                 runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
@@ -199,7 +201,10 @@ private fun TripScreen(vm: TripViewModel) {
                     context.contentResolver.openInputStream(candidate)?.use { it.read() >= 0 } == true
                 }.getOrDefault(false)
             }
-            val uri = if (exportedReadable) candidate else withContext(Dispatchers.IO) {
+            val currentConsent = vm.photoAsset?.allowStoryCardUse == true
+            val reuseExport = StoryCardSharePolicy.shouldReuseExport(
+                exportedReadable, exportedConsent, currentConsent)
+            val uri = if (reuseExport) candidate else withContext(Dispatchers.IO) {
                 runCatching {
                     val latest = vm.loadStoryCard(journey.tripId) ?: error("Story card unavailable")
                     val dir = File(context.filesDir, "exports").apply { mkdirs() }
@@ -232,7 +237,7 @@ private fun TripScreen(vm: TripViewModel) {
             }
             try {
                 context.startActivity(Intent.createChooser(send, "分享故事卡"))
-                shareMessage = if (exportedReadable) "已打开分享面板（分享已导出的 PNG）。"
+                shareMessage = if (reuseExport) "已打开分享面板（分享已导出的 PNG）。"
                     else "已打开分享面板（使用应用内故事卡副本）。"
             } catch (_: ActivityNotFoundException) {
                 shareMessage = "未找到可接收图片的应用。"
@@ -300,6 +305,8 @@ private fun TripScreen(vm: TripViewModel) {
                                 onCheckedChange = vm::setCardConsent)
                             Text(if (vm.photoAsset?.allowStoryCardUse == true) "同意故事卡用图" else "故事卡不使用照片")
                         }
+                        Text("关闭开关即撤回本趟故事卡用图；已导出的旧 PNG 不会改动。",
+                            style = MaterialTheme.typography.bodySmall)
                     }
                     if (legacyPhotoReadable != null) Text(if (legacyPhotoReadable == true)
                         "旧行程照片可读取，但无故事卡用途授权；本次显示文字卡。" else

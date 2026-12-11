@@ -1,5 +1,15 @@
 # 代码修改日志
 
+## 2026-12-11 · A1-2 故事卡用图撤回与分享一致性
+
+- 修改范围：分享前不再无条件复用已导出的 PNG。`StoryCardSharePolicy.shouldReuseExport()` 只在“导出时的用图授权”与“当前授权”一致时复用导出 URI；撤回后即使旧 PNG 仍可读，也重新渲染并覆盖 `files/exports/share-<tripId>.png` 私有副本再分享。结局页撤回开关旁增加说明，用户已导出的旧 PNG 不会被改动。新增 5 项分享来源判定测试。
+- 实际验证：Debug、Release Kotlin 编译通过；29 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器 + ShareCatcher：
+  - 路径 A（`eac098aa-2bb5-4555-acbf-488e5915307c`）：允许后导出含照片 PNG 94,882 B（900×1223，照片区与源图 MAE 0.0），预览截图橙色照片像素 105,060；撤回后同一预览降为 0，重新导出文字卡 90,510 B（900×1200），分享接收端 `bytes=90510`，旧导出文件哈希与时间戳不变。
+  - 撤回后旧照片导出仍可读时再分享：接收端走 `content://com.everlogue.app.photos/exports/share-eac098aa….png`、90,510 B，没有复用 Downloads 里的旧照片导出；随后强制停止重开仍为文字卡。
+  - 路径 B（`abd05846-b3cd-4fe7-a8d1-aa4828fdd666`，不导出）：私有副本含照片 91,033 B（900×1223）；撤回后同一路径覆盖为文字卡 89,461 B（900×1200），接收端实际打开；强制停止重开后仍无照片。
+  - 跨行程：A 已撤回时，B 的已授权卡片仍以 91,033 B 含照片分享；旧行程继续显示无照片文字卡。两趟的景点、结局事件均保留（A：willow / `ending_willow_phrase_01`；B：water / `ending_water_phrase_01`）。
+- 尚未验证：真机微信等第三方接收端；系统“仅本次允许”等授权逐次变化；B 侧故事卡数据接口不变，本轮未改。APK SHA-256 `E002BEF4180E4AE6A8A71C4DA4785050767E43FC2D1EE294B23A49617C8AF949`。
+
 ## 2026-12-11 · A1-1 到站页外部地图
 
 - 修改范围：新增 `MapTargetPolicy`（VERIFIED WGS84 才给精确坐标，否则按“杭州 + 站名”搜索）及 3 项 JVM 测试；`TripViewModel` 暴露当前站点 `Place`；到站页新增“在地图中查看 / 在地图中搜索站名”，Debug 构建另有明确标注的测试坐标入口；Manifest 增加 `VIEW geo` 查询。未接入地图 SDK 或 Key，未申请定位权限即可查看。
