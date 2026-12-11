@@ -1,5 +1,11 @@
 # 代码修改日志
 
+## 2026-12-11 · A1-1 到站页外部地图
+
+- 修改范围：新增 `MapTargetPolicy`（VERIFIED WGS84 才给精确坐标，否则按“杭州 + 站名”搜索）及 3 项 JVM 测试；`TripViewModel` 暴露当前站点 `Place`；到站页新增“在地图中查看 / 在地图中搜索站名”，Debug 构建另有明确标注的测试坐标入口；Manifest 增加 `VIEW geo` 查询。未接入地图 SDK 或 Key，未申请定位权限即可查看。
+- 实际验证：Debug、Release Kotlin 编译通过；28 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器 + 本地 MapCatcher：行程 `b81e6d10-abed-40c6-9d89-7e1ce3edc2a0` 第一站发出 `geo:0,0?q=杭州 柳浪闻莺`，返回后仍在该到站页、tripId 与事件数不变（1）；Debug 入口发出 `geo:30.241,120.149?q=30.241,120.149(柳浪闻莺)`；禁用唯一地图接收方时提示“未找到可打开地图的应用，可继续当前行程。”；撤销定位权限后仍可打开地图且未产生到站事件；完成第一站后第二站发出 `geo:0,0?q=杭州 清河坊`，未沿用第一站，事件数保持 3。
+- 尚未验证：真机上高德/Google Maps 的目标点目视核对；B 的 VERIFIED 坐标到位后的精确 `geo:` 目标；应用内地图（本轮不接 SDK）。APK SHA-256 `636B332AFD5C6ED5D19745B4BF53C264F7D23AF69A225FC032946AA2F81AC79E`。
+
 ## 2026-12-11 · A1-1 GPS 到站距离与模拟器验收
 
 - 修改范围：`LocationArrivalPolicy` 增加距离、`ArrivalCheck/ArrivalStatus` 与 `withinRadius`；`TripViewModel` 拆分“测量距离”和“确认到站”，保存距离/半径/状态并阻止重复确认，换站清理；到站页增加定位状态、距离、Debug 坐标标识和分步按钮；新增 `DebugArrivalTargets`（仅 Debug，50 米测试半径）和边界单测。生产仍只接受 VERIFIED 的 WGS84 坐标与正半径，不使用场景 `initialTriggerRadiusMeters`。

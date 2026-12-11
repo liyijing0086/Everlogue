@@ -5,7 +5,7 @@
 - A 已交付：到站页显示定位状态、当前距离与半径，“获取当前位置与距离”只测量，“用当前位置到站”重新取位置后按 `LocationArrivalPolicy` 判定并调用正式 `TripService.reportArrival`；换站清理状态，重复点击不重复上报。Debug 构建另有明确标注的测试坐标（两站，50 米测试半径，见 `DebugArrivalTargets`），Release 不启用。
 - 生产到站仍只接受 `coordinateStatus=VERIFIED` 的 `Place`：当前西湖 v2 两站经纬度、`coordinateSystem`、`triggerRadiusMeters` 均为空，`initialTriggerRadiusMeters=80` 且为 PROPOSED，按契约不能用于到站。因此生产 GPS 目前会提示“本站尚无已核实的 WGS84 坐标和到站半径”。
 - B 待交付：两站经核实的经纬度、坐标系（WGS84；若为 GCJ02 请给出与 WGS84 的转换规则）、实测触发半径，并把 `coordinateStatus` 置为 VERIFIED 让 `ScenePackRepository` 填充 `Place`。任务说明提到 50 米，但当前场景建议值为 80 米，请确认最终半径；A 的判定代码无需再改。
-- 地图：仓库无地图 SDK/Key/入口，A 需在地图供应商（Google Maps/高德等）与 Key、计费、网络配置确定后接入；在此之前只能验收距离与到站规则，不能验收地图上的目标点。
+- 地图：A 已在到站页接入系统地图 Intent（不接 SDK/Key）。当前两站 PENDING，按钮为“在地图中搜索站名”，发送 `geo:0,0?q=杭州 <站名>`；B 提供 VERIFIED 坐标后同一入口会发送精确 `geo:` 目标。应用内地图仍需地图供应商 SDK/Key，本轮不做；真机地图目标目视待验。
 
 ## 2026-12-11 A1-2 游客可选录音与素材读取语义（A → B）
 

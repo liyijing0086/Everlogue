@@ -42,6 +42,9 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         private set
     var selectedPhraseId by mutableStateOf<String?>(null)
         private set
+    /** The scene Place for the current target stop; may still be PENDING (no coordinates). */
+    var currentStopPlace by mutableStateOf<Place?>(null)
+        private set
     var playbackStatus by mutableStateOf(PlaybackStatus.IDLE)
         private set
     var recordingAsset by mutableStateOf<MediaAsset?>(null)
@@ -122,6 +125,10 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
                         candidate.stopId == it.currentStopId && it.stopStates[candidate.stopId] == StopStatus.IN_PROGRESS
                     }
                     val pack = (services.scenes.loadScenePack(it.scenePackId, it.scenePackVersion) as? Outcome.Success)?.value
+                    val currentStop = it.routePlan.stops.firstOrNull { candidate -> candidate.stopId == it.currentStopId }
+                    currentStopPlace = currentStop?.let { candidate ->
+                        pack?.places?.firstOrNull { place -> place.placeId == candidate.placeId }
+                    }
                     val definition = stop?.let { current ->
                         pack?.taskDefinitions?.singleOrNull { task -> task.taskId == current.taskId }
                     }

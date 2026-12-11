@@ -44,6 +44,8 @@ import com.everlogue.app.media.StoryCardSharePolicy
 import com.everlogue.app.media.PlaybackStatus
 import com.everlogue.app.recap.StoryCardContent
 import com.everlogue.app.recap.StoryCardRenderer
+import com.everlogue.app.route.DebugArrivalTargets
+import com.everlogue.app.route.MapTargetPolicy
 import com.everlogue.app.ui.TripViewModel
 import com.everlogue.app.ui.theme.EverlogueTheme
 import java.io.File
@@ -241,6 +243,7 @@ private fun TripScreen(vm: TripViewModel) {
         if (permissions.values.any { it }) vm.measureArrival() else vm.locationPermissionDenied()
     }
     var tag by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf<String?>(null) }
+    var mapMessage by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf<String?>(null) }
     Scaffold { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -333,6 +336,50 @@ private fun TripScreen(vm: TripViewModel) {
                 Text("下一站：$name", style = MaterialTheme.typography.headlineSmall)
                 Button(onClick = { vm.arrive(ArrivalSource.DEMO) }) { Text("演示到站 · $name") }
                 OutlinedButton(onClick = { vm.arrive(ArrivalSource.MANUAL) }) { Text("手动到站 · $name") }
+                val mapTarget = MapTargetPolicy.resolve(name, vm.currentStopPlace)
+                OutlinedButton(onClick = {
+                    mapMessage = null
+                    val uri = if (mapTarget.precise)
+                        Uri.parse("geo:${mapTarget.latitude},${mapTarget.longitude}?q=${mapTarget.latitude},${mapTarget.longitude}(${Uri.encode(name)})")
+                    else Uri.parse("geo:0,0?q=${Uri.encode("杭州 $name")}")
+                    val view = Intent(Intent.ACTION_VIEW, uri)
+                    val handlers = runCatching {
+                        context.packageManager.queryIntentActivities(view, PackageManager.MATCH_DEFAULT_ONLY)
+                    }.getOrNull()
+                    if (handlers.isNullOrEmpty()) {
+                        mapMessage = "未找到可打开地图的应用，可继续当前行程。"
+                    } else try {
+                        context.startActivity(view)
+                    } catch (_: ActivityNotFoundException) {
+                        mapMessage = "未找到可打开地图的应用，可继续当前行程。"
+                    }
+                }) { Text(mapTarget.actionLabel) }
+                Text(if (mapTarget.precise) "将在地图中显示当前站点的已核实坐标。"
+                    else "当前站点尚无已核实坐标，将按“杭州 + 站名”搜索地点。",
+                    style = MaterialTheme.typography.bodySmall)
+                mapMessage?.let { Text(it) }
+                if (BuildConfig.DEBUG && !mapTarget.precise) {
+                    val debugPlace = DebugArrivalTargets.placeFor(stop.placeId)
+                    if (debugPlace != null) {
+                        OutlinedButton(onClick = {
+                            mapMessage = null
+                            val uri = Uri.parse("geo:${debugPlace.latitude},${debugPlace.longitude}?q=${debugPlace.latitude},${debugPlace.longitude}(${Uri.encode(name)})")
+                            val view = Intent(Intent.ACTION_VIEW, uri)
+                            val handlers = runCatching {
+                                context.packageManager.queryIntentActivities(view, PackageManager.MATCH_DEFAULT_ONLY)
+                            }.getOrNull()
+                            if (handlers.isNullOrEmpty()) {
+                                mapMessage = "未找到可打开地图的应用，可继续当前行程。"
+                            } else try {
+                                context.startActivity(view)
+                            } catch (_: ActivityNotFoundException) {
+                                mapMessage = "未找到可打开地图的应用，可继续当前行程。"
+                            }
+                        }) { Text("Debug：在地图中查看测试坐标") }
+                        Text("Debug 测试坐标，仅用于模拟器验收。",
+                            style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 Text("定位到站", style = MaterialTheme.typography.titleMedium)
                 OutlinedButton(enabled = !vm.busy && !vm.locating, onClick = {
                     val granted = listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
