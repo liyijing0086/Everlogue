@@ -1,55 +1,69 @@
 # Everlogue B 到 A 对接说明
+## 2026-12-11 · AI 接入准备（B → A，仅文档与替身）
 
-## 2026-12-11 A1-1 GPS 到站（A → B）
+B 交付根目录 `AI-INTEGRATION.md`：两个待接入点、当前请求投影、完整 v3 ONLINE 协议样例、分支校验、超时/重试/回退、来源及旧游览恢复、固定短句语音与本地备用策略。样例来自已验证的手写备用剧本，不是模型实测输出。本轮不改应用源码、接口、内容版本、Room 或音频，不接供应商。
 
-- A 已交付：到站页显示定位状态、当前距离与半径，“获取当前位置与距离”只测量，“用当前位置到站”重新取位置后按 `LocationArrivalPolicy` 判定并调用正式 `TripService.reportArrival`；换站清理状态，重复点击不重复上报。Debug 构建另有明确标注的测试坐标（两站，50 米测试半径，见 `DebugArrivalTargets`），Release 不启用。
-- 生产到站仍只接受 `coordinateStatus=VERIFIED` 的 `Place`：当前西湖 v2 两站经纬度、`coordinateSystem`、`triggerRadiusMeters` 均为空，`initialTriggerRadiusMeters=80` 且为 PROPOSED，按契约不能用于到站。因此生产 GPS 目前会提示“本站尚无已核实的 WGS84 坐标和到站半径”。
-- B 待交付：两站经核实的经纬度、坐标系（WGS84；若为 GCJ02 请给出与 WGS84 的转换规则）、实测触发半径，并把 `coordinateStatus` 置为 VERIFIED 让 `ScenePackRepository` 填充 `Place`。任务说明提到 50 米，但当前场景建议值为 80 米，请确认最终半径；A 的判定代码无需再改。
-- 地图：A 已在到站页接入系统地图 Intent（不接 SDK/Key）。当前两站 PENDING，按钮为“在地图中搜索站名”，发送 `geo:0,0?q=杭州 <站名>`；B 提供 VERIFIED 坐标后同一入口会发送精确 `geo:` 目标。应用内地图仍需地图供应商 SDK/Key，本轮不做；真机地图目标目视待验。
+关键依赖：当前 HttpScriptModelClient 只发送 NPC ID，**未发送 NPC 设定或 cultureNotes**。未来可信网关需按 scenePackId+scenePackVersion 加载 B 的同版受控资料，并解释身份/主题 ID；服务端目录、负责人、部署与认证尚待交付。供应商模型/TTS 密钥留在可信服务端，客户端 bearerToken 只能是团队网关会话凭证。没有总截止、阻塞 I/O 即时取消、响应体积上限或 TTS 实现，不能将现有 10 秒连接/20 秒读取超时当成完整生成时限。
 
-## 2026-12-11 A1-2 游客可选录音与素材读取语义（A → B）
+调用顺序与 A 装配点：
 
-- A 已交付：清河坊可选录音，和方言示范音完全分开。`MediaService.saveRecording(RecordingInput)` 现在可用：A 用 `MediaRecorder` 写入 `files/recordings/<uuid>.m4a`，再以自有 FileProvider `content://com.everlogue.app.photos/recordings/…` 登记为 `assetId` + `tripId` + `mediaType=RECORDING`（`allowStoryCardUse=false`）。提交仍先要求方言示范音播毕；有录音时发送 `DialectResult(phraseId, true, recordingAssetId)`，跳过或拒绝麦克风时 `recordingAssetId=null`，两种都能完成。
-- 语义变化：`MediaAssetReader.findReadableAsset(assetId)` 原先在 A 的实现里只接受 `PHOTO`，现已改为“已登记且可读即返回”，不再按类型过滤；类型由调用方（B 的任务规则）继续按 `PHOTO` / `RECORDING` 校验。若 B 期望该读取入口自行限制类型，请告知，A 可改为返回类型或新增按类型查询；当前 `RegisteredMediaTaskRules` 的类型检查已覆盖。
-- 设备记录（APK `7ABA09DF…A13C`）：江湖送信×湖光 `b6782198-951c-489e-a7d9-5bb693b34521` 完成 `ending_water_phrase_01`，事件含 `recordingAssetId=7069b31d-91aa-413e-be17-26606485fe22`（m4a 38,373 B，回听完成）；另一趟拒绝麦克风提示“未授予麦克风权限，可跳过录音继续完成。”后无录音完成。原先带录音提交报 `ASSET_UNAVAILABLE` 是 A 侧实现缺陷，已修复并复测。
-- 另三趟 v2 `phrase_01`：故人重逢×湖光 `fa08a068…`→`ending_water_phrase_01`、江湖送信×柳影 `6e94bf39…`→`ending_willow_phrase_01`、江湖送信×湖光 `b6782198…`→`ending_water_phrase_01`，均带图卡并由图库打开。
-- B 待交付不变：`phrase_02` 经核实原文、释义、语境与获许可音频（及正式 `phrase_01` 音频、旧行程映射）；建议 `DialectPhrase` 暴露 `audioRef` 或给出 `phraseId → 音频` 映射。
-- 旧数据：未迁移 Room；v1 行程继续按绑定版本恢复，本轮新增记录不影响旧行程读取。
+1. `MainActivity.onCreate` 在首次 `AppGraph.demoTrip(context, model)` 时注入 ScriptModelClient；singleton 后续传参不替换现有实例，当前入口仅 DEBUG。本轮仍保持不传 model。`AppGraph` 保留 `ValidatingStoryService(client, scripts)` 与同库的 `fallbackTrips=service(null)`。
+2. `TripViewModel.prepare/startPrepared` 在路线确认后经 TripService 请求完整剧本，默认最多总尝试 2 次，再采用同主题备用；错误重试/显式内置继续沿用同一开始命令。取消不自动回退。网络适配层、网关和供应商需共享有限预算，实际总时限待联调确定。
+3. `TripPhotoStore.playDialectSample`、`DemoDialectPlayer` 将来装配固定短句的缓存/合成/本地备用链；当前没有 TTS 注入点或 DTO。随包备用文件始终保留；网络、缓存或远端音频不可用时用本地。两者都无法真正播毕则 Failure，不解锁提交。`TripViewModel.playDialectSample` 和 DialectPlaybackGate 继续隔离过期回调、切短句、离页和取消。
+4. 正式短句、方言读音及声音许可待 B 核实；当前仅有 PENDING 候选与 Debug 普通话 WAV。播放接口只有 phraseId，绑定内容版本/缓存版本的传递需 A 明确设计后再接入，不能串用新旧短句。
 
-## 2026-12-11 A1-2 西湖 v2 双短句接线（A → B）
+来源与旧数据：ONLINE/FALLBACK 已随采用剧本保存，重启使用本行程原 sceneJson/scriptJson/事件，不重新生成。`TripSnapshot` 尚未公开 scriptSource，hasOnlineModel 只表明是否装配 client；A 如需显示本趟实际来源，需后续补只读投影契约，不能读取 DAO。本轮不新增字段或迁移；已绑定记录的错误显示仍沿用下一条交接。
 
-- A 已交付：新行程绑定 v2（根目录 `scene.json` 与两份剧本），旧行程按 `scenePackVersion` 从 `v1/` 读取（`VersionedScenePackRepository`）。清河坊页读取当前末站 `TaskDefinition.allowedPhraseIds` 与 `ScenePack.phraseDetails` 生成选项，显示 `displayName`、`verificationStatus`、`mandarinMeaning`、`dialectText` 与 `sourceGap`；不复制八组合规则。提交仍为 `TaskCommand(..., DialectResult(selectedPhraseId, true, null))`，结局与故事卡由 B 的 `endingBranches` / `StoryCardData` 决定。
-- 播放与门禁：`phrase_01` 只有 Debug 提示音，标识“开发提示音（非正式方言）”；`phrase_02` 无音频，页面明确“暂无可用音频”，播放与确认不可用，不以点击写 `samplePlayed`。切换短句会取消当前播放门；迟到的播毕回调不会为新选项解锁。设备实测：播放 `phrase_01` 时切到 `phrase_02`，旧音结束后无“已播毕”，确认不推进。
-- 设备记录（APK `E2C34166…4260`）：旧 v1 `dceef19b-f830-4f34-a9f7-c0803e4b445b` 单选项完成 `ending`；新 v2 `2a0bfdfe-51d2-4d09-bbed-1587ce8a8261`（故人重逢 × 柳影，photo `8557758c-5f7d-48b3-978a-f829213aa09a`）选 `phrase_01` 完成 `ending_willow_phrase_01`，故事卡 94,882 B。`phrase_02` 仅完成选择与门禁验证，没有结局。
-- B 待交付：`phrase_02` 经核实的杭州话原文、释义、使用语境与获许可音频；正式 `phrase_01` 音频与旧行程映射规则。当前场景 JSON 有 `audioRef`（两项均为 null），但公共契约 `DialectPhrase` 未暴露该字段；建议 B 增加 `audioRef` 或给出 `phraseId → 音频资源` 映射，A 不再维护本地音源清单。
-- 旧数据：v1 场景与 `demo-photo` 行程继续按原绑定内容恢复，本轮未迁移 Room；离线 v1 五组回归 PASS。
+新增 `AiPreparationAcceptance.kt` 从文档提取完整 JSON，使用 ScriptModelClient 内存替身跑当前八组合，并核对来源保存、重启不再请求、总尝试 1/2/3、同主题回退、坏响应/超时替身与取消。实际运行完整脚本十组 PASS，较前一轮记录增加一组 AI 准备验收；定向执行 GeneratedScriptJourneyTest 与 DialectPlaybackGateTest 共两项单测通过。既有 HTTP 测试只请求本机 127.0.0.1 服务替身。复制命令及实际结果见 AI-INTEGRATION 和 CHANGELOG；这些结果不代表真实模型、TTS、HTTP 超时或手机播放通过。
 
-## 2026-12-11 A1-2 现场拍照（A → B）
+## 2026-12-11 · 内容版本 3、整包校验和恢复失败状态（B → A）
 
-- A 已交付：柳浪闻莺任务页增加“拍一张照片”，使用 `FileProvider`（authority `${applicationId}.photos`，路径 `files/captures/`）与 `ActivityResultContracts.TakePicture`。拍照结果经“取消/空文件/可导入”判断后，仍调用既有 `MediaService.importPhoto(PhotoInput(tripId, sourceRef))`：先解码校验，再生成 UUID `assetId`、绑定当前 `tripId`、`allowStoryCardUse=false`。拍照只暂存，游客仍要选 willow/water 并确认才提交任务。公共契约、Room 与样例无变化。
-- 与 B 的接口边界：`sourceRef` 现在可能是 A 自有 provider 的 `content://com.everlogue.app.photos/photos/<uuid>.jpg`；该 URI 不需要 `takePersistableUriPermission`，跨进程重启后由 A 的私有文件保证可读。`MediaAssetReader.findReadableAsset(assetId)` 的语义不变（编号、`tripId`、`PHOTO`、可读性），B 的任务校验与故事卡查询无需改动；授权仍由 `setCardConsent` 单独更新。
-- 设备记录（API 35 模拟器，`com.android.camera2`，APK SHA-256 `7E95DCD3…EE8B`）：故人重逢×柳影 `b37a2208-1662-4a73-9027-06f14d15eb7c`，asset `d3261170-b8da-4e6b-bd08-035fd53918db`（授权 true，图库打开带照片卡 `入景-b37a2208.png` 86,190 B）；故人重逢×湖光 `a2440b8a-3dda-4e16-b081-3773671e0b15`，asset `afda12d0-fcb3-4d43-8984-caf95bf99a65`（授权 false，文字卡 81,160 B）。两趟均 5 条事件、`phrase_01`、`samplePlayed=true`。
-- 其他路径：取消拍照保留原 asset；禁用相机应用时提示启动失败且不产生素材；相机打开期间横屏重建后仍导入同一行程。空图片与“相机打开期间切换行程”只有代码/单测覆盖，未在设备注入。
-- 旧数据：不迁移 Room，`demo-photo` 与 12/06 旧行保持原读取规则；12/09 遗留的 0 字节采集文件未被任何 asset 引用。
-- 复核建议：B 保持 `findReadableAsset` 校验不变；若要复核拍照素材，需要 A 提供保留该设备数据的实例或导出登记记录，tripId/assetId 见上。
+本条为当前接入约定，较早条目保留当时状态。B 在 `B@e004fe8` 与已有未提交的 A 媒体/路线工作区上完成：西湖两主题动机及跨站、结局审读，第二站同时承接招呼与告别；“再会”的拟用释义收敛为“再见”，“期待再会”单列为剧情引申。新内容 `west_lake@3`，格式 1，全部业务 ID 复用；`v2/` 按基线提交归档原内容，`v1/` 保持不动。来源和发布许可缺口见 `CONTENT-SOURCES.md`、`AUDIO-SOURCES.md`；方言与坐标继续待核实。
 
-## 2026-12-11 AB0-1 · `ff1c18e` 合并版设备复验（A → B）
+B 已补 `validateSceneBundle`、统一解析校验、`TripReadProblem` 和恢复错误分类。A 现有 TripService、成果查询和媒体接口签名不变。为使当前包可运行，本轮仅在 A 的接线处将 `TripViewModel.prepare` 的新行程版本改为 3，`AppGraph` 保留 1/2/3 的版本目录读取，卡面普通话试音说明覆盖版本 2、3；不新增页面、相机或地图实现。当前两短句显示/播放仍复用 A 已有选择和播放门。
 
-- A 已交付：detached worktree 检出 `ff1c18e`（工作树干净）构建 Debug APK，SHA-256 `E124922BA47F8C72D8BF40AA4746898252E57B5A7438106508C95973ACAF0EFB`（10,163,001 B）。`adb install -r` 保留数据安装，安装前后证书均为 `fa337eeb…`。设备为 API 35 `Android SDK built for x86_64` 模拟器，`-no-audio`。
-- A 已执行：四趟均用正式 `TripService`、Room、内置 `v1` 内容、A 的 `TripPhotoStore`、Debug `demo_dialect_tone.wav`；每趟导出 PNG 并用系统图库 `com.android.gallery3d` 打开。读取入口为 `AppGraph.cards` / `TripViewModel.loadStoryCard`，与 `trips` 使用同一 `PersistedTripService`。
+**A 尚需接入恢复状态显示。** `TripViewModel.watch` 仍统一显示“读取行程失败”，`runCommand` 仍只显示 code；`loadStoryCard` 仍将失败转为空结果。这些入口需保留 `tripId`，区分下表原因，允许重试/返回，禁止自动清除会话、清库或重生成剧本。成果读取失败时也显示对应原因，不能把损坏内容伪装成普通的“缺少照片”。
 
-| 路线 | tripId | 已提交 assetId / 用图授权 | 结局节点与短句 | PNG |
-|---|---|---|---|---|
-| 故人重逢 × 柳影 | `5d99a4c0-205e-46d0-a466-8100b10859b8` | `38129fe6-8fa1-491d-96ba-c8510b4af093` / true | `ending`、`phrase_01`、`samplePlayed=true`、`recordingAssetId` 缺省；按柳影台词收束 | `入景-5d99a4c0 (3).png` 88,513 B（带照片） |
-| 故人重逢 × 湖光 | `d6147d7b-f014-4ef5-a618-e758eb28a6db` | `a87716bb-0904-48c8-861a-6f7f3b579a70` / false | `ending`、`phrase_01`、`samplePlayed=true`；按湖光台词收束 | `入景-d6147d7b.png` 81,160 B（文字卡） |
-| 江湖送信 × 柳影 | `51c52cd1-5ee7-4f3e-8f7d-4c6623444f0a` | `a9b55c21-4144-40a3-b8af-2f111363549c` / false | `ending`、`phrase_01`、`samplePlayed=true`；失败重试后确认 | `入景-51c52cd1.png` 79,092 B |
-| 江湖送信 × 湖光 | `a078291e-af85-4875-95fd-7959f1c37c8e` | `1639d0fd-2d81-41db-b1cd-f55fa1f32e15` / false | `ending`、`phrase_01`、`samplePlayed=true`；连点去重 | `入景-a078291e.png` 79,105 B |
+| 输入/状态 | A 显示及操作 |
+|---|---|
+| 整条行程不存在 | 原 `TripNotFoundException` 或 NOT_FOUND 且无 detail；显示“未找到该行程”，显式返回或新建 |
+| MISSING_CONTENT / NOT_FOUND | “该行程绑定的内容缺失，请恢复原内容包”；原 tripId 与进度保留 |
+| UNSUPPORTED_FORMAT / INVALID_INPUT | “当前版本不支持此行程格式”；提示使用兼容版本，不自动降格式 |
+| INVALID_CONTENT / INVALID_SCRIPT | “该行程内容无法读取”；保留原数据，等待内容修复 |
+| INVALID_HISTORY / INVALID_STATE | “行程记录无法恢复，原数据已保留”；不构造虚假的完成状态 |
+| STORAGE_FAILURE | “本地记录暂时无法读取，请重试”；包括 Room 打开/迁移异常 |
 
-- B 复核入口：对上述四个 tripId 调 `observeTrip(tripId)`，预期 `COMPLETED`、两站均完成、`taskResults` 仅 photo 与 dialect 各一次、5 条事件；调 `readStoryCardData(tripId)` 核对 themeId、地点顺序、photoAssetId、sceneryTagId、phraseId、endingNodeId 与绑定 v1 剧本的按标签结局。照片归属用 `MediaAssetReader.findReadableAsset(assetId)` 核对，跨行程不可用。
-- 授权与卡面：柳影趟首次导出时授权仍为关，得到文字卡；随后在结局页打开 Switch，`allowStoryCardUse=true`，重新导出带照片卡（88,513 B，与 12/06 同尺寸）。其余三趟保持关闭，均为文字卡。B 复核时以 `trip-photos.xml` 当前值为准。
-- 附加记录：取消选图测试行程 `728968ff-6b32-4dcc-bca3-7d086f946893` 只到首站任务页，未产生素材与任务事件，可忽略；12/06 的四条新行程与旧记录未被改写（本轮重新打开过 `c445118f` 的结局页）。
-- 设备实例说明：四趟运行在从既有 AVD 复制到工作区的临时模拟器实例上，验收后已清理，上述 tripId 是记录值而非当前可在线查询的库。B 若要做在线字段复核，需 A 在保留设备数据的实例上复跑；离线六组（含 v2 八组合）不受影响。
-- 音频：本轮只验证 `MediaPlayer` 播毕回调与页面门禁（失败注入、离页、重试、连点），模拟器 `-no-audio`，未验证听感；正式短句与音频仍待 B 交付。
+连续订阅在 `observeTrip` 的 catch 处理 `TripReadException.problem`；一次性 API 的 `Outcome.Failure.detail` 为同名枚举字符串。数据库底层直接失败的 Outcome 允许无 detail，继续按 STORAGE_FAILURE 处理。一次性恢复调用示例（连续页面订阅沿用现有 collect）：
+
+```kotlin
+import everlogue.contracts.*
+import everlogue.trip.TripNotFoundException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+
+suspend fun restoreOnce(trips: TripService, tripId: String): Outcome<TripSnapshot> =
+    try { Outcome.Success(trips.observeTrip(tripId).first()) }
+    catch (e: CancellationException) { throw e }
+    catch (e: TripReadException) { Outcome.Failure(e.code, e.problem.name) }
+    catch (e: TripNotFoundException) { Outcome.Failure(e.code) }
+    catch (_: Exception) { Outcome.Failure(ErrorCode.STORAGE_FAILURE) }
+```
+
+内容检查调用复用 `everlogue.trip.validateSceneBundle(sceneJson, mapOf("old_friend" to friendJson, "jianghu_letter" to letterJson))`，成功值为 ScenePack；结构错误 INVALID_INPUT、剧本缺项或分支错误 INVALID_SCRIPT。此方法供发布检查，不需 UI 调用或接触 DAO。
+
+旧数据与依赖：恢复从 Room 单条记录内的完整场景、采用剧本、开始命令和事件重建，不请求新模型或最新剧本。历史媒体 ID 保留，重放只检查结果结构和内容归属，不重读已删除的文件；A 新生成成果仍重新核对照片归属、可读性及当前许可。Room 继续为 version=1 原表五列，无新增迁移；未知格式/损坏记录有明确错误且不覆盖。将来改表需显式 Migration，未提供时保留数据库并报存储错误，不能加 destructive fallback。
+
+联调验收：运行根目录 `tools/verify-arrival.ps1` 应见九组 PASS。当前西湖八组合、开发样例八组合均重建服务核对成果；另八条旧 v2 半途行程在 v3 环境继续显示原摊主对白、原结局，v1 回归也通过。错误注入含缺绑定 JSON、版本不符、未知 schema/事件、损坏历史及存储读取失败，读取和重试均不改原行。A 接入后用同样数据验证上述提示及重试；本轮只完成服务层错误验收，未完成手机分类提示验收。
+
+第二包 `dev_workshop@1` 只用于离线复用检查，全部 ID 独立且标注开发样例，无坐标、无音频、不新增正式景区入口。任意站数、其他任务类型或正式方言不在此验证范围。详细版本、输入、结果与命令见 `tools/CONTENT-CHECKS.md`，哈希见 `tools/content-baseline-20261211.json`。
+
+## 2026-12-10 · P1 分享与恢复联调
+
+A 的结局页增加“分享 PNG”，每次调用 `TripViewModel.loadStoryCard(tripId)` 重新获取 B 的成果和 A 的当前素材许可；`prepareStoryCardShare` 只负责从这次结果渲染独立 PNG。文件经现有 FileProvider 的专用 cache-path 提供，ACTION_SEND 附 content URI、ClipData 和临时读权限。保存、分享均沿用同一成果读取和绘制逻辑，分享面板的返回不会重提末站任务。
+
+B 的八组合验收使用正式 MediaAssetReader 契约校验照片与录音归属，覆盖重复到站、授权变化及已提交素材删除后的恢复一致性。原素材引用继续保存；A 每次新生成时重新检查归属、可读性与授权，缺图或无授权生成文字卡。旧分享 PNG 保留生成时内容，已完成行程继续读绑定剧本。
+
+当前构建和 16 项 JVM 测试、六组离线验收通过。API 37 模拟器验证系统选图、本地播放回调、强停恢复、定位拒绝和三类分享生成。真机拍照/录音/声音、有效模拟 GPS 到站、真实地图弱网和实地定位待验收，P1 尚未全部通过。地图缺配置、坐标和正式方言仍待核实；详见 ROADMAP 的 2026-12-10 记录。
 
 ## 2026-12-08 · 西湖版本 2 与双短句结局
 
@@ -303,3 +317,30 @@ B 的离线检查命令是在仓库根目录运行 `powershell -NoProfile -Execu
 ## 后续变更如何交接
 
 B 每次交付影响 A 的改动时，在本文件补充改动日期、改变的公共类型或入口、A 必须调整的调用点、旧存档处理、验收步骤及实际验证结果，并同步更新根目录 `CHANGELOG.md`。A 在接入时以当前代码和契约为准，发现冲突时双方先确定字段与状态语义，再同步修改样例和调用方。
+
+
+## 2026-12-09 · A 路线接线交付给 B 复核
+
+- A 交付：RouteService/RouteRequest 缺失类型、DefaultRouteService、前台系统定位共享、WGS84/GCJ02 距离转换、精度/漂移过滤、地图与路线列表、开始前起终点编辑。两站始终按内容包顺序保留。三种来源均调用现有 TripService.reportArrival；未改 B 的 trip、task、story、Room 实现，继续内置 v1 剧本和本地提示音，v2 双短句接线仍按上文独立处理。
+- 接入顺序：loadScenePack → planRoute → 游客确认 → startTrip；observeTrip 的当前目标和状态决定 observeArrivals 的订阅。候选需校验当前 tripId/stopId 后统一上报。切站、离页、完成释放旧订阅；前台定位需用户明确启用。
+- B 依赖与交付：现有 Place 空坐标继续禁止 GPS 候选；B 后续提供已核实经纬度、坐标系和触发半径即可，不应为测试给生产样例补假坐标。50 米是 A 可配置默认值，显式半径优先，仍需实地校准。
+- 公共字符串补充：startPoint/endPoint 接受地点 ID 或 wgs84:纬度,经度；后者仅是起终点，不能代替 stops。B 既有持久化会原样保存字符串，无表迁移；请复核自选起终点开始、强停、恢复后的路线原值。旧行程继续使用已绑定版本与原路线，不重算时长。
+- 联调：默认路线显示柳浪闻莺 → 清河坊、起终点、步行约 20 / 总计约 45 分钟参考值；起点选清河坊、终点选柳浪闻莺均拒绝并保留原路线；自选有效坐标可开始且两站不变。缺地图配置、拒权、定位关闭时手动入口可用。首站任务完成前不可到末站，完成后仅观察末站；离页和完成后无 listener。模拟输入、模拟器定位与实地定位的实际结果在本轮 CHANGELOG 及 ROADMAP 单独记录。
+
+
+本轮验收结果：Debug/Release Kotlin 与 16 项 JVM 单测通过，B 离线六组 PASS；API 37 独立安装验证列表/时长、倒序拒绝、拒权与定位关闭回退、手动 reportArrival，模拟坐标显示及 Home 后注销定位。实地 GPS 与真实地图 Key/联网道路未验证；切站/完成注销只做合成流测试。完整命令和原数据保护方式见 CHANGELOG、tools/ROUTE-CHECKS.md。后续 B 提供正式坐标后双方另做实地校准。
+
+
+## 2026-12-09 · A 现场拍照、v2 双短句与自愿录音（本轮）
+
+A 已接入：现场拍照和相册统一 importPhoto，复制并校验到私有文件后登记；两条普通话开发试音分别绑定 phrase_01/phrase_02，切换取消旧播放门禁；自愿录音/试听/重录/删除、逐项用途授权。新行程改用 v2，旧行程继续绑定 v1 原资料。媒体接口、DialectResult 和 B 的 trip/story/task/Room 实现不变。
+
+调用顺序：TakePicture 成功或 OpenDocument 选中 → importPhoto → 显示 assetId → 游客确认 PhotoResult；选短句 → 完整播放对应本地文件 → 可选录音 start/stop → saveRecording → 绑定本行程本短句 → 提交 DialectResult。拒麦克风或游客选择“不附录音完成”时传 null。游客录音试听不会解锁示范门禁。
+
+用途授权分别保存在每个 PHOTO/RECORDING 的 allowStoryCardUse，默认 false；录音授权不会授权照片，重录新编号不继承旧授权，PNG 不嵌入录音。删除可用于未提交或已完成录音，不改写 B 事件；恢复已完成行程不得因录音被删而失败。
+
+B 需复核：v2 两主题×两标签×两短句继续以实际 phraseId 选结局；有录音时校验同 tripId/RECORDING 类型，null 仍有效；删除后历史 recordingAssetId 保留且只读恢复成功。A 已提供两个版本的场景读取，B 无需迁移表或修改公共字段。正式杭州话录音与许可仍待 B/内容负责人提供，本轮按 A 确认使用普通话试音，PENDING 状态不改。
+
+旧数据：原 photo 外部 URI 继续读，历史 demo-photo 仍按原规则文字卡；新素材复制到私有目录后不受原相册文件删除影响。旧行程不升级内容版本、不重写结果。所选短句、已保存录音和授权持久化；重开不恢复“已播毕”，未完成录音草稿清理，相机待回传信息保留且可放弃。
+
+验收入口：tools/verify-media-device.ps1 创建独立 .mediasmoke 包运行 Android 媒体验证，拒绝在原包中执行；普通构建/单测与手机流程见 tools/MEDIA-CHECKS.md。本轮实际结果与限制将在 CHANGELOG 补记。

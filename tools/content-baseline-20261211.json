@@ -1,0 +1,227 @@
+{
+  "checkedOn": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "branch": "B",
+  "baseCommit": "e004fe8a0479ec038d8a4250d102891f329b6d52",
+  "workspace": "Base commit plus pre-existing uncommitted A/P1 work and this B content validation delivery; not committed or pushed.",
+  "contentVersions": {
+    "west_lake": 3,
+    "archivedWestLake": [
+      1,
+      2
+    ],
+    "dev_workshop": 1,
+    "sceneAndScriptSchema": 1,
+    "roomDatabase": 1
+  },
+  "inputs": [
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/scene.json",
+      "sha256": "75F62F839C29AA3B91CDDE5A723A7DE485AE8FA9D7FF164E20CBF73F3163514F"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/old_friend.json",
+      "sha256": "B09A5DC50B2B5B650B3E003E42ACC0FB832E7238D6DFF375DA636A7F144BB5F5"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/jianghu_letter.json",
+      "sha256": "229F266AF5107E07CBCA2615A9AF762BD30EE07DFD1805DB361BD92CE18C7015"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/expected-record.json",
+      "sha256": "8507DE694271DF73AFE4823EA9D11DE8C3E40059BAE477908EBA575829E0B350"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/v1/scene.json",
+      "sha256": "CEB462E1733991ED5567C48705643AE298D07847B2F35E6195BE359454535955"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/v1/old_friend.json",
+      "sha256": "DFEA809B6ABB6F84B5205837EF709F488F26303C356EA5223D9361FD3DA3A6CB"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/v1/jianghu_letter.json",
+      "sha256": "16B117EEB1538FECCFFBEF7FA5FE0B59E5FD1564534B113880E14944C5B95665"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/v1/expected-record.json",
+      "sha256": "8DD386C7806C523FC41332D83519A5A191989391B867E46DA44825EDF6245F5E"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/v2/scene.json",
+      "sha256": "C6EC4B0F50A1C948FEDEF56546AA5E6C35CD031A98BD7D8DD23767ED5BBC3B59"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/v2/old_friend.json",
+      "sha256": "E6A913DD1CEED9135759392557CB171B6E310159530F699C4119706C5384A329"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/v2/jianghu_letter.json",
+      "sha256": "53611D30B04DD3721DF98F8672B3EF41A99592A94930AD0CD5C9D43DF2F05356"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/west_lake/v2/expected-record.json",
+      "sha256": "FF84C7CC768F529AD1842E741F2899BFE85D6C80F36A68CEA20EE6BEA19F305B"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/dev_workshop/scene.json",
+      "sha256": "0D0B727934E0053EA10C20FADAF37BA04E3F3FF9CD1C0AB18104856B4F07FE8B"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/dev_workshop/collect_postcard.json",
+      "sha256": "5C34FBC1A6D8DE5483960B818200FC4AE4568E45399BE0E1579B95344028E005"
+    },
+    {
+      "path": "west-lake-team-specs-v0.1.1/fixtures/dev_workshop/deliver_note.json",
+      "sha256": "2FE5B6518A99AD42531B1EE1600D71A5E0D94EAA2E480B298B7B717C71816F98"
+    },
+    {
+      "path": "app/src/debug/assets/demo_dialect_tone.wav",
+      "sha256": "334ABCCC293398BD2CBA92FE42F3C07A4328822C8456AAB827251C025AD14660"
+    },
+    {
+      "path": "app/src/debug/assets/mandarin_farewell.wav",
+      "sha256": "BF77EC3F0A92614077F1038A6062B50FFD647384E0956FDEF24E93224F719E05"
+    },
+    {
+      "path": "app/src/debug/assets/mandarin_greeting.wav",
+      "sha256": "8A26D28DA27D3C6E3183B26B66ED45D60E06B481F7880C06F2CF560F4995DF52"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "app/src/main/kotlin/everlogue/contracts/Contracts.kt",
+      "sha256": "F81448BB8EA378313FC6F458930754D4A9B34AD1D4B87BC976E5A51843D31502"
+    },
+    {
+      "path": "app/src/main/kotlin/everlogue/trip/ScenePackValidation.kt",
+      "sha256": "A593D14DE71A0A9F3F66EEB06E5B0715C224B32476844410B200DA8666C71ECE"
+    },
+    {
+      "path": "app/src/main/kotlin/everlogue/trip/FixtureTripService.kt",
+      "sha256": "9FFBAC4D653133BF6D09CA98FD08B17D8B6DD7A7121F4DBD91232F304BF222BE"
+    },
+    {
+      "path": "app/src/main/kotlin/everlogue/trip/ValidatingStoryService.kt",
+      "sha256": "5B6B9A9FE3C2257BCE6C2848CEE924A78E0A29FEFF2C1AFBC0526F5100C36CEC"
+    },
+    {
+      "path": "app/src/main/kotlin/everlogue/trip/PersistedTripService.kt",
+      "sha256": "C8B1B591AB7728AC17C19A230A9B48D2F9DAE2A423D16829205A10AC2ACAEE3A"
+    },
+    {
+      "path": "app/src/main/java/com/everlogue/app/trip/RoomTripStore.kt",
+      "sha256": "36BBEADE65D46EE8EC4A924567204238E6A8639063C11B4B484A71378F990564"
+    },
+    {
+      "path": "app/src/main/java/com/everlogue/app/di/AppGraph.kt",
+      "sha256": "0DEC2EF184D535B392570D6D637288CE9A87D4D36AD3A2AC8A36316B8FBF5A46"
+    },
+    {
+      "path": "app/src/main/java/com/everlogue/app/ui/TripViewModel.kt",
+      "sha256": "94FB7A9199F33A6A9953B55290BA3BEBABB362106DFB928958972E6131D51719"
+    },
+    {
+      "path": "tools/acceptance/ContentAcceptance.kt",
+      "sha256": "52250B10556B13B75C317747DBF12CBC7A9101217A34DE7DB112B687C57B32B0"
+    },
+    {
+      "path": "tools/acceptance/SceneV2Acceptance.kt",
+      "sha256": "2444EC9A62A89E48335C7079D8351963FD35DD45EC7011A85E10AA7231CE81CA"
+    },
+    {
+      "path": "tools/verify-arrival.ps1",
+      "sha256": "029B986F9D7860A87A83AB2368D4AA2AFFE4C6857DA022CD338A4EC8F995BFE6"
+    }
+  ],
+  "apk": {
+    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "15EE131623B544B404FEF6C0516CAEF6ADA0569C8E95F303A990040D9F9D076F"
+  },
+  "executed": {
+    "offline": {
+      "command": ".\\tools\\verify-arrival.ps1 -KotlinHome 'D:/IntelliJ IDEA 2026.1/plugins/Kotlin/kotlinc'",
+      "exitCode": 0,
+      "passGroups": 9,
+      "currentWestLakeCombinations": 8,
+      "developmentCombinations": 8,
+      "archivedV2UpgradeCombinations": 8,
+      "legacyV1Regression": "PASS",
+      "invalidBundlesAndRecoveryFailures": "PASS; original rows unchanged; no regeneration"
+    },
+    "android": {
+      "command": ".\\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain",
+      "exitCode": 0,
+      "tasks": 64,
+      "executedTasks": 21,
+      "upToDateTasks": 43,
+      "seconds": 144,
+      "suiteCount": 6,
+      "tests": 16,
+      "suites": [
+        {
+          "name": "com.everlogue.app.demo.DemoTripTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.everlogue.app.media.DialectPlaybackGateTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.everlogue.app.route.LocationArrivalPolicyTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.everlogue.app.route.RouteServiceTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.everlogue.app.trip.GeneratedScriptJourneyTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.everlogue.app.trip.PersistedJourneyTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "finalAssetsPackaging": {
+      "command": ".\\gradlew.bat :app:assembleDebug --offline --no-daemon --console=plain",
+      "exitCode": 0,
+      "tasks": 39,
+      "executedTasks": 3,
+      "upToDateTasks": 36,
+      "seconds": 15
+    },
+    "gitDiffCheck": "PASS",
+    "archiveBytesMatchBaseCommit": "PASS; v1 unchanged, v2 matches original root files",
+    "apkEmbeddedInputsMatch": "PASS; current and v1/v2 scene/scripts/expected records match; dev package intentionally absent"
+  },
+  "verificationScope": "Service acceptance uses in-memory TripStore and media/playback inputs; Android compilation and existing JVM tests also executed. No new device validation.",
+  "notVerified": [
+    "Current APK phone installation and route playthrough",
+    "Actual audio listening or verified Hangzhou dialect",
+    "A categorized recovery/content-missing UI states",
+    "Room upgrade to a new table version or actual corrupt database injection",
+    "Field GPS or map service configuration",
+    "Audio external redistribution rights"
+  ]
+}

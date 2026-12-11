@@ -8,6 +8,9 @@ import everlogue.contracts.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.emitAll
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -53,9 +56,12 @@ class PersistedTripService private constructor(
         if (command.tripId.isBlank() || command.roleId.isBlank()) return TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
         return try {
             val existing = store.transaction { read(command.tripId) }
-            if (existing != null) return if (decodeStart(existing.startJson) == command)
-                TripOutcome.Success(restore(existing).observeTrip(command.tripId).first())
-                else TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
+            if (existing != null) {
+                val restored = restore(existing)
+                return if (decodeStart(existing.startJson) == command)
+                    TripOutcome.Success(restored.observeTrip(command.tripId).first())
+                    else TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
+            }
             val pack = when (val loaded = FixtureScenePackRepository(sceneJson)
                 .loadScenePack(command.scenePackId, command.scenePackVersion)) {
                 is TripOutcome.Failure -> return loaded
@@ -73,8 +79,9 @@ class PersistedTripService private constructor(
             store.transaction {
                 val old = read(command.tripId)
                 if (old != null) {
+                    val restored = restore(old)
                     if (decodeStart(old.startJson) != command) TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
-                    else TripOutcome.Success(restore(old).observeTrip(command.tripId).first())
+                    else TripOutcome.Success(restored.observeTrip(command.tripId).first())
                 } else {
                     val service = fresh(command.tripId, sceneJson, boundJson, emptyList())
                     when (val started = service.startTrip(command)) {
@@ -86,12 +93,18 @@ class PersistedTripService private constructor(
                     }
                 }
             }
-        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        } catch (e: TripReadException) { TripOutcome.Failure(e.code, e.problem.name) }
+          catch (e: kotlinx.coroutines.CancellationException) { throw e }
           catch (_: Exception) { TripOutcome.Failure(TripErrorCode.STORAGE_FAILURE) }
     }
 
-    override fun observeTrip(tripId: String): Flow<TripSnapshot> = store.observe(tripId).map { row ->
+    override fun observeTrip(tripId: String): Flow<TripSnapshot> = flow { emitAll(store.observe(tripId)) }.map { row ->
         restore(row ?: throw TripNotFoundException(tripId)).observeTrip(tripId).first()
+    }.catch { error ->
+        when (error) {
+            is kotlinx.coroutines.CancellationException, is TripReadException, is TripNotFoundException -> throw error
+            else -> throw TripReadException(tripId, TripReadProblem.STORAGE_FAILURE)
+        }
     }
 
     override suspend fun readStoryCardData(tripId: String): TripOutcome<StoryCardData> {
@@ -100,7 +113,8 @@ class PersistedTripService private constructor(
             val row = store.read(tripId) ?: return TripOutcome.Failure(TripErrorCode.NOT_FOUND)
             check(row.tripId == tripId)
             restore(row).readStoryCardData(tripId)
-        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        } catch (e: TripReadException) { TripOutcome.Failure(e.code, e.problem.name) }
+          catch (e: kotlinx.coroutines.CancellationException) { throw e }
           catch (_: Exception) { TripOutcome.Failure(TripErrorCode.STORAGE_FAILURE) }
     }
 
@@ -118,13 +132,13 @@ class PersistedTripService private constructor(
         store.transaction {
             val row = read(tripId) ?: return@transaction TripOutcome.Failure(TripErrorCode.NOT_FOUND)
             if (commandId.isBlank()) return@transaction TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
+            val service = restore(row)
             val events = JSONArray(row.eventsJson)
             val matching = (0 until events.length()).map { events.getJSONObject(it) }
                 .firstOrNull { it.getString("commandId") == commandId }
             if (matching != null) return@transaction if (sameEvent(matching, event))
-                TripOutcome.Success(restore(row).observeTrip(tripId).first())
+                TripOutcome.Success(service.observeTrip(tripId).first())
                 else TripOutcome.Failure(TripErrorCode.INVALID_INPUT)
-            val service = restore(row)
             val previous = service.observeTrip(tripId).first()
             when (val applied = action(service)) {
                 is TripOutcome.Failure -> applied
@@ -136,14 +150,43 @@ class PersistedTripService private constructor(
                 }
             }
         }
-    } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+    } catch (e: TripReadException) { TripOutcome.Failure(e.code, e.problem.name) }
+      catch (e: kotlinx.coroutines.CancellationException) { throw e }
       catch (_: Exception) { TripOutcome.Failure(TripErrorCode.STORAGE_FAILURE) }
 
     private suspend fun restore(row: StoredTrip): FixtureTripService {
-        val events = JSONArray(row.eventsJson).let { a -> List(a.length()) { a.getJSONObject(it) } }
-        val service = fresh(row.tripId, row.sceneJson, row.scriptJson, events)
-        val start = decodeStart(row.startJson)
-        check(service.startTrip(start) is TripOutcome.Success)
+        fun fail(problem: TripReadProblem): Nothing = throw TripReadException(row.tripId, problem)
+        if (row.sceneJson.isBlank() || row.scriptJson.isBlank()) fail(TripReadProblem.MISSING_CONTENT)
+        val start = try { decodeStart(row.startJson) }
+            catch (_: Exception) { fail(TripReadProblem.INVALID_HISTORY) }
+        if (start.tripId != row.tripId) fail(TripReadProblem.INVALID_HISTORY)
+        for (json in listOf(row.sceneJson, row.scriptJson)) {
+            val schema = try { JSONObject(json).positiveInt("schemaVersion") }
+                catch (_: Exception) { fail(TripReadProblem.INVALID_CONTENT) }
+            if (schema != 1) fail(TripReadProblem.UNSUPPORTED_FORMAT)
+        }
+        when (val content = FixtureScenePackRepository(row.sceneJson).loadScenePack(start.scenePackId, start.scenePackVersion)) {
+            is TripOutcome.Success -> Unit
+            is TripOutcome.Failure -> fail(if (content.code == TripErrorCode.NOT_FOUND)
+                TripReadProblem.MISSING_CONTENT else TripReadProblem.INVALID_CONTENT)
+        }
+        val events = try { JSONArray(row.eventsJson).let { a -> List(a.length()) { a.getJSONObject(it) } } }
+            catch (_: Exception) { fail(TripReadProblem.INVALID_HISTORY) }
+        for (event in events) {
+            if (event.optString("kind") !in setOf("arrival", "choice", "task")) fail(TripReadProblem.UNSUPPORTED_FORMAT)
+            if (event.optString("kind") == "task" && event.optString("resultType") !in setOf("photo", "dialect"))
+                fail(TripReadProblem.UNSUPPORTED_FORMAT)
+            try {
+                when (event.getString("kind")) {
+                    "arrival" -> decodeArrival(event)
+                    "choice" -> decodeChoice(event)
+                    "task" -> decodeTask(event)
+                }
+            } catch (_: Exception) { fail(TripReadProblem.INVALID_HISTORY) }
+        }
+        val service = try { fresh(row.tripId, row.sceneJson, row.scriptJson, events) }
+            catch (_: Exception) { fail(TripReadProblem.INVALID_CONTENT) }
+        if (service.startTrip(start) !is TripOutcome.Success) fail(TripReadProblem.INVALID_CONTENT)
         for (event in events) {
             val outcome = when (event.getString("kind")) {
                 "arrival" -> service.replayArrival(decodeArrival(event))
@@ -151,9 +194,9 @@ class PersistedTripService private constructor(
                 "task" -> service.submitTaskResult(decodeTask(event))
                 else -> error("Unknown event kind")
             }
-            check(outcome is TripOutcome.Success) { "Stored trip cannot be replayed" }
+            if (outcome !is TripOutcome.Success) fail(TripReadProblem.INVALID_HISTORY)
             if (event.has("endingNodeId")) {
-                check(event.getString("endingNodeId") == outcome.value.endingNodeId) { "Stored ending differs from the bound script" }
+                if (event.opt("endingNodeId") != outcome.value.endingNodeId) fail(TripReadProblem.INVALID_HISTORY)
             }
         }
         return service
@@ -167,7 +210,8 @@ class PersistedTripService private constructor(
         val results = history.filter { it.getString("kind") == "task" }.map { decodeTask(it).result }.toSet()
         val historicalRules = object : TaskRules {
             override suspend fun validateTaskResult(definition: TaskDefinition, result: TaskResult): TripOutcome<Unit> =
-                if (result in results) TripOutcome.Success(Unit) else rules.validateTaskResult(definition, result)
+                if (result in results) FixtureTaskRules { true }.validateTaskResult(definition, result)
+                else rules.validateTaskResult(definition, result)
         }
         return FixtureTripService(FixtureScenePackRepository(scene), FixtureStoryService(scene, mapOf(theme to script)),
             historicalRules, scene, mapOf(theme to script)) { id, asset ->

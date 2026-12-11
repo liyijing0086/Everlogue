@@ -44,8 +44,13 @@ import com.everlogue.app.media.StoryCardSharePolicy
 import com.everlogue.app.media.PlaybackStatus
 import com.everlogue.app.recap.StoryCardContent
 import com.everlogue.app.recap.StoryCardRenderer
+
+import com.everlogue.app.recap.prepareStoryCardShare
+import android.content.Intent
+
 import com.everlogue.app.route.DebugArrivalTargets
 import com.everlogue.app.route.MapTargetPolicy
+
 import com.everlogue.app.ui.TripViewModel
 import com.everlogue.app.ui.theme.EverlogueTheme
 import java.io.File
@@ -73,14 +78,18 @@ private fun TripScreen(vm: TripViewModel) {
     var cardRefresh by remember { mutableIntStateOf(0) }
     DisposableEffect(lifecycleOwner, vm) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) vm.onPageInactive()
+
+            if (event == Lifecycle.Event.ON_PAUSE) { vm.pauseMedia(); vm.setForeground(false) }
+            if (event == Lifecycle.Event.ON_RESUME) vm.setForeground(true)
             if (event == Lifecycle.Event.ON_RESUME) cardRefresh++
         }
         lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer); vm.onPageInactive() }
+        vm.setForeground(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer); vm.pauseMedia(); vm.setForeground(false) }
     }
     DisposableEffect(trip?.tripId, trip?.currentStopId) {
-        onDispose { vm.onPageInactive() }
+        onDispose { vm.pauseMedia() }
+
     }
     val scope = rememberCoroutineScope()
     val card by produceState<Pair<StoryCardContent, Bitmap?>?>(null, trip?.tripId,
@@ -100,6 +109,18 @@ private fun TripScreen(vm: TripViewModel) {
             vm.legacyPhotoReadable(trip.tripId, committedPhotoId) else null
     }
     val cardBitmap = remember(card) { card?.let { StoryCardRenderer.render(it.first, it.second) } }
+
+    val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+        vm.finishCapture(success)
+    }
+    val microphone = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) vm.startRecording() else vm.microphoneDenied()
+    }
+    val requestRecording = {
+        if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+            vm.startRecording()
+        else microphone.launch(Manifest.permission.RECORD_AUDIO)
+
     var captureId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var captureTrip by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var cameraMessage by remember { mutableStateOf<String?>(null) }
@@ -262,7 +283,9 @@ private fun TripScreen(vm: TripViewModel) {
                 Text("确认西湖路线", style = MaterialTheme.typography.headlineSmall)
                 Text("身份：画坊学徒")
                 Text("主题：${if (pending.themeId == "old_friend") "故人重逢" else "江湖送信"}")
-                Text("路线：${vm.pendingRouteNames.joinToString(" → ")}")
+                RouteOverview(pending.routePlan, vm.routePlaces, vm.currentLocation)
+                EndpointEditor("调整起点", vm.routePlaces) { vm.changeEndpoints(it, pending.routePlan.endPoint) }
+                EndpointEditor("调整终点", vm.routePlaces) { vm.changeEndpoints(pending.routePlan.startPoint, it) }
                 Text("确认后将为本次行程准备开场、两站对白、景物分支与结局。")
                 Text(if (vm.hasOnlineModel) "在线生成失败时使用同主题内置剧本。" else
                     "当前未配置在线模型，使用同主题内置示例剧本。",
@@ -290,6 +313,8 @@ private fun TripScreen(vm: TripViewModel) {
                     Dialogue(speaker, node.text)
                 }
             }
+            if (trip?.tripStatus == TripStatus.COMPLETED && vm.recordingAsset != null)
+                RecordingControls(vm, requestRecording, completed = true)
             if (trip == null || trip.tripStatus == TripStatus.COMPLETED) {
                 Text(if (trip == null) "选择本次西湖委托" else "委托已完成，可选择新委托重新体验")
                 if (cardBitmap != null) {
@@ -312,6 +337,22 @@ private fun TripScreen(vm: TripViewModel) {
                     Button(enabled = !exporting, onClick = { exportCard.launch("入景-${trip?.tripId?.take(8)}.png") }) {
                         Text("导出 PNG")
                     }
+                    OutlinedButton(enabled = !exporting, onClick = {
+                        val tripId = trip?.tripId ?: return@OutlinedButton
+                        exporting = true
+                        scope.launch {
+                            try {
+                                val latest = vm.loadStoryCard(tripId) ?: error("Completed trip unavailable")
+                                val send = prepareStoryCardShare(context, latest.first, latest.second)
+                                context.startActivity(Intent.createChooser(send, "分享游览故事卡"))
+                                exportMessage = "已打开系统分享面板。"
+                            } catch (error: kotlinx.coroutines.CancellationException) {
+                                throw error
+                            } catch (_: Exception) {
+                                exportMessage = "分享失败，请重试。"
+                            } finally { exporting = false }
+                        }
+                    }) { Text("分享 PNG") }
                     if (BuildConfig.DEBUG) OutlinedButton(onClick = { failNextExport = true }) {
                         Text(if (failNextExport) "下一次保存将模拟失败" else "开发测试：下次保存失败")
                     }
@@ -325,6 +366,8 @@ private fun TripScreen(vm: TripViewModel) {
                 OutlinedButton(onClick = { vm.prepare("jianghu_letter") }) { Text("江湖送信") }
                 return@Column
             }
+            RouteOverview(trip.routePlan, vm.routePlaces, vm.currentLocation)
+            Text(vm.locationMessage, style = MaterialTheme.typography.bodySmall)
             if (trip.activeDialogue?.choices?.isNotEmpty() == true) {
                 Button(onClick = vm::accept) { Text("接受委托") }
                 return@Column
@@ -386,6 +429,7 @@ private fun TripScreen(vm: TripViewModel) {
                         .any { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
                     if (granted) vm.measureArrival() else locationPermission.launch(arrayOf(
                         Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+
                 }) { Text(if (vm.locating) "正在获取位置…" else "获取当前位置与距离") }
                 Button(enabled = vm.canConfirmGpsArrival, onClick = vm::confirmGpsArrival) {
                     Text("用当前位置到站")
@@ -398,10 +442,17 @@ private fun TripScreen(vm: TripViewModel) {
                     "Debug 测试坐标：${vm.arrivalPlace?.displayName ?: name}（半径 50 米，仅用于模拟器验收）",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error)
+
                 Text("GPS 到站需景区提供已核实的坐标和半径；演示到站无需定位。",
                     style = MaterialTheme.typography.bodySmall)
             } else if (first) {
-                Text("选择一张本地照片")
+                Text("拍摄现场照片或从设备选图")
+                Button(enabled = !vm.cameraPending, onClick = {
+                    vm.prepareCapture()?.let { uri ->
+                        try { takePhoto.launch(uri) } catch (_: Exception) { vm.finishCapture(false) }
+                    }
+                }) { Text("现场拍照") }
+                if (vm.cameraPending) OutlinedButton(onClick = vm::cancelPendingCapture) { Text("放弃未完成拍照") }
                 if (photo != null) {
                     Image(photo!!.asImageBitmap(), contentDescription = "本次行程选择的照片",
                         modifier = Modifier.fillMaxWidth().height(180.dp), contentScale = ContentScale.Crop)
@@ -454,73 +505,118 @@ private fun TripScreen(vm: TripViewModel) {
                     tag?.let(vm::submitPhoto)
                 }) { Text("确认景物并提交任务") }
             } else {
-                val phraseId = vm.selectedPhraseId
-                val selectedPhrase = vm.phraseOptions.firstOrNull { it.phraseId == phraseId }
-                Text("选择这一站要听的短句")
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    vm.phraseOptions.forEach { option ->
-                        FilterChip(selected = option.phraseId == phraseId,
-                            onClick = { vm.selectPhrase(option.phraseId) },
-                            label = { Text(option.displayName) })
-                    }
-                }
-                if (vm.phraseOptions.isEmpty()) Text("本趟绑定场景没有可选短句。")
-                selectedPhrase?.let { phrase ->
-                    Text("短句编号：${phrase.phraseId}；核验状态：${phrase.verificationStatus}",
-                        style = MaterialTheme.typography.bodySmall)
-                    phrase.mandarinMeaning?.let {
-                        Text("候选含义：$it", style = MaterialTheme.typography.bodySmall)
-                    }
-                    phrase.dialectText?.let {
-                        Text("候选写法：$it（${phrase.verificationStatus}）", style = MaterialTheme.typography.bodySmall)
-                    }
-                    phrase.sourceGap?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                    Text(DialectAudioCatalog.statusLabel(phrase.phraseId),
-                        color = if (DialectAudioCatalog.hasAudio(phrase.phraseId))
-                            MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error)
-                }
-                Text("切换短句会立即作废上一条的播放确认。", style = MaterialTheme.typography.bodySmall)
-                Button(onClick = vm::playDialectSample,
-                    enabled = DialectAudioCatalog.hasAudio(phraseId) && !vm.busy &&
+val phraseId = vm.selectedPhraseId
+val selectedPhrase = vm.phraseOptions.firstOrNull { it.phraseId == phraseId }
+
+Text("选择短句 · 普通话开发试音（非正式方言）")
+
+if (vm.phraseOptions.isEmpty()) {
+    Text("本趟绑定场景没有可选短句。", style = MaterialTheme.typography.bodySmall)
+}
+
+Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    vm.phraseOptions.forEach { option ->
+        FilterChip(
+            selected = option.phraseId == phraseId,
+            onClick = { vm.selectPhrase(option.phraseId) },
+            label = { Text(option.displayName) }
+        )
+    }
+}
+
+selectedPhrase?.let { phrase ->
+    Text(
+        "短句编号：${phrase.phraseId}；核验状态：${phrase.verificationStatus}",
+        style = MaterialTheme.typography.bodySmall
+    )
+    phrase.mandarinMeaning?.let {
+        Text("普通话释义：$it", style = MaterialTheme.typography.bodySmall)
+    }
+    phrase.dialectText?.let {
+        Text(
+            "候选写法：$it（${phrase.verificationStatus}）",
+            style = MaterialTheme.typography.bodySmall
+        )
+    }
+    phrase.sourceGap?.let {
+        Text(it, style = MaterialTheme.typography.bodySmall)
+    }
+    Text(
+        DialectAudioCatalog.statusLabel(phrase.phraseId),
+        color = if (DialectAudioCatalog.hasAudio(phrase.phraseId))
+            MaterialTheme.colorScheme.onSurface
+        else
+            MaterialTheme.colorScheme.error
+    )
+}
+
+Text(
+    "杭州话原句、发音及许可待核实。本地文件分别朗读招呼与告别的普通话释义。",
+    style = MaterialTheme.typography.bodySmall
+)
+Text(
+    "切换短句会立即作废上一条的播放确认。",
+    style = MaterialTheme.typography.bodySmall
+)
+
+Button(
+    onClick = vm::playDialectSample,
+    enabled = phraseId != null &&
+        DialectAudioCatalog.hasAudio(phraseId) &&
+        !vm.busy && !vm.recordingActive &&
+        // —— 冲突片段之后原有的其余条件请按你们 main 分支原样保留 ——
+        /* ... */
+)
                         vm.playbackStatus != PlaybackStatus.PLAYING && vm.playbackStatus != PlaybackStatus.READY) {
                     Text(if (vm.playbackStatus == PlaybackStatus.PLAYING) "正在播放…" else
-                        if (vm.playbackStatus == PlaybackStatus.FAILED) "重试本地提示音" else "播放本地提示音")
+                        if (vm.playbackStatus == PlaybackStatus.FAILED) "重试本地试音" else "播放本地试音")
                 }
                 if (vm.playbackStatus == PlaybackStatus.FAILED)
                     Text("播放失败，请重试。", color = MaterialTheme.colorScheme.error)
-                if (vm.playbackStatus == PlaybackStatus.READY) Text("本次提示音已播毕，可以确认体验。")
+                if (vm.playbackStatus == PlaybackStatus.READY) Text("当前短句已播毕，可以确认体验。")
                 OutlinedButton(onClick = vm::armDebugPlaybackFailure,
                     enabled = DialectAudioCatalog.hasAudio(phraseId) &&
                         vm.playbackStatus != PlaybackStatus.PLAYING && vm.playbackStatus != PlaybackStatus.READY) {
                     Text(if (vm.debugFailureArmed) "下一次播放将模拟失败" else "开发测试：下次播放失败")
                 }
-                if (!DialectAudioCatalog.hasAudio(phraseId))
-                    Text("该短句暂无可用音频，本轮无法完成确认；不会以点击代替播放。")
-                Text("可选录音（只记录你的声音，不会替换方言示范音）",
-                    style = MaterialTheme.typography.bodySmall)
-                when {
-                    vm.recordingActive -> {
-                        Button(onClick = vm::stopRecording) { Text("停止并保存录音") }
-                        OutlinedButton(onClick = vm::cancelRecording) { Text("取消录音") }
-                    }
-                    vm.recordingAsset != null -> {
-                        Text("已保存本趟录音", style = MaterialTheme.typography.bodySmall)
-                        Button(onClick = vm::playRecording, enabled = !vm.recordingPlaying) {
-                            Text(if (vm.recordingPlaying) "正在回听…" else "回听录音")
-                        }
-                        OutlinedButton(onClick = { vm.discardRecording(); requestRecording() }) {
-                            Text("重新录制")
-                        }
-                        OutlinedButton(onClick = vm::discardRecording) { Text("删除录音") }
-                    }
-                    else -> OutlinedButton(onClick = requestRecording) { Text("录制我的声音") }
+if (!DialectAudioCatalog.hasAudio(phraseId))
+    Text("该短句暂无可用音频，本轮无法完成确认；不会以点击代替播放。")
+
+Text("可选录音（只记录你的声音，不会替换方言示范音）",
+    style = MaterialTheme.typography.bodySmall)
+
+when {
+    vm.recordingActive -> {
+        Button(onClick = vm::stopRecording) { Text("停止并保存录音") }
+        OutlinedButton(onClick = vm::cancelRecording) { Text("取消录音") }
+    }
+    vm.recordingAsset != null -> {
+        Text("已保存本趟录音", style = MaterialTheme.typography.bodySmall)
+        Button(onClick = vm::playRecording, enabled = !vm.recordingPlaying) {
+            Text(if (vm.recordingPlaying) "正在回听…" else "回听录音")
+        }
+        OutlinedButton(onClick = { vm.discardRecording(); requestRecording() }) {
+            Text("重新录制")
+        }
+        OutlinedButton(onClick = vm::discardRecording) { Text("删除录音") }
+    }
+    else -> OutlinedButton(onClick = requestRecording) { Text("录制我的声音") }
+}
+
+vm.recordingMessage?.let { Text(it) }
+micMessage?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+
+val canSubmit = phraseId != null &&
+    vm.playbackStatus == PlaybackStatus.READY &&
+    !vm.busy && !vm.recordingActive
+
+Button(enabled = canSubmit, onClick = vm::submitDialect) {
+    Text(if (vm.recordingAsset == null) "确认方言体验（不录音）" else "确认方言体验（附录音）")
+}
                 }
-                vm.recordingMessage?.let { Text(it) }
-                micMessage?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                Button(enabled = phraseId != null && vm.playbackStatus == PlaybackStatus.READY && !vm.busy,
-                    onClick = vm::submitDialect) {
-                    Text("确认方言体验")
-                }
+                if (vm.recordingAsset != null) OutlinedButton(enabled = canSubmit,
+                    onClick = { vm.submitDialect(includeRecording = false) }) { Text("不附录音完成") }
+
             }
         }
     }
@@ -562,4 +658,60 @@ private fun tagName(tagId: String?): String = when (tagId) {
     "willow" -> "柳影"
     "water" -> "湖光"
     else -> "未选择"
+}
+
+@Composable
+private fun RouteOverview(plan: RoutePlan, places: List<Place>, location: com.everlogue.app.route.LocationFix?) {
+    val byId=places.associateBy { it.placeId }
+    fun name(id: String)=byId[id]?.displayName ?: if(id.startsWith("wgs84:")) "自选位置" else id
+    Text("起点：${name(plan.startPoint)} → 终点：${name(plan.endPoint)}")
+    plan.stops.forEachIndexed { i,stop -> Text("${i+1}. ${name(stop.placeId)} · ${if(i==0) "拍照" else "方言体验"}") }
+    Text("步行约 ${plan.walkingDurationMinutes} 分钟 · 预计总时长 ${plan.estimatedTotalMinutes} 分钟")
+    Text("时长为离线估算；坐标未齐时使用开发参考值，实际以步行道路为准。",style=MaterialTheme.typography.bodySmall)
+    Text(location?.let { "当前位置：%.5f, %.5f（精度约 %.0f 米）".format(it.point.latitude,it.point.longitude,it.accuracyMeters) }
+        ?: "当前位置：暂无可靠定位")
+    com.everlogue.app.route.RouteMap(plan,places,location)
+}
+
+@Composable
+private fun EndpointEditor(label: String, places: List<Place>, apply: (String)->Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    var lat by remember { mutableStateOf("") }
+    var lon by remember { mutableStateOf("") }
+    OutlinedButton(onClick={expanded=!expanded}) { Text(label) }
+    if(expanded) {
+        places.forEach { place -> TextButton(onClick={apply(place.placeId)}) { Text(place.displayName) } }
+        OutlinedTextField(value=lat,onValueChange={lat=it},label={Text("自选位置纬度")})
+        OutlinedTextField(value=lon,onValueChange={lon=it},label={Text("自选位置经度")})
+        Text("自选坐标使用 WGS84；两处必做任务仍按原顺序保留。",style=MaterialTheme.typography.bodySmall)
+        TextButton(onClick={apply("wgs84:$lat,$lon")}) { Text("使用自选位置") }
+    }
+}
+
+@Composable
+private fun RecordingControls(vm: TripViewModel, requestRecording: () -> Unit, completed: Boolean = false) {
+    Text("自愿录音 · 不录音也能完成；PNG 不嵌入录音。")
+    if (!completed) {
+        if (vm.recordingActive) {
+            Text("正在录音，最长 60 秒；离开页面会取消本次未完成录音。")
+            Button(onClick = vm::stopRecording) { Text("停止并保存录音") }
+            OutlinedButton(onClick = vm::cancelRecording) { Text("取消本次录音") }
+        } else {
+            OutlinedButton(onClick = requestRecording) { Text(if (vm.recordingAsset == null) "自愿录音" else "重新录制") }
+            if (BuildConfig.DEBUG) TextButton(onClick = vm::armRecordingFailure) {
+                Text(if (vm.recordingFailureArmed) "下次录音将模拟失败" else "开发测试：下次录音失败")
+            }
+        }
+    }
+    vm.recordingAsset?.let { asset ->
+        Text("本条录音：${asset.assetId.take(8)}")
+        OutlinedButton(enabled = !vm.recordingActive, onClick = vm::previewRecording) {
+            Text(if (vm.recordingPlaying) "停止试听" else "试听录音")
+        }
+        OutlinedButton(enabled = !vm.recordingActive, onClick = vm::deleteRecording) { Text("删除本条录音") }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Switch(checked = asset.allowStoryCardUse, onCheckedChange = vm::setRecordingConsent)
+            Text("同意本条录音用于成果资料（PNG 不嵌入）")
+        }
+    }
 }

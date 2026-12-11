@@ -7,15 +7,20 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LocationArrivalPolicyTest {
+class LocationArrivalPolicyTest {
+
+    // ───────────── main：类级夹具（半径 50 米，供 main 的四个测试使用） ─────────────
     private val stop = Place("stop", "站点", 30.25, 120.15, "WGS84", 50.0)
     private val here = GeoPoint(30.25, 120.15)
 
+    // ───────────── main：distanceMeters 以米为单位 ─────────────
     @Test
     fun distanceUsesMetres() {
         val distance = LocationArrivalPolicy.distanceMeters(stop, GeoPoint(30.251, 120.15))!!
         assertEquals(111.2, distance, 2.0)
     }
 
+    // ───────────── main：50 米边界含端点 ─────────────
     @Test
     fun fiftyMetreBoundaryIsInclusive() {
         // 0.000448 latitude ≈ 49.9 m; 0.000451 ≈ 50.2 m.
@@ -31,6 +36,7 @@ class LocationArrivalPolicyTest {
         assertEquals(false, LocationArrivalPolicy.isAtStop(stop, outside))
     }
 
+    // ───────────── main：恰好 50 米边界判定确定 ─────────────
     @Test
     fun exactFiftyMetreBoundaryIsDeterministic() {
         assertTrue(LocationArrivalPolicy.withinRadius(50.0, 50.0))
@@ -38,6 +44,7 @@ class LocationArrivalPolicyTest {
         assertTrue(!LocationArrivalPolicy.withinRadius(50.001, 50.0))
     }
 
+    // ───────────── main：只有合法 WGS84 place 才能作为到站门控 ─────────────
     @Test
     fun onlyValidWgs84PlacesCanGateArrival() {
         assertEquals(ArrivalStatus.NO_COORDINATES,
@@ -52,6 +59,7 @@ class LocationArrivalPolicyTest {
         assertNull(LocationArrivalPolicy.isAtStop(stop.copy(latitude = null), here))
     }
 
+    // ───────────── main：缺位置单独报告 NO_LOCATION ─────────────
     @Test
     fun missingLocationIsReportedSeparately() {
         val check = LocationArrivalPolicy.check(stop, null)
@@ -59,5 +67,15 @@ class LocationArrivalPolicyTest {
         assertNull(LocationArrivalPolicy.isAtStop(stop, GeoPoint(Double.NaN, 120.15)))
         assertEquals(ArrivalStatus.NO_LOCATION,
             LocationArrivalPolicy.check(stop, GeoPoint(Double.NaN, 120.15)).status)
+    }
+
+    // ───────────── B：100 米半径内的合法 WGS84 点才可触发（原样保留） ─────────────
+    @Test fun onlyValidWgs84PointsInsideRadiusCanTrigger() {
+        // 注：此处的局部 `stop` 遮蔽了类级字段（半径 100m），是 B 原语句，故意保留。
+        val stop = Place("stop", "站点", 30.25, 120.15, "WGS84", 100.0)
+        assertEquals(true, LocationArrivalPolicy.isAtStop(stop, GeoPoint(30.25, 120.15)))
+        assertEquals(false, LocationArrivalPolicy.isAtStop(stop, GeoPoint(30.26, 120.15)))
+        assertEquals(false, LocationArrivalPolicy.isAtStop(stop.copy(coordinateSystem = "GCJ02"), GeoPoint(30.25, 120.15)))
+        assertNull(LocationArrivalPolicy.isAtStop(stop.copy(latitude = null), GeoPoint(30.25, 120.15)))
     }
 }

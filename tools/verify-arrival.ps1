@@ -52,6 +52,8 @@ $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/Persis
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/StoryAcceptance.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/MediaAcceptance.kt')).Path
 $sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/SceneV2Acceptance.kt')).Path
+$sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/ContentAcceptance.kt')).Path
+$sources += (Resolve-Path -LiteralPath (Join-Path $repo 'tools/acceptance/AiPreparationAcceptance.kt')).Path
 $fixtures = (Resolve-Path -LiteralPath (Join-Path $repo 'west-lake-team-specs-v0.1.1/fixtures/west_lake')).Path
 $legacyFixtures = Join-Path $fixtures 'v1'
 $libs = @((Join-Path $kotlinLib 'kotlin-stdlib.jar'), (Join-Path $kotlinLib 'kotlinx-coroutines-core-jvm.jar'), $JsonJar) -join ';'
@@ -75,6 +77,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Media acceptance failed (exit $LASTEXITCODE)." }
     & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.SceneV2AcceptanceKt $fixtures
     if ($LASTEXITCODE -ne 0) { throw "Scene v2 acceptance failed (exit $LASTEXITCODE)." }
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.ContentAcceptanceKt (Split-Path -Parent $fixtures)
+    if ($LASTEXITCODE -ne 0) { throw "Content acceptance failed (exit $LASTEXITCODE)." }
+    & $java @encodingFlags -cp "$jar;$libs" everlogue.trip.AiPreparationAcceptanceKt $repo
+    if ($LASTEXITCODE -ne 0) { throw "AI preparation acceptance failed (exit $LASTEXITCODE)." }
 } finally {
     [Console]::OutputEncoding = $previousEncoding
     if (Test-Path -LiteralPath $jar -PathType Leaf) { Remove-Item -LiteralPath $jar }

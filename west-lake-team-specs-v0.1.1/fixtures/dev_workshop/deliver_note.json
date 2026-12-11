@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "scriptId": "deliver_note_dev_v1",
+  "themeId": "deliver_note",
+  "scriptSource": "FALLBACK",
+  "openingNodeId": "intro",
+  "taskIdsByStopId": {
+    "view_stop": "collect_view",
+    "sound_stop": "listen_voice"
+  },
+  "nodes": [
+    {
+      "nodeId": "intro",
+      "npcId": "host",
+      "text": "请帮我准备一张展台便笺。先选叶子或波纹作识别图，再选欢迎或下回见，写清要带去的心意。",
+      "choices": [
+        {
+          "choiceId": "take_commission",
+          "nextNodeId": "look"
+        }
+      ]
+    },
+    {
+      "nodeId": "look",
+      "npcId": "curator",
+      "text": "这是虚构开发展台。拍下或选取一张测试图片，确认叶子或波纹标签后，再前往声音展台。",
+      "choices": []
+    },
+    {
+      "nodeId": "respond_paper_leaf",
+      "npcId": "voice_keeper",
+      "text": "你选了叶子纸景。现在选一句开发样例短句，听完后确认，把这幅图和这句话一起带走。",
+      "choices": []
+    },
+    {
+      "nodeId": "finish_paper_leaf_dev_welcome",
+      "npcId": "host",
+      "text": "你已选好叶子纸景，也听过“欢迎来看看”这句测试文本。便笺的图和心意都齐了，可以带给展台伙伴。",
+      "choices": []
+    },
+    {
+      "nodeId": "finish_paper_leaf_dev_farewell",
+      "npcId": "host",
+      "text": "你已选好叶子纸景，也听过“下次再见”这句测试文本。便笺的图和心意都齐了，可以带给展台伙伴。",
+      "choices": []
+    },
+    {
+      "nodeId": "respond_paper_wave",
+      "npcId": "voice_keeper",
+      "text": "你选了波纹纸景。现在选一句开发样例短句，听完后确认，把这幅图和这句话一起带走。",
+      "choices": []
+    },
+    {
+      "nodeId": "finish_paper_wave_dev_welcome",
+      "npcId": "host",
+      "text": "你已选好波纹纸景，也听过“欢迎来看看”这句测试文本。便笺的图和心意都齐了，可以带给展台伙伴。",
+      "choices": []
+    },
+    {
+      "nodeId": "finish_paper_wave_dev_farewell",
+      "npcId": "host",
+      "text": "你已选好波纹纸景，也听过“下次再见”这句测试文本。便笺的图和心意都齐了，可以带给展台伙伴。",
+      "choices": []
+    }
+  ],
+  "arrivalBranches": [
+    {
+      "stopId": "view_stop",
+      "nodeId": "look"
+    },
+    {
+      "stopId": "sound_stop",
+      "sceneryTagId": "paper_leaf",
+      "nodeId": "respond_paper_leaf"
+    },
+    {
+      "stopId": "sound_stop",
+      "sceneryTagId": "paper_wave",
+      "nodeId": "respond_paper_wave"
+    }
+  ],
+  "endingNodeIds": [
+    "finish_paper_leaf_dev_welcome",
+    "finish_paper_leaf_dev_farewell",
+    "finish_paper_wave_dev_welcome",
+    "finish_paper_wave_dev_farewell"
+  ],
+  "endingBranches": [
+    {
+      "sceneryTagId": "paper_leaf",
+      "phraseId": "dev_welcome",
+      "nodeId": "finish_paper_leaf_dev_welcome"
+    },
+    {
+      "sceneryTagId": "paper_leaf",
+      "phraseId": "dev_farewell",
+      "nodeId": "finish_paper_leaf_dev_farewell"
+    },
+    {
+      "sceneryTagId": "paper_wave",
+      "phraseId": "dev_welcome",
+      "nodeId": "finish_paper_wave_dev_welcome"
+    },
+    {
+      "sceneryTagId": "paper_wave",
+      "phraseId": "dev_farewell",
+      "nodeId": "finish_paper_wave_dev_farewell"
+    }
+  ]
+}
