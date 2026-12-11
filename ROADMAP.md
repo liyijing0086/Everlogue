@@ -30,6 +30,143 @@
 本轮截图、合成照片、三份分享 PNG 及用于只读核验的模拟器数据库副本保留在系统临时目录 `everlogue-p1-20261210`。设备恢复只读结果与 PNG 已检查，八组合手机逐趟、真机媒体、真实地图弱网及实地 GPS 仍是待验收项。已有工作区中的 `tools/MEDIA-CHECKS.md` 引用 `verify-media-device.ps1`，但当前未提供该脚本，本轮未运行该设备测试入口。
 
 复查时先执行上表 Gradle 命令与 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，应见 BUILD SUCCESSFUL 和六组 PASS。手机完成一趟后点“分享 PNG”，应打开带预览的系统面板；返回并撤销用图授权，再次分享应是文字卡。删除测试素材后保留数据重开，应保留结局与文字卡。当前复查所需真机和地图内容依赖按上表留待完成。
+### 2026-12-11 A1-1 到站页外部地图（A 端）
+
+- 入口：到站页“演示到站 / 手动到站”下方的地图按钮，随当前站点切换。正式坐标为 `PENDING` 时显示“在地图中搜索站名”，发送 `geo:0,0?q=杭州 <站名>`；若 B 后续提供 `VERIFIED` 的 WGS84 坐标/半径，同一入口自动改为“在地图中查看”并发送精确 `geo:lat,lon`。Debug 构建另有一个明确标注的测试坐标按钮。
+- 不依赖定位权限，也不改变行程：只调用系统 `ACTION_VIEW`；没有接收方时提示“未找到可打开地图的应用，可继续当前行程。”，页面与到站流程不受影响。本轮不接地图 SDK/Key。
+- 设备实测（API 35 模拟器 + 本地 MapCatcher，APK `636B332A…A79E`）：
+
+| 场景 | 请求 | 返回后 |
+|---|---|---|
+| 第一站柳浪闻莺（PENDING） | `geo:0,0?q=杭州 柳浪闻莺` | 同一 tripId、仍在到站页，事件数 1 → 1 |
+| Debug 测试坐标 | `geo:30.241,120.149?q=30.241,120.149(柳浪闻莺)` | 返回后仍在到站页 |
+| 无地图应用 | 查询为空，页面提示未找到接收方 | 可继续手动/演示到站 |
+| 撤销定位权限 | 地图仍打开 | 未产生到站事件 |
+| 第二站清河坊 | `geo:0,0?q=杭州 清河坊` | 未沿用第一站，事件数 3 → 3 |
+
+- 构建：28 项 JVM 测试 0 失败；Debug、Release Kotlin 编译、`git diff --check` 通过。
+- 待验：真机地图应用（高德/Google Maps）中对目标点的目视核对；B 的 VERIFIED 坐标/半径到位后的精确目标；应用内地图（需供应商 SDK/Key，本轮不做）。
+
+### 2026-12-11 A1-1 地图与 GPS 到站（模拟器）
+
+- 原有状态：`LocationArrivalPolicy` 已有 WGS84 距离/半径判断，`gpsArrive()` 一次完成“取位置+判定+上报”，但页面没有距离与定位状态，重复点击没有独立状态；场景 v2 两站仍是 `coordinateStatus=PENDING`、经纬度/坐标系/`triggerRadiusMeters` 为空，`initialTriggerRadiusMeters=80` 且为 PROPOSED（契约明确不用于到站）；仓库没有地图 SDK、地图入口或 `RouteService` 实现。
+- 本轮改动：到站页分步为“获取当前位置与距离”和“用当前位置到站”，显示当前距离、半径、定位状态与 Debug 坐标标识；`confirmGpsArrival()` 重新取位置后才允许上报，`busy/locating` 阻止重复点击；换站时清空测量状态。新增 `DebugArrivalTargets`（仅 `BuildConfig.DEBUG`，两站测试坐标 + 50 米测试半径，页面明确标注“仅用于模拟器验收”）。生产路径仍只接受 `VERIFIED` 的 WGS84 坐标与正半径，不使用 `initialTriggerRadiusMeters`。
+- 50 米边界：新增 `withinRadius(distance, radius)` 与确定性单测（50.0 通过、50.001 拒绝），并保留经纬度距离用例。契约与场景中并无 50 米正式半径；本轮按任务要求把 50 米仅用于 Debug 测试坐标，B 的正式半径到位后由同一逻辑生效。
+- 模拟器实测（API 35，`adb emu geo fix` 注入，APK `A125184F…5348`）：行程 `396b3815-a551-4da0-a10a-854f0ef816ac`（故人重逢×柳影）。第一站注入约 100 米，页面“当前距离约 100 米”“请继续靠近（≤50 米）”，确认不推进（事件仍 1 条）；注入约 20 米并重新测量后确认，`arrival/stop_willow/GPS`，双击确认只产生 1 条到站事件。第二站目标自动切到清河坊，注入约 100 米被拒，注入约 20 米后确认 `arrival/stop_hefang/GPS`，全程共 2 条 GPS 到站、无重复。拒绝定位权限提示“未授予定位权限，可使用手动或演示到站。”；关闭系统定位后提示“暂时无法取得位置，请检查定位开关后重试。”，恢复后可继续。
+- 地图：**未实现**。仓库无地图依赖、Key 或入口，因此没有“打开地图核对目标点”的设备证据；本轮只验证到站页显示目标站名、Debug 坐标与距离。
+- 待依赖：B 提供两站 `coordinateStatus=VERIFIED` 的经纬度、坐标系（WGS84/GCJ02）与实测半径，并让 `ScenePackRepository` 填充 `Place`；A 若要地图，需要地图供应商 SDK/Key 与计费/网络配置（Google Maps 或高德等）。真机实地 GPS 未测。
+- 构建：25 项 JVM 测试 0 失败；Debug、Release Kotlin 编译、`git diff --check` 通过。
+
+### 2026-12-11 AB1-1 故事卡预览与分享（A 端）
+
+- 无真机：`adb devices -l` 无设备，本轮按约定推进预览入口。结局页缩略卡点击后打开全屏 `Dialog`，含大图、分享与关闭；预览与结局页共用同一 `shareCard` 逻辑、`StoryCardSharePolicy` 和 FileProvider（导出 URI 优先，缺失时用 `files/exports/share-<tripId>.png` 稳定副本），未新增导出流程。
+- 设备实测（API 35 模拟器 + ShareCatcher，APK `85C9AA4B…2605`）：
+
+| 场景 | 行程 | 结果 |
+|---|---|---|
+| 未导出，预览内首次分享 | 故人重逢×柳影 `b090fd63-a93d-402a-bedc-cc84cee96a89` | 生成副本 94,882 B；面板出现；接收端 `900×1223 bytes=94882`；提示“使用应用内故事卡副本” |
+| 已导出，预览内分享 | 同上 | 导出 `入景-b090fd63.png` 94,882 B；接收端 URI 为 Downloads `document/18`，`900×1223 bytes=94882` |
+| 取消分享 | 同上 | 面板返回后仍在预览对话框；关闭后回到原结局页 |
+| 换行程预览分享 | 故人重逢×湖光 `f92e2380-5afb-48c0-8bf1-2fcfd729b19a`（竖图） | 未导出直接分享，副本 89,461 B；接收端 `900×1200 bytes=89461`，确认为新卡 |
+| 重复分享 | 同上 | 复用同一副本，未新增导出文件（`files/exports` 仅两条行程各一份） |
+
+- 构建：21 项 JVM 测试 0 失败；Debug、Release Kotlin 编译、`git diff --check` 通过。
+- 仍需真机：微信文件传输助手与其他第三方应用的接收/保存、真机文件名与压缩表现；模拟器不替代该验收。
+
+### 2026-12-11 AB1-1 故事卡系统分享（A 端）
+
+- 入口：结局页“本次行程故事卡”区，`导出 PNG` 下方的“分享故事卡”。优先分享已经导出且仍可读取的 content URI；导出文件被删除或当前进程没有该 URI 时，按 `share-<tripId>.png` 生成一次应用私有副本，经 FileProvider 分享，重复分享复用同一文件。只授予接收方临时读权限（`FLAG_GRANT_READ_URI_PERMISSION` + `ClipData`）。
+- 设备实测（API 35 模拟器 + 本地接收应用 ShareCatcher，APK `9925FE62…938C`）：
+
+| 行程 | 导出文件 | 分享路径 | 接收端读取 |
+|---|---|---|---|
+| 故人重逢×柳影 `b57549cc-3137-49eb-9c02-27cba503bd26` | `入景-b57549cc.png` 94,882 B | 已导出 content URI（Downloads document/18） | `900×1223 bytes=94882`，ShareCatcher 显示并保存到自身目录 |
+| 同上（删除导出文件后） | 私有副本 `exports/share-b57549cc….png` 94,882 B | FileProvider URI | `900×1223 bytes=94882`，页面提示“使用应用内故事卡副本” |
+| 故人重逢×湖光 `bc9d93f2-b300-4009-8073-e988cedb3396` | `入景-bc9d93f2.png` 93,492 B | 新行程自己的导出 URI（document/19） | `900×1223 bytes=93492` |
+
+- 交互：分享后按返回可回结局页并再次分享；重复分享同一张卡未新增 `Download` 导出或私有副本；导出文件失效时自动回退并给出提示；临时禁用 ShareCatcher/信息/打印/蓝牙后提示“未找到可接收图片的应用。”且不弹面板；取消分享后页面仍在结局页。
+- 构建：21 项 JVM 测试 0 失败；Debug、Release Kotlin 编译、`git diff --check` 通过。未验证：真机第三方应用接收与保存、原生空接收方面板、接收端二次转发权限。
+
+### 2026-12-11 A1-2 phrase_01 三趟补齐、相机复验与游客可选录音
+
+- 本轮构建：Debug、Release Kotlin 编译通过；**19 项 JVM 测试 0 失败**（新增 `RecordingResultRulesTest` 2 项）；`git diff --check` 通过。APK 10,248,266 B，SHA-256 `7ABA09DF5682D68D3646FFBEE4F8C137FBD1A35169592BBC3DFDBE5DE6E6A13C`。
+- 三趟新增设备行程（API 35 模拟器，演示到站，v2，`phrase_01`，均 5 条事件、`samplePlayed=true`）：
+
+| 路线 | tripId | 照片 | endingNodeId | PNG |
+|---|---|---|---|---|
+| 故人重逢 × 湖光 | `fa08a068-9039-4bb8-9dcb-4b1ca610dbdb` | 设备相机 `ac09b361-…` | `ending_water_phrase_01` | 91,500 B，900×1223，`494959d6…` |
+| 江湖送信 × 柳影 | `6e94bf39-b7ca-490e-9108-b9c3d58b1437` | 相册 `2acd9953-…` | `ending_willow_phrase_01` | 92,703 B，900×1223，`9a5a3a94…` |
+| 江湖送信 × 湖光 | `b6782198-951c-489e-a7d9-5bb693b34521` | 相册 `027b5cee-…` | `ending_water_phrase_01` | 93,164 B，900×1223，`98163204…` |
+
+- 相机三项游客可见结果已在设备覆盖：① 相机照片经任务页预览并进入卡面（卡内照片区与拍摄 JPEG 的 MAE 0.37）；② 已有相册照片时打开相机后取消，原 asset 不变、任务页与进度保留；③ 相机照片提交后强停重开恢复同 tripId/assetId，新行程不继承上一趟照片。首站后强停、新行程隔离与通知/相机失败路径沿用上一轮记录。
+- 游客可选录音（与方言示范音分开）：新增 `TripRecorder`（MediaRecorder/AAC 到 `files/recordings/`）、`RecordingPlayer`、`TripPhotoStore.saveRecording`（登记 `RECORDING`、绑定 tripId、默认无卡片用途）、`TripViewModel` 录制/停止/回听/删除状态与 `onPageInactive()` 清理、页面录音区（权限申请、拒绝提示、回听、重录、删除）。提交时把可选 `recordingAssetId` 放入 `DialectResult`，仍要求方言示范音播毕；没有录音时保持 null，可正常完成。
+- 修复的 A 侧缺陷：`TripPhotoStore.findReadableAsset` 原先写死只接受 `PHOTO`，导致带录音的提交返回 `ASSET_UNAVAILABLE`；已改为“已登记且可读即返回”，类型校验仍由 B 的任务规则按 `PHOTO`/`RECORDING` 执行。修复后同一行程重试提交成功。
+- 录音设备结果：允许麦克风后录制并保存（`7069b31d-…`，38,373 B m4a），回听按钮显示“正在回听…”后恢复；提交事件含 `recordingAssetId`。另一趟单独验证回听链路（`79326cfe-…`，13,773 B）。拒绝麦克风时显示“未授予麦克风权限，可跳过录音继续完成。”，该趟无录音也完成了结局。模拟器无宿主麦克风时录到的是静音音轨，本轮验证链路，不评价音质。
+- P0 状态保持：A 端设备复验通过，待 B 确认；上一轮四个 tripId 无可恢复数据，本轮未重复采集。`phrase_02` 仍因缺音频停留在“可选择、不可确认”。
+
+### 2026-12-11 A1-2 西湖 v2 双短句选择（A 端初版）
+
+- 调用链：`AppGraph` 用根目录 v2 场景/剧本启动新行程，同时保留 `v1/` 供旧行程按绑定版本读取；`VersionedScenePackRepository` 按 `trip.scenePackVersion` 选择内容包。`TripViewModel.watch()` 读取当前末站 `TaskDefinition.allowedPhraseIds` 与 `ScenePack.phraseDetails`，生成选项和 `selectedPhraseId`；页面用 `FilterChip` 选择，`selectPhrase()` 先取消播放门；`playDialectSample()` 与 `submitDialect()` 都使用当前选择；提交后 B 的 `endingNode(script, results)` 用 `endingBranches` 按 `sceneryTagId + phraseId` 选结局，`StoryCardData` 返回同一 `phraseId`、`phraseDisplayName` 与该结局正文。
+- 版本与旧数据：新行程 `scenePackVersion=2`；旧行程仍为 1。v1 行程 `dceef19b…` 在清河坊只显示一个“联调占位短句（phrase_01）”选项，完成后 `endingNodeId=ending`，与 v2 的 `ending_willow_phrase_01` 区分。公共契约、Room、B 侧服务未改；`VersionedScenePackRepository` 与 `DialectAudioCatalog` 为 A 侧新增。
+- 页面行为：v2 行程显示两个选项“招呼候选（待核实）/ 告别候选（待核实）”，并显示短句编号、核验状态、候选含义/写法与素材状态；`phrase_01` 沿用“开发提示音（非正式方言）”，`phrase_02` 明确显示“暂无可用音频，待内容方交付后开放试听”，播放按钮不可用，确认按钮不开放。切换短句会取消当前播放门（设备验证了播放中切换；播毕后切换由新增单测覆盖）；迟到的播毕回调不会为新选项解锁。
+- 设备实测（API 35 模拟器，APK SHA-256 `E2C34166C4DE71BDF1F3BBB4AA647DE8979E5EE48189FE6D548C8FD4DB404260`）：
+
+| 行程 | tripId / 版本 | 选择 | 结果 |
+|---|---|---|---|
+| 旧 v1 行程 | `dceef19b-f830-4f34-a9f7-c0803e4b445b` / 1 | 仅 `phrase_01` | 完成，`ending`；文本卡 `入景-dceef19b.png` 83,697 B，SHA-256 `d2b371361be77fd77638a21e58e239d4afee01f4487e3f8c8c1040c746beb0e6` |
+| 新 v2 行程（故人重逢 × 柳影） | `2a0bfdfe-51d2-4d09-bbed-1587ce8a8261` / 2 | `phrase_01` | 完成，`ending_willow_phrase_01`；带图卡 `入景-2a0bfdfe.png` 94,882 B（900×1223），SHA-256 `324811cf7460535b34c9381fa550e0c88acbf98aa91128214a94a1e1fe171c3c` |
+| 新 v2 故人重逢 × 湖光（相机照片） | `fa08a068-9039-4bb8-9dcb-4b1ca610dbdb` / 2 | `phrase_01` | 完成，`ending_water_phrase_01`；带图卡 `入景-fa08a068.png` 91,500 B（900×1223），SHA-256 `494959d6e2f53ba581cebfade6200f23df5d07b0230930668f986949ddb83b9c` |
+| 新 v2 江湖送信 × 柳影（相册照片） | `6e94bf39-b7ca-490e-9108-b9c3d58b1437` / 2 | `phrase_01` | 完成，`ending_willow_phrase_01`；带图卡 `入景-6e94bf39.png` 92,703 B（900×1223），SHA-256 `9a5a3a94fa7981045ceaa1f939d43b966cecb6c4e9246935be5414b87855a14e` |
+| 新 v2 江湖送信 × 湖光（相册照片 + 录音） | `b6782198-951c-489e-a7d9-5bb693b34521` / 2 | `phrase_01` | 完成，`ending_water_phrase_01`；带图卡 `入景-b6782198.png` 93,164 B（900×1223），SHA-256 `98163204cd375e5a591f77fe92ffde1e4fad810d83d61fc3e0b7bc31f01025ee`；事件含 `recordingAssetId=7069b31d-91aa-413e-be17-26606485fe22` |
+
+- 短句差异：同一 `old_friend × willow`，v2 的 `phrase_01` 结局为“你挑了她认得出的柳影，回信就从那段岸写起。你听了招呼这一句，信也有了开头。等她回来，咱们还去湖边坐坐。”；离线验收中同组合 `phrase_02` 为“你挑了她认得出的柳影，回信就从那段岸写起。你听了告别这一句，我想把‘再会’的心意留在信末，盼下回同游。”，对应 `ending_willow_phrase_02`。
+- 播放门实测：播放 `phrase_01` 期间切到 `phrase_02`，旧音结束后页面没有“已播毕”，确认不推进；再切回 `phrase_01` 需重新播放才解锁。`phrase_02` 按钮不可用，未以点击写入 `samplePlayed`。
+- 卡片：v2 卡内照片区与所选 `everlogue-photo-a.png` 的平均绝对误差 0.07（同位置 v1 文本卡对照 88.94），确认新一轮照片仍进入 v2 故事卡。
+- 构建与验收：Debug 构建、Release Kotlin 编译通过；**17 项 JVM 测试 0 失败**（新增版本路由、双短句门禁、音源目录用例）；`git diff --check` 通过；B 离线六组全 `PASS`（含“8 version-2 combinations, phrase-sensitive endings, validation and version-1 upgrade recovery”）。
+- 组合计数：离线八组合 8/8 PASS；Android 页面可选择 2 条短句；Android 端到端完成 **4/8**（`phrase_01` 的四条组合全部覆盖：故人重逢×柳影/湖光、江湖送信×柳影/湖光）；实际播放为 `phrase_01` 开发提示音（多趟）；`phrase_02` 仍为 0 条设备结局。
+- 待 B 交付：`phrase_02` 经核实的杭州话原文、释义与获许可音频（以及正式 `phrase_01` 音频）；建议同步给 `DialectPhrase` 暴露 `audioRef` 或明确 `phraseId → 音频` 映射，避免 A 侧继续维护本地音源清单。P0 状态保持：A 端设备复验通过，待 B 确认；上一轮四条 tripId 无可恢复数据，本轮未重复采集。
+
+### 2026-12-11 A1-2 现场拍照（相机）初版
+
+- 范围：从已有 FileProvider、`TakePicture`、`TripViewModel.selectPhoto`、`TripPhotoStore` 继续，未改公共契约、Room 或 B 侧业务。新增 `CaptureResultPolicy`（纯 Kotlin，4 项 JVM 测试）区分取消、空文件与可导入结果；导入仍走 `TripPhotoStore.importPhoto`，先解码校验、再生成 UUID `assetId` 并绑定当前 `tripId`，`allowStoryCardUse` 默认 false。拍照只在任务页暂存，仍须选 willow/water 并确认才提交。
+- 修正：去掉基于 `resolveActivity(ACTION_IMAGE_CAPTURE)` 的相机预检。Android 11+ 包可见性使该查询返回 null，设备上实测会把“拍一张照片”误禁用；改为实际启动失败时提示，失败不占用按钮状态。
+- 构建与测试：Debug 构建、`:app:testDebugUnitTest`、`:app:compileReleaseKotlin` 通过（64 个任务，11 项 JVM 测试、0 失败，其中 4 项为新增拍照结果策略）；`git diff --check` 通过。本轮 APK 10,211,979 B，SHA-256 `7E95DCD35472F1A77AA04748F2F9B04C8E138CDE5195CA1444DB253FF075EE8B`。
+- 设备：AVD `Everlogue_API_35`，`Android SDK built for x86_64`，API 35，系统相机 `com.android.camera2`，`-no-audio`；`adb install -r` 保留旧行程（12/06 的 `c445118f` 结局页仍可打开）。
+
+| 趟次 | tripId | 拍照素材 | 用图授权 | 结果 |
+|---|---|---|---|---|
+| 故人重逢 × 柳影 | `b37a2208-1662-4a73-9027-06f14d15eb7c` | `d3261170-b8da-4e6b-bd08-035fd53918db`（`files/captures/d63c18b5….jpg`，74,424 B，1392×1856） | true | 5 条事件，柳影提交；ending；`入景-b37a2208.png` 86,190 B，SHA-256 `1fb512ce3565a9931f18751d29de022f6ac45d7c07886950d077ccc30f6ab893`，图库打开；卡内照片区与拍摄 JPEG 的 MAE 0.36（文字卡对照 40.1），确认卡内含新拍照片 |
+| 故人重逢 × 湖光 | `a2440b8a-3dda-4e16-b081-3773671e0b15` | `afda12d0-fcb3-4d43-8984-caf95bf99a65`（`files/captures/e5968941….jpg`，75,703 B） | false | 新行程无旧素材；5 条事件，湖光提交；ending；`入景-a2440b8a.png` 81,160 B，SHA-256 `3075f3fab39d9142a8b527a598ec2d1e0ce0952d750e4d73266f99dffcb2c258`，图库打开，为文字卡 |
+
+- 取消拍照：柳影趟先有相册照片 `cb7b4a1d…`，打开相机后返回，任务页显示“已取消拍照，原照片仍在使用。”，`selected/<tripId>` 仍为原 asset，未被删除或覆盖。
+- 相机启动失败：`pm disable-user com.android.camera2` 后点拍照，页面提示“无法打开相机，请从设备选图。”，任务页与既有照片不受影响，`files/captures` 未新增文件；随后恢复相机应用。
+- 页面重建：相机打开期间把屏幕转到横屏（Activity 重建）后完成拍摄，照片仍导入同一 `d8b9975a…` 行程，生成 `0c394f5d…`（`50c7cc6e….jpg`，72,828 B），说明 `rememberSaveable` 保存的 captureId/captureTrip 与 ActivityResult 回调可跨重建生效。
+- 空图片：`CaptureResultPolicy` 对 `saved=true` 且文件 0 字节返回 `DISCARD_EMPTY`，单测覆盖；设备上未注入空结果。
+- 行程变化：`selectPhoto` 在登记前比较会话 `tripId` 与拍照所有者，不一致时丢弃临时文件且不写素材；设备上未模拟“相机打开期间切换行程”。
+- 已知遗留：应用私有目录仍有一个 12/09 遗留的 0 字节 `290fd2c9….jpg`，未被任何 asset 引用；本轮未清理。真机、相机权限拒绝、进程死亡中断未测；双音频/录音/地图按任务拆分未开始。
+- P0 数据说明：上一轮四条 `5d99a4c0 / d6147d7b / 51c52cd1 / a078291e` 行程只留下文字记录，运行它们的临时 AVD 副本已清理，B 目前无法在线查询这四条；需要时由 A 在保留设备的实例上重跑。
+
+### 2026-12-11 AB0-1 · 合并版 `ff1c18e` 设备复验（A 端）
+
+- 版本与构建：原工作区 `dev-a-android@ff1c18e` 保留 P1 拍照未提交改动；另建 detached worktree 检出同一提交，`git status` 干净。执行 `:app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain`，结果 `BUILD SUCCESSFUL`（64 个任务执行）；5 个 suite、7 项 JVM 测试、0 失败；Release Kotlin 编译通过；`git diff --check` 通过。离线 `verify-arrival.ps1` 六组全部 `PASS`（v1 五组回归 + v2 八组合），与已有记录一致。
+- 验收 APK：`app/build/outputs/apk/debug/app-debug.apk`，10,163,001 B，SHA-256 `E124922BA47F8C72D8BF40AA4746898252E57B5A7438106508C95973ACAF0EFB`。
+- 设备与安装：AVD `Everlogue_API_35`，`Android SDK built for x86_64`，API 35（Android 15），启动参数含 `-no-audio`。设备已装应用证书 SHA-256 为 `fa337eeb32deba97057deff481d97cc578ed4586f77fab55df5871ee155c91e4`，与本 APK 相同；`adb install -r` 返回 `Success`，应用数据保留（含 12/06 四趟，能重新打开其结局页）。本轮新增四趟及 1 条取消选图测试行程。
+
+| 路线 | tripId | 已提交 assetId / 用图授权 | 摊主对白与结局 | PNG（系统图库打开） |
+|---|---|---|---|---|
+| 故人重逢 × 柳影 | `5d99a4c0-205e-46d0-a466-8100b10859b8` | `38129fe6-8fa1-491d-96ba-c8510b4af093` / true | “你选了柳影。她从前一眼就能从画里认出那段岸……”；结局“你挑了她认得出的柳影，也听过那声招呼。我就从那段岸写起。等她回来，我们再坐一回。” | `入景-5d99a4c0 (3).png`，88,513 B，SHA-256 `9c2eca6b618856ab8c0d86e33921b7a28a015d7f5a8d3321a0068e752ab11268` |
+| 故人重逢 × 湖光 | `d6147d7b-f014-4ef5-a618-e758eb28a6db` | `a87716bb-0904-48c8-861a-6f7f3b579a70` / false | “你选了湖光。她从前画水，画到收摊还舍不得走……”；结局“你挑了湖光，也听过那声招呼。我想先给她看看水面如今的样子，再问她哪天回来。” | `入景-d6147d7b.png`，81,160 B，SHA-256 `3075f3fab39d9142a8b527a598ec2d1e0ce0952d750e4d73266f99dffcb2c258`（文字卡） |
+| 江湖送信 × 柳影 | `51c52cd1-5ee7-4f3e-8f7d-4c6623444f0a` | `a9b55c21-4144-40a3-b8af-2f111363549c` / false | “柳影这张好认。信里写「先找垂枝，再对岸边」……”；结局“照柳影这张先找垂枝，再对岸边。你也听完了见面招呼。信封好，请摊主转交。” | `入景-51c52cd1.png`，79,092 B，SHA-256 `ef5ec189e3dabecc419cc70ee5f638d87d1e5d35ab07f47d1e8a2ae462b2c976` |
+| 江湖送信 × 湖光 | `a078291e-af85-4875-95fd-7959f1c37c8e` | `1639d0fd-2d81-41db-b1cd-f55fa1f32e15` / false | “湖光这张得从水面看起。信里写「先看哪边开阔，再沿岸线对图」……”；结局“照湖光这张先看水面，再沿岸线对图。招呼你也听过了。信封好，请摊主转交。” | `入景-a078291e.png`，79,105 B，SHA-256 `43276af04c51cdee0750bc555318074fc1920b68a7f318e684322203eb4ae551` |
+
+四趟 Room 均为 5 条事件（接受委托、两次到站、两次任务），末站 `phrase_01`、`samplePlayed=true`，序列化无 `recordingAssetId`（客户端提交 null）。四张 PNG 均 900×1200，逐张用系统图库 `com.android.gallery3d` 打开。
+
+- 强停恢复：柳影趟第一站提交后 `am force-stop com.everlogue.app` 不清数据重开，仍为 `5d99a4c0…`、同一 assetId，页面停在“下一站：清河坊”。
+- 播放门与失败重试：江湖柳影趟播放中回桌面再进入，页面没有“本次提示音已播毕”，需要重新播放；Debug 注入一次失败后显示“播放失败，请重试。”，重试播毕才出现播毕状态并完成。江湖湖光趟在未播放时点“确认方言体验”不推进，播放后连续两次确认只产生一条方言事件。
+- 取消选图：测试行程 `728968ff-6b32-4dcc-bca3-7d086f946893` 打开系统选图后返回，仍停在任务页并显示“本次行程尚无照片，请先选图”，无新素材。若需清理，可忽略这条未完成行程。
+- 用图授权：柳影趟首次登记后开关为关，导出为文字卡；在结局页打开 Switch 后 `allowStoryCardUse=true`，重新导出带照片卡。另三趟保持关闭，导出文字卡。点文字标签不会切换开关，必须点 Switch 本身。
+- 音频三态：播放完成回调与页面门禁——本轮通过；实际听到声音——未验证（模拟器 `-no-audio`）；正式方言素材——未交付，仍是 Debug `demo_dialect_tone.wav`，页面标注“开发提示音（非正式方言）”。
+- 遗留：P1 的六组离线 PASS（含 v2 八组合）不能计为 Android 八趟设备实测；正式音频、真机听感、实地 GPS 未验证。B 的 12/06 复核记录保留，本轮设备结果供 B 用 `observeTrip(tripId)` 与 `readStoryCardData(tripId)` 复核；但本轮设备是工作区内的临时模拟器副本，验收后已清理，表中 tripId 为记录值，若需在线查询或复跑设备，A 要在保留设备的实例上重做。
 
 ### 2026-12-06 P0 合并版本验收结论（B 复核）
 
