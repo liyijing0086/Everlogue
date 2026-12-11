@@ -1,5 +1,32 @@
 # 代码修改日志
 
+## 2026-12-11 · phrase_01 三趟补齐与游客可选录音
+
+- 修改范围：新增 `TripRecorder`、`RecordingPlayer`、`RecordingResultRulesTest`；`TripPhotoStore` 实现 `saveRecording`（RECORDING、tripId、默认无卡片用途）、`selectedRecording`、`playRecording`，并修复 `findReadableAsset` 误把非 PHOTO 素材判为不可用；`TripViewModel` 增加录制/停止/回听/删除状态与离页清理；`MainActivity` 增加录音区与麦克风权限拒绝提示；Manifest 增加 `RECORD_AUDIO`，FileProvider 增加 `recordings/`。未改 B 的契约与规则。
+- 实际验证：Debug、Release Kotlin 编译通过；19 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器新增三趟 v2 `phrase_01`：故人重逢×湖光 `fa08a068…`→`ending_water_phrase_01`，江湖送信×柳影 `6e94bf39…`→`ending_willow_phrase_01`，江湖送信×湖光 `b6782198…`→`ending_water_phrase_01`；三张卡 91,500/92,703/93,164 B，均 900×1223 且图库打开，卡内照片区与所选用图的 MAE 0.37/0.07/0.07。相机照片强停恢复、取消拍照保留原图、新行程不带旧图同轮复验。录音：允许麦克风后保存 38,373 B m4a、回听完成、提交事件含 `recordingAssetId`；拒绝麦克风后提示且无录音完成结局。
+- 尚未验证：真机麦克风与音质；`phrase_02` 设备结局（仍缺音频）；v2 其余四个组合；B 离线验收本轮未重跑（改动仅在 A 侧 media/UI，未触及 B 编译单元）。APK SHA-256 `7ABA09DF5682D68D3646FFBEE4F8C137FBD1A35169592BBC3DFDBE5DE6E6A13C`。
+
+## 2026-12-11 · A1-2 西湖 v2 双短句选择
+
+- 修改范围：`AppGraph` 新行程改用根目录 v2 场景与剧本，保留 `v1/`；新增 `VersionedScenePackRepository` 按绑定版本取包。`TripViewModel` 从 `allowedPhraseIds` 与 `phraseDetails` 生成 `phraseOptions/selectedPhraseId`，新增 `selectPhrase()`（先取消播放门），播放与提交都使用当前选择。`MainActivity` 清河坊页改为短句选项 + 资料/素材状态 + 播放/确认。新增 `DialectAudioCatalog`。未改公共契约、Room 与 B 侧服务。
+- 实际验证：Debug 构建、Release Kotlin 编译通过；17 项 JVM 测试 0 失败（新增版本路由、切换短句门禁、音源目录）；`git diff --check` 通过；B 离线六组 PASS（含 8 个 v2 组合）。API 35 模拟器：旧 v1 行程 `dceef19b…` 只显示 `phrase_01` 并完成 `ending`；新 v2 行程 `2a0bfdfe…` 显示两条候选，`phrase_01` 完成 `ending_willow_phrase_01` 并导出 94,882 B 带图卡（照片区对照 MAE 0.07）；播放中切到 `phrase_02` 无“已播毕”、确认不推进；`phrase_02` 显示无音频且不能确认。APK SHA-256 `E2C34166C4DE71BDF1F3BBB4AA647DE8979E5EE48189FE6D548C8FD4DB404260`。
+- 尚未验证：`phrase_02` 的端到端结局（缺音频，仅离线八组合与服务层验证）；v2 八组合的 Android 设备实测（1/8）；真机与正式音频。P0 状态保持“A 端设备复验通过，待 B 确认”。
+
+## 2026-12-11 · A1-2 现场拍照（相机）初版
+
+- 修改范围：新增 `media/CaptureResultPolicy.kt` 与 `CaptureResultPolicyTest.kt`；`MainActivity` 的拍照回调按“取消 / 空文件 / 可导入”分支处理，导入失败或行程变化时删除临时文件并提示；`TripViewModel.selectPhoto` 的丢弃回调增加 `stale`/`failed` 原因；`TripPhotoStore` 用同一策略判断自有 FileProvider 权限。Manifest、FileProvider、`res/xml/capture_paths.xml` 沿用上一轮未提交改动。未改公共契约、Room、B 侧服务与样例。
+- 实机修正：移除 `resolveActivity(ACTION_IMAGE_CAPTURE)` 预检，Android 11+ 包可见性会把它判成无相机并禁用按钮；改为启动失败时提示。
+- 实际验证：Debug 构建、`:app:testDebugUnitTest`、`:app:compileReleaseKotlin` 通过（64 个任务，11 项 JVM 测试、0 失败）；`git diff --check` 通过。API 35 模拟器 + `com.android.camera2` 上完成：相册照片→取消拍照（原 asset `cb7b4a1d…` 保留、提示正确）→重拍替换（`d3261170…`，74,424 B）→柳影提交→强停重开同 tripId/assetId→结局打开授权→`入景-b37a2208.png` 86,190 B 图库打开，卡内照片区与拍摄 JPEG 的 MAE 0.36（文字卡 40.1）；第二趟 `a2440b8a` 无旧素材、拍照 `afda12d0…`、授权 false、文字卡 `入景-a2440b8a.png` 81,160 B。另验证禁用相机应用时提示“无法打开相机”、横屏重建期间拍摄仍导入同一行程 `d8b9975a`（`0c394f5d…`）。
+- 尚未验证：设备上的空图片注入、相机打开期间切换行程、进程死亡中断、相机权限拒绝与真机；遗留 12/09 的 0 字节采集文件 `290fd2c9….jpg` 未被引用。双音频、录音与地图未开始。APK SHA-256 `7E95DCD35472F1A77AA04748F2F9B04C8E138CDE5195CA1444DB253FF075EE8B`。
+
+## 2026-12-11 · AB0-1 合并版 `ff1c18e` 设备复验
+
+- 修改范围：未改应用源码、公共契约、样例或资源。原 `dev-a-android` 工作区的 P1 拍照改动（4 改 1 增）保持未提交；另建 detached worktree 检出 `ff1c18e` 构建验收 APK。本文件、`ROADMAP.md`、`B-to-A-handoff.md` 仅追加本轮记录，未 commit、未 push。
+- 构建与离线：干净版本执行 `:app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain`，`BUILD SUCCESSFUL`（64 个任务执行），7 项 JVM 测试 0 失败，`git diff --check` 通过。`verify-arrival.ps1` 六组全 `PASS`（v1 五组 + v2 八组合）。APK 为 `app/build/outputs/apk/debug/app-debug.apk`，10,163,001 B，SHA-256 `E124922BA47F8C72D8BF40AA4746898252E57B5A7438106508C95973ACAF0EFB`。
+- 设备：AVD `Everlogue_API_35`，`Android SDK built for x86_64`，API 35，`-no-audio`。已装应用与本 APK 证书同为 `fa337eeb…`；`adb install -r` 成功并保留原有数据（含 12/06 四趟）。
+- 实际验证：故人重逢×柳影 `5d99a4c0`（授权 true，带图卡 88,513 B，首站后强停重开恢复同 tripId/assetId）、故人重逢×湖光 `d6147d7b`（取消选图不推进，授权 false，文字卡 81,160 B）、江湖送信×柳影 `51c52cd1`（播放中离页需重播，注入失败后重试播毕才完成，文字卡 79,092 B）、江湖送信×湖光 `a078291e`（新行程无旧图，未播放时确认不推进，两处连点各一条事件，文字卡 79,105 B）。四张 PNG 均 900×1200 并由系统图库打开。
+- 尚未验证：正式方言音频与真机听感；v2 八组合的 Android 设备实测；实地 GPS；EXIF 旋转 JPEG；外部文档提供方写入失败。P0 的联合收口仍待 B 侧独立复核/设备与正式音频。
+
 ## 2026-12-08 · B 端西湖版本 2 与八组合剧本
 
 - 场景资料：新增三个虚构 NPC 设定、文化背景出处及核验范围、两项待核短句候选和释义。两站缺可靠任务点坐标与坐标系，定位字段留空；80 米半径单列为待实测建议。来源与缺口写入 CONTENT-SOURCES.md 和场景 JSON。

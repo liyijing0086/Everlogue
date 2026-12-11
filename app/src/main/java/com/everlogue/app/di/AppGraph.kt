@@ -15,25 +15,34 @@ import everlogue.trip.ValidatingStoryService
 
 class AppGraph private constructor(val trips: TripService, val scenes: ScenePackRepository,
     val session: SharedPreferences, val location: AndroidLocationSource, val photos: TripPhotoStore,
-    val fallbackTrips: TripService, val cards: StoryCardDataReader, val hasOnlineModel: Boolean) {
+    val fallbackTrips: TripService, val cards: StoryCardDataReader, val hasOnlineModel: Boolean,
+    val latestSceneVersion: Int) {
     companion object {
         private var instance: AppGraph? = null
         @Synchronized fun demoTrip(context: Context, model: ScriptModelClient? = null): AppGraph? {
             if (!BuildConfig.DEBUG) return null
             instance?.let { return it }
             val app = context.applicationContext
-            // The current page/player supports one phrase. A switches this bundle after adding the two-option UI.
-            fun asset(name: String) = app.assets.open("v1/$name.json").bufferedReader().use { it.readText() }
-            val scene = asset("scene")
-            val scripts = listOf("old_friend", "jianghu_letter").associateWith { asset(it) }
+            fun asset(path: String) = app.assets.open(path).bufferedReader().use { it.readText() }
+            val themes = listOf("old_friend", "jianghu_letter")
+            // New journeys bind the v2 bundle; restored journeys keep their stored v1 bundle.
+            val sceneV2 = asset("scene.json")
+            val sceneV1 = asset("v1/scene.json")
+            val scriptsV2 = themes.associateWith { asset("$it.json") }
+            val scriptsV1 = themes.associateWith { asset("v1/$it.json") }
             val store = RoomTripStore(TripDatabase.open(app))
             val photos = TripPhotoStore(app)
-            fun service(client: ScriptModelClient?) = PersistedTripService(
-                store, scene, scripts, mediaAssets = photos, stories = ValidatingStoryService(client, scripts))
-            val trips = service(model)
-            return AppGraph(trips, FixtureScenePackRepository(scene),
+            fun service(client: ScriptModelClient?, scene: String, scripts: Map<String, String>) =
+                PersistedTripService(store, scene, scripts, mediaAssets = photos,
+                    stories = ValidatingStoryService(client, scripts))
+            val trips = service(model, sceneV2, scriptsV2)
+            val scenes = VersionedScenePackRepository(mapOf(
+                1 to FixtureScenePackRepository(sceneV1),
+                2 to FixtureScenePackRepository(sceneV2),
+            ))
+            return AppGraph(trips, scenes,
                 app.getSharedPreferences("debug-session", Context.MODE_PRIVATE), AndroidLocationSource(app),
-                photos, service(null), trips, model != null)
+                photos, service(null, sceneV2, scriptsV2), trips, model != null, 2)
                 .also { instance = it }
         }
     }

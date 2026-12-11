@@ -4,7 +4,9 @@ import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.everlogue.app.di.AppGraph
+import com.everlogue.app.media.DialectAudioCatalog
 import com.everlogue.app.media.DialectPlaybackGate
+import com.everlogue.app.media.TripRecorder
 import com.everlogue.app.media.PlaybackStatus
 import com.everlogue.app.recap.StoryCardContent
 import com.everlogue.app.route.LocationArrivalPolicy
@@ -31,7 +33,20 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         private set
     var dialectPhraseId by mutableStateOf<String?>(null)
         private set
+    /** The phrases the bound scene allows at the current stop, with the scene's display metadata. */
+    var phraseOptions by mutableStateOf<List<DialectPhrase>>(emptyList())
+        private set
+    var selectedPhraseId by mutableStateOf<String?>(null)
+        private set
     var playbackStatus by mutableStateOf(PlaybackStatus.IDLE)
+        private set
+    var recordingAsset by mutableStateOf<MediaAsset?>(null)
+        private set
+    var recordingActive by mutableStateOf(false)
+        private set
+    var recordingPlaying by mutableStateOf(false)
+        private set
+    var recordingMessage by mutableStateOf<String?>(null)
         private set
     var debugFailureArmed by mutableStateOf(false)
         private set
@@ -46,6 +61,8 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     val hasOnlineModel get() = graph?.hasOnlineModel == true
     private var watcher: Job? = null
     private var playbackJob: Job? = null
+    private var recordingJob: Job? = null
+    private val recorder = TripRecorder()
     private val playbackGate = DialectPlaybackGate()
 
     init {
@@ -63,15 +80,29 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
                     val playing = playbackGate.current
                     if (playing != null && (playing.tripId != it.tripId || playing.stopId != it.currentStopId ||
                             it.stopStates[playing.stopId] != StopStatus.IN_PROGRESS)) cancelDialectPlayback()
+                    if (recordingActive && trip?.tripId != it.tripId) {
+                        recorder.cancel()
+                        recordingActive = false
+                        recordingMessage = "录音已停止（行程已切换）。"
+                    }
                     trip = it
                     photoAsset = services.photos.selected(it.tripId)
+                    if (!recordingActive) recordingAsset = services.photos.selectedRecording(it.tripId)
                     val stop = it.routePlan.stops.lastOrNull()?.takeIf { candidate ->
                         candidate.stopId == it.currentStopId && it.stopStates[candidate.stopId] == StopStatus.IN_PROGRESS
                     }
-                    dialectPhraseId = if (stop == null) null else
-                        (services.scenes.loadScenePack(it.scenePackId, it.scenePackVersion) as? Outcome.Success)
-                            ?.value?.taskDefinitions?.singleOrNull { task -> task.taskId == stop.taskId }
-                            ?.allowedPhraseIds?.singleOrNull()
+                    val pack = (services.scenes.loadScenePack(it.scenePackId, it.scenePackVersion) as? Outcome.Success)?.value
+                    val definition = stop?.let { current ->
+                        pack?.taskDefinitions?.singleOrNull { task -> task.taskId == current.taskId }
+                    }
+                    val allowed = definition?.allowedPhraseIds ?: emptySet()
+                    val details = pack?.phraseDetails?.filter { phrase -> phrase.phraseId in allowed } ?: emptyList()
+                    val options = if (details.isNotEmpty()) details
+                        else allowed.map { id -> DialectPhrase(id, id, null, null, "PENDING", emptyList(), null) }
+                    if (options != phraseOptions) phraseOptions = options
+                    if (selectedPhraseId == null || selectedPhraseId !in allowed)
+                        selectedPhraseId = options.firstOrNull()?.phraseId
+                    dialectPhraseId = selectedPhraseId
                     if (initial) { busy = false; initial = false }
                 }
             } catch (e: CancellationException) {
@@ -131,7 +162,7 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         startFailed = false
         viewModelScope.launch {
             try {
-                when (val pack = services.scenes.loadScenePack("west_lake", 1)) {
+                when (val pack = services.scenes.loadScenePack("west_lake", services.latestSceneVersion)) {
                     is Outcome.Failure -> error = "路线资料不可用（${pack.code}），请重试。"
                     is Outcome.Success -> {
                         val stops = pack.value.stops
@@ -235,10 +266,19 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         error = "未授予定位权限，可使用手动或演示到站。"
     }
 
-    fun selectPhoto(selected: Uri) {
-        val services = graph ?: return
-        val id = trip?.tripId ?: return
-        if (busy) return
+    /**
+     * Registers a staged photo for [owner]. The camera and the document picker both call this;
+     * "stale" means the owning trip changed (or the command is busy), "failed" means the asset
+     * could not be registered. Callers delete their temporary file for both reasons.
+     */
+    fun selectPhoto(selected: Uri, owner: String? = trip?.tripId, discard: (String) -> Unit = {}) {
+        val services = graph
+        if (owner == null || services == null || busy ||
+            services.session.getString("tripId", null) != owner) {
+            discard("stale")
+            return
+        }
+        val id = owner
         busy = true
         error = null
         viewModelScope.launch {
@@ -250,10 +290,13 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
                             photoRevision++
                         }
                     }
-                    is Outcome.Failure -> error = "照片登记失败（${imported.code}），原照片仍可使用。"
+                    is Outcome.Failure -> {
+                        discard("failed")
+                        error = "照片登记失败（${imported.code}），原照片仍可使用。"
+                    }
                 }
             } catch (e: CancellationException) { throw e }
-              catch (_: Exception) { error = "照片登记失败，原照片仍可使用。" }
+              catch (_: Exception) { discard("failed"); error = "照片登记失败，原照片仍可使用。" }
             finally { busy = false }
         }
     }
@@ -313,7 +356,8 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     fun playDialectSample() {
         val services = graph ?: return
         val current = trip ?: return
-        val phraseId = dialectPhraseId ?: return
+        val phraseId = selectedPhraseId ?: return
+        if (!DialectAudioCatalog.hasAudio(phraseId)) return
         val stop = current.routePlan.stops.lastOrNull() ?: return
         if (busy || current.currentStopId != stop.stopId ||
             current.stopStates[stop.stopId] != StopStatus.IN_PROGRESS || playbackStatus == PlaybackStatus.PLAYING ||
@@ -328,7 +372,7 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
             try {
                 val result = services.photos.playDialectSample(phraseId)
                 if (trip?.tripId != request.tripId || trip?.currentStopId != request.stopId ||
-                    dialectPhraseId != request.phraseId) return@launch
+                    selectedPhraseId != request.phraseId) return@launch
                 when (result) {
                     is Outcome.Success -> if (playbackGate.complete(request)) playbackStatus = PlaybackStatus.READY
                     is Outcome.Failure -> if (playbackGate.fail(request)) playbackStatus = PlaybackStatus.FAILED
@@ -338,6 +382,16 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
                 if (playbackGate.fail(request)) playbackStatus = PlaybackStatus.FAILED
             }
         }
+    }
+
+    /** Switching phrases invalidates the previous playback, including any late completion callback. */
+    fun selectPhrase(phraseId: String) {
+        if (phraseId == selectedPhraseId) return
+        if (phraseOptions.none { it.phraseId == phraseId }) return
+        cancelDialectPlayback()
+        selectedPhraseId = phraseId
+        dialectPhraseId = phraseId
+        error = null
     }
 
     fun cancelDialectPlayback() {
@@ -355,14 +409,111 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         debugFailureArmed = true
     }
 
+    /** Optional visitor recording; it never replaces the dialect demonstration playback gate. */
+    fun startRecording() {
+        val services = graph ?: return
+        val current = trip ?: return
+        val stop = current.routePlan.stops.lastOrNull() ?: return
+        if (recordingActive || busy) return
+        if (current.currentStopId != stop.stopId || current.stopStates[stop.stopId] != StopStatus.IN_PROGRESS) return
+        val file = services.photos.newRecordingFile()
+        if (!recorder.start(file)) {
+            recordingMessage = "无法开始录音，可跳过并继续完成任务。"
+            return
+        }
+        recordingActive = true
+        recordingMessage = null
+    }
+
+    fun stopRecording() {
+        val services = graph ?: return
+        if (!recordingActive) return
+        recordingActive = false
+        val file = recorder.stop()
+        if (file == null) {
+            recordingMessage = "没有录到有效音频，可重试或跳过。"
+            return
+        }
+        val tripId = trip?.tripId ?: run { file.delete(); return }
+        recordingMessage = "正在保存录音…"
+        viewModelScope.launch {
+            try {
+                when (val saved = services.photos.saveRecording(
+                    RecordingInput(tripId, services.photos.recordingUri(file).toString()))) {
+                    is Outcome.Success -> {
+                        recordingAsset = saved.value
+                        recordingMessage = "已保存本趟录音（可选）。"
+                    }
+                    is Outcome.Failure -> {
+                        file.delete()
+                        recordingMessage = "录音保存失败（${saved.code}），可跳过。"
+                    }
+                }
+            } catch (e: CancellationException) { throw e }
+              catch (_: Exception) {
+                file.delete()
+                recordingMessage = "录音保存失败，可跳过。"
+            }
+        }
+    }
+
+    fun cancelRecording() {
+        recorder.cancel()
+        recordingActive = false
+        recordingMessage = "已取消本次录音。"
+    }
+
+    fun discardRecording() {
+        val current = trip ?: return
+        recordingAsset?.let { graph?.photos?.clearSelectedRecording(current.tripId) }
+        recordingAsset = null
+        recordingMessage = "已删除本趟录音。"
+    }
+
+    fun playRecording() {
+        val services = graph ?: return
+        val asset = recordingAsset ?: return
+        if (recordingPlaying) return
+        recordingPlaying = true
+        recordingMessage = null
+        recordingJob?.cancel()
+        recordingJob = viewModelScope.launch {
+            try {
+                val result = services.photos.playRecording(asset.assetId)
+                if (result is Outcome.Failure) recordingMessage = "回听失败（${result.code}）。"
+            } catch (e: CancellationException) { throw e }
+              catch (_: Exception) { recordingMessage = "回听失败。" }
+              finally { recordingPlaying = false }
+        }
+    }
+
+    fun stopRecordingPlayback() {
+        graph?.photos?.stopRecordingPlayback()
+        recordingJob?.cancel()
+        recordingJob = null
+        recordingPlaying = false
+    }
+
+    /** Stops the recorder and any playback when the page leaves; saved recordings stay registered. */
+    fun onPageInactive() {
+        cancelDialectPlayback()
+        if (recordingActive) {
+            recorder.cancel()
+            recordingActive = false
+            recordingMessage = "录音已停止（未保存）。"
+        }
+        stopRecordingPlayback()
+    }
+
     fun submitDialect() {
         val current = trip ?: return
         val stop = current.routePlan.stops.singleOrNull { it.stopId == current.currentStopId } ?: return
-        val phraseId = dialectPhraseId ?: return
+        val phraseId = selectedPhraseId ?: return
         if (!playbackGate.canSubmit(current.tripId, stop.stopId, phraseId)) return
+        val recordingId = recordingAsset?.takeIf { it.tripId == current.tripId }?.assetId
         runCommand(onSuccess = { cancelDialectPlayback() }) {
             it.trips.submitTaskResult(TaskCommand("${stop.stopId}/$phraseId", current.tripId, stop.stopId,
-                stop.taskId, DialectResult(phraseId, true, null)))
+                stop.taskId, DialectResult(phraseId, true, recordingId)))
         }
     }
 }

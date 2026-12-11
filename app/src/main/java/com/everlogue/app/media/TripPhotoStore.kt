@@ -7,16 +7,19 @@ import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.media.ExifInterface
 import android.net.Uri
+import androidx.core.content.FileProvider
 import everlogue.contracts.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.io.File
 import java.util.UUID
 
 /** A-owned photo registry. The selector grant and story-card consent are stored separately. */
 class TripPhotoStore(private val context: Context) : MediaService, MediaAssetReader {
     private val preferences = context.getSharedPreferences("trip-photos", Context.MODE_PRIVATE)
     private val dialectPlayer = DemoDialectPlayer(context.applicationContext)
+    private val recordingPlayer = RecordingPlayer()
     private var failNextPlayback = false
 
     override suspend fun importPhoto(input: PhotoInput): Outcome<MediaAsset> = withContext(Dispatchers.IO) {
@@ -24,7 +27,9 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
         val uri = try { Uri.parse(input.sourceRef) } catch (_: Exception) { return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT) }
         if (uri.scheme != "content") return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT)
         try {
-            context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            // Captures belong to this app and remain readable across process restarts.
+            if (!CaptureResultPolicy.isOwnCapture(uri.authority, context.packageName))
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
             val preview = decode(uri) ?: return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
             preview.recycle()
             val asset = MediaAsset(UUID.randomUUID().toString(), input.tripId, "PHOTO", false)
@@ -51,7 +56,7 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
             catch (_: Exception) { return@withContext Outcome.Failure(ErrorCode.STORAGE_FAILURE) }
         val uri = try { Uri.parse(record.getString("sourceRef")) }
             catch (_: Exception) { return@withContext Outcome.Failure(ErrorCode.STORAGE_FAILURE) }
-        if (asset.mediaType != "PHOTO" || !readable(uri))
+        if (!readable(uri))
             return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
         Outcome.Success(asset)
     }
@@ -146,5 +151,58 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
 
     fun failNextPlaybackForDebug() { failNextPlayback = true }
     fun clearDebugPlaybackFailure() { failNextPlayback = false }
-    override suspend fun saveRecording(input: RecordingInput): Outcome<MediaAsset> = Outcome.Failure(ErrorCode.SERVICE_UNAVAILABLE)
+
+    /** Optional visitor recording: an app-private file registered as RECORDING for this trip. */
+    override suspend fun saveRecording(input: RecordingInput): Outcome<MediaAsset> = withContext(Dispatchers.IO) {
+        if (input.tripId.isBlank() || input.sourceRef.isBlank())
+            return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT)
+        val uri = try { Uri.parse(input.sourceRef) }
+            catch (_: Exception) { return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT) }
+        if (uri.scheme != "content") return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT)
+        try {
+            if (!CaptureResultPolicy.isOwnCapture(uri.authority, context.packageName))
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            if (!readableNonEmpty(uri)) return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+            val asset = MediaAsset(UUID.randomUUID().toString(), input.tripId, "RECORDING", false)
+            val record = JSONObject().put("assetId", asset.assetId).put("tripId", asset.tripId)
+                .put("mediaType", asset.mediaType).put("allowStoryCardUse", false)
+                .put("sourceRef", input.sourceRef)
+            if (!preferences.edit().putString("asset/${asset.assetId}", record.toString())
+                    .putString("selected-recording/${input.tripId}", asset.assetId).commit())
+                Outcome.Failure(ErrorCode.STORAGE_FAILURE)
+            else Outcome.Success(asset)
+        } catch (_: SecurityException) { Outcome.Failure(ErrorCode.PERMISSION_DENIED) }
+          catch (_: Exception) { Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE) }
+    }
+
+    fun newRecordingFile(): File = File(context.filesDir, "recordings/${UUID.randomUUID()}.m4a")
+
+    fun recordingUri(file: File): Uri =
+        FileProvider.getUriForFile(context, CaptureResultPolicy.authority(context.packageName), file)
+
+    fun selectedRecording(tripId: String): MediaAsset? =
+        preferences.getString("selected-recording/$tripId", null)
+            ?.let(::record)
+            ?.takeIf { it.optString("tripId") == tripId && it.optString("mediaType") == "RECORDING" }
+            ?.toAsset()
+
+    fun clearSelectedRecording(tripId: String) {
+        preferences.edit().remove("selected-recording/$tripId").apply()
+    }
+
+    suspend fun playRecording(assetId: String): Outcome<Unit> = withContext(Dispatchers.IO) {
+        val stored = record(assetId) ?: return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+        if (stored.optString("mediaType") != "RECORDING")
+            return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT)
+        val uri = try { Uri.parse(stored.getString("sourceRef")) }
+            catch (_: Exception) { return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE) }
+        if (!readableNonEmpty(uri)) return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+        recordingPlayer.play(context.applicationContext, uri)
+    }
+
+    fun stopRecordingPlayback() = recordingPlayer.stop()
+
+    private fun readableNonEmpty(uri: Uri): Boolean = try {
+        context.contentResolver.openInputStream(uri)?.use { it.read() >= 0 } == true
+    } catch (_: Exception) { false }
 }

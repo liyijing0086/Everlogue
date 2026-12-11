@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
@@ -29,11 +30,15 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import everlogue.contracts.*
 import com.everlogue.app.di.AppGraph
+import com.everlogue.app.media.CaptureDisposition
+import com.everlogue.app.media.CaptureResultPolicy
+import com.everlogue.app.media.DialectAudioCatalog
 import com.everlogue.app.media.PlaybackStatus
 import com.everlogue.app.recap.StoryCardContent
 import com.everlogue.app.recap.StoryCardRenderer
 import com.everlogue.app.ui.TripViewModel
 import com.everlogue.app.ui.theme.EverlogueTheme
+import java.io.File
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,14 +62,14 @@ private fun TripScreen(vm: TripViewModel) {
     var cardRefresh by remember { mutableIntStateOf(0) }
     DisposableEffect(lifecycleOwner, vm) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) vm.cancelDialectPlayback()
+            if (event == Lifecycle.Event.ON_PAUSE) vm.onPageInactive()
             if (event == Lifecycle.Event.ON_RESUME) cardRefresh++
         }
         lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer); vm.cancelDialectPlayback() }
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer); vm.onPageInactive() }
     }
     DisposableEffect(trip?.tripId, trip?.currentStopId) {
-        onDispose { vm.cancelDialectPlayback() }
+        onDispose { vm.onPageInactive() }
     }
     val scope = rememberCoroutineScope()
     val card by produceState<Pair<StoryCardContent, Bitmap?>?>(null, trip?.tripId,
@@ -84,6 +89,55 @@ private fun TripScreen(vm: TripViewModel) {
             vm.legacyPhotoReadable(trip.tripId, committedPhotoId) else null
     }
     val cardBitmap = remember(card) { card?.let { StoryCardRenderer.render(it.first, it.second) } }
+    var captureId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    var captureTrip by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    var cameraMessage by remember { mutableStateOf<String?>(null) }
+    var micMessage by remember { mutableStateOf<String?>(null) }
+    val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) vm.startRecording()
+        else micMessage = "未授予麦克风权限，可跳过录音继续完成。"
+    }
+    val requestRecording: () -> Unit = {
+        micMessage = null
+        if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+            vm.startRecording()
+        else micPermission.launch(Manifest.permission.RECORD_AUDIO)
+    }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
+        val id = captureId
+        val owner = captureTrip
+        captureId = null
+        captureTrip = null
+        if (id != null && owner != null) {
+            val file = File(context.filesDir, "captures/$id.jpg")
+            when (CaptureResultPolicy.decide(saved, if (file.isFile) file.length() else 0L)) {
+                CaptureDisposition.DISCARD_CANCELLED -> {
+                    file.delete()
+                    cameraMessage = "已取消拍照，原照片仍在使用。"
+                }
+                CaptureDisposition.DISCARD_EMPTY -> {
+                    file.delete()
+                    cameraMessage = "相机没有返回照片，请重试或从设备选图。"
+                }
+                CaptureDisposition.IMPORT -> {
+                    val uri = try {
+                        FileProvider.getUriForFile(context,
+                            CaptureResultPolicy.authority(context.packageName), file)
+                    } catch (_: Exception) {
+                        file.delete()
+                        cameraMessage = "无法读取刚拍的照片，请重试或从设备选图。"
+                        return@rememberLauncherForActivityResult
+                    }
+                    vm.selectPhoto(uri, owner) { reason ->
+                        file.delete()
+                        cameraMessage = if (reason == "stale")
+                            "行程已变化，这张照片已丢弃；原照片仍在使用。"
+                        else "照片没有登记成功，请重试或从设备选图。"
+                    }
+                }
+            }
+        }
+    }
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.selectPhoto(uri)
     }
@@ -182,7 +236,8 @@ private fun TripScreen(vm: TripViewModel) {
                         "旧行程照片映射缺失或不可读；本次显示文字卡。",
                         style = MaterialTheme.typography.bodySmall)
                     Image(cardBitmap.asImageBitmap(), contentDescription = "本次行程故事卡预览",
-                        modifier = Modifier.fillMaxWidth().height(340.dp), contentScale = ContentScale.Fit)
+                        modifier = Modifier.fillMaxWidth().height(340.dp),
+                        contentScale = ContentScale.Fit)
                     Button(enabled = !exporting, onClick = { exportCard.launch("入景-${trip?.tripId?.take(8)}.png") }) {
                         Text("导出 PNG")
                     }
@@ -222,6 +277,31 @@ private fun TripScreen(vm: TripViewModel) {
                 } else if (vm.photoAsset != null) {
                     Text("照片暂时无法读取，请重新选图；已完成的行程仍可导出文字故事卡。")
                 } else Text("本次行程尚无照片，请先选图")
+                OutlinedButton(
+                    enabled = captureId == null && !vm.busy,
+                    onClick = launch@{
+                        if (captureId != null) return@launch
+                        val dir = File(context.filesDir, "captures")
+                        val id = java.util.UUID.randomUUID().toString()
+                        val file = File(dir, "$id.jpg")
+                        try {
+                            check(dir.isDirectory || dir.mkdirs())
+                            check(file.createNewFile())
+                            val uri = FileProvider.getUriForFile(context,
+                                CaptureResultPolicy.authority(context.packageName), file)
+                            captureTrip = trip.tripId
+                            captureId = id
+                            cameraMessage = null
+                            camera.launch(uri)
+                        } catch (_: Exception) {
+                            file.delete()
+                            captureId = null
+                            captureTrip = null
+                            cameraMessage = "无法打开相机，请从设备选图。"
+                        }
+                    }
+                ) { Text("拍一张照片") }
+                cameraMessage?.let { Text(it) }
                 OutlinedButton(onClick = { pickPhoto.launch(arrayOf("image/*")) }) {
                     Text(if (vm.photoAsset == null) "从设备选图" else "替换照片")
                 }
@@ -243,10 +323,34 @@ private fun TripScreen(vm: TripViewModel) {
                     tag?.let(vm::submitPhoto)
                 }) { Text("确认景物并提交任务") }
             } else {
-                val phraseId = vm.dialectPhraseId
-                Text("开发样例 · ${phraseId ?: "短句待配置"}：本地提示音不是正式方言录音。")
+                val phraseId = vm.selectedPhraseId
+                val selectedPhrase = vm.phraseOptions.firstOrNull { it.phraseId == phraseId }
+                Text("选择这一站要听的短句")
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    vm.phraseOptions.forEach { option ->
+                        FilterChip(selected = option.phraseId == phraseId,
+                            onClick = { vm.selectPhrase(option.phraseId) },
+                            label = { Text(option.displayName) })
+                    }
+                }
+                if (vm.phraseOptions.isEmpty()) Text("本趟绑定场景没有可选短句。")
+                selectedPhrase?.let { phrase ->
+                    Text("短句编号：${phrase.phraseId}；核验状态：${phrase.verificationStatus}",
+                        style = MaterialTheme.typography.bodySmall)
+                    phrase.mandarinMeaning?.let {
+                        Text("候选含义：$it", style = MaterialTheme.typography.bodySmall)
+                    }
+                    phrase.dialectText?.let {
+                        Text("候选写法：$it（${phrase.verificationStatus}）", style = MaterialTheme.typography.bodySmall)
+                    }
+                    phrase.sourceGap?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    Text(DialectAudioCatalog.statusLabel(phrase.phraseId),
+                        color = if (DialectAudioCatalog.hasAudio(phrase.phraseId))
+                            MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error)
+                }
+                Text("切换短句会立即作废上一条的播放确认。", style = MaterialTheme.typography.bodySmall)
                 Button(onClick = vm::playDialectSample,
-                    enabled = phraseId != null && !vm.busy &&
+                    enabled = DialectAudioCatalog.hasAudio(phraseId) && !vm.busy &&
                         vm.playbackStatus != PlaybackStatus.PLAYING && vm.playbackStatus != PlaybackStatus.READY) {
                     Text(if (vm.playbackStatus == PlaybackStatus.PLAYING) "正在播放…" else
                         if (vm.playbackStatus == PlaybackStatus.FAILED) "重试本地提示音" else "播放本地提示音")
@@ -255,9 +359,33 @@ private fun TripScreen(vm: TripViewModel) {
                     Text("播放失败，请重试。", color = MaterialTheme.colorScheme.error)
                 if (vm.playbackStatus == PlaybackStatus.READY) Text("本次提示音已播毕，可以确认体验。")
                 OutlinedButton(onClick = vm::armDebugPlaybackFailure,
-                    enabled = vm.playbackStatus != PlaybackStatus.PLAYING && vm.playbackStatus != PlaybackStatus.READY) {
+                    enabled = DialectAudioCatalog.hasAudio(phraseId) &&
+                        vm.playbackStatus != PlaybackStatus.PLAYING && vm.playbackStatus != PlaybackStatus.READY) {
                     Text(if (vm.debugFailureArmed) "下一次播放将模拟失败" else "开发测试：下次播放失败")
                 }
+                if (!DialectAudioCatalog.hasAudio(phraseId))
+                    Text("该短句暂无可用音频，本轮无法完成确认；不会以点击代替播放。")
+                Text("可选录音（只记录你的声音，不会替换方言示范音）",
+                    style = MaterialTheme.typography.bodySmall)
+                when {
+                    vm.recordingActive -> {
+                        Button(onClick = vm::stopRecording) { Text("停止并保存录音") }
+                        OutlinedButton(onClick = vm::cancelRecording) { Text("取消录音") }
+                    }
+                    vm.recordingAsset != null -> {
+                        Text("已保存本趟录音", style = MaterialTheme.typography.bodySmall)
+                        Button(onClick = vm::playRecording, enabled = !vm.recordingPlaying) {
+                            Text(if (vm.recordingPlaying) "正在回听…" else "回听录音")
+                        }
+                        OutlinedButton(onClick = { vm.discardRecording(); requestRecording() }) {
+                            Text("重新录制")
+                        }
+                        OutlinedButton(onClick = vm::discardRecording) { Text("删除录音") }
+                    }
+                    else -> OutlinedButton(onClick = requestRecording) { Text("录制我的声音") }
+                }
+                vm.recordingMessage?.let { Text(it) }
+                micMessage?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 Button(enabled = phraseId != null && vm.playbackStatus == PlaybackStatus.READY && !vm.busy,
                     onClick = vm::submitDialect) {
                     Text("确认方言体验")

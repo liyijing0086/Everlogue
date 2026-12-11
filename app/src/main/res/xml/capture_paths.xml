@@ -1,0 +1,4 @@
+<paths>
+    <files-path name="photos" path="captures/" />
+    <files-path name="recordings" path="recordings/" />
+</paths>
