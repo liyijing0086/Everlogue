@@ -9,9 +9,13 @@ import com.everlogue.app.media.DialectPlaybackGate
 import com.everlogue.app.media.TripRecorder
 import com.everlogue.app.media.PlaybackStatus
 import com.everlogue.app.recap.StoryCardContent
+import com.everlogue.app.route.ArrivalCheck
+import com.everlogue.app.route.ArrivalStatus
+import com.everlogue.app.route.DebugArrivalTargets
 import com.everlogue.app.route.LocationArrivalPolicy
 import everlogue.contracts.*
 import java.util.UUID
+import kotlin.math.roundToInt
 import android.net.Uri
 import android.graphics.Bitmap
 import kotlinx.coroutines.CancellationException
@@ -48,6 +52,22 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         private set
     var recordingMessage by mutableStateOf<String?>(null)
         private set
+    var arrivalPlace by mutableStateOf<Place?>(null)
+        private set
+    var arrivalDistanceMeters by mutableStateOf<Double?>(null)
+        private set
+    var arrivalRadiusMeters by mutableStateOf<Double?>(null)
+        private set
+    var arrivalStatus by mutableStateOf<ArrivalStatus?>(null)
+        private set
+    var arrivalUsingDebugTarget by mutableStateOf(false)
+        private set
+    var arrivalMessage by mutableStateOf<String?>(null)
+        private set
+    var locating by mutableStateOf(false)
+        private set
+    val canConfirmGpsArrival get() = arrivalStatus == ArrivalStatus.ARRIVED && !busy
+    private var measuredStopId: String? = null
     var debugFailureArmed by mutableStateOf(false)
         private set
     var pendingStart by mutableStateOf<StartTripCommand?>(null)
@@ -77,6 +97,16 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
             var initial = true
             try {
                 services.trips.observeTrip(id).collect {
+                    if (measuredStopId != it.currentStopId) {
+                        measuredStopId = it.currentStopId
+                        arrivalPlace = null
+                        arrivalDistanceMeters = null
+                        arrivalRadiusMeters = null
+                        arrivalStatus = null
+                        arrivalMessage = null
+                        arrivalUsingDebugTarget = false
+                        locating = false
+                    }
                     val playing = playbackGate.current
                     if (playing != null && (playing.tripId != it.tripId || playing.stopId != it.currentStopId ||
                             it.stopStates[playing.stopId] != StopStatus.IN_PROGRESS)) cancelDialectPlayback()
@@ -220,50 +250,110 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     }
 
     fun gpsArrive() {
+        measureArrival()
+    }
+
+    private suspend fun resolveArrivalPlace(services: AppGraph, current: TripSnapshot, stop: RouteStop): Pair<Place?, Boolean> {
+        val pack = (services.scenes.loadScenePack(current.scenePackId, current.scenePackVersion)
+            as? Outcome.Success)?.value ?: return null to false
+        val place = pack.places.firstOrNull { it.placeId == stop.placeId }
+        val verified = place?.takeIf {
+            it.latitude != null && it.longitude != null && it.triggerRadiusMeters != null &&
+                it.coordinateSystem == "WGS84"
+        }
+        if (verified != null) return verified to false
+        val debug = DebugArrivalTargets.placeFor(stop.placeId)
+        return (debug ?: place) to (debug != null)
+    }
+
+    private fun publishArrival(check: ArrivalCheck, place: Place) {
+        arrivalDistanceMeters = check.distanceMeters
+        arrivalRadiusMeters = check.radiusMeters
+        arrivalStatus = check.status
+        val distance = check.distanceMeters?.roundToInt()
+        val radius = check.radiusMeters?.roundToInt()
+        arrivalMessage = when (check.status) {
+            ArrivalStatus.ARRIVED ->
+                "已进入${place.displayName}到站范围（约 $distance 米，阈值 $radius 米），可确认到站。"
+            ArrivalStatus.TOO_FAR ->
+                "距${place.displayName}约 $distance 米，请继续靠近（≤ $radius 米）。"
+            ArrivalStatus.NO_LOCATION -> "暂时无法取得位置，请检查定位开关后重试。"
+            ArrivalStatus.NO_COORDINATES -> "本站尚无已核实的 WGS84 坐标和到站半径，可使用手动或演示到站。"
+        }
+    }
+
+    /** Reads the current location and shows the distance without advancing the trip. */
+    fun measureArrival() {
         val services = graph ?: return
         val current = trip ?: return
         val stop = current.routePlan.stops.firstOrNull { it.stopId == current.currentStopId } ?: return
-        if (busy || current.stopStates[stop.stopId] != StopStatus.PENDING) return
-        busy = true
+        if (busy || locating || current.stopStates[stop.stopId] != StopStatus.PENDING) return
+        locating = true
         error = null
+        arrivalMessage = null
         viewModelScope.launch {
             try {
-                val pack = when (val result = services.scenes.loadScenePack(current.scenePackId, current.scenePackVersion)) {
-                    is Outcome.Success -> result.value
-                    is Outcome.Failure -> { error = "站点资料不可用（${result.code}）"; return@launch }
-                }
-                val place = pack.places.firstOrNull { it.placeId == stop.placeId }
-                if (place == null || place.latitude == null || place.longitude == null ||
-                    place.triggerRadiusMeters == null || place.coordinateSystem != "WGS84") {
-                    error = "本站尚无已核实的 WGS84 坐标和到站半径，可使用手动或演示到站。"
+                val (place, debug) = resolveArrivalPlace(services, current, stop)
+                arrivalPlace = place
+                arrivalUsingDebugTarget = debug
+                if (place == null) {
+                    arrivalStatus = ArrivalStatus.NO_COORDINATES
+                    arrivalMessage = "本站尚无已核实的 WGS84 坐标和到站半径，可使用手动或演示到站。"
                     return@launch
                 }
                 val point = services.location.current()
-                if (point == null) {
-                    error = "暂时无法取得位置，请检查定位开关后重试。"
-                    return@launch
-                }
-                if (LocationArrivalPolicy.isAtStop(place, point) != true) {
-                    error = "当前位置尚未进入 $stop 的到站范围。"
-                    return@launch
-                }
+                if (trip?.currentStopId != stop.stopId) return@launch
+                publishArrival(LocationArrivalPolicy.check(place, point), place)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: SecurityException) {
-                error = "定位权限不可用，可使用手动到站。"
-                return@launch
+                arrivalStatus = ArrivalStatus.NO_LOCATION
+                arrivalMessage = "定位权限不可用，可使用手动或演示到站。"
             } catch (_: Exception) {
-                error = "获取位置失败，请重试或手动到站。"
-                return@launch
+                arrivalStatus = ArrivalStatus.NO_LOCATION
+                arrivalMessage = "获取位置失败，请重试或手动到站。"
+            } finally {
+                locating = false
+            }
+        }
+    }
+
+    /** Re-checks the current distance, then reports GPS arrival exactly once. */
+    fun confirmGpsArrival() {
+        val services = graph ?: return
+        val current = trip ?: return
+        val stop = current.routePlan.stops.firstOrNull { it.stopId == current.currentStopId } ?: return
+        if (busy || locating || current.stopStates[stop.stopId] != StopStatus.PENDING) return
+        val place = arrivalPlace ?: return
+        busy = true
+        error = null
+        viewModelScope.launch {
+            var arrived = false
+            try {
+                val point = services.location.current()
+                if (trip?.currentStopId != stop.stopId) return@launch
+                val check = LocationArrivalPolicy.check(place, point)
+                publishArrival(check, place)
+                arrived = check.canConfirm
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: SecurityException) {
+                arrivalStatus = ArrivalStatus.NO_LOCATION
+                arrivalMessage = "定位权限不可用，可使用手动或演示到站。"
+            } catch (_: Exception) {
+                arrivalStatus = ArrivalStatus.NO_LOCATION
+                arrivalMessage = "获取位置失败，请重试或手动到站。"
             } finally {
                 busy = false
             }
-            arrive(ArrivalSource.GPS)
+            if (arrived) arrive(ArrivalSource.GPS)
         }
     }
 
     fun locationPermissionDenied() {
-        error = "未授予定位权限，可使用手动或演示到站。"
+        error = null
+        arrivalStatus = ArrivalStatus.NO_LOCATION
+        arrivalMessage = "未授予定位权限，可使用手动或演示到站。"
     }
 
     /**

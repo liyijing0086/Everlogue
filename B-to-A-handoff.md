@@ -1,5 +1,12 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-11 A1-1 GPS 到站（A → B）
+
+- A 已交付：到站页显示定位状态、当前距离与半径，“获取当前位置与距离”只测量，“用当前位置到站”重新取位置后按 `LocationArrivalPolicy` 判定并调用正式 `TripService.reportArrival`；换站清理状态，重复点击不重复上报。Debug 构建另有明确标注的测试坐标（两站，50 米测试半径，见 `DebugArrivalTargets`），Release 不启用。
+- 生产到站仍只接受 `coordinateStatus=VERIFIED` 的 `Place`：当前西湖 v2 两站经纬度、`coordinateSystem`、`triggerRadiusMeters` 均为空，`initialTriggerRadiusMeters=80` 且为 PROPOSED，按契约不能用于到站。因此生产 GPS 目前会提示“本站尚无已核实的 WGS84 坐标和到站半径”。
+- B 待交付：两站经核实的经纬度、坐标系（WGS84；若为 GCJ02 请给出与 WGS84 的转换规则）、实测触发半径，并把 `coordinateStatus` 置为 VERIFIED 让 `ScenePackRepository` 填充 `Place`。任务说明提到 50 米，但当前场景建议值为 80 米，请确认最终半径；A 的判定代码无需再改。
+- 地图：仓库无地图 SDK/Key/入口，A 需在地图供应商（Google Maps/高德等）与 Key、计费、网络配置确定后接入；在此之前只能验收距离与到站规则，不能验收地图上的目标点。
+
 ## 2026-12-11 A1-2 游客可选录音与素材读取语义（A → B）
 
 - A 已交付：清河坊可选录音，和方言示范音完全分开。`MediaService.saveRecording(RecordingInput)` 现在可用：A 用 `MediaRecorder` 写入 `files/recordings/<uuid>.m4a`，再以自有 FileProvider `content://com.everlogue.app.photos/recordings/…` 登记为 `assetId` + `tripId` + `mediaType=RECORDING`（`allowStoryCardUse=false`）。提交仍先要求方言示范音播毕；有录音时发送 `DialectResult(phraseId, true, recordingAssetId)`，跳过或拒绝麦克风时 `recordingAssetId=null`，两种都能完成。

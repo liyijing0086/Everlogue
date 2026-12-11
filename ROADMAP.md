@@ -1,5 +1,15 @@
 # 入景｜双人阶段计划（2026-12-01）
 
+### 2026-12-11 A1-1 地图与 GPS 到站（模拟器）
+
+- 原有状态：`LocationArrivalPolicy` 已有 WGS84 距离/半径判断，`gpsArrive()` 一次完成“取位置+判定+上报”，但页面没有距离与定位状态，重复点击没有独立状态；场景 v2 两站仍是 `coordinateStatus=PENDING`、经纬度/坐标系/`triggerRadiusMeters` 为空，`initialTriggerRadiusMeters=80` 且为 PROPOSED（契约明确不用于到站）；仓库没有地图 SDK、地图入口或 `RouteService` 实现。
+- 本轮改动：到站页分步为“获取当前位置与距离”和“用当前位置到站”，显示当前距离、半径、定位状态与 Debug 坐标标识；`confirmGpsArrival()` 重新取位置后才允许上报，`busy/locating` 阻止重复点击；换站时清空测量状态。新增 `DebugArrivalTargets`（仅 `BuildConfig.DEBUG`，两站测试坐标 + 50 米测试半径，页面明确标注“仅用于模拟器验收”）。生产路径仍只接受 `VERIFIED` 的 WGS84 坐标与正半径，不使用 `initialTriggerRadiusMeters`。
+- 50 米边界：新增 `withinRadius(distance, radius)` 与确定性单测（50.0 通过、50.001 拒绝），并保留经纬度距离用例。契约与场景中并无 50 米正式半径；本轮按任务要求把 50 米仅用于 Debug 测试坐标，B 的正式半径到位后由同一逻辑生效。
+- 模拟器实测（API 35，`adb emu geo fix` 注入，APK `A125184F…5348`）：行程 `396b3815-a551-4da0-a10a-854f0ef816ac`（故人重逢×柳影）。第一站注入约 100 米，页面“当前距离约 100 米”“请继续靠近（≤50 米）”，确认不推进（事件仍 1 条）；注入约 20 米并重新测量后确认，`arrival/stop_willow/GPS`，双击确认只产生 1 条到站事件。第二站目标自动切到清河坊，注入约 100 米被拒，注入约 20 米后确认 `arrival/stop_hefang/GPS`，全程共 2 条 GPS 到站、无重复。拒绝定位权限提示“未授予定位权限，可使用手动或演示到站。”；关闭系统定位后提示“暂时无法取得位置，请检查定位开关后重试。”，恢复后可继续。
+- 地图：**未实现**。仓库无地图依赖、Key 或入口，因此没有“打开地图核对目标点”的设备证据；本轮只验证到站页显示目标站名、Debug 坐标与距离。
+- 待依赖：B 提供两站 `coordinateStatus=VERIFIED` 的经纬度、坐标系（WGS84/GCJ02）与实测半径，并让 `ScenePackRepository` 填充 `Place`；A 若要地图，需要地图供应商 SDK/Key 与计费/网络配置（Google Maps 或高德等）。真机实地 GPS 未测。
+- 构建：25 项 JVM 测试 0 失败；Debug、Release Kotlin 编译、`git diff --check` 通过。
+
 ### 2026-12-11 AB1-1 故事卡预览与分享（A 端）
 
 - 无真机：`adb devices -l` 无设备，本轮按约定推进预览入口。结局页缩略卡点击后打开全屏 `Dialog`，含大图、分享与关闭；预览与结局页共用同一 `shareCard` 逻辑、`StoryCardSharePolicy` 和 FileProvider（导出 URI 优先，缺失时用 `files/exports/share-<tripId>.png` 稳定副本），未新增导出流程。

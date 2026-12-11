@@ -47,6 +47,7 @@ import com.everlogue.app.recap.StoryCardRenderer
 import com.everlogue.app.ui.TripViewModel
 import com.everlogue.app.ui.theme.EverlogueTheme
 import java.io.File
+import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -237,7 +238,7 @@ private fun TripScreen(vm: TripViewModel) {
         }
     }
     val locationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
-        if (permissions.values.any { it }) vm.gpsArrive() else vm.locationPermissionDenied()
+        if (permissions.values.any { it }) vm.measureArrival() else vm.locationPermissionDenied()
     }
     var tag by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf<String?>(null) }
     Scaffold { padding ->
@@ -332,12 +333,24 @@ private fun TripScreen(vm: TripViewModel) {
                 Text("下一站：$name", style = MaterialTheme.typography.headlineSmall)
                 Button(onClick = { vm.arrive(ArrivalSource.DEMO) }) { Text("演示到站 · $name") }
                 OutlinedButton(onClick = { vm.arrive(ArrivalSource.MANUAL) }) { Text("手动到站 · $name") }
-                OutlinedButton(onClick = {
+                Text("定位到站", style = MaterialTheme.typography.titleMedium)
+                OutlinedButton(enabled = !vm.busy && !vm.locating, onClick = {
                     val granted = listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
                         .any { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
-                    if (granted) vm.gpsArrive() else locationPermission.launch(arrayOf(
+                    if (granted) vm.measureArrival() else locationPermission.launch(arrayOf(
                         Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-                }) { Text("使用当前位置到站") }
+                }) { Text(if (vm.locating) "正在获取位置…" else "获取当前位置与距离") }
+                Button(enabled = vm.canConfirmGpsArrival, onClick = vm::confirmGpsArrival) {
+                    Text("用当前位置到站")
+                }
+                vm.arrivalDistanceMeters?.let {
+                    Text("当前距离：约 ${it.roundToInt()} 米")
+                }
+                vm.arrivalMessage?.let { Text(it) }
+                if (vm.arrivalUsingDebugTarget) Text(
+                    "Debug 测试坐标：${vm.arrivalPlace?.displayName ?: name}（半径 50 米，仅用于模拟器验收）",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error)
                 Text("GPS 到站需景区提供已核实的坐标和半径；演示到站无需定位。",
                     style = MaterialTheme.typography.bodySmall)
             } else if (first) {

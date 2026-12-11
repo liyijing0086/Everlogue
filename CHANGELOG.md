@@ -1,5 +1,11 @@
 # 代码修改日志
 
+## 2026-12-11 · A1-1 GPS 到站距离与模拟器验收
+
+- 修改范围：`LocationArrivalPolicy` 增加距离、`ArrivalCheck/ArrivalStatus` 与 `withinRadius`；`TripViewModel` 拆分“测量距离”和“确认到站”，保存距离/半径/状态并阻止重复确认，换站清理；到站页增加定位状态、距离、Debug 坐标标识和分步按钮；新增 `DebugArrivalTargets`（仅 Debug，50 米测试半径）和边界单测。生产仍只接受 VERIFIED 的 WGS84 坐标与正半径，不使用场景 `initialTriggerRadiusMeters`。
+- 实际验证：Debug、Release Kotlin 编译通过；25 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器注入位置：行程 `396b3815-a551-4da0-a10a-854f0ef816ac` 第一站 100 米被拒、20 米通过；第二站（清河坊）100 米被拒、20 米通过；Room 共 2 条 `arrivalSource=GPS`，双击确认只 1 条；拒权与关闭定位均有提示并可恢复。APK SHA-256 `A125184FAECFD0D565A37E0D5B233A098BC69B1E6D4F138756411F376AEA5348`。
+- 尚未验证：地图入口与目标点展示（无 SDK/Key/入口）；真机实地 GPS；B 的正式 VERIFIED 坐标、坐标系与半径（当前两站 PENDING，`initialTriggerRadiusMeters=80` 仅为建议）。Debug 测试坐标不进入 Release。
+
 ## 2026-12-11 · AB1-1 故事卡预览分享
 
 - 修改范围：结局页的缩略故事卡可点击打开全屏预览（Compose `Dialog`），预览内含大图、同一个“分享故事卡”和“关闭预览”。预览复用结局页已有的 `shareCard`、`StoryCardSharePolicy` 与 FileProvider：优先分享可读的导出 URI，缺失时复用该 tripId 的稳定私有副本，不新增第二套导出流程。已提示“点击卡片查看大图，可在预览中分享”。
