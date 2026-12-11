@@ -1,5 +1,35 @@
 # 入景｜双人阶段计划（2026-12-01）
 
+### 2026-12-11 AB1-1 故事卡预览与分享（A 端）
+
+- 无真机：`adb devices -l` 无设备，本轮按约定推进预览入口。结局页缩略卡点击后打开全屏 `Dialog`，含大图、分享与关闭；预览与结局页共用同一 `shareCard` 逻辑、`StoryCardSharePolicy` 和 FileProvider（导出 URI 优先，缺失时用 `files/exports/share-<tripId>.png` 稳定副本），未新增导出流程。
+- 设备实测（API 35 模拟器 + ShareCatcher，APK `85C9AA4B…2605`）：
+
+| 场景 | 行程 | 结果 |
+|---|---|---|
+| 未导出，预览内首次分享 | 故人重逢×柳影 `b090fd63-a93d-402a-bedc-cc84cee96a89` | 生成副本 94,882 B；面板出现；接收端 `900×1223 bytes=94882`；提示“使用应用内故事卡副本” |
+| 已导出，预览内分享 | 同上 | 导出 `入景-b090fd63.png` 94,882 B；接收端 URI 为 Downloads `document/18`，`900×1223 bytes=94882` |
+| 取消分享 | 同上 | 面板返回后仍在预览对话框；关闭后回到原结局页 |
+| 换行程预览分享 | 故人重逢×湖光 `f92e2380-5afb-48c0-8bf1-2fcfd729b19a`（竖图） | 未导出直接分享，副本 89,461 B；接收端 `900×1200 bytes=89461`，确认为新卡 |
+| 重复分享 | 同上 | 复用同一副本，未新增导出文件（`files/exports` 仅两条行程各一份） |
+
+- 构建：21 项 JVM 测试 0 失败；Debug、Release Kotlin 编译、`git diff --check` 通过。
+- 仍需真机：微信文件传输助手与其他第三方应用的接收/保存、真机文件名与压缩表现；模拟器不替代该验收。
+
+### 2026-12-11 AB1-1 故事卡系统分享（A 端）
+
+- 入口：结局页“本次行程故事卡”区，`导出 PNG` 下方的“分享故事卡”。优先分享已经导出且仍可读取的 content URI；导出文件被删除或当前进程没有该 URI 时，按 `share-<tripId>.png` 生成一次应用私有副本，经 FileProvider 分享，重复分享复用同一文件。只授予接收方临时读权限（`FLAG_GRANT_READ_URI_PERMISSION` + `ClipData`）。
+- 设备实测（API 35 模拟器 + 本地接收应用 ShareCatcher，APK `9925FE62…938C`）：
+
+| 行程 | 导出文件 | 分享路径 | 接收端读取 |
+|---|---|---|---|
+| 故人重逢×柳影 `b57549cc-3137-49eb-9c02-27cba503bd26` | `入景-b57549cc.png` 94,882 B | 已导出 content URI（Downloads document/18） | `900×1223 bytes=94882`，ShareCatcher 显示并保存到自身目录 |
+| 同上（删除导出文件后） | 私有副本 `exports/share-b57549cc….png` 94,882 B | FileProvider URI | `900×1223 bytes=94882`，页面提示“使用应用内故事卡副本” |
+| 故人重逢×湖光 `bc9d93f2-b300-4009-8073-e988cedb3396` | `入景-bc9d93f2.png` 93,492 B | 新行程自己的导出 URI（document/19） | `900×1223 bytes=93492` |
+
+- 交互：分享后按返回可回结局页并再次分享；重复分享同一张卡未新增 `Download` 导出或私有副本；导出文件失效时自动回退并给出提示；临时禁用 ShareCatcher/信息/打印/蓝牙后提示“未找到可接收图片的应用。”且不弹面板；取消分享后页面仍在结局页。
+- 构建：21 项 JVM 测试 0 失败；Debug、Release Kotlin 编译、`git diff --check` 通过。未验证：真机第三方应用接收与保存、原生空接收方面板、接收端二次转发权限。
+
 ### 2026-12-11 A1-2 phrase_01 三趟补齐、相机复验与游客可选录音
 
 - 本轮构建：Debug、Release Kotlin 编译通过；**19 项 JVM 测试 0 失败**（新增 `RecordingResultRulesTest` 2 项）；`git diff --check` 通过。APK 10,248,266 B，SHA-256 `7ABA09DF5682D68D3646FFBEE4F8C137FBD1A35169592BBC3DFDBE5DE6E6A13C`。

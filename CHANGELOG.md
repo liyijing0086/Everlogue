@@ -1,5 +1,17 @@
 # 代码修改日志
 
+## 2026-12-11 · AB1-1 故事卡预览分享
+
+- 修改范围：结局页的缩略故事卡可点击打开全屏预览（Compose `Dialog`），预览内含大图、同一个“分享故事卡”和“关闭预览”。预览复用结局页已有的 `shareCard`、`StoryCardSharePolicy` 与 FileProvider：优先分享可读的导出 URI，缺失时复用该 tripId 的稳定私有副本，不新增第二套导出流程。已提示“点击卡片查看大图，可在预览中分享”。
+- 实际验证：Debug、Release Kotlin 编译通过；21 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器 + ShareCatcher：故人重逢×柳影 `b090fd63…` 未导出时从预览分享，生成副本 94,882 B，接收端 `900×1223 bytes=94882`，页面提示“使用应用内故事卡副本”；导出 `入景-b090fd63.png` 后从预览分享，接收端 URI 为 Downloads `document/18`、同尺寸同字节；取消分享后仍留在预览，关闭回结局页。另一趟故人重逢×湖光 `f92e2380…`（竖图）从预览分享，副本 89,461 B，接收端 `900×1200 bytes=89461`，确认为新行程卡片。
+- 尚未验证：真机第三方应用（微信文件传输助手等）的接收与保存；未连接真机，本轮按指示先完成预览入口；无接收方与导出文件失效路径沿用上一轮模拟器证据。APK SHA-256 `85C9AA4B25F7FE2279613BDFC575ED904AEED76ADBD586D582EB89FD0C3E2605`。
+
+## 2026-12-11 · AB1-1 故事卡系统分享
+
+- 修改范围：结局页新增“分享故事卡”，复用导出结果：已导出且可读的 content URI 直接通过 `ACTION_SEND` + `FLAG_GRANT_READ_URI_PERMISSION` 分享；导出文件失效时按 tripId 生成一份稳定的应用私有副本（`files/exports/share-<tripId>.png`），经现有 FileProvider 暴露，重复分享复用同一文件。新增 `StoryCardSharePolicy`（完成态与文件命名）及 2 项 JVM 测试；Manifest 增加 SEND/image/png 的 `<queries>`，FileProvider 增加 `exports/`。
+- 实际验证：Debug、Release Kotlin 编译通过；21 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器 + 本地接收应用 ShareCatcher：故人重逢×柳影 `b57549cc…` 导出 94,882 B 后分享，接收端读取 `900×1223 bytes=94882`（URI 为 Downloads 文档）；取消分享返回结局页并可再次分享；重复分享未新增导出文件；删除导出文件后分享自动改用私有副本（接收 URI 为 `content://com.everlogue.app.photos/exports/…`，字节与尺寸一致），重复分享仍只有一个副本；另一趟 `bc9d93f2…` 分享读取 `900×1223 bytes=93492`，使用新行程自己的导出。临时禁用 ShareCatcher/信息/打印/蓝牙后分享，页面提示“未找到可接收图片的应用。”，未弹面板。
+- 尚未验证：真机分享到微信/相册等真实第三方应用与接收端保存行为；无接收方面板空态由禁用系统接收方模拟，未在原生空列表环境复现；分享后接收端二次转发的权限边界未测。APK SHA-256 `9925FE62BCC6033D64DB36C39ADA2039084EF5815A0D81E1B9E40D0E4512938C`。
+
 ## 2026-12-11 · phrase_01 三趟补齐与游客可选录音
 
 - 修改范围：新增 `TripRecorder`、`RecordingPlayer`、`RecordingResultRulesTest`；`TripPhotoStore` 实现 `saveRecording`（RECORDING、tripId、默认无卡片用途）、`selectedRecording`、`playRecording`，并修复 `findReadableAsset` 误把非 PHOTO 素材判为不可用；`TripViewModel` 增加录制/停止/回听/删除状态与离页清理；`MainActivity` 增加录音区与麦克风权限拒绝提示；Manifest 增加 `RECORD_AUDIO`，FileProvider 增加 `recordings/`。未改 B 的契约与规则。

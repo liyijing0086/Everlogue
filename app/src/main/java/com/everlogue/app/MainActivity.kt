@@ -1,14 +1,19 @@
 package com.everlogue.app
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.rememberScrollState
@@ -20,6 +25,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -33,6 +40,7 @@ import com.everlogue.app.di.AppGraph
 import com.everlogue.app.media.CaptureDisposition
 import com.everlogue.app.media.CaptureResultPolicy
 import com.everlogue.app.media.DialectAudioCatalog
+import com.everlogue.app.media.StoryCardSharePolicy
 import com.everlogue.app.media.PlaybackStatus
 import com.everlogue.app.recap.StoryCardContent
 import com.everlogue.app.recap.StoryCardRenderer
@@ -144,6 +152,9 @@ private fun TripScreen(vm: TripViewModel) {
     var exportMessage by remember(trip?.tripId) { mutableStateOf<String?>(null) }
     var exporting by remember(trip?.tripId) { mutableStateOf(false) }
     var failNextExport by remember(trip?.tripId) { mutableStateOf(false) }
+    var exportedUri by remember(trip?.tripId) { mutableStateOf<Uri?>(null) }
+    var shareMessage by remember(trip?.tripId) { mutableStateOf<String?>(null) }
+    var previewOpen by remember(trip?.tripId) { mutableStateOf(false) }
     val exportCard = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
         if (uri == null) {
             exportMessage = "已取消导出。"
@@ -162,12 +173,67 @@ private fun TripScreen(vm: TripViewModel) {
                         output.flush()
                     } ?: error("Cannot open selected file")
                 }
+                exportedUri = uri
                 "故事卡 PNG 已保存。"
             } catch (_: Exception) {
                 runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
                     .onFailure { runCatching { context.contentResolver.delete(uri, null, null) } }
                 "保存失败，请重试。"
             } finally { exporting = false }
+        }
+    }
+    val shareCard: () -> Unit = share@{
+        val journey = trip
+        if (journey == null || !StoryCardSharePolicy.canShare(journey.tripStatus, cardBitmap != null)) {
+            shareMessage = "完成行程后才能分享故事卡。"
+            return@share
+        }
+        shareMessage = null
+        scope.launch {
+            val candidate = exportedUri
+            val exportedReadable = candidate != null && withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openInputStream(candidate)?.use { it.read() >= 0 } == true
+                }.getOrDefault(false)
+            }
+            val uri = if (exportedReadable) candidate else withContext(Dispatchers.IO) {
+                runCatching {
+                    val latest = vm.loadStoryCard(journey.tripId) ?: error("Story card unavailable")
+                    val dir = File(context.filesDir, "exports").apply { mkdirs() }
+                    val file = File(dir, StoryCardSharePolicy.shareFileName(journey.tripId))
+                    val rendered = StoryCardRenderer.render(latest.first, latest.second)
+                    file.outputStream().use { output ->
+                        check(rendered.compress(Bitmap.CompressFormat.PNG, 100, output))
+                        output.flush()
+                    }
+                    FileProvider.getUriForFile(context,
+                        CaptureResultPolicy.authority(context.packageName), file)
+                }.getOrNull()
+            }
+            if (uri == null) {
+                shareMessage = "故事卡文件不可用，请先导出或稍后重试。"
+                return@launch
+            }
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "image/png"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                clipData = ClipData.newRawUri("story-card", uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val targets = runCatching {
+                context.packageManager.queryIntentActivities(send, PackageManager.MATCH_DEFAULT_ONLY)
+            }.getOrNull()
+            if (targets.isNullOrEmpty()) {
+                shareMessage = "未找到可接收图片的应用。"
+                return@launch
+            }
+            try {
+                context.startActivity(Intent.createChooser(send, "分享故事卡"))
+                shareMessage = if (exportedReadable) "已打开分享面板（分享已导出的 PNG）。"
+                    else "已打开分享面板（使用应用内故事卡副本）。"
+            } catch (_: ActivityNotFoundException) {
+                shareMessage = "未找到可接收图片的应用。"
+            }
         }
     }
     val locationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
@@ -236,8 +302,9 @@ private fun TripScreen(vm: TripViewModel) {
                         "旧行程照片映射缺失或不可读；本次显示文字卡。",
                         style = MaterialTheme.typography.bodySmall)
                     Image(cardBitmap.asImageBitmap(), contentDescription = "本次行程故事卡预览",
-                        modifier = Modifier.fillMaxWidth().height(340.dp),
+                        modifier = Modifier.fillMaxWidth().height(340.dp).clickable { previewOpen = true },
                         contentScale = ContentScale.Fit)
+                    Text("点击卡片查看大图，可在预览中分享。", style = MaterialTheme.typography.bodySmall)
                     Button(enabled = !exporting, onClick = { exportCard.launch("入景-${trip?.tripId?.take(8)}.png") }) {
                         Text("导出 PNG")
                     }
@@ -245,6 +312,10 @@ private fun TripScreen(vm: TripViewModel) {
                         Text(if (failNextExport) "下一次保存将模拟失败" else "开发测试：下次保存失败")
                     }
                     exportMessage?.let { Text(it) }
+                    Button(enabled = !exporting && cardBitmap != null, onClick = shareCard) {
+                        Text("分享故事卡")
+                    }
+                    shareMessage?.let { Text(it) }
                 }
                 Button(onClick = { vm.prepare("old_friend") }) { Text(if (trip == null) "开始西湖演示 · 故人重逢" else "重新体验 · 故人重逢") }
                 OutlinedButton(onClick = { vm.prepare("jianghu_letter") }) { Text("江湖送信") }
@@ -389,6 +460,29 @@ private fun TripScreen(vm: TripViewModel) {
                 Button(enabled = phraseId != null && vm.playbackStatus == PlaybackStatus.READY && !vm.busy,
                     onClick = vm::submitDialect) {
                     Text("确认方言体验")
+                }
+            }
+        }
+    }
+    if (previewOpen && cardBitmap != null) {
+        Dialog(
+            onDismissRequest = { previewOpen = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxSize().padding(12.dp),
+                shape = MaterialTheme.shapes.large,
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text("本趟故事卡", style = MaterialTheme.typography.titleLarge)
+                    Image(cardBitmap.asImageBitmap(), contentDescription = "故事卡大图",
+                        modifier = Modifier.fillMaxWidth(), contentScale = ContentScale.Fit)
+                    Button(onClick = shareCard) { Text("分享故事卡") }
+                    shareMessage?.let { Text(it) }
+                    OutlinedButton(onClick = { previewOpen = false }) { Text("关闭预览") }
                 }
             }
         }
