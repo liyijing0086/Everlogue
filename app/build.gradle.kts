@@ -1,9 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.kapt")
 }
+
+val localMap = Properties().apply {
+    val source = rootProject.file("local.properties")
+    if (source.isFile) source.inputStream().use { load(it) }
+}
+fun mapString(name: String) = "\"" + localMap.getProperty(name, "").replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 android {
     namespace = "com.everlogue.app"
@@ -14,6 +22,8 @@ android {
         applicationId = "com.everlogue.app"
         minSdk = 26
         targetSdk = 35
+        buildConfigField("String", "AMAP_JS_KEY", mapString("amap.js.key"))
+        buildConfigField("String", "AMAP_JS_SECURITY_CODE", mapString("amap.js.securityCode"))
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

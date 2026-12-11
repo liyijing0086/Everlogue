@@ -1,5 +1,71 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-11 · AI 接入准备（B → A，仅文档与替身）
+
+B 交付根目录 `AI-INTEGRATION.md`：两个待接入点、当前请求投影、完整 v3 ONLINE 协议样例、分支校验、超时/重试/回退、来源及旧游览恢复、固定短句语音与本地备用策略。样例来自已验证的手写备用剧本，不是模型实测输出。本轮不改应用源码、接口、内容版本、Room 或音频，不接供应商。
+
+关键依赖：当前 HttpScriptModelClient 只发送 NPC ID，**未发送 NPC 设定或 cultureNotes**。未来可信网关需按 scenePackId+scenePackVersion 加载 B 的同版受控资料，并解释身份/主题 ID；服务端目录、负责人、部署与认证尚待交付。供应商模型/TTS 密钥留在可信服务端，客户端 bearerToken 只能是团队网关会话凭证。没有总截止、阻塞 I/O 即时取消、响应体积上限或 TTS 实现，不能将现有 10 秒连接/20 秒读取超时当成完整生成时限。
+
+调用顺序与 A 装配点：
+
+1. `MainActivity.onCreate` 在首次 `AppGraph.demoTrip(context, model)` 时注入 ScriptModelClient；singleton 后续传参不替换现有实例，当前入口仅 DEBUG。本轮仍保持不传 model。`AppGraph` 保留 `ValidatingStoryService(client, scripts)` 与同库的 `fallbackTrips=service(null)`。
+2. `TripViewModel.prepare/startPrepared` 在路线确认后经 TripService 请求完整剧本，默认最多总尝试 2 次，再采用同主题备用；错误重试/显式内置继续沿用同一开始命令。取消不自动回退。网络适配层、网关和供应商需共享有限预算，实际总时限待联调确定。
+3. `TripPhotoStore.playDialectSample`、`DemoDialectPlayer` 将来装配固定短句的缓存/合成/本地备用链；当前没有 TTS 注入点或 DTO。随包备用文件始终保留；网络、缓存或远端音频不可用时用本地。两者都无法真正播毕则 Failure，不解锁提交。`TripViewModel.playDialectSample` 和 DialectPlaybackGate 继续隔离过期回调、切短句、离页和取消。
+4. 正式短句、方言读音及声音许可待 B 核实；当前仅有 PENDING 候选与 Debug 普通话 WAV。播放接口只有 phraseId，绑定内容版本/缓存版本的传递需 A 明确设计后再接入，不能串用新旧短句。
+
+来源与旧数据：ONLINE/FALLBACK 已随采用剧本保存，重启使用本行程原 sceneJson/scriptJson/事件，不重新生成。`TripSnapshot` 尚未公开 scriptSource，hasOnlineModel 只表明是否装配 client；A 如需显示本趟实际来源，需后续补只读投影契约，不能读取 DAO。本轮不新增字段或迁移；已绑定记录的错误显示仍沿用下一条交接。
+
+新增 `AiPreparationAcceptance.kt` 从文档提取完整 JSON，使用 ScriptModelClient 内存替身跑当前八组合，并核对来源保存、重启不再请求、总尝试 1/2/3、同主题回退、坏响应/超时替身与取消。实际运行完整脚本十组 PASS，较前一轮记录增加一组 AI 准备验收；定向执行 GeneratedScriptJourneyTest 与 DialectPlaybackGateTest 共两项单测通过。既有 HTTP 测试只请求本机 127.0.0.1 服务替身。复制命令及实际结果见 AI-INTEGRATION 和 CHANGELOG；这些结果不代表真实模型、TTS、HTTP 超时或手机播放通过。
+
+## 2026-12-11 · 内容版本 3、整包校验和恢复失败状态（B → A）
+
+本条为当前接入约定，较早条目保留当时状态。B 在 `B@e004fe8` 与已有未提交的 A 媒体/路线工作区上完成：西湖两主题动机及跨站、结局审读，第二站同时承接招呼与告别；“再会”的拟用释义收敛为“再见”，“期待再会”单列为剧情引申。新内容 `west_lake@3`，格式 1，全部业务 ID 复用；`v2/` 按基线提交归档原内容，`v1/` 保持不动。来源和发布许可缺口见 `CONTENT-SOURCES.md`、`AUDIO-SOURCES.md`；方言与坐标继续待核实。
+
+B 已补 `validateSceneBundle`、统一解析校验、`TripReadProblem` 和恢复错误分类。A 现有 TripService、成果查询和媒体接口签名不变。为使当前包可运行，本轮仅在 A 的接线处将 `TripViewModel.prepare` 的新行程版本改为 3，`AppGraph` 保留 1/2/3 的版本目录读取，卡面普通话试音说明覆盖版本 2、3；不新增页面、相机或地图实现。当前两短句显示/播放仍复用 A 已有选择和播放门。
+
+**A 尚需接入恢复状态显示。** `TripViewModel.watch` 仍统一显示“读取行程失败”，`runCommand` 仍只显示 code；`loadStoryCard` 仍将失败转为空结果。这些入口需保留 `tripId`，区分下表原因，允许重试/返回，禁止自动清除会话、清库或重生成剧本。成果读取失败时也显示对应原因，不能把损坏内容伪装成普通的“缺少照片”。
+
+| 输入/状态 | A 显示及操作 |
+|---|---|
+| 整条行程不存在 | 原 `TripNotFoundException` 或 NOT_FOUND 且无 detail；显示“未找到该行程”，显式返回或新建 |
+| MISSING_CONTENT / NOT_FOUND | “该行程绑定的内容缺失，请恢复原内容包”；原 tripId 与进度保留 |
+| UNSUPPORTED_FORMAT / INVALID_INPUT | “当前版本不支持此行程格式”；提示使用兼容版本，不自动降格式 |
+| INVALID_CONTENT / INVALID_SCRIPT | “该行程内容无法读取”；保留原数据，等待内容修复 |
+| INVALID_HISTORY / INVALID_STATE | “行程记录无法恢复，原数据已保留”；不构造虚假的完成状态 |
+| STORAGE_FAILURE | “本地记录暂时无法读取，请重试”；包括 Room 打开/迁移异常 |
+
+连续订阅在 `observeTrip` 的 catch 处理 `TripReadException.problem`；一次性 API 的 `Outcome.Failure.detail` 为同名枚举字符串。数据库底层直接失败的 Outcome 允许无 detail，继续按 STORAGE_FAILURE 处理。一次性恢复调用示例（连续页面订阅沿用现有 collect）：
+
+```kotlin
+import everlogue.contracts.*
+import everlogue.trip.TripNotFoundException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+
+suspend fun restoreOnce(trips: TripService, tripId: String): Outcome<TripSnapshot> =
+    try { Outcome.Success(trips.observeTrip(tripId).first()) }
+    catch (e: CancellationException) { throw e }
+    catch (e: TripReadException) { Outcome.Failure(e.code, e.problem.name) }
+    catch (e: TripNotFoundException) { Outcome.Failure(e.code) }
+    catch (_: Exception) { Outcome.Failure(ErrorCode.STORAGE_FAILURE) }
+```
+
+内容检查调用复用 `everlogue.trip.validateSceneBundle(sceneJson, mapOf("old_friend" to friendJson, "jianghu_letter" to letterJson))`，成功值为 ScenePack；结构错误 INVALID_INPUT、剧本缺项或分支错误 INVALID_SCRIPT。此方法供发布检查，不需 UI 调用或接触 DAO。
+
+旧数据与依赖：恢复从 Room 单条记录内的完整场景、采用剧本、开始命令和事件重建，不请求新模型或最新剧本。历史媒体 ID 保留，重放只检查结果结构和内容归属，不重读已删除的文件；A 新生成成果仍重新核对照片归属、可读性及当前许可。Room 继续为 version=1 原表五列，无新增迁移；未知格式/损坏记录有明确错误且不覆盖。将来改表需显式 Migration，未提供时保留数据库并报存储错误，不能加 destructive fallback。
+
+联调验收：运行根目录 `tools/verify-arrival.ps1` 应见九组 PASS。当前西湖八组合、开发样例八组合均重建服务核对成果；另八条旧 v2 半途行程在 v3 环境继续显示原摊主对白、原结局，v1 回归也通过。错误注入含缺绑定 JSON、版本不符、未知 schema/事件、损坏历史及存储读取失败，读取和重试均不改原行。A 接入后用同样数据验证上述提示及重试；本轮只完成服务层错误验收，未完成手机分类提示验收。
+
+第二包 `dev_workshop@1` 只用于离线复用检查，全部 ID 独立且标注开发样例，无坐标、无音频、不新增正式景区入口。任意站数、其他任务类型或正式方言不在此验证范围。详细版本、输入、结果与命令见 `tools/CONTENT-CHECKS.md`，哈希见 `tools/content-baseline-20261211.json`。
+
+## 2026-12-10 · P1 分享与恢复联调
+
+A 的结局页增加“分享 PNG”，每次调用 `TripViewModel.loadStoryCard(tripId)` 重新获取 B 的成果和 A 的当前素材许可；`prepareStoryCardShare` 只负责从这次结果渲染独立 PNG。文件经现有 FileProvider 的专用 cache-path 提供，ACTION_SEND 附 content URI、ClipData 和临时读权限。保存、分享均沿用同一成果读取和绘制逻辑，分享面板的返回不会重提末站任务。
+
+B 的八组合验收使用正式 MediaAssetReader 契约校验照片与录音归属，覆盖重复到站、授权变化及已提交素材删除后的恢复一致性。原素材引用继续保存；A 每次新生成时重新检查归属、可读性与授权，缺图或无授权生成文字卡。旧分享 PNG 保留生成时内容，已完成行程继续读绑定剧本。
+
+当前构建和 16 项 JVM 测试、六组离线验收通过。API 37 模拟器验证系统选图、本地播放回调、强停恢复、定位拒绝和三类分享生成。真机拍照/录音/声音、有效模拟 GPS 到站、真实地图弱网和实地定位待验收，P1 尚未全部通过。地图缺配置、坐标和正式方言仍待核实；详见 ROADMAP 的 2026-12-10 记录。
+
 ## 2026-12-08 · 西湖版本 2 与双短句结局
 
 B 交付根目录西湖 `scene.json` 版本 2 和两份四结局备用剧本。坐标与坐标系仍待核实，公开 `Place` 定位字段为空；80 米初始半径是内容 JSON 中的开发建议。三位 NPC 的背景和性格均标记虚构。两项短句候选的释义、来源缺口和 PENDING 状态位于 `ScenePack.phraseDetails`，完整资料见样例目录 `CONTENT-SOURCES.md`。
@@ -252,3 +318,30 @@ B 的离线检查命令是在仓库根目录运行 `powershell -NoProfile -Execu
 ## 后续变更如何交接
 
 B 每次交付影响 A 的改动时，在本文件补充改动日期、改变的公共类型或入口、A 必须调整的调用点、旧存档处理、验收步骤及实际验证结果，并同步更新根目录 `CHANGELOG.md`。A 在接入时以当前代码和契约为准，发现冲突时双方先确定字段与状态语义，再同步修改样例和调用方。
+
+
+## 2026-12-09 · A 路线接线交付给 B 复核
+
+- A 交付：RouteService/RouteRequest 缺失类型、DefaultRouteService、前台系统定位共享、WGS84/GCJ02 距离转换、精度/漂移过滤、地图与路线列表、开始前起终点编辑。两站始终按内容包顺序保留。三种来源均调用现有 TripService.reportArrival；未改 B 的 trip、task、story、Room 实现，继续内置 v1 剧本和本地提示音，v2 双短句接线仍按上文独立处理。
+- 接入顺序：loadScenePack → planRoute → 游客确认 → startTrip；observeTrip 的当前目标和状态决定 observeArrivals 的订阅。候选需校验当前 tripId/stopId 后统一上报。切站、离页、完成释放旧订阅；前台定位需用户明确启用。
+- B 依赖与交付：现有 Place 空坐标继续禁止 GPS 候选；B 后续提供已核实经纬度、坐标系和触发半径即可，不应为测试给生产样例补假坐标。50 米是 A 可配置默认值，显式半径优先，仍需实地校准。
+- 公共字符串补充：startPoint/endPoint 接受地点 ID 或 wgs84:纬度,经度；后者仅是起终点，不能代替 stops。B 既有持久化会原样保存字符串，无表迁移；请复核自选起终点开始、强停、恢复后的路线原值。旧行程继续使用已绑定版本与原路线，不重算时长。
+- 联调：默认路线显示柳浪闻莺 → 清河坊、起终点、步行约 20 / 总计约 45 分钟参考值；起点选清河坊、终点选柳浪闻莺均拒绝并保留原路线；自选有效坐标可开始且两站不变。缺地图配置、拒权、定位关闭时手动入口可用。首站任务完成前不可到末站，完成后仅观察末站；离页和完成后无 listener。模拟输入、模拟器定位与实地定位的实际结果在本轮 CHANGELOG 及 ROADMAP 单独记录。
+
+
+本轮验收结果：Debug/Release Kotlin 与 16 项 JVM 单测通过，B 离线六组 PASS；API 37 独立安装验证列表/时长、倒序拒绝、拒权与定位关闭回退、手动 reportArrival，模拟坐标显示及 Home 后注销定位。实地 GPS 与真实地图 Key/联网道路未验证；切站/完成注销只做合成流测试。完整命令和原数据保护方式见 CHANGELOG、tools/ROUTE-CHECKS.md。后续 B 提供正式坐标后双方另做实地校准。
+
+
+## 2026-12-09 · A 现场拍照、v2 双短句与自愿录音（本轮）
+
+A 已接入：现场拍照和相册统一 importPhoto，复制并校验到私有文件后登记；两条普通话开发试音分别绑定 phrase_01/phrase_02，切换取消旧播放门禁；自愿录音/试听/重录/删除、逐项用途授权。新行程改用 v2，旧行程继续绑定 v1 原资料。媒体接口、DialectResult 和 B 的 trip/story/task/Room 实现不变。
+
+调用顺序：TakePicture 成功或 OpenDocument 选中 → importPhoto → 显示 assetId → 游客确认 PhotoResult；选短句 → 完整播放对应本地文件 → 可选录音 start/stop → saveRecording → 绑定本行程本短句 → 提交 DialectResult。拒麦克风或游客选择“不附录音完成”时传 null。游客录音试听不会解锁示范门禁。
+
+用途授权分别保存在每个 PHOTO/RECORDING 的 allowStoryCardUse，默认 false；录音授权不会授权照片，重录新编号不继承旧授权，PNG 不嵌入录音。删除可用于未提交或已完成录音，不改写 B 事件；恢复已完成行程不得因录音被删而失败。
+
+B 需复核：v2 两主题×两标签×两短句继续以实际 phraseId 选结局；有录音时校验同 tripId/RECORDING 类型，null 仍有效；删除后历史 recordingAssetId 保留且只读恢复成功。A 已提供两个版本的场景读取，B 无需迁移表或修改公共字段。正式杭州话录音与许可仍待 B/内容负责人提供，本轮按 A 确认使用普通话试音，PENDING 状态不改。
+
+旧数据：原 photo 外部 URI 继续读，历史 demo-photo 仍按原规则文字卡；新素材复制到私有目录后不受原相册文件删除影响。旧行程不升级内容版本、不重写结果。所选短句、已保存录音和授权持久化；重开不恢复“已播毕”，未完成录音草稿清理，相机待回传信息保留且可放弃。
+
+验收入口：tools/verify-media-device.ps1 创建独立 .mediasmoke 包运行 Android 媒体验证，拒绝在原包中执行；普通构建/单测与手机流程见 tools/MEDIA-CHECKS.md。本轮实际结果与限制将在 CHANGELOG 补记。

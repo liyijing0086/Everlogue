@@ -1,7 +1,7 @@
 {
   "tripId": "trip_demo_01",
   "scenePackId": "west_lake",
-  "scenePackVersion": 2,
+  "scenePackVersion": 3,
   "themeId": "old_friend",
   "scriptId": "old_friend_demo",
   "tripStatus": "COMPLETED",

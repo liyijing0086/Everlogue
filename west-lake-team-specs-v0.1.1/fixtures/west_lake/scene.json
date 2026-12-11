@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "scenePackId":  "west_lake",
-    "scenePackVersion":  2,
+    "scenePackVersion":  3,
     "places":  [
                    {
                        "placeId":  "liulang_wenying",
@@ -79,10 +79,10 @@
                                "audioRef":  null
                            },
                            {
-                               "sourceGap":  "报道出现杭州话“再会”的文字用例，发音、具体使用语境和可用录音仍待复核及授权。",
+                               "sourceGap":  "报道支持杭州话“再会”的文字用例；“期待再会”为剧情引申，非经核实的逐字释义。发音、语境及可用录音待复核授权。",
                                "dialectText":  "再会",
                                "phraseId":  "phrase_02",
-                               "mandarinMeaning":  "再见，期待再会",
+                               "mandarinMeaning":  "再见",
                                "displayName":  "告别候选（待核实）",
                                "sourceUrls":  [
                                                   "https://hznews.hangzhou.com.cn/wghz/content/2023-01/16/content_8449527.htm"
@@ -123,7 +123,7 @@
               ],
     "cultureNotes":  [
                          {
-                             "checkedOn":  "2026-12-08",
+                             "checkedOn":  "2026-12-11",
                              "sourceGap":  "已核对页面基本表述，坐标和现场任务点尚待实测。",
                              "sourceUrl":  "https://z.hangzhou.com.cn/2021/syjy/content/content_8148543.html",
                              "summary":  "柳浪闻莺是西湖十景之一，公园位于南山路一侧。",
@@ -133,7 +133,7 @@
                              "placeId":  "liulang_wenying"
                          },
                          {
-                             "checkedOn":  "2026-12-08",
+                             "checkedOn":  "2026-12-11",
                              "sourceGap":  "此资料仅支持街区介绍，未提供可启用的任务点坐标。",
                              "sourceUrl":  "https://z.hangzhou.com.cn/2021/syjy/content/content_8159571.html",
                              "summary":  "清河坊历史文化街区以河坊街和南宋御街交叉处为核心骨架。",

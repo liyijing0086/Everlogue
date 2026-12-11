@@ -14,8 +14,21 @@ class DemoDialectPlayer(private val context: Context) {
     private var generation = 0L
 
     suspend fun play(phraseId: String): Outcome<Unit> {
-        if (!BuildConfig.DEBUG || phraseId != "phrase_01") return Outcome.Failure(ErrorCode.INVALID_INPUT)
-        return suspendCancellableCoroutine { continuation ->
+        val asset = when (phraseId) {
+            "phrase_01" -> "mandarin_greeting.wav"
+            "phrase_02" -> "mandarin_farewell.wav"
+            else -> return Outcome.Failure(ErrorCode.INVALID_INPUT)
+        }
+        if (!BuildConfig.DEBUG) return Outcome.Failure(ErrorCode.INVALID_INPUT)
+        return playSource { next -> context.assets.openFd(asset).use { audio ->
+            next.setDataSource(audio.fileDescriptor, audio.startOffset, audio.length)
+        } }
+    }
+
+    suspend fun playUri(uri: android.net.Uri): Outcome<Unit> = playSource { it.setDataSource(context, uri) }
+
+    private suspend fun playSource(source: (MediaPlayer) -> Unit): Outcome<Unit> =
+        suspendCancellableCoroutine { continuation ->
             stop()
             val next = MediaPlayer()
             val request = ++generation
@@ -29,9 +42,7 @@ class DemoDialectPlayer(private val context: Context) {
                 if (player === next && generation == request) stop()
             }
             try {
-                context.assets.openFd("demo_dialect_tone.wav").use { audio ->
-                    next.setDataSource(audio.fileDescriptor, audio.startOffset, audio.length)
-                }
+                source(next)
                 next.setOnCompletionListener { finish(Outcome.Success(Unit)) }
                 next.setOnErrorListener { _, _, _ ->
                     finish(Outcome.Failure(ErrorCode.SERVICE_UNAVAILABLE))
@@ -46,7 +57,6 @@ class DemoDialectPlayer(private val context: Context) {
                 next.prepareAsync()
             } catch (_: Exception) { finish(Outcome.Failure(ErrorCode.SERVICE_UNAVAILABLE)) }
         }
-    }
 
     fun stop() {
         generation++

@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.UUID
+import kotlinx.coroutines.ensureActive
 
 /** A-owned photo registry. The selector grant and story-card consent are stored separately. */
 class TripPhotoStore(private val context: Context) : MediaService, MediaAssetReader {
@@ -19,24 +20,48 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
     private val dialectPlayer = DemoDialectPlayer(context.applicationContext)
     private var failNextPlayback = false
 
-    override suspend fun importPhoto(input: PhotoInput): Outcome<MediaAsset> = withContext(Dispatchers.IO) {
-        if (input.tripId.isBlank() || input.sourceRef.isBlank()) return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT)
-        val uri = try { Uri.parse(input.sourceRef) } catch (_: Exception) { return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT) }
+    override suspend fun importPhoto(input: PhotoInput): Outcome<MediaAsset> =
+        register(input.tripId, input.sourceRef, "PHOTO", "selected/${input.tripId}")
+
+    private suspend fun register(tripId: String, sourceRef: String, type: String,
+        selection: String? = null): Outcome<MediaAsset> = withContext(Dispatchers.IO) {
+        if (tripId.isBlank() || sourceRef.isBlank()) return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT)
+        val uri = Uri.parse(sourceRef)
         if (uri.scheme != "content") return@withContext Outcome.Failure(ErrorCode.INVALID_INPUT)
+        var copy: java.io.File? = null
+        var committed = false
         try {
-            context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            val preview = decode(uri) ?: return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
-            preview.recycle()
-            val asset = MediaAsset(UUID.randomUUID().toString(), input.tripId, "PHOTO", false)
-            val record = JSONObject().put("assetId", asset.assetId).put("tripId", asset.tripId)
-                .put("mediaType", asset.mediaType).put("allowStoryCardUse", false)
-                .put("sourceRef", input.sourceRef)
-            if (!preferences.edit().putString("asset/${asset.assetId}", record.toString())
-                    .putString("selected/${input.tripId}", asset.assetId).commit())
-                Outcome.Failure(ErrorCode.STORAGE_FAILURE)
-            else Outcome.Success(asset)
-        } catch (e: SecurityException) { Outcome.Failure(ErrorCode.PERMISSION_DENIED) }
+            val file = mediaFile(if (type == "PHOTO") "photos" else "recordings", if (type == "PHOTO") ".img" else ".m4a")
+            copy = file
+            context.contentResolver.openInputStream(uri)?.use { input -> file.outputStream().use { output ->
+                val buffer = ByteArray(8192)
+                var total = 0L
+                while (true) {
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    val size = input.read(buffer)
+                    if (size < 0) break
+                    total += size
+                    check(total <= 32 * 1024 * 1024) { "Media too large" }
+                    output.write(buffer, 0, size)
+                }
+                check(total > 0)
+            } } ?: error("Source unavailable")
+            val owned = uriFor(file)
+            if (type == "PHOTO") {
+                val preview = decode(owned) ?: return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+                preview.recycle()
+            } else if (!validAudio(owned)) return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+            val asset = MediaAsset(UUID.randomUUID().toString(), tripId, type, false)
+            val record = JSONObject().put("assetId", asset.assetId).put("tripId", tripId)
+                .put("mediaType", type).put("allowStoryCardUse", false).put("sourceRef", owned.toString())
+            val editor = preferences.edit().putString("asset/${asset.assetId}", record.toString())
+            if (selection != null) editor.putString(selection, asset.assetId)
+            committed = editor.commit()
+            if (committed) Outcome.Success(asset) else Outcome.Failure(ErrorCode.STORAGE_FAILURE)
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+          catch (_: SecurityException) { Outcome.Failure(ErrorCode.PERMISSION_DENIED) }
           catch (_: Exception) { Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE) }
+        finally { if (!committed) copy?.delete() }
     }
 
     override suspend fun findReadableAsset(assetId: String): Outcome<MediaAsset> = withContext(Dispatchers.IO) {
@@ -51,7 +76,8 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
             catch (_: Exception) { return@withContext Outcome.Failure(ErrorCode.STORAGE_FAILURE) }
         val uri = try { Uri.parse(record.getString("sourceRef")) }
             catch (_: Exception) { return@withContext Outcome.Failure(ErrorCode.STORAGE_FAILURE) }
-        if (asset.mediaType != "PHOTO" || !readable(uri))
+        if (!readable(uri) || (asset.mediaType == "RECORDING" && !validAudio(uri)) ||
+            asset.mediaType !in setOf("PHOTO", "RECORDING"))
             return@withContext Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
         Outcome.Success(asset)
     }
@@ -146,5 +172,87 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
 
     fun failNextPlaybackForDebug() { failNextPlayback = true }
     fun clearDebugPlaybackFailure() { failNextPlayback = false }
-    override suspend fun saveRecording(input: RecordingInput): Outcome<MediaAsset> = Outcome.Failure(ErrorCode.SERVICE_UNAVAILABLE)
+    override suspend fun saveRecording(input: RecordingInput): Outcome<MediaAsset> =
+        register(input.tripId, input.sourceRef, "RECORDING")
+
+    private val previewPlayer = DemoDialectPlayer(context.applicationContext)
+    suspend fun previewRecording(assetId: String, tripId: String): Outcome<Unit> {
+        val asset = (findReadableAsset(assetId) as? Outcome.Success)?.value
+            ?: return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+        if (asset.tripId != tripId || asset.mediaType != "RECORDING") return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+        val source = record(assetId)?.optString("sourceRef") ?: return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+        return previewPlayer.playUri(Uri.parse(source))
+    }
+
+    fun selectedPhrase(tripId: String): String? = preferences.getString("phrase/$tripId", null)
+    fun selectPhrase(tripId: String, phraseId: String): Boolean =
+        preferences.edit().putString("phrase/$tripId", phraseId).commit()
+    fun recording(tripId: String, phraseId: String): MediaAsset? =
+        preferences.getString("recording/$tripId/$phraseId", null)?.let(::record)
+            ?.takeIf { it.optString("tripId") == tripId && it.optString("mediaType") == "RECORDING" }?.toAsset()
+
+    fun bindRecording(tripId: String, phraseId: String, asset: MediaAsset): Boolean =
+        asset.tripId == tripId && asset.mediaType == "RECORDING" &&
+            preferences.edit().putString("recording/$tripId/$phraseId", asset.assetId).commit()
+
+    fun deleteRecording(tripId: String, phraseId: String): Outcome<Unit> {
+        val asset = recording(tripId, phraseId) ?: return Outcome.Success(Unit)
+        val stored = record(asset.assetId) ?: return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+        val source = Uri.parse(stored.getString("sourceRef"))
+        val file = ownedFile(source) ?: return Outcome.Failure(ErrorCode.INVALID_INPUT)
+        // Remove only this asset and index; the historical TripService result is retained.
+        if (!preferences.edit().remove("asset/${asset.assetId}").remove("recording/$tripId/$phraseId").commit())
+            return Outcome.Failure(ErrorCode.STORAGE_FAILURE)
+        return if (!file.exists() || file.delete()) Outcome.Success(Unit) else Outcome.Failure(ErrorCode.STORAGE_FAILURE)
+    }
+
+    fun prepareCapture(tripId: String): Uri {
+        check(preferences.getString("camera/pending", null) == null) { "Camera request pending" }
+        val file = mediaFile("pending", ".jpg")
+        val uri = uriFor(file)
+        check(preferences.edit().putString("camera/pending", JSONObject().put("tripId", tripId)
+            .put("sourceRef", uri.toString()).toString()).commit())
+        return uri
+    }
+    fun pendingCapture(): Pair<String, Uri>? = preferences.getString("camera/pending", null)?.let {
+        val pending = JSONObject(it)
+        pending.getString("tripId") to Uri.parse(pending.getString("sourceRef"))
+    }
+    fun clearCapture() {
+        val pending = pendingCapture()
+        if (preferences.edit().remove("camera/pending").commit()) pending?.second?.let { ownedFile(it)?.delete() }
+    }
+
+    fun newRecordingDraft(tripId: String, phraseId: String): RecordingDraft {
+        clearInterruptedRecording()
+        val file = mediaFile("pending", ".m4a")
+        val draft = RecordingDraft(tripId, phraseId, file, uriFor(file))
+        check(preferences.edit().putString("recorder/pending", draft.source.toString()).commit())
+        return draft
+    }
+    fun clearInterruptedRecording() {
+        val source = preferences.getString("recorder/pending", null)
+        if (preferences.edit().remove("recorder/pending").commit()) source?.let { ownedFile(Uri.parse(it))?.delete() }
+    }
+    private fun mediaFile(folder: String, suffix: String): java.io.File =
+        java.io.File(context.filesDir, "media/$folder").apply { mkdirs() }
+            .let { java.io.File(it, UUID.randomUUID().toString() + suffix).apply { createNewFile() } }
+    private fun uriFor(file: java.io.File) = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.media", file)
+    private fun ownedFile(uri: Uri): java.io.File? {
+        if (uri.authority != "${context.packageName}.media") return null
+        val segments = uri.pathSegments
+        if (segments.size < 2 || segments.first() != "media") return null
+        val root = java.io.File(context.filesDir, "media").canonicalFile
+        val file = java.io.File(root, segments.drop(1).joinToString("/")).canonicalFile
+        return file.takeIf { it.toPath().startsWith(root.toPath()) && it != root }
+    }
+    private fun validAudio(uri: Uri): Boolean = try {
+        val retriever = android.media.MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(context, uri)
+            (retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0) > 0 &&
+                retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) == "yes"
+        } finally { retriever.release() }
+    } catch (_: Exception) { false }
+
 }
