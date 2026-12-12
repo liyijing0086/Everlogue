@@ -2,12 +2,14 @@ package com.everlogue.app
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract
+import androidx.core.content.FileProvider
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
@@ -35,6 +37,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import everlogue.contracts.*
 import com.everlogue.app.di.AppGraph
+import com.everlogue.app.media.CaptureResultPolicy
 import com.everlogue.app.media.DialectAudioCatalog
 import com.everlogue.app.media.StoryCardSharePolicy
 import com.everlogue.app.media.PlaybackStatus
@@ -46,6 +49,7 @@ import com.everlogue.app.route.DebugArrivalTargets
 import com.everlogue.app.route.MapTargetPolicy
 import com.everlogue.app.ui.TripViewModel
 import com.everlogue.app.ui.theme.EverlogueTheme
+import java.io.File
 import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
