@@ -1,16 +1,17 @@
 package com.everlogue.app.media
 
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.media.ExifInterface
 import android.net.Uri
+import androidx.core.content.FileProvider
 import everlogue.contracts.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.ensureActive
 
@@ -18,6 +19,7 @@ import kotlinx.coroutines.ensureActive
 class TripPhotoStore(private val context: Context) : MediaService, MediaAssetReader {
     private val preferences = context.getSharedPreferences("trip-photos", Context.MODE_PRIVATE)
     private val dialectPlayer = DemoDialectPlayer(context.applicationContext)
+    private val recordingPlayer = RecordingPlayer()
     private var failNextPlayback = false
 
     override suspend fun importPhoto(input: PhotoInput): Outcome<MediaAsset> =
@@ -175,14 +177,28 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
     override suspend fun saveRecording(input: RecordingInput): Outcome<MediaAsset> =
         register(input.tripId, input.sourceRef, "RECORDING")
 
-    private val previewPlayer = DemoDialectPlayer(context.applicationContext)
     suspend fun previewRecording(assetId: String, tripId: String): Outcome<Unit> {
         val asset = (findReadableAsset(assetId) as? Outcome.Success)?.value
             ?: return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
         if (asset.tripId != tripId || asset.mediaType != "RECORDING") return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
         val source = record(assetId)?.optString("sourceRef") ?: return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
-        return previewPlayer.playUri(Uri.parse(source))
+        return recordingPlayer.play(context.applicationContext, Uri.parse(source))
     }
+
+    fun newRecordingFile(): File = File(context.filesDir, "recordings/${UUID.randomUUID()}.m4a")
+    fun recordingUri(file: File): Uri = FileProvider.getUriForFile(context,
+        CaptureResultPolicy.authority(context.packageName), file)
+    fun selectedRecording(tripId: String): MediaAsset? =
+        preferences.getString("selected-recording/$tripId", null)?.let(::record)
+            ?.takeIf { it.optString("tripId") == tripId && it.optString("mediaType") == "RECORDING" }?.toAsset()
+    fun clearSelectedRecording(tripId: String) { preferences.edit().remove("selected-recording/$tripId").apply() }
+    suspend fun playRecording(assetId: String): Outcome<Unit> {
+        val asset = (findReadableAsset(assetId) as? Outcome.Success)?.value
+            ?: return Outcome.Failure(ErrorCode.ASSET_UNAVAILABLE)
+        if (asset.mediaType != "RECORDING") return Outcome.Failure(ErrorCode.INVALID_INPUT)
+        return previewRecording(assetId, asset.tripId)
+    }
+    fun stopRecordingPlayback() = recordingPlayer.stop()
 
     fun selectedPhrase(tripId: String): String? = preferences.getString("phrase/$tripId", null)
     fun selectPhrase(tripId: String, phraseId: String): Boolean =
@@ -190,6 +206,8 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
     fun recording(tripId: String, phraseId: String): MediaAsset? =
         preferences.getString("recording/$tripId/$phraseId", null)?.let(::record)
             ?.takeIf { it.optString("tripId") == tripId && it.optString("mediaType") == "RECORDING" }?.toAsset()
+            // A's older build only played phrase_01 and saved a per-trip selection.
+            ?: selectedRecording(tripId).takeIf { phraseId == "phrase_01" }
 
     fun bindRecording(tripId: String, phraseId: String, asset: MediaAsset): Boolean =
         asset.tripId == tripId && asset.mediaType == "RECORDING" &&
@@ -201,7 +219,10 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
         val source = Uri.parse(stored.getString("sourceRef"))
         val file = ownedFile(source) ?: return Outcome.Failure(ErrorCode.INVALID_INPUT)
         // Remove only this asset and index; the historical TripService result is retained.
-        if (!preferences.edit().remove("asset/${asset.assetId}").remove("recording/$tripId/$phraseId").commit())
+        val editor = preferences.edit().remove("asset/${asset.assetId}").remove("recording/$tripId/$phraseId")
+        if (preferences.getString("selected-recording/$tripId", null) == asset.assetId)
+            editor.remove("selected-recording/$tripId")
+        if (!editor.commit())
             return Outcome.Failure(ErrorCode.STORAGE_FAILURE)
         return if (!file.exists() || file.delete()) Outcome.Success(Unit) else Outcome.Failure(ErrorCode.STORAGE_FAILURE)
     }
@@ -222,6 +243,11 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
         val pending = pendingCapture()
         if (preferences.edit().remove("camera/pending").commit()) pending?.second?.let { ownedFile(it)?.delete() }
     }
+    fun captureDisposition(saved: Boolean): CaptureDisposition {
+        val uri = pendingCapture()?.second ?: return CaptureDisposition.DISCARD_EMPTY
+        val bytes = ownedFile(uri)?.takeIf { it.isFile }?.length() ?: 0L
+        return CaptureResultPolicy.decide(saved, bytes)
+    }
 
     fun newRecordingDraft(tripId: String, phraseId: String): RecordingDraft {
         clearInterruptedRecording()
@@ -239,10 +265,14 @@ class TripPhotoStore(private val context: Context) : MediaService, MediaAssetRea
             .let { java.io.File(it, UUID.randomUUID().toString() + suffix).apply { createNewFile() } }
     private fun uriFor(file: java.io.File) = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.media", file)
     private fun ownedFile(uri: Uri): java.io.File? {
-        if (uri.authority != "${context.packageName}.media") return null
         val segments = uri.pathSegments
-        if (segments.size < 2 || segments.first() != "media") return null
-        val root = java.io.File(context.filesDir, "media").canonicalFile
+        if (segments.size < 2) return null
+        val folder = when {
+            uri.authority == "${context.packageName}.media" && segments.first() == "media" -> "media"
+            CaptureResultPolicy.isOwnCapture(uri.authority, context.packageName) && segments.first() == "recordings" -> "recordings"
+            else -> return null
+        }
+        val root = java.io.File(context.filesDir, folder).canonicalFile
         val file = java.io.File(root, segments.drop(1).joinToString("/")).canonicalFile
         return file.takeIf { it.toPath().startsWith(root.toPath()) && it != root }
     }

@@ -14,11 +14,7 @@ class DemoDialectPlayer(private val context: Context) {
     private var generation = 0L
 
     suspend fun play(phraseId: String): Outcome<Unit> {
-        val asset = when (phraseId) {
-            "phrase_01" -> "mandarin_greeting.wav"
-            "phrase_02" -> "mandarin_farewell.wav"
-            else -> return Outcome.Failure(ErrorCode.INVALID_INPUT)
-        }
+        val asset = DialectAudioCatalog.assetName(phraseId) ?: return Outcome.Failure(ErrorCode.INVALID_INPUT)
         if (!BuildConfig.DEBUG) return Outcome.Failure(ErrorCode.INVALID_INPUT)
         return playSource { next -> context.assets.openFd(asset).use { audio ->
             next.setDataSource(audio.fileDescriptor, audio.startOffset, audio.length)

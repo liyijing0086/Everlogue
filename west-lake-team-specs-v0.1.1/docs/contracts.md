@@ -2,6 +2,8 @@
 
 本文约定模块交界处的 Kotlin 签名与 JSON 含义。表内返回类型按成功值简写。
 
+2026-12-12 合并装配：公共 Kotlin 签名、schemaVersion=1、Room version=1 不变。AppGraph 以 v3 开始新行程，版本目录同时提供 v1/v2/v3；旧游览继续按已保存的场景、剧本和事件恢复。媒体兼容 A 旧 `.photos` URI 与新 `.media` 私有副本；旧逐行程录音索引只兼容 phrase_01，新索引按 tripId+phraseId 保存。新分享每次重查当前授权并生成独立 PNG，不因旧导出仍可读而绕过授权。显式测距/确认与连续定位分别启用，route 将 WGS84/GCJ02 统一后判断，待核实半径不启用，Debug 测试点不写入正式内容包。旧条目的 v2/单音频限制为历史记录，当前接入以 2026-12-12 交接为准。
+
 2026-12-11 AI 准备说明：公共接口本轮不变。`ScriptRequest.scenePack.npcs` 只有 ID；NPC 完整设定及 cultureNotes 未投影到请求。未来网关按指定内容版本补齐受控资料的方案、完整响应示例和 A 装配点见根目录 `AI-INTEGRATION.md`。固定短句 TTS 尚无接口实现，沿用 `MediaService.playDialectSample` 的真实播毕语义，任何未来合成链均保留本地备用。此说明不表示已接入服务端或供应商。
 
 ## 2026-12-11 · 场景包校验与恢复错误

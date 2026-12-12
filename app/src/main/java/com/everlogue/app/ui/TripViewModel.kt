@@ -4,20 +4,31 @@ import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.everlogue.app.di.AppGraph
+import com.everlogue.app.BuildConfig
+import com.everlogue.app.media.DialectAudioCatalog
 import com.everlogue.app.media.DialectPlaybackGate
+import com.everlogue.app.media.CaptureDisposition
 import com.everlogue.app.media.PlaybackStatus
 import com.everlogue.app.recap.StoryCardContent
 import com.everlogue.app.route.LocationFix
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+
+import com.everlogue.app.route.ArrivalCheck
+import com.everlogue.app.route.ArrivalStatus
+import com.everlogue.app.route.DebugArrivalTargets
+import com.everlogue.app.route.LocationArrivalPolicy
 import everlogue.contracts.*
 import java.util.UUID
+import kotlin.math.roundToInt
 import android.net.Uri
 import android.graphics.Bitmap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     val available = graph != null
@@ -35,12 +46,6 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         private set
     var dialectPhrases by mutableStateOf<List<DialectPhrase>>(emptyList())
         private set
-    var recordingAsset by mutableStateOf<MediaAsset?>(null)
-        private set
-    var recordingActive by mutableStateOf(false)
-        private set
-    var recordingPlaying by mutableStateOf(false)
-        private set
     var recordingFailureArmed by mutableStateOf(false)
         private set
     var cameraPending by mutableStateOf(graph?.photos?.pendingCapture() != null)
@@ -48,8 +53,39 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     private var dialectTripId: String? = null
     private var recordingTimer: Job? = null
     private var previewJob: Job? = null
+    var currentStopPlace by mutableStateOf<Place?>(null)
+        private set
+    val phraseOptions get() = dialectPhrases
+    val selectedPhraseId get() = dialectPhraseId
     var playbackStatus by mutableStateOf(PlaybackStatus.IDLE)
         private set
+    var recordingAsset by mutableStateOf<MediaAsset?>(null)
+        private set
+    var recordingActive by mutableStateOf(false)
+        private set
+    var recordingPlaying by mutableStateOf(false)
+        private set
+    var recordingMessage by mutableStateOf<String?>(null)
+        private set
+    var arrivalPlace by mutableStateOf<Place?>(null)
+        private set
+    var arrivalDistanceMeters by mutableStateOf<Double?>(null)
+        private set
+    var arrivalRadiusMeters by mutableStateOf<Double?>(null)
+        private set
+    var arrivalStatus by mutableStateOf<ArrivalStatus?>(null)
+        private set
+    var arrivalUsingDebugTarget by mutableStateOf(false)
+        private set
+    var arrivalMessage by mutableStateOf<String?>(null)
+        private set
+    var locating by mutableStateOf(false)
+        private set
+    val canConfirmGpsArrival get() = arrivalStatus == ArrivalStatus.ARRIVED && !busy && !locating && foreground &&
+        measuredTripId == trip?.tripId && measuredStopId == trip?.currentStopId
+    private var measuredStopId: String? = null
+    private var measuredTripId: String? = null
+    private var measurementJob: Job? = null
     var debugFailureArmed by mutableStateOf(false)
         private set
     var pendingStart by mutableStateOf<StartTripCommand?>(null)
@@ -89,6 +125,18 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
             var initial = true
             try {
                 services.trips.observeTrip(id).collect {
+                    if (measuredTripId != it.tripId || measuredStopId != it.currentStopId) {
+                        measurementJob?.cancel(); measurementJob = null
+                        measuredTripId = it.tripId
+                        measuredStopId = it.currentStopId
+                        arrivalPlace = null
+                        arrivalDistanceMeters = null
+                        arrivalRadiusMeters = null
+                        arrivalStatus = null
+                        arrivalMessage = null
+                        arrivalUsingDebugTarget = false
+                        locating = false
+                    }
                     val playing = playbackGate.current
                     if (playing != null && (playing.tripId != it.tripId || playing.stopId != it.currentStopId ||
                             it.stopStates[playing.stopId] != StopStatus.IN_PROGRESS)) cancelDialectPlayback()
@@ -100,6 +148,8 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
                     syncLocationObservation()
                     photoAsset = services.photos.selected(it.tripId)
                     if (routePack is Outcome.Success) refreshDialect(it, routePack.value)
+                    val currentStop = it.routePlan.stops.firstOrNull { stop -> stop.stopId == it.currentStopId }
+                    currentStopPlace = (routePack as? Outcome.Success)?.value?.places?.firstOrNull { place -> place.placeId == currentStop?.placeId }
                     if (initial) { busy = false; initial = false }
                 }
             } catch (e: CancellationException) {
@@ -158,12 +208,14 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         busy = true
         error = null
         startFailed = false
+        measurementJob?.cancel(); measurementJob = null
+        arrivalStatus = null; locating = false
         observedTarget = null
         arrivalJob?.cancel(); arrivalJob = null
         locationJob?.cancel(); locationJob = null
         viewModelScope.launch {
             try {
-                when (val pack = services.scenes.loadScenePack("west_lake", 3)) {
+                when (val pack = services.scenes.loadScenePack("west_lake", services.latestSceneVersion)) {
                     is Outcome.Failure -> error = "路线资料不可用（${pack.code}），请重试。"
                     is Outcome.Success -> {
                         val stops = pack.value.stops
@@ -249,8 +301,77 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
 
     fun setForeground(active: Boolean) {
         foreground = active
-        if (!active) { currentLocation = null; pauseMedia() }
+        if (!active) {
+            measurementJob?.cancel(); measurementJob = null
+            locating = false
+            arrivalStatus = null
+            currentLocation = null
+            pauseMedia()
+        }
         syncLocationObservation()
+    }
+
+    private suspend fun resolveArrivalPlace(services: AppGraph, current: TripSnapshot, stop: RouteStop): Pair<Place?, Boolean> {
+        val pack = (services.scenes.loadScenePack(current.scenePackId, current.scenePackVersion)
+            as? Outcome.Success)?.value ?: return null to false
+        val place = pack.places.firstOrNull { it.placeId == stop.placeId }
+        if (LocationArrivalPolicy.check(place, null).status != ArrivalStatus.NO_COORDINATES) return place to false
+        val debug = if (BuildConfig.DEBUG) DebugArrivalTargets.placeFor(stop.placeId) else null
+        return (debug ?: place) to (debug != null)
+    }
+
+    private fun publishArrival(check: ArrivalCheck, place: Place?) {
+        arrivalDistanceMeters = check.distanceMeters
+        arrivalRadiusMeters = check.radiusMeters
+        arrivalStatus = check.status
+        arrivalMessage = when (check.status) {
+            ArrivalStatus.ARRIVED -> "已进入${place?.displayName}到站范围（约 ${check.distanceMeters?.roundToInt()} 米，阈值 ${check.radiusMeters?.roundToInt()} 米），可确认到站。"
+            ArrivalStatus.TOO_FAR -> "距${place?.displayName}约 ${check.distanceMeters?.roundToInt()} 米，请继续靠近（≤ ${check.radiusMeters?.roundToInt()} 米）。"
+            ArrivalStatus.NO_LOCATION -> "暂未取得可靠位置，请检查定位开关后重试，或手动到站。"
+            ArrivalStatus.NO_COORDINATES -> "本站尚无已核实的坐标和到站半径，可使用手动或演示到站。"
+        }
+    }
+
+    private suspend fun reliableFix(services: AppGraph): LocationFix? = withTimeoutOrNull(15_000) {
+        services.location.observe().first { fix ->
+            val age = android.os.SystemClock.elapsedRealtime() - fix.elapsedMillis
+            LocationArrivalPolicy.valid(fix.point) && fix.accuracyMeters.isFinite() &&
+                fix.accuracyMeters in 0.1..35.0 && age in 0..15_000
+        }
+    }
+
+    /** Distance display and explicit confirmation do not enable continuous automatic arrival. */
+    fun measureArrival() = checkMeasuredArrival(confirm = false)
+    fun confirmGpsArrival() { if (canConfirmGpsArrival) checkMeasuredArrival(confirm = true) }
+
+    private fun checkMeasuredArrival(confirm: Boolean) {
+        val services = graph ?: return
+        val current = trip ?: return
+        val stop = current.routePlan.stops.singleOrNull { it.stopId == current.currentStopId } ?: return
+        if (busy || locating || !foreground || current.tripStatus != TripStatus.ACTIVE ||
+            current.selectedChoiceIds.isEmpty() || current.stopStates[stop.stopId] != StopStatus.PENDING) return
+        locating = true
+        measuredTripId = current.tripId
+        measuredStopId = stop.stopId
+        arrivalStatus = null
+        measurementJob = viewModelScope.launch {
+            try {
+                val (place, debug) = resolveArrivalPlace(services, current, stop)
+                arrivalPlace = place
+                arrivalUsingDebugTarget = debug
+                val fix = if (LocationArrivalPolicy.check(place, null).status == ArrivalStatus.NO_COORDINATES) null
+                    else reliableFix(services)
+                if (!foreground || pendingStart != null || trip?.tripId != current.tripId || trip?.currentStopId != stop.stopId ||
+                    trip?.stopStates?.get(stop.stopId) != StopStatus.PENDING) return@launch
+                currentLocation = fix
+                val check = LocationArrivalPolicy.check(place, fix?.point)
+                publishArrival(check, place)
+                if (confirm && check.canConfirm) arrive(ArrivalSource.GPS)
+            } catch (e: CancellationException) { throw e }
+              catch (_: SecurityException) { locationPermissionDenied() }
+              catch (_: Exception) { publishArrival(ArrivalCheck(ArrivalStatus.NO_LOCATION), arrivalPlace) }
+            finally { locating = false }
+        }
     }
 
     fun gpsArrive() {
@@ -262,6 +383,8 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     fun locationPermissionDenied() {
         locationEnabled = false
         locationMessage = "未授予定位权限，可使用手动或演示到站。"
+        arrivalStatus = ArrivalStatus.NO_LOCATION
+        arrivalMessage = locationMessage
         syncLocationObservation()
     }
 
@@ -331,9 +454,13 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         }
     }
 
-    fun selectPhoto(selected: Uri) {
-        val id = trip?.tripId ?: return
-        if (!busy) importPhotoForTrip(id, selected)
+    fun selectPhoto(selected: Uri, owner: String? = trip?.tripId, discard: (String) -> Unit = {}) {
+        if (owner == null || graph == null || busy || trip?.tripId != owner ||
+            graph.session.getString("tripId", null) != owner) {
+            discard("stale")
+            return
+        }
+        importPhotoForTrip(owner, selected, discard = discard)
     }
 
     fun prepareCapture(): Uri? {
@@ -345,32 +472,40 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     fun finishCapture(success: Boolean) {
         val store = graph?.photos ?: return
         val pending = store.pendingCapture() ?: return
-        if (!success) {
+        val disposition = store.captureDisposition(success)
+        if (disposition != CaptureDisposition.IMPORT) {
             store.clearCapture(); cameraPending = false
-            error = "拍照已取消或未获得相机访问，原照片保留。"
+            error = if (disposition == CaptureDisposition.DISCARD_CANCELLED) "已取消拍照，原照片仍在使用。"
+                else "相机没有返回照片，请重试或从设备选图。"
             return
         }
         viewModelScope.launch {
             while (busy) delay(50)
-            importPhotoForTrip(pending.first, pending.second) {
-                store.clearCapture(); cameraPending = false
-            }
+            importPhotoForTrip(pending.first, pending.second,
+                finished = { store.clearCapture(); cameraPending = false })
         }
     }
     fun cancelPendingCapture() = finishCapture(false)
 
-    private fun importPhotoForTrip(id: String, selected: Uri, finished: () -> Unit = {}) {
+    private fun importPhotoForTrip(id: String, selected: Uri, finished: () -> Unit = {}, discard: (String) -> Unit = {}) {
         val services = graph ?: return
+        if (trip?.tripId != id || services.session.getString("tripId", null) != id ||
+            trip?.currentStopId != trip?.routePlan?.stops?.firstOrNull()?.stopId ||
+            trip?.stopStates?.get(trip?.currentStopId) != StopStatus.IN_PROGRESS) {
+            discard("stale"); finished()
+            error = "行程已变化，这张照片已丢弃；原照片仍在使用。"
+            return
+        }
         busy = true
         error = null
         viewModelScope.launch {
             try {
                 when (val imported = services.photos.importPhoto(PhotoInput(id, selected.toString()))) {
                     is Outcome.Success -> if (trip?.tripId == id) { photoAsset = imported.value; photoRevision++ }
-                    is Outcome.Failure -> error = "照片登记失败（${imported.code}），原照片仍可使用。"
+                    is Outcome.Failure -> { discard("failed"); error = "照片登记失败（${imported.code}），原照片仍可使用。" }
                 }
             } catch (e: CancellationException) { throw e }
-              catch (_: Exception) { error = "照片登记失败，原照片仍可使用。" }
+              catch (_: Exception) { discard("failed"); error = "照片登记失败，原照片仍可使用。" }
             finally { busy = false; finished() }
         }
     }
@@ -456,6 +591,7 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     }
     private fun stopPreview() {
         previewJob?.cancel(); previewJob = null; recordingPlaying = false
+        graph?.photos?.stopRecordingPlayback()
     }
     fun previewRecording() {
         val current = trip ?: return
@@ -553,7 +689,8 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
     fun playDialectSample() {
         val services = graph ?: return
         val current = trip ?: return
-        val phraseId = dialectPhraseId ?: return
+        val phraseId = selectedPhraseId ?: return
+        if (!DialectAudioCatalog.hasAudio(phraseId)) return
         val stop = current.routePlan.stops.lastOrNull() ?: return
         if (busy || current.currentStopId != stop.stopId ||
             current.stopStates[stop.stopId] != StopStatus.IN_PROGRESS || playbackStatus == PlaybackStatus.PLAYING ||
@@ -570,7 +707,7 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
             try {
                 val result = services.photos.playDialectSample(phraseId)
                 if (trip?.tripId != request.tripId || trip?.currentStopId != request.stopId ||
-                    dialectPhraseId != request.phraseId) return@launch
+                    selectedPhraseId != request.phraseId) return@launch
                 when (result) {
                     is Outcome.Success -> if (playbackGate.complete(request)) playbackStatus = PlaybackStatus.READY
                     is Outcome.Failure -> if (playbackGate.fail(request)) playbackStatus = PlaybackStatus.FAILED
@@ -581,6 +718,9 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
             }
         }
     }
+
+    /** Switching phrases invalidates the previous playback, including any late completion callback. */
+    fun selectPhrase(phraseId: String) = selectDialectPhrase(phraseId)
 
     fun cancelDialectPlayback() {
         playbackGate.cancel()

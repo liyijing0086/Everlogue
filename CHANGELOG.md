@@ -1,5 +1,21 @@
 # 代码修改日志
 
+## 2026-12-12 · 按用户授权提交并发布合并结果
+
+- 用户已检查本地冲突整合结果并授权提交、推送 B，再合入 main。复用前一条记录的 Debug/Release Kotlin 构建、39 项单测及十组离线验收；提交前确认原 29 项暂存内容无新增源码改动、无未合并路径，差异检查通过。
+- 发布前 fetch 发现远端 B 已有 `0011b90`，main 已由 PR #12 形成 `1264a4f`，两者内容树相同，与本地已验证整合不同。保留远端全部提交历史，继续整合本地对版本目录、双音频、Provider、分享授权和定位等修正，再作普通快进推送；不强制推送或重写历史。
+- 本轮继续使用内置剧本和本地音频，不接真实 AI/TTS；手机媒体、正式方言/许可及实地 GPS 等未验证项沿用上一条，不因发布改变验收结论。实际提交号、推送与 main 合并结果在交付回复中核对。
+
+## 2026-12-12 · B 合并 origin/main 的冲突整合（未提交）
+
+- 合并基线：`B/HEAD=9c25c4346c21b0ce30ce2e874baeb42968091976`，`MERGE_HEAD=2ef53e60c54016ecf1a995a4526297cd1629235c`。开始时索引有 10 个双方修改冲突、16 项已暂存改动、4 项未暂存修改和 CaptureFileProvider 新文件；工作区已有人工作过的无标记整合结果。逐项阅读三阶段及双方完整增量，备份到系统临时目录 `everlogue-merge-20261212-c706cxtw`，继续该合并，不执行 abort/reset，不选择整文件 ours/theirs。
+- 保留 B 的全部剧本、场景/开发样例、contracts Kotlin 类型、TripService/TaskRules/StoryService、Room 与存档逻辑，以上实现和内容相对合并前 HEAD 无变化。A 的 VersionedScenePackRepository 接入 v1/v2/v3；新行程仍绑定 v3，旧行程按原内容恢复。三份历史记录文档合并双方全部新增条目，逐行核对没有丢失。
+- 页面/媒体：保留 A 的短句资料展示、大图预览、地图 Intent、接收方空态、拍照取消/空结果策略、录音播放器及新增测试，整合 B 的照片/录音私有副本、逐短句录音索引和授权、双普通话 WAV、录音可选与历史引用恢复。`.photos` 旧 URI 与 `.media` 新 URI 使用不同 Provider 类并共存；沿用已有人工作出的 CaptureFileProvider 兼容处理。分享每次重新读取本趟成果并重查当前用图许可，生成独立 PNG，不复用可能含已撤销素材的旧导出。
+- 定位：保留 A 的距离/半径/状态与显式确认，同时保留 B 的 WGS84/GCJ02 转换和连续定位过滤。修正错误放进 ArrivalFilter 的重复确认方法；未知坐标和无效半径继续拒绝。首次权限回调区分“测距”和“连续自动到站”，避免连续模式授权后误走仅测距。录音中禁用示范播放，真实播放完成才可推进。Debug 坐标仅用于测试，生产场景 PENDING 不改变。
+- 实际验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 通过，1 分 37 秒，64 项任务（16 执行、48 最新）；12 个 suite、39 tests、0 失败/错误/跳过。`tools/verify-arrival.ps1 -KotlinHome 'D:/IntelliJ IDEA 2026.1/plugins/Kotlin/kotlinc'` 十组 PASS，含两场景各八组合、旧 v1/v2 恢复、存储失败及媒体归属、AI 文档/模型替身。Debug APK 为 10,632,835 B，SHA-256 `AD61B850283FCCCDC9F00FC3BCFB0492A3E339B68D3D5EA2D5E7BE7E55E16202`。构建只报告 Kapt 语言回退、旧 MediaRecorder 构造器弃用和冗余条件等警告，无失败。
+- 完整性检查：16 项原已暂存改动的工作区内容均与本轮开始时相同，4 项原未暂存修改和 CaptureFileProvider 也逐字节保留；仅按清单暂存解决结果及既有必要接线，不删除新增文件。最终检查无未合并路径、无冲突标记、差异检查通过；保留 MERGE_HEAD，停在“冲突已解决、合并未提交”状态，不 commit/push。
+- 未验证：本轮未安装 APK 或复验手机拍照/选图/录音/分享/权限、GPS 与地图接收端。原 A/B 设备记录均保留为对应旧 APK 的历史证据，不当作本次合并设备通过。正式方言/许可、实地坐标与半径、地图配置及恢复分类页面仍待交付；未接真实 AI/TTS。
+
 ## 2026-12-11 · B AI 接入准备（仅文档与测试替身）
 
 - 核对 ScriptModelClient、HttpScriptModelClient、StoryService、有限尝试与同主题备用、PersistedTripService 保存/恢复，以及 A 的 AppGraph/准备页/播放装配点。新增 AI-INTEGRATION.md，含身份、主题、路线、NPC 与文化资料输入说明、完整 v3 剧本 JSON、现有分支校验、来源及旧游览恢复。明确当前 NPC 仅传 ID、cultureNotes 未传；服务端按同版本目录补齐仍待实现。
@@ -21,6 +37,57 @@
 - 在已有未提交的 A 媒体与路线改动上增加系统 PNG 分享。每次分享重新读取成果并核对照片许可，使用独立缓存文件、专用 FileProvider 路径和临时读取授权打开系统面板。扩展 B 的八组合验收，检查照片/录音跨行程拒绝、重复到站、授权变化与素材删除后的进度及成果一致性。
 - 实际验证：Debug 构建、Gradle 单测与 Release Kotlin 编译通过，6 suite、16 项 JVM 测试全部通过；离线六组 PASS。API 37 模拟器保留数据覆盖安装成功，真实系统选图后首站提交、强停重开恢复原 tripId，拒绝定位仍可手动到站，本地试音播毕后无录音完成。系统分享面板和生成 PNG 已核对有授权照片、授权撤销文字卡及缺图降级。八条新组合为服务验收，模拟器本轮复验的是原 v1 故人柳影行程。逐项与 APK 哈希见 ROADMAP。
 - 未验证：真机拍照/选图/播放/可选录音，八组合设备逐趟、有效模拟 GPS 和实地定位。弱网只验证本地生成与分享不受影响，地图未配置，未验证在线地图故障。两站坐标和正式方言均待核实。P1 尚未全项完成。
+
+## 2026-12-11 · A1-1 到站页外部地图
+
+- 修改范围：新增 `MapTargetPolicy`（VERIFIED WGS84 才给精确坐标，否则按“杭州 + 站名”搜索）及 3 项 JVM 测试；`TripViewModel` 暴露当前站点 `Place`；到站页新增“在地图中查看 / 在地图中搜索站名”，Debug 构建另有明确标注的测试坐标入口；Manifest 增加 `VIEW geo` 查询。未接入地图 SDK 或 Key，未申请定位权限即可查看。
+- 实际验证：Debug、Release Kotlin 编译通过；28 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器 + 本地 MapCatcher：行程 `b81e6d10-abed-40c6-9d89-7e1ce3edc2a0` 第一站发出 `geo:0,0?q=杭州 柳浪闻莺`，返回后仍在该到站页、tripId 与事件数不变（1）；Debug 入口发出 `geo:30.241,120.149?q=30.241,120.149(柳浪闻莺)`；禁用唯一地图接收方时提示“未找到可打开地图的应用，可继续当前行程。”；撤销定位权限后仍可打开地图且未产生到站事件；完成第一站后第二站发出 `geo:0,0?q=杭州 清河坊`，未沿用第一站，事件数保持 3。
+- 尚未验证：真机上高德/Google Maps 的目标点目视核对；B 的 VERIFIED 坐标到位后的精确 `geo:` 目标；应用内地图（本轮不接 SDK）。APK SHA-256 `636B332AFD5C6ED5D19745B4BF53C264F7D23AF69A225FC032946AA2F81AC79E`。
+
+## 2026-12-11 · A1-1 GPS 到站距离与模拟器验收
+
+- 修改范围：`LocationArrivalPolicy` 增加距离、`ArrivalCheck/ArrivalStatus` 与 `withinRadius`；`TripViewModel` 拆分“测量距离”和“确认到站”，保存距离/半径/状态并阻止重复确认，换站清理；到站页增加定位状态、距离、Debug 坐标标识和分步按钮；新增 `DebugArrivalTargets`（仅 Debug，50 米测试半径）和边界单测。生产仍只接受 VERIFIED 的 WGS84 坐标与正半径，不使用场景 `initialTriggerRadiusMeters`。
+- 实际验证：Debug、Release Kotlin 编译通过；25 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器注入位置：行程 `396b3815-a551-4da0-a10a-854f0ef816ac` 第一站 100 米被拒、20 米通过；第二站（清河坊）100 米被拒、20 米通过；Room 共 2 条 `arrivalSource=GPS`，双击确认只 1 条；拒权与关闭定位均有提示并可恢复。APK SHA-256 `A125184FAECFD0D565A37E0D5B233A098BC69B1E6D4F138756411F376AEA5348`。
+- 尚未验证：地图入口与目标点展示（无 SDK/Key/入口）；真机实地 GPS；B 的正式 VERIFIED 坐标、坐标系与半径（当前两站 PENDING，`initialTriggerRadiusMeters=80` 仅为建议）。Debug 测试坐标不进入 Release。
+
+## 2026-12-11 · AB1-1 故事卡预览分享
+
+- 修改范围：结局页的缩略故事卡可点击打开全屏预览（Compose `Dialog`），预览内含大图、同一个“分享故事卡”和“关闭预览”。预览复用结局页已有的 `shareCard`、`StoryCardSharePolicy` 与 FileProvider：优先分享可读的导出 URI，缺失时复用该 tripId 的稳定私有副本，不新增第二套导出流程。已提示“点击卡片查看大图，可在预览中分享”。
+- 实际验证：Debug、Release Kotlin 编译通过；21 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器 + ShareCatcher：故人重逢×柳影 `b090fd63…` 未导出时从预览分享，生成副本 94,882 B，接收端 `900×1223 bytes=94882`，页面提示“使用应用内故事卡副本”；导出 `入景-b090fd63.png` 后从预览分享，接收端 URI 为 Downloads `document/18`、同尺寸同字节；取消分享后仍留在预览，关闭回结局页。另一趟故人重逢×湖光 `f92e2380…`（竖图）从预览分享，副本 89,461 B，接收端 `900×1200 bytes=89461`，确认为新行程卡片。
+- 尚未验证：真机第三方应用（微信文件传输助手等）的接收与保存；未连接真机，本轮按指示先完成预览入口；无接收方与导出文件失效路径沿用上一轮模拟器证据。APK SHA-256 `85C9AA4B25F7FE2279613BDFC575ED904AEED76ADBD586D582EB89FD0C3E2605`。
+
+## 2026-12-11 · AB1-1 故事卡系统分享
+
+- 修改范围：结局页新增“分享故事卡”，复用导出结果：已导出且可读的 content URI 直接通过 `ACTION_SEND` + `FLAG_GRANT_READ_URI_PERMISSION` 分享；导出文件失效时按 tripId 生成一份稳定的应用私有副本（`files/exports/share-<tripId>.png`），经现有 FileProvider 暴露，重复分享复用同一文件。新增 `StoryCardSharePolicy`（完成态与文件命名）及 2 项 JVM 测试；Manifest 增加 SEND/image/png 的 `<queries>`，FileProvider 增加 `exports/`。
+- 实际验证：Debug、Release Kotlin 编译通过；21 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器 + 本地接收应用 ShareCatcher：故人重逢×柳影 `b57549cc…` 导出 94,882 B 后分享，接收端读取 `900×1223 bytes=94882`（URI 为 Downloads 文档）；取消分享返回结局页并可再次分享；重复分享未新增导出文件；删除导出文件后分享自动改用私有副本（接收 URI 为 `content://com.everlogue.app.photos/exports/…`，字节与尺寸一致），重复分享仍只有一个副本；另一趟 `bc9d93f2…` 分享读取 `900×1223 bytes=93492`，使用新行程自己的导出。临时禁用 ShareCatcher/信息/打印/蓝牙后分享，页面提示“未找到可接收图片的应用。”，未弹面板。
+- 尚未验证：真机分享到微信/相册等真实第三方应用与接收端保存行为；无接收方面板空态由禁用系统接收方模拟，未在原生空列表环境复现；分享后接收端二次转发的权限边界未测。APK SHA-256 `9925FE62BCC6033D64DB36C39ADA2039084EF5815A0D81E1B9E40D0E4512938C`。
+
+## 2026-12-11 · phrase_01 三趟补齐与游客可选录音
+
+- 修改范围：新增 `TripRecorder`、`RecordingPlayer`、`RecordingResultRulesTest`；`TripPhotoStore` 实现 `saveRecording`（RECORDING、tripId、默认无卡片用途）、`selectedRecording`、`playRecording`，并修复 `findReadableAsset` 误把非 PHOTO 素材判为不可用；`TripViewModel` 增加录制/停止/回听/删除状态与离页清理；`MainActivity` 增加录音区与麦克风权限拒绝提示；Manifest 增加 `RECORD_AUDIO`，FileProvider 增加 `recordings/`。未改 B 的契约与规则。
+- 实际验证：Debug、Release Kotlin 编译通过；19 项 JVM 测试 0 失败；`git diff --check` 通过。API 35 模拟器新增三趟 v2 `phrase_01`：故人重逢×湖光 `fa08a068…`→`ending_water_phrase_01`，江湖送信×柳影 `6e94bf39…`→`ending_willow_phrase_01`，江湖送信×湖光 `b6782198…`→`ending_water_phrase_01`；三张卡 91,500/92,703/93,164 B，均 900×1223 且图库打开，卡内照片区与所选用图的 MAE 0.37/0.07/0.07。相机照片强停恢复、取消拍照保留原图、新行程不带旧图同轮复验。录音：允许麦克风后保存 38,373 B m4a、回听完成、提交事件含 `recordingAssetId`；拒绝麦克风后提示且无录音完成结局。
+- 尚未验证：真机麦克风与音质；`phrase_02` 设备结局（仍缺音频）；v2 其余四个组合；B 离线验收本轮未重跑（改动仅在 A 侧 media/UI，未触及 B 编译单元）。APK SHA-256 `7ABA09DF5682D68D3646FFBEE4F8C137FBD1A35169592BBC3DFDBE5DE6E6A13C`。
+
+## 2026-12-11 · A1-2 西湖 v2 双短句选择
+
+- 修改范围：`AppGraph` 新行程改用根目录 v2 场景与剧本，保留 `v1/`；新增 `VersionedScenePackRepository` 按绑定版本取包。`TripViewModel` 从 `allowedPhraseIds` 与 `phraseDetails` 生成 `phraseOptions/selectedPhraseId`，新增 `selectPhrase()`（先取消播放门），播放与提交都使用当前选择。`MainActivity` 清河坊页改为短句选项 + 资料/素材状态 + 播放/确认。新增 `DialectAudioCatalog`。未改公共契约、Room 与 B 侧服务。
+- 实际验证：Debug 构建、Release Kotlin 编译通过；17 项 JVM 测试 0 失败（新增版本路由、切换短句门禁、音源目录）；`git diff --check` 通过；B 离线六组 PASS（含 8 个 v2 组合）。API 35 模拟器：旧 v1 行程 `dceef19b…` 只显示 `phrase_01` 并完成 `ending`；新 v2 行程 `2a0bfdfe…` 显示两条候选，`phrase_01` 完成 `ending_willow_phrase_01` 并导出 94,882 B 带图卡（照片区对照 MAE 0.07）；播放中切到 `phrase_02` 无“已播毕”、确认不推进；`phrase_02` 显示无音频且不能确认。APK SHA-256 `E2C34166C4DE71BDF1F3BBB4AA647DE8979E5EE48189FE6D548C8FD4DB404260`。
+- 尚未验证：`phrase_02` 的端到端结局（缺音频，仅离线八组合与服务层验证）；v2 八组合的 Android 设备实测（1/8）；真机与正式音频。P0 状态保持“A 端设备复验通过，待 B 确认”。
+
+## 2026-12-11 · A1-2 现场拍照（相机）初版
+
+- 修改范围：新增 `media/CaptureResultPolicy.kt` 与 `CaptureResultPolicyTest.kt`；`MainActivity` 的拍照回调按“取消 / 空文件 / 可导入”分支处理，导入失败或行程变化时删除临时文件并提示；`TripViewModel.selectPhoto` 的丢弃回调增加 `stale`/`failed` 原因；`TripPhotoStore` 用同一策略判断自有 FileProvider 权限。Manifest、FileProvider、`res/xml/capture_paths.xml` 沿用上一轮未提交改动。未改公共契约、Room、B 侧服务与样例。
+- 实机修正：移除 `resolveActivity(ACTION_IMAGE_CAPTURE)` 预检，Android 11+ 包可见性会把它判成无相机并禁用按钮；改为启动失败时提示。
+- 实际验证：Debug 构建、`:app:testDebugUnitTest`、`:app:compileReleaseKotlin` 通过（64 个任务，11 项 JVM 测试、0 失败）；`git diff --check` 通过。API 35 模拟器 + `com.android.camera2` 上完成：相册照片→取消拍照（原 asset `cb7b4a1d…` 保留、提示正确）→重拍替换（`d3261170…`，74,424 B）→柳影提交→强停重开同 tripId/assetId→结局打开授权→`入景-b37a2208.png` 86,190 B 图库打开，卡内照片区与拍摄 JPEG 的 MAE 0.36（文字卡 40.1）；第二趟 `a2440b8a` 无旧素材、拍照 `afda12d0…`、授权 false、文字卡 `入景-a2440b8a.png` 81,160 B。另验证禁用相机应用时提示“无法打开相机”、横屏重建期间拍摄仍导入同一行程 `d8b9975a`（`0c394f5d…`）。
+- 尚未验证：设备上的空图片注入、相机打开期间切换行程、进程死亡中断、相机权限拒绝与真机；遗留 12/09 的 0 字节采集文件 `290fd2c9….jpg` 未被引用。双音频、录音与地图未开始。APK SHA-256 `7E95DCD35472F1A77AA04748F2F9B04C8E138CDE5195CA1444DB253FF075EE8B`。
+
+## 2026-12-11 · AB0-1 合并版 `ff1c18e` 设备复验
+
+- 修改范围：未改应用源码、公共契约、样例或资源。原 `dev-a-android` 工作区的 P1 拍照改动（4 改 1 增）保持未提交；另建 detached worktree 检出 `ff1c18e` 构建验收 APK。本文件、`ROADMAP.md`、`B-to-A-handoff.md` 仅追加本轮记录，未 commit、未 push。
+- 构建与离线：干净版本执行 `:app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain`，`BUILD SUCCESSFUL`（64 个任务执行），7 项 JVM 测试 0 失败，`git diff --check` 通过。`verify-arrival.ps1` 六组全 `PASS`（v1 五组 + v2 八组合）。APK 为 `app/build/outputs/apk/debug/app-debug.apk`，10,163,001 B，SHA-256 `E124922BA47F8C72D8BF40AA4746898252E57B5A7438106508C95973ACAF0EFB`。
+- 设备：AVD `Everlogue_API_35`，`Android SDK built for x86_64`，API 35，`-no-audio`。已装应用与本 APK 证书同为 `fa337eeb…`；`adb install -r` 成功并保留原有数据（含 12/06 四趟）。
+- 实际验证：故人重逢×柳影 `5d99a4c0`（授权 true，带图卡 88,513 B，首站后强停重开恢复同 tripId/assetId）、故人重逢×湖光 `d6147d7b`（取消选图不推进，授权 false，文字卡 81,160 B）、江湖送信×柳影 `51c52cd1`（播放中离页需重播，注入失败后重试播毕才完成，文字卡 79,092 B）、江湖送信×湖光 `a078291e`（新行程无旧图，未播放时确认不推进，两处连点各一条事件，文字卡 79,105 B）。四张 PNG 均 900×1200 并由系统图库打开。
+- 尚未验证：正式方言音频与真机听感；v2 八组合的 Android 设备实测；实地 GPS；EXIF 旋转 JPEG；外部文档提供方写入失败。P0 的联合收口仍待 B 侧独立复核/设备与正式音频。
 
 ## 2026-12-08 · B 端西湖版本 2 与八组合剧本
 

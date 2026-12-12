@@ -15,7 +15,7 @@ import everlogue.trip.ValidatingStoryService
 
 class AppGraph private constructor(val trips: TripService, val scenes: ScenePackRepository,
     val session: SharedPreferences, val location: AndroidLocationSource, val photos: TripPhotoStore,
-    val routes: com.everlogue.app.route.DefaultRouteService, val recorder: com.everlogue.app.media.LocalRecordingController, val fallbackTrips: TripService, val cards: StoryCardDataReader, val hasOnlineModel: Boolean) {
+    val routes: com.everlogue.app.route.DefaultRouteService, val recorder: com.everlogue.app.media.LocalRecordingController, val fallbackTrips: TripService, val cards: StoryCardDataReader, val hasOnlineModel: Boolean, val latestSceneVersion: Int) {
     companion object {
         private var instance: AppGraph? = null
         @Synchronized fun demoTrip(context: Context, model: ScriptModelClient? = null): AppGraph? {
@@ -33,18 +33,16 @@ class AppGraph private constructor(val trips: TripService, val scenes: ScenePack
                 store, scene, scripts, mediaAssets = photos, stories = ValidatingStoryService(client, scripts))
             val trips = service(model)
             val location = AndroidLocationSource(app)
-            val scenes = object : ScenePackRepository {
-                override suspend fun loadScenePack(scenePackId: String, scenePackVersion: Int): Outcome<ScenePack> {
-                    if (scenePackVersion !in 1..3) return Outcome.Failure(ErrorCode.NOT_FOUND)
-                    val json = if (scenePackVersion < 3) app.assets.open("v$scenePackVersion/scene.json").bufferedReader().use { it.readText() } else scene
-                    return FixtureScenePackRepository(json).loadScenePack(scenePackId, scenePackVersion)
-                }
-            }
+            val latestVersion = 3
+            val scenes = VersionedScenePackRepository((1..latestVersion).associateWith { version ->
+                val json = if (version == latestVersion) scene else asset("v$version/scene")
+                FixtureScenePackRepository(json)
+            })
             val routes = com.everlogue.app.route.DefaultRouteService(scenes, location::observe,
                 android.os.SystemClock::elapsedRealtime)
             return AppGraph(trips, scenes,
                 app.getSharedPreferences("debug-session", Context.MODE_PRIVATE), location,
-                photos, routes, com.everlogue.app.media.LocalRecordingController(app, photos), service(null), trips, model != null)
+                photos, routes, com.everlogue.app.media.LocalRecordingController(app, photos), service(null), trips, model != null, latestVersion)
                 .also { instance = it }
         }
     }

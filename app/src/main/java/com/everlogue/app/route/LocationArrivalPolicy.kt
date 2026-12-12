@@ -9,6 +9,11 @@ data class ArrivalConfig(val defaultRadiusMeters: Double = 50.0, val maxAccuracy
     val maxAgeMillis: Long = 15_000, val maxSpeedMetersPerSecond: Double = 12.0,
     val confirmationMillis: Long = 2_000)
 
+enum class ArrivalStatus { ARRIVED, TOO_FAR, NO_COORDINATES, NO_LOCATION }
+data class ArrivalCheck(val status: ArrivalStatus, val distanceMeters: Double? = null, val radiusMeters: Double? = null) {
+    val canConfirm: Boolean get() = status == ArrivalStatus.ARRIVED
+}
+
 /** Distances always use WGS84. Unknown coordinate systems fail closed. */
 object LocationArrivalPolicy {
     fun endpoint(value: String, places: Map<String,Place>): GeoPoint? {
@@ -61,11 +66,28 @@ object LocationArrivalPolicy {
         val h = sin(dLat/2).pow(2) + cos(Math.toRadians(a.latitude))*cos(Math.toRadians(b.latitude))*sin(dLon/2).pow(2)
         return 2*6_371_000*asin(sqrt(h.coerceIn(0.0,1.0)))
     }
-    fun isAtStop(place: Place, current: GeoPoint): Boolean? {
-        val target = wgs84(place) ?: return null
-        val radius = place.triggerRadiusMeters ?: return null
-        if (!radius.isFinite() || radius <= 0 || !valid(current)) return null
-        return distance(target,current) <= radius
+    fun distanceMeters(place: Place, current: GeoPoint): Double? =
+        wgs84(place)?.takeIf { valid(current) }?.let { distance(it, current) }
+
+    fun withinRadius(distanceMeters: Double, radiusMeters: Double): Boolean =
+        distanceMeters.isFinite() && distanceMeters >= 0 && radiusMeters.isFinite() &&
+            radiusMeters > 0 && distanceMeters <= radiusMeters
+
+    /** Explicit confirmation requires a published radius; the proposed radius is never used. */
+    fun check(place: Place?, current: GeoPoint?): ArrivalCheck {
+        val radius = place?.triggerRadiusMeters
+        if (place == null || wgs84(place) == null || radius == null || !radius.isFinite() || radius <= 0)
+            return ArrivalCheck(ArrivalStatus.NO_COORDINATES)
+        val distance = current?.let { distanceMeters(place, it) }
+            ?: return ArrivalCheck(ArrivalStatus.NO_LOCATION, radiusMeters = radius)
+        return ArrivalCheck(if (withinRadius(distance, radius)) ArrivalStatus.ARRIVED else ArrivalStatus.TOO_FAR,
+            distance, radius)
+    }
+
+    fun isAtStop(place: Place, current: GeoPoint): Boolean? = when (check(place, current).status) {
+        ArrivalStatus.ARRIVED -> true
+        ArrivalStatus.TOO_FAR -> false
+        ArrivalStatus.NO_COORDINATES, ArrivalStatus.NO_LOCATION -> null
     }
 }
 
@@ -97,4 +119,5 @@ class ArrivalFilter(private val place: Place, private val config: ArrivalConfig 
         if (since == null) insideSince=fix.elapsedMillis
         return since != null && fix.elapsedMillis-since >= config.confirmationMillis
     }
+
 }
