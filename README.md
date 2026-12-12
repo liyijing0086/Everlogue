@@ -1,5 +1,14 @@
 # 入景 Android 演示工程
 
+## 西湖篇协作入口
+
+- [素材库设计与 AB 分工](docs/west-lake-database.md) · [JSON 填写手册](west-lake-content/README.md) · [AI 输入输出示例](west-lake-content/ai-rules.md) · [资源索引](west-lake-content/assets.json)
+- [UI 设计与分层素材](docs/design/assets/README.md) · [主题和人物预览](docs/design/assets/theme-role/overview.jpg) · [设计组件清单](docs/design/assets/catalog.csv)
+
+[01 首页](docs/design/01-home.md) · [02 选择主题风格](docs/design/02-theme.md) · [03 选择人物](docs/design/03-role.md) · [04 行程设置](docs/design/04-trip-settings.md) · [05 地图选点](docs/design/05-map-picker.md) · [06 生成行程](docs/design/06-generating.md) · [07 行程预览](docs/design/07-trip-preview.md) · [08 故事序章与画坊师傅](docs/design/08-prologue.md)
+
+当前 Android Demo 已包含首页与身份选择页，仍按身份、主题的顺序进入固定两站体验。设计稿采用先主题、后人物的流程，动态路线和新内容包接入安排在 AB2。六个业务 JSON 是待填写的空数组，候选图保存在 `west-lake-content/art/`。
+
 成员 A 的 Android 工程从仓库根目录以单 `app` 模块打开；团队规范与样例位于 `west-lake-team-specs-v0.1.1/`。
 
 ## 环境与构建

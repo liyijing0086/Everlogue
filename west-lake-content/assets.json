@@ -1,0 +1,490 @@
+[
+  {
+    "assetId": "home_west_lake",
+    "type": "BACKGROUND",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_west_lake.jpg",
+    "purpose": "首页山水背景",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_west_lake",
+    "type": "BACKGROUND",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/role_west_lake.jpg",
+    "purpose": "身份页山水背景",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_arc",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_arc.png",
+    "purpose": "首页金环动效",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_boat",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_boat.png",
+    "purpose": "首页小舟动效",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_book",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_book.png",
+    "purpose": "游记入口",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_button",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_button.png",
+    "purpose": "主按钮底图",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_button_pressed",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_button_pressed.png",
+    "purpose": "主按钮按下态",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_diamond",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_diamond.png",
+    "purpose": "主按钮两侧装饰",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_down",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_down.png",
+    "purpose": "地点展开箭头",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_location",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_location.png",
+    "purpose": "地点标记",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_seal",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_seal.png",
+    "purpose": "首页印章",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_sound_off",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_sound_off.png",
+    "purpose": "静音态",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_sound_on",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_sound_on.png",
+    "purpose": "声音开启态",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_tagline",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_tagline.png",
+    "purpose": "首页标语",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_title",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_title.png",
+    "purpose": "首页题字",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "home_wordmark",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/home_wordmark.png",
+    "purpose": "首页英文标识",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_back",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/role_back.png",
+    "purpose": "返回入口",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_brush_ring",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/role_brush_ring.png",
+    "purpose": "身份头像选中圈",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_next",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/role_next.png",
+    "purpose": "下一身份",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_prev",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/role_prev.png",
+    "purpose": "上一身份",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_selected",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/role_selected.png",
+    "purpose": "当前身份标记",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_stamp",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "app/src/main/res/drawable-nodpi/role_stamp.png",
+    "purpose": "身份页印章",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_embroiderer",
+    "type": "PORTRAIT",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/role_embroiderer.png",
+    "purpose": "身份页绣坊绣娘立绘",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "avatar_embroiderer",
+    "type": "AVATAR",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/avatar_embroiderer.png",
+    "purpose": "身份页绣坊绣娘头像",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "name_embroiderer",
+    "type": "NAME_ART",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/name_embroiderer.png",
+    "purpose": "身份页绣坊绣娘题签",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_florist",
+    "type": "PORTRAIT",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/role_florist.png",
+    "purpose": "身份页采花姑娘立绘",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "avatar_florist",
+    "type": "AVATAR",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/avatar_florist.png",
+    "purpose": "身份页采花姑娘头像",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "name_florist",
+    "type": "NAME_ART",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/name_florist.png",
+    "purpose": "身份页采花姑娘题签",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_painter",
+    "type": "PORTRAIT",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/role_painter.png",
+    "purpose": "身份页画坊学徒立绘",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "avatar_painter",
+    "type": "AVATAR",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/avatar_painter.png",
+    "purpose": "身份页画坊学徒头像",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "name_painter",
+    "type": "NAME_ART",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/name_painter.png",
+    "purpose": "身份页画坊学徒题签",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "role_traveler",
+    "type": "PORTRAIT",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/role_traveler.png",
+    "purpose": "身份页江湖行客立绘",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "avatar_traveler",
+    "type": "AVATAR",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/avatar_traveler.png",
+    "purpose": "身份页江湖行客头像",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "name_traveler",
+    "type": "NAME_ART",
+    "scope": "CHARACTER",
+    "path": "app/src/main/res/drawable-nodpi/name_traveler.png",
+    "purpose": "身份页江湖行客题签",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "mandarin_greeting",
+    "type": "SAMPLE_AUDIO",
+    "scope": "COMMON",
+    "path": "app/src/debug/assets/mandarin_greeting.wav",
+    "purpose": "普通话招呼开发试音",
+    "usage": "DEBUG_ONLY"
+  },
+  {
+    "assetId": "mandarin_farewell",
+    "type": "SAMPLE_AUDIO",
+    "scope": "COMMON",
+    "path": "app/src/debug/assets/mandarin_farewell.wav",
+    "purpose": "普通话告别开发试音",
+    "usage": "DEBUG_ONLY"
+  },
+  {
+    "assetId": "demo_dialect_tone",
+    "type": "SOUND_EFFECT",
+    "scope": "COMMON",
+    "path": "app/src/debug/assets/demo_dialect_tone.wav",
+    "purpose": "开发提示音，未绑定短句",
+    "usage": "DEBUG_ONLY"
+  },
+  {
+    "assetId": "west_lake_boat",
+    "type": "BACKGROUND",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/west_lake_boat.jpg",
+    "purpose": "候选·首页静态背景，已含小舟和人物",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "bg_theme_lake",
+    "type": "BACKGROUND",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/bg_theme_lake.jpg",
+    "purpose": "候选·主题页背景，已含西湖页头",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "bg_role_lake",
+    "type": "BACKGROUND",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/bg_role_lake.jpg",
+    "purpose": "候选·人物选择页湖景背景",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "theme_lake_header",
+    "type": "BACKGROUND",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/theme_lake_header.jpg",
+    "purpose": "候选·主题页独立滚动页头",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "ic_next_step",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/ic_next_step.png",
+    "purpose": "候选·下一步箭头",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "ic_parasol",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/ic_parasol.png",
+    "purpose": "候选·当前主题旁的伞形图标",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "ic_swap_theme",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/ic_swap_theme.png",
+    "purpose": "候选·切换主题图标",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "theme_checked",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/theme_checked.png",
+    "purpose": "候选·主题选中标记",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "theme_outline",
+    "type": "UI",
+    "scope": "COMMON",
+    "path": "west-lake-content/art/theme_outline.png",
+    "purpose": "候选·主题选中描边",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "portrait_bai",
+    "type": "PORTRAIT",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/portrait_bai.png",
+    "purpose": "候选·白素贞立绘",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "avatar_bai",
+    "type": "AVATAR",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/avatar_bai.png",
+    "purpose": "候选·白素贞头像",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "name_bai",
+    "type": "NAME_ART",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/name_bai.png",
+    "purpose": "候选·白素贞竖题",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "portrait_qing",
+    "type": "PORTRAIT",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/portrait_qing.png",
+    "purpose": "候选·小青立绘",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "avatar_qing",
+    "type": "AVATAR",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/avatar_qing.png",
+    "purpose": "候选·小青头像",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "name_qing",
+    "type": "NAME_ART",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/name_qing.png",
+    "purpose": "候选·小青竖题",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "portrait_xu",
+    "type": "PORTRAIT",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/portrait_xu.png",
+    "purpose": "候选·许仙立绘",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "avatar_xu",
+    "type": "AVATAR",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/avatar_xu.png",
+    "purpose": "候选·许仙头像",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "name_xu",
+    "type": "NAME_ART",
+    "scope": "CHARACTER",
+    "path": "west-lake-content/art/name_xu.png",
+    "purpose": "候选·许仙竖题",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "cover_romance",
+    "type": "THEME_COVER",
+    "scope": "THEME",
+    "path": "west-lake-content/art/cover_romance.jpg",
+    "purpose": "候选·爱情传说无字画卷",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "title_romance",
+    "type": "NAME_ART",
+    "scope": "THEME",
+    "path": "west-lake-content/art/title_romance.png",
+    "purpose": "候选·爱情传说书法标题",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "cover_friendship",
+    "type": "THEME_COVER",
+    "scope": "THEME",
+    "path": "west-lake-content/art/cover_friendship.jpg",
+    "purpose": "候选·知己之交无字画卷",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "title_friendship",
+    "type": "NAME_ART",
+    "scope": "THEME",
+    "path": "west-lake-content/art/title_friendship.png",
+    "purpose": "候选·知己之交书法标题",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "cover_heritage",
+    "type": "THEME_COVER",
+    "scope": "THEME",
+    "path": "west-lake-content/art/cover_heritage.jpg",
+    "purpose": "候选·红色文化无字画卷",
+    "usage": "LOCAL"
+  },
+  {
+    "assetId": "title_heritage",
+    "type": "NAME_ART",
+    "scope": "THEME",
+    "path": "west-lake-content/art/title_heritage.png",
+    "purpose": "候选·红色文化书法标题",
+    "usage": "LOCAL"
+  }
+]

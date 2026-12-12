@@ -1,0 +1,62 @@
+{
+  "page": "role_selection",
+  "version": 1,
+  "defaultRoleId": "painter",
+  "title": "选择身份",
+  "confirmLabel": "确认身份",
+  "background": "role_west_lake",
+  "roles": [
+    {
+      "id": "painter",
+      "name": "画坊学徒",
+      "bio": [
+        "你随师傅学画，初次独游西湖。",
+        "这一路，谁会走进你的画里？"
+      ],
+      "exampleOnly": false,
+      "portrait": "role_painter",
+      "avatar": "avatar_painter",
+      "nameArt": "name_painter",
+      "nameOffsetX": 0
+    },
+    {
+      "id": "embroiderer",
+      "name": "绣坊绣娘",
+      "bio": [
+        "你带着一柄尚未绣完的团扇。",
+        "最后一针，会落在哪片春色里？"
+      ],
+      "exampleOnly": true,
+      "portrait": "role_embroiderer",
+      "avatar": "avatar_embroiderer",
+      "nameArt": "name_embroiderer",
+      "nameOffsetX": 0
+    },
+    {
+      "id": "traveler",
+      "name": "江湖行客",
+      "bio": [
+        "你戴一顶旧斗笠，沿湖而行。",
+        "这趟西湖之行，会遇见谁？"
+      ],
+      "exampleOnly": true,
+      "portrait": "role_traveler",
+      "avatar": "avatar_traveler",
+      "nameArt": "name_traveler",
+      "nameOffsetX": -34
+    },
+    {
+      "id": "florist",
+      "name": "采花姑娘",
+      "bio": [
+        "你背着花篓，循香走过长堤。",
+        "今朝第一枝花，要送给谁？"
+      ],
+      "exampleOnly": true,
+      "portrait": "role_florist",
+      "avatar": "avatar_florist",
+      "nameArt": "name_florist",
+      "nameOffsetX": 0
+    }
+  ]
+}

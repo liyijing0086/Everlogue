@@ -1,5 +1,63 @@
 # 代码修改日志
 
+## 2026-12-13 · 整合西湖素材库、AB 分工与 UI 设计
+
+- 汇总 Android 首页、身份选择页、七个 JSON、交接文档及八页设计说明。在 README 增加协作入口，补充可离线查看的原稿与图层，未收录的参考图在对应页面标明。
+- 复核 61 条资源记录与 69 个设计组件。初次构建的 JVM 测试进程找不到 GradleWorkerMain，在纯英文路径下核对相同构建输入后离线重跑 `:app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin` 成功。40 个测试全部通过。
+- 未重测模拟器、真机或在线模型。候选图和新交互顺序尚未接入运行时。
+
+## 2026-12-13 · 西湖素材库小范围检查与候选美术补齐
+
+- 调整 `docs/west-lake-database.md`、`west-lake-content/README.md` 和 `ai-rules.md`，明确 Demo 固定流程的适用范围。正式路线可跨站复用任务、按需安排多项任务，剧情衔接和结局可回应此前选择。
+- 按设计目录 `catalog.csv` 与实物 SHA-256 去重。复用项目已有 34 张位图，将缺少的 24 张原图放入 `west-lake-content/art/` 并追加到 `assets.json`。11 个 SVG 均有同名 PNG，采用位图。人物和主题图仅供候选。
+- Python 检查通过，七个 JSON、七类填写样例和 AI 输入输出均可解析，任务复用、示例分支、本地链接及 20 个 AB 任务编号通过检查。61 条索引的 ID、路径、文件哈希各自唯一，覆盖设计目录全部 58 张组件位图与 3 个 Debug 音频。PowerShell 调用 System.Drawing 成功读取 58 张图片。
+- 本轮只检查静态素材和文档，未重跑 Android 构建或设备流程。候选图接入、动态任务编排和真实模型效果待 AB2、AB3 验证。
+
+## 2026-12-13 · 西湖结构化素材库、生成示例与 AB 分工
+
+- 范围包括 `docs/west-lake-database.md`、`west-lake-content/` 和 `B-to-A-handoff.md`。建立六个空内容数组，索引本机 34 张图片和 3 个 Debug WAV，提供七类填写示例、一次生成输入输出及 AB0～AB3 共 20 项任务。示例与正式数据分开，Android 源码、工程配置、Room、演示场景和备用剧本均沿用工作区现状。
+- 使用 Python 标准库读取七个 JSON、README 七段示例及 AI 两段示例。字段表、主键、交叉引用、资源路径、多对多关系、候选时长、分支集合、文档链接及任务卡检查通过。核对 Debug APK 内 scene.json 和两份备用剧本与共享源文件逐字节一致。
+- 离线 Gradle 首次遇到默认签名目录拒绝访问，切换工作区 Android 用户目录后 Release 的 AAPT2 启动失败。使用本机 SDK 的 AAPT2 和下列进程级配置复跑成功。Debug APK、Release Kotlin 编译通过，12 组 JVM 测试共 40 项，失败、错误和跳过均为 0。保留 SDK XML、Kapt 语言回退、冗余条件及 MediaRecorder 弃用等警告。
+
+```powershell
+$env:JAVA_HOME=(Get-ChildItem -LiteralPath "$env:TEMP\everlogue-jdk17" -Directory | Select-Object -First 1).FullName
+$env:GRADLE_USER_HOME=(Resolve-Path -LiteralPath '.gradle').Path
+$env:ANDROID_USER_HOME=Join-Path $env:GRADLE_USER_HOME 'android-user'
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --max-workers=2 "-Pkotlin.compiler.execution.strategy=in-process" "-Pandroid.aapt2FromMavenOverride=$env:TEMP\everlogue-sdk\build-tools\35.0.0\aapt2.exe" --continue --offline --no-daemon --console=plain
+```
+
+- 未验证新库运行时读取、动态路线及双 PHOTO 示例、真实模型、真机媒体、实地 GPS 和正式方言。未执行设备演示到站或独立 verify-arrival.ps1。正式名单、现场参数与音频许可待团队确认。
+
+## 2026-12-12 · 02 选择身份界面
+
+- 素材：桌面 `Everlogue_Role_02.zip`，使用 `role_west_lake.jpg` 背景、四套 `role_*` 立绘/`avatar_*` 头像/`name_*` 题签、`role_brush_ring` / `role_selected` / `role_prev` / `role_next` / `role_stamp` 等图层；按钮与声音图标复用首页。
+- 修改范围：新增 `RoleSelectionScreen`，按 841×1870 原稿坐标按高度等比映射；四身份可点头像或左右切换，立绘/题签交叉淡入，选中圈随下标平滑移动；原生标题、两行小传、“确认身份”按钮与返回/声音控件。首页“开启旅程”改为进入身份选择，确认后回到主题选择（故人重逢/江湖送信）。
+- 验证：Debug 构建通过；API 35 模拟器清数据安装，首页点“开启旅程”进入“选择身份”，显示画坊学徒小传与确认按钮，截图 `demo-p2/role-selection.png`。角色切换、确认后的主题选择与真机字体尚未逐步核对；身份暂未写入后端，仅作为界面选择。
+
+## 2026-12-12 · 首页按分层素材包重制（动效版）
+
+- 素材：桌面 `Everlogue_Home_V2`，使用 `west_lake.jpg` 山水底图、`rujing_title.png` 飞白题字、`west_lake_seal.png` 朱砂印、`gold_arc.png` 金环、`traveler_boat.png` 小舟、`ink_button(_pressed).png` 笔刷按钮及地点/声音/书册/菱形图标。
+- 修改范围：按原稿 841×1870 坐标等比映射；题字竖向上墨、金环轻摆、印章延迟落印回弹、小舟缓慢漂移、背景极慢推近；主按钮按下切换墨迹扩散态并缩放，原生金字保持可改；顶部地点/声音、游记、主题面板均为原生控件。未改动行程内页面。
+- 验证：Debug 构建通过；API 35 模拟器安装后截图 `demo-p2/home-layered.png`，首页显示山水、题字、印章、按钮与图标，主题面板可打开；动效与真机性能尚未逐帧核对。
+
+## 2026-12-12 · 首页按确认稿整幅落地（终版）
+
+- 参考：用户提供的 V2 确认稿（841×1870，见会话图片）；裁掉 iOS 状态栏与底部指示条后存为 `app/src/main/res/drawable-nodpi/home_v2.webp`（841×1740，386 KB）。
+- 修改范围：`HomeScreen.kt` 改为整幅插画全屏 `ContentScale.Fit` 展示，保留原稿题字、朱砂印、小舟旅人和两个入口；用透明热区对位“杭州·西湖 / 声音 / 开启旅程 / 我的游记”。点“开启旅程”在底部弹出故人重逢/江湖送信选择，点游记给提示。行程内页面不变。
+- 验证：Debug 构建通过；API 35 模拟器清数据安装，点“开启旅程”原生面板出现“选择一段西湖故事 / 故人重逢 / 江湖送信”，返回后仍为首页；截图 `demo-p2/home-v2-final.png`。真机字体、全面屏比例和原稿逐像素对照尚未验证。
+
+## 2026-12-12 · 首页 V2「青绿江湖」按 01-home.md 落地
+
+- 参考：桌面 `01-home.md` 选定的 V2「青绿江湖」；原稿链接未随文件分发，按文字描述实现左上赭橙云霞、右侧青绿山体、湖面与云雾留白、中央竖排浓墨“入景”、右侧朱砂“西湖篇”印、湖上小舟与青衣旅人。
+- 修改范围：重写 `ui/HomeScreen.kt` 并让 `MainActivity` 在无行程时全屏渲染首页（不再受页面 24dp 内边距和滚动容器影响）。顶部保留“西湖篇 ⌄ / 杭州 · 西湖”和声音入口；主操作黑色笔刷底“开启旅程”，点开后在原位展开“故人重逢 / 江湖送信”主题选择；次操作“我的游记”。行程内页面未改动。
+- 验证：Debug 构建通过；API 35 模拟器清数据安装后截图 `demo-p2/home-v2.png`，竖排题字、朱砂印、开启旅程/我的游记等文案完整，点击“开启旅程”可展开两段故事。真机字体、原稿目视对照与动效尚未验证。
+
+## 2026-12-12 · 主界面新中式视觉改版
+
+- 参考图：项目仓库内未发现效果图，按本机下载目录当天新增的第一张 `IMG_0289.PNG`（新中式纸感、墨绿与暖金配色）做风格迁移；如果参照对象不是这张，下一轮可按正确文件调整。
+- 修改范围：新增 `ui/HomeScreen.kt`，把无行程时的首页改为纸感底色、书法感衬线标题、西湖水墨主视觉、两段主题卡（故人重逢 / 江湖送信）和底部“首页 / 行程 / 故事卡”导航；点击主题仍调用原有 `vm.prepare(...)`，行程中的到站、任务、结局页面未改。
+- 验证：Debug 构建通过；API 35 模拟器安装后截图 `demo-p2/home-redesign.png`，首页显示“入景 / 选择一段故事 / 故人重逢 / 江湖送信”等完整文案，未进入行程流程。真机视觉与字体回退尚未核对。
+
 ## 2026-12-11 · P2 演示候选包验收
 
 - 修改范围：仅补充 `README.md` 的演示候选包安装、两趟点击顺序、预期结果与演示素材说明，并在 `ROADMAP.md` 记录验收；本轮没有代码改动。

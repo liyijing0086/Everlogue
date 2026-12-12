@@ -1,5 +1,16 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-13 · 西湖素材库与 AB2 接入准备
+
+接口草案见 [建设清单](docs/west-lake-database.md)、[字段与样例](west-lake-content/README.md) 和 [一次生成示例](west-lake-content/ai-rules.md)。本轮只交付静态文件与说明。新目录独立于 Android sourceSets，现有 Kotlin、Room 和 Debug 装配继续使用当前契约。
+
+1. A 先在 HomeScreen、RoleSelectionScreen、MainActivity 与 TripViewModel 串起主题、风格、人物和时长。B 交付按 themeId 查询的 playableCharacterIds，A 将选中的 characterId 传作 roleId。页面按 assetIds 查索引，再映射到本地 R.drawable。当前图片位于工作区未跟踪目录，双方联调前核对文件齐备。
+2. A 用 DefaultRouteService 提供可达点和分段时长。B 合并约束和任务生成候选，按选择准备预览。A 显示标题、简介、站点、总时长和来源，确认后 B 在 startTrip 内复用同一份剧本并持久化。该预览能力待 AB2 开发。A 同期确认 app/build.gradle.kts 的资源目录和 AppGraph 装配入口。
+3. A 观察 observeTrip，提交 selectChoice、reportArrival，按当前站 taskType 调用媒体组件，再交 submitTaskResult。B 校验结果后写事件并返回快照。A 用 DialectAudioCatalog 映射可用录音，按站隔离照片和播放状态。结束后经 StoryCardDataReader 取成果，渲染时复查授权。
+4. 存量行程按原 tripId、场景、剧本和事件恢复，保留原媒体引用。新目录为空时禁止覆盖已绑定数据。未知格式或缺失内容保留原记录，页面提示原因和重试。
+
+联调先验两主题换角色、预算缩短、无方言路线和连续两站拍照，再验播放中断、重复提交、强停恢复、断网备用及撤权导出。双 PHOTO 样例需 AB2 完成后才能在 App 运行。实地入口、正式发音与音频许可由 A、B 共同核实。
+
 ## 2026-12-12 · 用户授权发布与最新远端整合
 
 用户已授权提交并推送 B，再合入 main。下方“待用户检查、未提交”描述前一轮状态。原已验证合并提交为 `96a0a86`；发布前发现远端 B 的另一份合并 `0011b90` 已经 PR #12 进入 main `1264a4f`，因此继续正常整合这段历史，保留双方功能与全部历史文档，不重写远端提交。

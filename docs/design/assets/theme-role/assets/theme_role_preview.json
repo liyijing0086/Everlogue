@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "previewOnly": true,
+  "flow": [
+    "theme",
+    "role"
+  ],
+  "themePage": {
+    "title": "选择主题风格",
+    "prompt": "这一次，你想走进怎样的西湖？",
+    "action": "选择人物",
+    "background": "bg_theme_lake",
+    "selectionFrame": "theme_outline",
+    "checkMark": "theme_checked"
+  },
+  "rolePage": {
+    "title": "选择人物",
+    "switchTheme": "切换主题",
+    "action": "确认人物",
+    "background": "bg_role_lake",
+    "selectionFrame": "role_brush_ring",
+    "marker": "ic_role_selected"
+  },
+  "emptyMessage": "这个主题的人物还在准备中，请先选择其他主题。",
+  "previewSelection": {
+    "themeId": "romance",
+    "roleId": "bai"
+  },
+  "themes": [
+    {
+      "id": "romance",
+      "label": "爱情传说",
+      "subtitle": "断桥烟雨，一伞结缘",
+      "cover": "cover_romance",
+      "titleArt": "title_romance",
+      "availability": "demo",
+      "icon": "ic_parasol"
+    },
+    {
+      "id": "friendship",
+      "label": "知己之交",
+      "subtitle": "柳下听琴，湖上逢友",
+      "cover": "cover_friendship",
+      "titleArt": "title_friendship",
+      "availability": "art_only",
+      "icon": null
+    },
+    {
+      "id": "heritage",
+      "label": "红色文化",
+      "subtitle": "寻访旧址，重读家书",
+      "cover": "cover_heritage",
+      "titleArt": "title_heritage",
+      "availability": "art_only",
+      "icon": null
+    }
+  ],
+  "roles": [
+    {
+      "id": "bai",
+      "label": "白素贞",
+      "portrait": "portrait_bai",
+      "avatar": "avatar_bai",
+      "nameArt": "name_bai"
+    },
+    {
+      "id": "xu",
+      "label": "许仙",
+      "portrait": "portrait_xu",
+      "avatar": "avatar_xu",
+      "nameArt": "name_xu"
+    },
+    {
+      "id": "qing",
+      "label": "小青",
+      "portrait": "portrait_qing",
+      "avatar": "avatar_qing",
+      "nameArt": "name_qing"
+    }
+  ],
+  "themeRoles": [
+    {
+      "themeId": "romance",
+      "roleId": "bai",
+      "displayOrder": 1,
+      "description": [
+        "你是白素贞，初到人间。",
+        "断桥雨起，你会把伞借给谁？"
+      ]
+    },
+    {
+      "themeId": "romance",
+      "roleId": "xu",
+      "displayOrder": 2,
+      "description": [
+        "你是许仙，学医归来。",
+        "雨落断桥，谁在等你归还那把伞？"
+      ]
+    },
+    {
+      "themeId": "romance",
+      "roleId": "qing",
+      "displayOrder": 3,
+      "description": [
+        "你是小青，陪姐姐游湖。",
+        "桥上那人，怎么像是故人？"
+      ]
+    }
+  ]
+}

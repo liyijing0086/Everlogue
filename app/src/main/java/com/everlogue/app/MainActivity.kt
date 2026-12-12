@@ -47,6 +47,8 @@ import com.everlogue.app.recap.prepareStoryCardShare
 
 import com.everlogue.app.route.DebugArrivalTargets
 import com.everlogue.app.route.MapTargetPolicy
+import com.everlogue.app.ui.EverlogueHome
+import com.everlogue.app.ui.RoleSelectionScreen
 import com.everlogue.app.ui.TripViewModel
 import com.everlogue.app.ui.theme.EverlogueTheme
 import java.io.File
@@ -224,6 +226,27 @@ private fun TripScreen(vm: TripViewModel) {
     }
     var tag by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf<String?>(null) }
     var mapMessage by remember(trip?.tripId, trip?.currentStopId) { mutableStateOf<String?>(null) }
+    if (trip == null && vm.pendingStart == null) {
+        var showRoles by remember { mutableStateOf(false) }
+        var autoThemes by remember { mutableStateOf(false) }
+        if (showRoles) {
+            RoleSelectionScreen(
+                onBack = { showRoles = false },
+                onConfirm = {
+                    showRoles = false
+                    autoThemes = true
+                },
+            )
+        } else {
+            EverlogueHome(
+                onOldFriend = { autoThemes = false; vm.prepare("old_friend") },
+                onJianghuLetter = { autoThemes = false; vm.prepare("jianghu_letter") },
+                onStart = { showRoles = true },
+                startWithThemes = autoThemes,
+            )
+        }
+        return
+    }
     Scaffold { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
