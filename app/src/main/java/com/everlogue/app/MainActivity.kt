@@ -70,6 +70,7 @@ private fun TripScreen(vm: TripViewModel) {
     var cardRefresh by remember { mutableIntStateOf(0) }
     DisposableEffect(lifecycleOwner, vm) {
         val observer = LifecycleEventObserver { _, event ->
+
             if (event == Lifecycle.Event.ON_PAUSE) { vm.pauseMedia(); vm.setForeground(false) }
             if (event == Lifecycle.Event.ON_RESUME) vm.setForeground(true)
             if (event == Lifecycle.Event.ON_RESUME) cardRefresh++
@@ -80,6 +81,7 @@ private fun TripScreen(vm: TripViewModel) {
     }
     DisposableEffect(trip?.tripId, trip?.currentStopId) {
         onDispose { vm.pauseMedia() }
+
     }
     val scope = rememberCoroutineScope()
     val card by produceState<Pair<StoryCardContent, Bitmap?>?>(null, trip?.tripId,
@@ -99,6 +101,7 @@ private fun TripScreen(vm: TripViewModel) {
             vm.legacyPhotoReadable(trip.tripId, committedPhotoId) else null
     }
     val cardBitmap = remember(card) { card?.let { StoryCardRenderer.render(it.first, it.second) } }
+
     val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
         vm.finishCapture(success)
     }
@@ -329,6 +332,7 @@ private fun TripScreen(vm: TripViewModel) {
                         .any { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
                     if (granted) vm.measureArrival() else locationPermission.launch(arrayOf(
                         Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+
                 }) { Text(if (vm.locating) "正在获取位置…" else "获取当前位置与距离") }
                 Button(enabled = vm.canConfirmGpsArrival, onClick = vm::confirmGpsArrival) {
                     Text("用当前位置到站")

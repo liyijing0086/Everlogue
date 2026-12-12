@@ -310,7 +310,6 @@ class TripViewModel(private val graph: AppGraph?) : ViewModel() {
         }
         syncLocationObservation()
     }
-
     private suspend fun resolveArrivalPlace(services: AppGraph, current: TripSnapshot, stop: RouteStop): Pair<Place?, Boolean> {
         val pack = (services.scenes.loadScenePack(current.scenePackId, current.scenePackVersion)
             as? Outcome.Success)?.value ?: return null to false

@@ -16,16 +16,22 @@ data class ArrivalCheck(val status: ArrivalStatus, val distanceMeters: Double? =
 
 /** Distances always use WGS84. Unknown coordinate systems fail closed. */
 object LocationArrivalPolicy {
-    fun endpoint(value: String, places: Map<String,Place>): GeoPoint? {
+    private const val EARTH_METERS = 6_371_000.0
+
+    // ─────────────── B：目标点解析（place 或 wgs84:lat,lon 字面量） ───────────────
+    fun endpoint(value: String, places: Map<String, Place>): GeoPoint? {
         places[value]?.let { return wgs84(it) }
         if (!value.startsWith("wgs84:")) return null
-        val parts=value.removePrefix("wgs84:").split(',')
-        if(parts.size!=2) return null
-        val point=GeoPoint(parts[0].toDoubleOrNull() ?: return null,parts[1].toDoubleOrNull() ?: return null)
+        val parts = value.removePrefix("wgs84:").split(',')
+        if (parts.size != 2) return null
+        val point = GeoPoint(parts[0].toDoubleOrNull() ?: return null, parts[1].toDoubleOrNull() ?: return null)
         return point.takeIf(::valid)
     }
+
     fun valid(p: GeoPoint) = p.latitude.isFinite() && p.longitude.isFinite() &&
         p.latitude in -90.0..90.0 && p.longitude in -180.0..180.0
+
+    // ─────────────── B：坐标系统一到 WGS84（GCJ02 迭代反解） ───────────────
     fun wgs84(place: Place): GeoPoint? {
         val p = GeoPoint(place.latitude ?: return null, place.longitude ?: return null)
         if (!valid(p)) return null
@@ -44,27 +50,30 @@ object LocationArrivalPolicy {
             else -> null
         }
     }
+
     fun gcj02(p: GeoPoint): GeoPoint {
         if (p.longitude !in 72.004..137.8347 || p.latitude !in 0.8293..55.8271) return p
         val x = p.longitude - 105; val y = p.latitude - 35
-        var lat = -100 + 2*x + 3*y + 0.2*y*y + 0.1*x*y + 0.2*sqrt(abs(x))
-        lat += (20*sin(6*x*PI) + 20*sin(2*x*PI))*2/3
-        lat += (20*sin(y*PI) + 40*sin(y/3*PI))*2/3
-        lat += (160*sin(y/12*PI) + 320*sin(y*PI/30))*2/3
-        var lon = 300 + x + 2*y + 0.1*x*x + 0.1*x*y + 0.1*sqrt(abs(x))
-        lon += (20*sin(6*x*PI) + 20*sin(2*x*PI))*2/3
-        lon += (20*sin(x*PI) + 40*sin(x/3*PI))*2/3
-        lon += (150*sin(x/12*PI) + 300*sin(x/30*PI))*2/3
-        val rad = p.latitude/180*PI
-        val magic = 1 - 0.00669342162296594323*sin(rad).pow(2)
-        return GeoPoint(p.latitude + lat*180/((6378245.0*(1-0.00669342162296594323))/(magic*sqrt(magic))*PI),
-            p.longitude + lon*180/(6378245.0/sqrt(magic)*cos(rad)*PI))
+        var lat = -100 + 2 * x + 3 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * sqrt(abs(x))
+        lat += (20 * sin(6 * x * PI) + 20 * sin(2 * x * PI)) * 2 / 3
+        lat += (20 * sin(y * PI) + 40 * sin(y / 3 * PI)) * 2 / 3
+        lat += (160 * sin(y / 12 * PI) + 320 * sin(y * PI / 30)) * 2 / 3
+        var lon = 300 + x + 2 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * sqrt(abs(x))
+        lon += (20 * sin(6 * x * PI) + 20 * sin(2 * x * PI)) * 2 / 3
+        lon += (20 * sin(x * PI) + 40 * sin(x / 3 * PI)) * 2 / 3
+        lon += (150 * sin(x / 12 * PI) + 300 * sin(x / 30 * PI)) * 2 / 3
+        val rad = p.latitude / 180 * PI
+        val magic = 1 - 0.00669342162296594323 * sin(rad).pow(2)
+        return GeoPoint(p.latitude + lat * 180 / ((6378245.0 * (1 - 0.00669342162296594323)) / (magic * sqrt(magic)) * PI),
+            p.longitude + lon * 180 / (6378245.0 / sqrt(magic) * cos(rad) * PI))
     }
+
+    // ─────────────── B：两点 Haversine 距离（米） ───────────────
     fun distance(a: GeoPoint, b: GeoPoint): Double {
-        val dLat = Math.toRadians(b.latitude-a.latitude)
-        val dLon = Math.toRadians(b.longitude-a.longitude)
-        val h = sin(dLat/2).pow(2) + cos(Math.toRadians(a.latitude))*cos(Math.toRadians(b.latitude))*sin(dLon/2).pow(2)
-        return 2*6_371_000*asin(sqrt(h.coerceIn(0.0,1.0)))
+        val dLat = Math.toRadians(b.latitude - a.latitude)
+        val dLon = Math.toRadians(b.longitude - a.longitude)
+        val h = sin(dLat / 2).pow(2) + cos(Math.toRadians(a.latitude)) * cos(Math.toRadians(b.latitude)) * sin(dLon / 2).pow(2)
+        return 2 * EARTH_METERS * asin(sqrt(h.coerceIn(0.0, 1.0)))
     }
     fun distanceMeters(place: Place, current: GeoPoint): Double? =
         wgs84(place)?.takeIf { valid(current) }?.let { distance(it, current) }
@@ -98,26 +107,26 @@ class ArrivalFilter(private val place: Place, private val config: ArrivalConfig 
     fun accept(fix: LocationFix, nowMillis: Long): Boolean {
         if (!LocationArrivalPolicy.valid(fix.point) || !fix.accuracyMeters.isFinite() ||
             fix.accuracyMeters <= 0 || fix.accuracyMeters > config.maxAccuracyMeters ||
-            nowMillis-fix.elapsedMillis !in 0..config.maxAgeMillis) { insideSince=null; return false }
+            nowMillis - fix.elapsedMillis !in 0..config.maxAgeMillis) { insideSince = null; return false }
         val old = previous
         if (old != null) {
-            val seconds = (fix.elapsedMillis-old.elapsedMillis)/1000.0
+            val seconds = (fix.elapsedMillis - old.elapsedMillis) / 1000.0
             if (seconds <= 0) return false
-            if (LocationArrivalPolicy.distance(old.point,fix.point) >
-                config.maxSpeedMetersPerSecond*seconds + old.accuracyMeters + fix.accuracyMeters) {
-                insideSince=null; return false
+            if (LocationArrivalPolicy.distance(old.point, fix.point) >
+                config.maxSpeedMetersPerSecond * seconds + old.accuracyMeters + fix.accuracyMeters) {
+                insideSince = null; return false
             }
         }
-        previous=fix
-        val target=LocationArrivalPolicy.wgs84(place) ?: return false
-        val radius=place.triggerRadiusMeters ?: config.defaultRadiusMeters
+        previous = fix
+        val target = LocationArrivalPolicy.wgs84(place) ?: return false
+        val radius = place.triggerRadiusMeters ?: config.defaultRadiusMeters
         if (!radius.isFinite() || radius <= 0 ||
-            LocationArrivalPolicy.distance(target,fix.point)+fix.accuracyMeters > radius) {
-            insideSince=null; return false
+            LocationArrivalPolicy.distance(target, fix.point) + fix.accuracyMeters > radius) {
+            insideSince = null; return false
         }
-        val since=insideSince
-        if (since == null) insideSince=fix.elapsedMillis
-        return since != null && fix.elapsedMillis-since >= config.confirmationMillis
+        val since = insideSince
+        if (since == null) insideSince = fix.elapsedMillis
+        return since != null && fix.elapsedMillis - since >= config.confirmationMillis
     }
 
 }

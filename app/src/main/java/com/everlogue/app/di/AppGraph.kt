@@ -15,7 +15,12 @@ import everlogue.trip.ValidatingStoryService
 
 class AppGraph private constructor(val trips: TripService, val scenes: ScenePackRepository,
     val session: SharedPreferences, val location: AndroidLocationSource, val photos: TripPhotoStore,
-    val routes: com.everlogue.app.route.DefaultRouteService, val recorder: com.everlogue.app.media.LocalRecordingController, val fallbackTrips: TripService, val cards: StoryCardDataReader, val hasOnlineModel: Boolean, val latestSceneVersion: Int) {
+
+    val routes: com.everlogue.app.route.DefaultRouteService,
+    val recorder: com.everlogue.app.media.LocalRecordingController,
+    val fallbackTrips: TripService, val cards: StoryCardDataReader, val hasOnlineModel: Boolean,
+    val latestSceneVersion: Int) {
+
     companion object {
         private var instance: AppGraph? = null
         @Synchronized fun demoTrip(context: Context, model: ScriptModelClient? = null): AppGraph? {
