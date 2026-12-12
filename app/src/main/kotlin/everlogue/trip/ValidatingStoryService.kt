@@ -131,7 +131,7 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
         val supplied = root.getJSONObject("taskIdsByStopId")
         require(supplied.keys().asSequence().map { it as String }.associateWith { supplied.id(it) } == taskIdsByStopId)
     }
-    require(root.getInt("schemaVersion") == 1 && root.id("themeId") == request.themeId)
+    require(root.positiveInt("schemaVersion") == 1 && root.id("themeId") == request.themeId)
     require(root.id("scriptSource") == source.name)
     val scriptId = root.id("scriptId")
     val nodes = root.rows("nodes").map { row ->
@@ -140,6 +140,8 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
         ScriptDialogueNode(row.id("nodeId"), row.id("npcId"), row.id("text"), choices)
     }
     val nodeById = nodes.associateBy { it.nodeId }
+    val choiceIds = nodes.flatMap { node -> node.choices.map { it.choiceId } }
+    require(choiceIds.distinct().size == choiceIds.size)
     require(nodes.isNotEmpty() && nodeById.size == nodes.size && nodes.all { it.npcId in pack.npcs })
     require(nodes.all { n -> n.choices.all { it.nextNodeId in nodeById } })
     val opening = root.id("openingNodeId")
@@ -156,7 +158,8 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
             endingBranches.map { it.sceneryTagId to it.phraseId }.toSet() == combinations)
         require(endingBranches.map { it.nodeId }.toSet() == endingIds.toSet())
         require(endingTextBySceneryTagId.isEmpty())
-    } else require(endingIds.size == 1)
+    } else require(endingIds.size == 1 &&
+        pack.taskDefinitions.single { it.taskId == stops.last().taskId }.allowedPhraseIds.size == 1)
     val branches = root.rows("arrivalBranches").map {
         ArrivalBranch(it.id("stopId"), it.id("nodeId"),
             if (it.has("sceneryTagId")) it.id("sceneryTagId") else null)
@@ -191,6 +194,7 @@ internal fun parseScript(json: String, request: ScriptRequest, source: ScriptSou
     require(nodeById.getValue(firstNode).choices.isEmpty())
     require(secondNodes.all { nodeById.getValue(it).choices.isEmpty() })
     require(endingIds.all { nodeById.getValue(it).choices.isEmpty() })
+    require(nodeById.keys == reachable(opening) + secondNodes + endingIds)
     return StoryScript(scriptId, 1, source, opening, nodes, endingIds, branches,
         taskIdsByStopId, endingTextBySceneryTagId, endingBranches)
 }

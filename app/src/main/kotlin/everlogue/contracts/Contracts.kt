@@ -8,12 +8,30 @@ sealed interface Outcome<out T> {
     data class Failure(val code: ErrorCode, val detail: String? = null) : Outcome<Nothing>
 }
 
+enum class TripReadProblem { MISSING_CONTENT, UNSUPPORTED_FORMAT, INVALID_CONTENT, INVALID_HISTORY, STORAGE_FAILURE }
+
+class TripReadException(val tripId: String, val problem: TripReadProblem) : RuntimeException(problem.name) {
+    val code: ErrorCode get() = when (problem) {
+        TripReadProblem.MISSING_CONTENT -> ErrorCode.NOT_FOUND
+        TripReadProblem.UNSUPPORTED_FORMAT -> ErrorCode.INVALID_INPUT
+        TripReadProblem.INVALID_CONTENT -> ErrorCode.INVALID_SCRIPT
+        TripReadProblem.INVALID_HISTORY -> ErrorCode.INVALID_STATE
+        TripReadProblem.STORAGE_FAILURE -> ErrorCode.STORAGE_FAILURE
+    }
+}
+
 data class Place(val placeId: String, val displayName: String, val latitude: Double? = null, val longitude: Double? = null, val coordinateSystem: String? = null, val triggerRadiusMeters: Double? = null)
 data class RouteStop(val stopId: String, val placeId: String, val taskId: String)
 data class TaskDefinition(val taskId: String, val taskType: TaskType, val allowedTagIds: Set<String> = emptySet(), val allowedPhraseIds: Set<String> = emptySet())
 enum class TaskType { PHOTO, DIALECT }
 data class ScenePack(val scenePackId: String, val scenePackVersion: Int, val schemaVersion: Int, val places: List<Place>, val npcs: List<String>, val taskDefinitions: List<TaskDefinition>, val storyThemes: List<String>, val dialectPhrases: List<String>, val stops: List<RouteStop>, val phraseDetails: List<DialectPhrase> = emptyList())
 data class DialectPhrase(val phraseId: String, val displayName: String, val mandarinMeaning: String?, val dialectText: String?, val verificationStatus: String, val sourceUrls: List<String>, val sourceGap: String?)
+data class RouteRequest(val scenePackId: String, val scenePackVersion: Int, val startPoint: String, val endPoint: String)
+interface RouteService {
+    suspend fun planRoute(request: RouteRequest): Outcome<RoutePlan>
+    fun observeArrivals(target: RouteStop): Flow<ArrivalCandidate>
+}
+
 data class RoutePlan(val startPoint: String, val endPoint: String, val stops: List<RouteStop>, val walkingDurationMinutes: Int, val estimatedTotalMinutes: Int)
 data class StartTripCommand(val tripId: String, val scenePackId: String, val scenePackVersion: Int, val roleId: String, val themeId: String, val routePlan: RoutePlan)
 data class ScriptRequest(val roleId: String, val themeId: String, val routePlan: RoutePlan, val scenePack: ScenePack)

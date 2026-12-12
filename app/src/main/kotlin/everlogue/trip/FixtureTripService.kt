@@ -18,44 +18,10 @@ import org.json.JSONObject
 /** Fixture adapters are deliberately local and do not claim durable storage or media playback. */
 class FixtureScenePackRepository(private val sceneJson: String) : ScenePackRepository {
     override suspend fun loadScenePack(scenePackId: String, scenePackVersion: Int): PublicOutcome<ScenePack> = try {
-        val root = JSONObject(sceneJson)
-        if (root.getString("scenePackId") != scenePackId || root.getInt("scenePackVersion") != scenePackVersion)
+        val pack = parseScenePack(sceneJson)
+        if (pack.scenePackId != scenePackId || pack.scenePackVersion != scenePackVersion)
             PublicOutcome.Failure(PublicErrorCode.NOT_FOUND)
-        else {
-            require(root.getInt("schemaVersion") == 1)
-            val places = root.rows("places").map {
-                val verified = it.optString("coordinateStatus") == "VERIFIED"
-                val latitude = if (verified) it.getDouble("latitude") else null
-                val longitude = if (verified) it.getDouble("longitude") else null
-                val radius = if (verified) it.getDouble("triggerRadiusMeters") else null
-                val system = if (verified) it.getString("coordinateSystem") else null
-                if (verified) require(latitude!! in -90.0..90.0 && longitude!! in -180.0..180.0 &&
-                    radius!!.isFinite() && radius > 0 && system in setOf("WGS84", "GCJ02"))
-                Place(it.getString("placeId"), it.getString("displayName"), latitude, longitude, system, radius)
-            }
-            val tasks = root.rows("taskDefinitions").map {
-                TaskDefinition(it.getString("taskId"), TaskType.valueOf(it.getString("taskType")),
-                    it.idsOrEmpty("allowedTagIds"), it.idsOrEmpty("allowedPhraseIds"))
-            }
-            val stops = root.rows("stops").map { RouteStop(it.getString("stopId"), it.getString("placeId"), it.getString("taskId")) }
-            val npcs = root.rows("npcs").map { it.getString("npcId") }
-            val themes = root.rows("storyThemes").map { it.getString("themeId") }
-            val phrases = root.rows("dialectPhrases").map { it.getString("phraseId") }
-            require(listOf(places.map { it.placeId }, tasks.map { it.taskId }, stops.map { it.stopId }, npcs, themes, phrases)
-                .all { ids -> ids.size == ids.toSet().size && ids.all(String::isNotBlank) })
-            require(stops.all { stop -> places.any { it.placeId == stop.placeId } && tasks.any { it.taskId == stop.taskId } })
-            require(tasks.filter { it.taskType == TaskType.DIALECT }.all { task ->
-                task.allowedPhraseIds.isNotEmpty() && phrases.containsAll(task.allowedPhraseIds)
-            })
-            val details = root.rows("dialectPhrases").map {
-                DialectPhrase(it.getString("phraseId"), it.optString("displayName", it.getString("phraseId")),
-                    it.opt("mandarinMeaning") as? String, it.opt("dialectText") as? String,
-                    it.optString("verificationStatus", "PENDING"),
-                    if (it.has("sourceUrls")) it.getJSONArray("sourceUrls").let { a -> List(a.length()) { n -> a.getString(n) } } else emptyList(),
-                    it.opt("sourceGap") as? String)
-            }
-            PublicOutcome.Success(ScenePack(scenePackId, scenePackVersion, 1, places, npcs, tasks, themes, phrases, stops, details))
-        }
+        else PublicOutcome.Success(pack)
     } catch (_: Exception) { PublicOutcome.Failure(PublicErrorCode.INVALID_INPUT) }
 }
 
@@ -288,5 +254,3 @@ private fun DialogueNode.public() = PublicDialogueNode(nodeId, npcId, text,
 private fun JSONObject.rows(key: String) = getJSONArray(key).let { array ->
     List(array.length()) { array.getJSONObject(it) }
 }
-private fun JSONObject.idsOrEmpty(key: String): Set<String> = if (!has(key)) emptySet() else
-    getJSONArray(key).let { array -> List(array.length()) { array.getString(it) }.toSet() }

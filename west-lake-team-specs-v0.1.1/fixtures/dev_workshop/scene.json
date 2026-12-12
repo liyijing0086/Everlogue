@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "scenePackId": "dev_workshop",
+  "scenePackVersion": 1,
+  "isDevelopmentSample": true,
+  "usageNotice": "团队自编的虚构开发样例。地点、人物、对白和短句均用于测试，无正式景区、GPS或方言含义。",
+  "places": [
+    {
+      "placeId": "paper_display",
+      "displayName": "开发样例·纸景展台",
+      "coordinateStatus": "PENDING"
+    },
+    {
+      "placeId": "sound_display",
+      "displayName": "开发样例·声音展台",
+      "coordinateStatus": "PENDING"
+    }
+  ],
+  "npcs": [
+    {
+      "npcId": "host",
+      "displayName": "开发样例·主持人",
+      "isFictional": true
+    },
+    {
+      "npcId": "curator",
+      "displayName": "开发样例·展台员",
+      "isFictional": true
+    },
+    {
+      "npcId": "voice_keeper",
+      "displayName": "开发样例·声音管理员",
+      "isFictional": true
+    }
+  ],
+  "storyThemes": [
+    {
+      "themeId": "collect_postcard"
+    },
+    {
+      "themeId": "deliver_note"
+    }
+  ],
+  "dialectPhrases": [
+    {
+      "phraseId": "dev_welcome",
+      "displayName": "开发样例·欢迎",
+      "mandarinMeaning": "欢迎来看看",
+      "verificationStatus": "PENDING",
+      "sourceUrls": [],
+      "sourceGap": "团队自编普通话测试文本，没有方言核实或音频资源。",
+      "audioRef": null
+    },
+    {
+      "phraseId": "dev_farewell",
+      "displayName": "开发样例·下回见",
+      "mandarinMeaning": "下次再见",
+      "verificationStatus": "PENDING",
+      "sourceUrls": [],
+      "sourceGap": "团队自编普通话测试文本，没有方言核实或音频资源。",
+      "audioRef": null
+    }
+  ],
+  "taskDefinitions": [
+    {
+      "taskId": "collect_view",
+      "taskType": "PHOTO",
+      "allowedTagIds": [
+        "paper_leaf",
+        "paper_wave"
+      ]
+    },
+    {
+      "taskId": "listen_voice",
+      "taskType": "DIALECT",
+      "allowedPhraseIds": [
+        "dev_welcome",
+        "dev_farewell"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "stopId": "view_stop",
+      "placeId": "paper_display",
+      "taskId": "collect_view"
+    },
+    {
+      "stopId": "sound_stop",
+      "placeId": "sound_display",
+      "taskId": "listen_voice"
+    }
+  ]
+}

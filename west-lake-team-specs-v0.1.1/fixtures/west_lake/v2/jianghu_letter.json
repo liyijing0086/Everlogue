@@ -1,0 +1,124 @@
+{
+    "schemaVersion":  1,
+    "scriptId":  "jianghu_letter_demo",
+    "themeId":  "jianghu_letter",
+    "scriptSource":  "FALLBACK",
+    "openingNodeId":  "opening",
+    "endingNodeIds":  [
+                          "ending_willow_phrase_01",
+                          "ending_willow_phrase_02",
+                          "ending_water_phrase_01",
+                          "ending_water_phrase_02"
+                      ],
+    "taskIdsByStopId":  {
+                            "stop_willow":  "photo_01",
+                            "stop_hefang":  "dialect_01"
+                        },
+    "nodes":  [
+                  {
+                      "nodeId":  "opening",
+                      "npcId":  "master",
+                      "text":  "我约人在湖边碰头。他头一回来，光写「湖边见」，怕是两边都在等。去柳浪闻莺留一张认路图，再到清河坊找替我转信的摊主，听一句见面时用得上的招呼。",
+                      "choices":  [
+                                      {
+                                          "choiceId":  "accept",
+                                          "nextNodeId":  "willow_task"
+                                      }
+                                  ]
+                  },
+                  {
+                      "nodeId":  "willow_task",
+                      "npcId":  "gardener",
+                      "text":  "给没来过的人指路，画面得有个可比的边。选柳影，就把垂枝和岸边一起拍。选湖光，就把开阔的水面和岸线一起拍。",
+                      "choices":  [
+
+                                  ]
+                  },
+                  {
+                      "nodeId":  "market_willow",
+                      "npcId":  "merchant",
+                      "text":  "柳影这张好认。信里写「先找垂枝，再对岸边」。等两人照着图会合，就用这声招呼开口。你听一遍。 这里有招呼和告别两项待核短句，挑一句听完，再确认带走哪份心意。开发候选内容会标明待核实。",
+                      "choices":  [
+
+                                  ]
+                  },
+                  {
+                      "nodeId":  "market_water",
+                      "npcId":  "merchant",
+                      "text":  "湖光这张得从水面看起。信里写「先看哪边开阔，再沿岸线对图」。认到了地方，再用这声招呼开口。你听一遍。 这里有招呼和告别两项待核短句，挑一句听完，再确认带走哪份心意。开发候选内容会标明待核实。",
+                      "choices":  [
+
+                                  ]
+                  },
+                  {
+                      "nodeId":  "ending_willow_phrase_01",
+                      "choices":  [
+
+                                  ],
+                      "npcId":  "master",
+                      "text":  "信里照你选的柳影，写清先找垂枝、再对岸边。你听了见面招呼，这句留到碰头时开口。信封好，请摊主转交。"
+                  },
+                  {
+                      "nodeId":  "ending_willow_phrase_02",
+                      "choices":  [
+
+                                  ],
+                      "npcId":  "master",
+                      "text":  "信里照你选的柳影，写清先找垂枝、再对岸边。你听了告别这一句，信末就留个下回再会的约定。信封好，请摊主转交。"
+                  },
+                  {
+                      "nodeId":  "ending_water_phrase_01",
+                      "choices":  [
+
+                                  ],
+                      "npcId":  "master",
+                      "text":  "信里照你选的湖光，写清先看水面、再沿岸线对图。你听了见面招呼，这句留到碰头时开口。信封好，请摊主转交。"
+                  },
+                  {
+                      "nodeId":  "ending_water_phrase_02",
+                      "choices":  [
+
+                                  ],
+                      "npcId":  "master",
+                      "text":  "信里照你选的湖光，写清先看水面、再沿岸线对图。你听了告别这一句，信末就留个下回再会的约定。信封好，请摊主转交。"
+                  }
+              ],
+    "arrivalBranches":  [
+                            {
+                                "stopId":  "stop_willow",
+                                "nodeId":  "willow_task"
+                            },
+                            {
+                                "stopId":  "stop_hefang",
+                                "sceneryTagId":  "willow",
+                                "nodeId":  "market_willow"
+                            },
+                            {
+                                "stopId":  "stop_hefang",
+                                "sceneryTagId":  "water",
+                                "nodeId":  "market_water"
+                            }
+                        ],
+    "endingBranches":  [
+                           {
+                               "phraseId":  "phrase_01",
+                               "sceneryTagId":  "willow",
+                               "nodeId":  "ending_willow_phrase_01"
+                           },
+                           {
+                               "phraseId":  "phrase_02",
+                               "sceneryTagId":  "willow",
+                               "nodeId":  "ending_willow_phrase_02"
+                           },
+                           {
+                               "phraseId":  "phrase_01",
+                               "sceneryTagId":  "water",
+                               "nodeId":  "ending_water_phrase_01"
+                           },
+                           {
+                               "phraseId":  "phrase_02",
+                               "sceneryTagId":  "water",
+                               "nodeId":  "ending_water_phrase_02"
+                           }
+                       ]
+}

@@ -4,12 +4,28 @@ import everlogue.contracts.ErrorCode
 import everlogue.contracts.Outcome
 import everlogue.contracts.ScenePack
 import everlogue.contracts.ScenePackRepository
+import everlogue.trip.FixtureScenePackRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VersionedScenePackRepositoryTest {
+    @Test
+    fun mergedCatalogLoadsRealV1V2AndV3WithoutSubstitution() = runBlocking {
+        val repositories = (1..3).associateWith { version ->
+            val path = if (version == 3) "scene.json" else "v$version/scene.json"
+            val json = javaClass.classLoader!!.getResourceAsStream(path)!!.bufferedReader().use { it.readText() }
+            FixtureScenePackRepository(json)
+        }
+        val catalog = VersionedScenePackRepository(repositories)
+        for (version in 1..3) {
+            val pack = (catalog.loadScenePack("west_lake", version) as Outcome.Success).value
+            assertEquals(version, pack.scenePackVersion)
+            assertEquals(if (version == 1) 1 else 2, pack.dialectPhrases.size)
+        }
+        assertTrue(catalog.loadScenePack("west_lake", 4) is Outcome.Failure)
+    }
     private class Fixed(private val version: Int) : ScenePackRepository {
         override suspend fun loadScenePack(scenePackId: String, scenePackVersion: Int): Outcome<ScenePack> =
             if (scenePackId == "west_lake" && scenePackVersion == version)

@@ -7,15 +7,21 @@ import org.junit.Test
 
 class DialectAudioCatalogTest {
     @Test
-    fun onlyTheDebugTonePhraseHasAudio() {
+    fun bothExistingMandarinSamplesHaveAudioAndUnknownPhrasesDoNot() {
         assertTrue(DialectAudioCatalog.hasAudio("phrase_01"))
-        assertFalse(DialectAudioCatalog.hasAudio("phrase_02"))
+        assertTrue(DialectAudioCatalog.hasAudio("phrase_02"))
+        assertEquals("mandarin_greeting.wav", DialectAudioCatalog.assetName("phrase_01"))
+        assertEquals("mandarin_farewell.wav", DialectAudioCatalog.assetName("phrase_02"))
+        assertFalse(DialectAudioCatalog.hasAudio("unknown"))
         assertFalse(DialectAudioCatalog.hasAudio(null))
     }
 
     @Test
     fun labelsNeverClaimVerifiedDialectAudio() {
-        assertEquals("开发提示音（非正式方言）", DialectAudioCatalog.statusLabel("phrase_01"))
-        assertTrue(DialectAudioCatalog.statusLabel("phrase_02").contains("暂无"))
+        for (phrase in listOf("phrase_01", "phrase_02")) {
+            assertTrue(DialectAudioCatalog.statusLabel(phrase).contains("非正式方言"))
+            assertTrue(DialectAudioCatalog.statusLabel(phrase).contains("待核实"))
+        }
+        assertTrue(DialectAudioCatalog.statusLabel("unknown").contains("暂无"))
     }
 }

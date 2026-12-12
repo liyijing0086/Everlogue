@@ -1,0 +1,36 @@
+[
+  {
+    "request": {
+      "scenePackId": "west_lake",
+      "scenePackVersion": 1,
+      "startPoint": "liulang_wenying",
+      "endPoint": "qinghefang"
+    },
+    "expectedStopIds": [
+      "stop_willow",
+      "stop_hefang"
+    ]
+  },
+  {
+    "request": {
+      "scenePackId": "west_lake",
+      "scenePackVersion": 1,
+      "startPoint": "wgs84:30.24,120.15",
+      "endPoint": "qinghefang"
+    },
+    "expectedStopIds": [
+      "stop_willow",
+      "stop_hefang"
+    ],
+    "note": "仅为自选起点格式示例，不是已核实地点坐标"
+  },
+  {
+    "request": {
+      "scenePackId": "west_lake",
+      "scenePackVersion": 1,
+      "startPoint": "qinghefang",
+      "endPoint": "liulang_wenying"
+    },
+    "expectedError": "INVALID_INPUT"
+  }
+]

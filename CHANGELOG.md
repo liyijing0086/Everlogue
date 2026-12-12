@@ -18,6 +18,45 @@
   - 路径 B（`abd05846-b3cd-4fe7-a8d1-aa4828fdd666`，不导出）：私有副本含照片 91,033 B（900×1223）；撤回后同一路径覆盖为文字卡 89,461 B（900×1200），接收端实际打开；强制停止重开后仍无照片。
   - 跨行程：A 已撤回时，B 的已授权卡片仍以 91,033 B 含照片分享；旧行程继续显示无照片文字卡。两趟的景点、结局事件均保留（A：willow / `ending_willow_phrase_01`；B：water / `ending_water_phrase_01`）。
 - 尚未验证：真机微信等第三方接收端；系统“仅本次允许”等授权逐次变化；B 侧故事卡数据接口不变，本轮未改。APK SHA-256 `E002BEF4180E4AE6A8A71C4DA4785050767E43FC2D1EE294B23A49617C8AF949`。
+## 2026-12-12 · 按用户授权提交并发布合并结果
+
+- 用户已检查本地冲突整合结果并授权提交、推送 B，再合入 main。复用前一条记录的 Debug/Release Kotlin 构建、39 项单测及十组离线验收；提交前确认原 29 项暂存内容无新增源码改动、无未合并路径，差异检查通过。
+- 发布前 fetch 发现远端 B 已有 `0011b90`，main 已由 PR #12 形成 `1264a4f`，两者内容树相同，与本地已验证整合不同。保留远端全部提交历史，继续整合本地对版本目录、双音频、Provider、分享授权和定位等修正，再作普通快进推送；不强制推送或重写历史。
+- 原合并已提交为 `96a0a86`，随后正常合入远端 `1264a4f` 的历史。重新逐块处理重叠的合并，保留有效功能、双方完整文档记录和远端无害格式调整，清除旧合并中的错误装配参数、重复成员与孤立大括号；B 的核心实现、内容包及旧存档数据格式没有变化。
+- 最终发布候选实际复验：同一 Gradle 命令再次 BUILD SUCCESSFUL（1 分 19 秒，64 项任务，15 执行/49 最新），12 suite、39 tests、0 失败/错误/跳过；B 离线十组 PASS。新 Debug APK SHA-256 为 `1D9BA578A8EAB20C2011989A17D433C7583B8E8745E8D9EB937B31491E63E8B3`。发布前核对远端仍为 `B@0011b90` / `main@1264a4f`；采用包含两者的后继合并提交推送。
+- 本轮继续使用内置剧本和本地音频，不接真实 AI/TTS；手机媒体、正式方言/许可及实地 GPS 等未验证项沿用上一条，不因发布改变验收结论。实际提交号、推送与 main 合并结果在交付回复中核对。
+
+## 2026-12-12 · B 合并 origin/main 的冲突整合（未提交）
+
+- 合并基线：`B/HEAD=9c25c4346c21b0ce30ce2e874baeb42968091976`，`MERGE_HEAD=2ef53e60c54016ecf1a995a4526297cd1629235c`。开始时索引有 10 个双方修改冲突、16 项已暂存改动、4 项未暂存修改和 CaptureFileProvider 新文件；工作区已有人工作过的无标记整合结果。逐项阅读三阶段及双方完整增量，备份到系统临时目录 `everlogue-merge-20261212-c706cxtw`，继续该合并，不执行 abort/reset，不选择整文件 ours/theirs。
+- 保留 B 的全部剧本、场景/开发样例、contracts Kotlin 类型、TripService/TaskRules/StoryService、Room 与存档逻辑，以上实现和内容相对合并前 HEAD 无变化。A 的 VersionedScenePackRepository 接入 v1/v2/v3；新行程仍绑定 v3，旧行程按原内容恢复。三份历史记录文档合并双方全部新增条目，逐行核对没有丢失。
+- 页面/媒体：保留 A 的短句资料展示、大图预览、地图 Intent、接收方空态、拍照取消/空结果策略、录音播放器及新增测试，整合 B 的照片/录音私有副本、逐短句录音索引和授权、双普通话 WAV、录音可选与历史引用恢复。`.photos` 旧 URI 与 `.media` 新 URI 使用不同 Provider 类并共存；沿用已有人工作出的 CaptureFileProvider 兼容处理。分享每次重新读取本趟成果并重查当前用图许可，生成独立 PNG，不复用可能含已撤销素材的旧导出。
+- 定位：保留 A 的距离/半径/状态与显式确认，同时保留 B 的 WGS84/GCJ02 转换和连续定位过滤。修正错误放进 ArrivalFilter 的重复确认方法；未知坐标和无效半径继续拒绝。首次权限回调区分“测距”和“连续自动到站”，避免连续模式授权后误走仅测距。录音中禁用示范播放，真实播放完成才可推进。Debug 坐标仅用于测试，生产场景 PENDING 不改变。
+- 实际验证：`.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 通过，1 分 37 秒，64 项任务（16 执行、48 最新）；12 个 suite、39 tests、0 失败/错误/跳过。`tools/verify-arrival.ps1 -KotlinHome 'D:/IntelliJ IDEA 2026.1/plugins/Kotlin/kotlinc'` 十组 PASS，含两场景各八组合、旧 v1/v2 恢复、存储失败及媒体归属、AI 文档/模型替身。Debug APK 为 10,632,835 B，SHA-256 `AD61B850283FCCCDC9F00FC3BCFB0492A3E339B68D3D5EA2D5E7BE7E55E16202`。构建只报告 Kapt 语言回退、旧 MediaRecorder 构造器弃用和冗余条件等警告，无失败。
+- 完整性检查：16 项原已暂存改动的工作区内容均与本轮开始时相同，4 项原未暂存修改和 CaptureFileProvider 也逐字节保留；仅按清单暂存解决结果及既有必要接线，不删除新增文件。最终检查无未合并路径、无冲突标记、差异检查通过；保留 MERGE_HEAD，停在“冲突已解决、合并未提交”状态，不 commit/push。
+- 未验证：本轮未安装 APK 或复验手机拍照/选图/录音/分享/权限、GPS 与地图接收端。原 A/B 设备记录均保留为对应旧 APK 的历史证据，不当作本次合并设备通过。正式方言/许可、实地坐标与半径、地图配置及恢复分类页面仍待交付；未接真实 AI/TTS。
+
+## 2026-12-11 · B AI 接入准备（仅文档与测试替身）
+
+- 核对 ScriptModelClient、HttpScriptModelClient、StoryService、有限尝试与同主题备用、PersistedTripService 保存/恢复，以及 A 的 AppGraph/准备页/播放装配点。新增 AI-INTEGRATION.md，含身份、主题、路线、NPC 与文化资料输入说明、完整 v3 剧本 JSON、现有分支校验、来源及旧游览恢复。明确当前 NPC 仅传 ID、cultureNotes 未传；服务端按同版本目录补齐仍待实现。
+- 标记出发前完整剧本生成与固定短句方言合成两个待接入点；合成链始终保留本地备用，实际播毕才可提交。供应商凭据由可信服务端管理，客户端只持团队网关会话凭证。记录当前 HTTP 10 秒连接/20 秒读取、默认总尝试 2 次，以及尚无总截止、阻塞 I/O 即时取消、体积限制或 TTS 实现。更新契约说明、B-to-A 装配交接及验收入口文档，不改应用源码、公共签名、内容版本、Room 或音频文件。
+- 新增 AiPreparationAcceptance.kt，直接解析文档完整 JSON，以内存 ScriptModelClient 和既有 TripStore 替身验证当前八组合、ONLINE 来源持久化、重启不重生成、1/2/3 总尝试、坏响应/超时替身同主题回退、备用缺失/损坏及取消不写记录。tools/verify-arrival.ps1 增加该组，实际十组 PASS；既有 HTTP 检查只访问本机 127.0.0.1 服务替身，无供应商请求。
+- 实际验证：`./tools/verify-arrival.ps1 -KotlinHome 'D:/IntelliJ IDEA 2026.1/plugins/Kotlin/kotlinc'` 退出 0；`./gradlew.bat :app:testDebugUnitTest --tests '*GeneratedScriptJourneyTest' --tests '*DialectPlaybackGateTest' --offline --no-daemon --console=plain` 成功，18 秒，2 tests、0 失败/错误/跳过。前轮记录中的 28 项内容/音频及实现文件哈希不变（扩展的 verify-arrival.ps1 除外），`git diff --check` 通过。复用前轮 APK 构建，本轮没有重新 assemble。复制命令与检查重点见 AI-INTEGRATION.md。
+- 未验证：真实模型质量/成本/时延、实际网络超时与取消、网关认证和服务端内容目录、TTS 与方言准确性、声音许可、手机播放。当前短句/正式音频仍待核实。本轮未调用真实模型或 TTS，全部改动留本地未提交、未推送。
+
+## 2026-12-11 · B 内容审读、场景包校验与旧版本恢复
+
+- 基线 `B@e004fe8`，保留开始前已有 A 媒体、路线、工程及 P1 分享改动。校对两主题动机、两站回应及八条结局，修正第二站只引导招呼却允许告别的不一致；“再会”的拟用释义为“再见”，“期待再会”列为剧情引申。西湖内容升至 3，原 v2 从基线逐字节归档，v1 不变，稳定 ID 沿用。复核三条资料链接，保留坐标/方言 PENDING 和普通话 WAV 发布许可缺口。
+- 新增统一场景解析与 `validateSceneBundle`，拒绝重复 ID/选项、断开引用、未知格式/枚举、孤立节点及未覆盖主题/标签/短句分支。新增独立 ID 的 `dev_workshop@1` 虚构开发包，在同一核心服务验证八条组合，不新增正式景区或页面。恢复新增 TripReadProblem/TripReadException，区分内容缺失、格式不支持、内容/历史损坏和存储失败，失败保留原记录；历史任务仍不重读媒体。
+- 调用方同步：A 的 AppGraph 可读 v1/v2/v3，TripViewModel 新行程绑定 v3，卡面试音说明覆盖 v2/v3。契约、状态/架构、样例、来源说明和 B-to-A 交接同步；A 分类恢复提示尚待接入。格式 1、Room version=1 原表不变，旧缺可选字段继续兼容，未知格式明确报错且不清库。
+- 实际验证：`tools/verify-arrival.ps1 -KotlinHome 'D:/IntelliJ IDEA 2026.1/plugins/Kotlin/kotlinc'` 九组 PASS，含当前西湖八组合、开发包八组合、旧 v2 八条升级恢复、v1 回归及错误注入后不改原行。Gradle Debug 构建、Release Kotlin 编译和 JVM 单测通过（BUILD SUCCESSFUL，64 项任务；6 suite、16 tests、0 失败/错误/跳过）；`git diff --check` 通过。输入/APK 哈希见 `tools/content-baseline-20261211.json`。详细输入、结果与复制命令见 `tools/CONTENT-CHECKS.md`。
+- 未验证：当前 APK 手机安装与逐趟、真实声音、A 分类恢复提示、真实 Room 新表迁移或损坏数据库注入、实地 GPS。正式方言与授权音频、可用坐标和地图配置仍待交付，不据此标记 P1 全部完成。未接真实 AI，未提交或推送。
+
+## 2026-12-10 · P1 PNG 分享及联调核验
+
+- 在已有未提交的 A 媒体与路线改动上增加系统 PNG 分享。每次分享重新读取成果并核对照片许可，使用独立缓存文件、专用 FileProvider 路径和临时读取授权打开系统面板。扩展 B 的八组合验收，检查照片/录音跨行程拒绝、重复到站、授权变化与素材删除后的进度及成果一致性。
+- 实际验证：Debug 构建、Gradle 单测与 Release Kotlin 编译通过，6 suite、16 项 JVM 测试全部通过；离线六组 PASS。API 37 模拟器保留数据覆盖安装成功，真实系统选图后首站提交、强停重开恢复原 tripId，拒绝定位仍可手动到站，本地试音播毕后无录音完成。系统分享面板和生成 PNG 已核对有授权照片、授权撤销文字卡及缺图降级。八条新组合为服务验收，模拟器本轮复验的是原 v1 故人柳影行程。逐项与 APK 哈希见 ROADMAP。
+- 未验证：真机拍照/选图/播放/可选录音，八组合设备逐趟、有效模拟 GPS 和实地定位。弱网只验证本地生成与分享不受影响，地图未配置，未验证在线地图故障。两站坐标和正式方言均待核实。P1 尚未全项完成。
 
 ## 2026-12-11 · A1-1 到站页外部地图
 
@@ -69,6 +108,7 @@
 - 设备：AVD `Everlogue_API_35`，`Android SDK built for x86_64`，API 35，`-no-audio`。已装应用与本 APK 证书同为 `fa337eeb…`；`adb install -r` 成功并保留原有数据（含 12/06 四趟）。
 - 实际验证：故人重逢×柳影 `5d99a4c0`（授权 true，带图卡 88,513 B，首站后强停重开恢复同 tripId/assetId）、故人重逢×湖光 `d6147d7b`（取消选图不推进，授权 false，文字卡 81,160 B）、江湖送信×柳影 `51c52cd1`（播放中离页需重播，注入失败后重试播毕才完成，文字卡 79,092 B）、江湖送信×湖光 `a078291e`（新行程无旧图，未播放时确认不推进，两处连点各一条事件，文字卡 79,105 B）。四张 PNG 均 900×1200 并由系统图库打开。
 - 尚未验证：正式方言音频与真机听感；v2 八组合的 Android 设备实测；实地 GPS；EXIF 旋转 JPEG；外部文档提供方写入失败。P0 的联合收口仍待 B 侧独立复核/设备与正式音频。
+
 
 ## 2026-12-08 · B 端西湖版本 2 与八组合剧本
 
@@ -327,3 +367,26 @@
 ### 当前范围
 
 本次为可独立验证的本地 Kotlin 流程，尚未接入 Android 页面、Room 数据库和在线模型。
+
+
+## 2026-12-09 · A 路线与前台到站接线
+
+范围：route、页面、装配、共享 RouteService 类型及契约。补齐路线规划入口、起终点校验、坐标转换与连续定位过滤；保留内置剧本和本地音频。首次构建因 Gradle Properties 名称冲突失败，已修正并继续验证。实地 GPS 与真实地图尚未验证。
+
+
+验证与结果（本轮实际执行）：
+
+- 基线为本地 `B@e004fe8`，开始时工作区干净；未切分支、未提交。B 的 trip/task/story/Room 实现无差异。
+- `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:compileReleaseKotlin --offline --no-daemon --console=plain` 最终通过；16 项 JVM 测试、0 失败。新增覆盖固定站序、无效及自选起终点、共享 JSON 请求样例、WGS84/GCJ02 参考值与往返、精度/过期/未来时间/跳点/边界、50 米默认与显式半径、单目标单次候选、切换与取消释放。首次离线运行因 JUnit/JSON 缓存缺失失败，在线获取项目既定依赖后通过，随后 Wrapper 离线复验通过；首次 Gradle Properties 名称冲突已修复。
+- `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1 -KotlinHome 'D:/IntelliJ IDEA 2026.1/plugins/Kotlin/kotlinc'` 六组 PASS：到站/任务规则、完整剧情、持久化与旧记录、模型替身/备用剧本、媒体归属、v2 八组合。在线模型仅替身测试，没有接真实 AI。
+- 模拟器为 `Medium_Phone_API_37.0` / API 37、emulator-5554。原应用 `adb install -r` 成功并恢复原行程，显示原两站和时长。额外使用 build 目录中的源码副本，仅将 applicationId 改为 `com.everlogue.app.routecheck` 构建独立测试安装；正式源码的 applicationId 未变，原会话、Room 和媒体未清除。该副本设备检查通过：路线列表/起终点/20 与 45 分钟参考值、缺地图配置提示、倒序起点拒绝并保留原路线、拒权回退、系统定位关闭仍可手动到站并进入照片任务。最初定位关闭检查被系统提示弹窗及过于具体的文案断言打断，处理弹窗、按实际两种错误提示复验后通过。
+- 模拟定位：`adb emu geo fix 120.15 30.25` 后独立测试安装显示测试坐标和约 5 米精度；B 的待核实地点未自动到站。`dumpsys location` 前台有注册，Home 后出现 `-registration` 且无活跃 Request；回前台可重建。系统定位开关最终恢复为原来的 true，测试应用已停止，回到原应用。服务规则中的 GPS 候选使用合成位置测试，不等同于真实 GPS 到站验收。
+- 自动审批拒绝过临时覆盖原 debug-session.xml 的方案，原因是失败可能丢失会话；该命令未执行，改用独立应用完成相关检查。
+- `git diff --check` 通过。契约、架构、状态说明、route-requests.json 与 B-to-A-handoff 已同步；完整可复制步骤在 `tools/ROUTE-CHECKS.md`。
+
+未验证：真实高德 Key/安全码、授权来源与联网绘制/步行道路服务失败；实地 GPS 到站、实地半径/漂移参数、实地 GCJ02 对齐；最终内容加载失败补强仅编译和单测复验，未重跑独立副本设备操作。站点切换/完成释放由合成流测试覆盖，本轮设备只核对 Home 释放。默认资料无已核实坐标，不能把模拟坐标显示或手动到站记作实地通过。继续使用 v1 内置剧本、本地提示音；未扩展 v2 双短句 UI。
+
+
+## 2026-12-09 · A 现场拍照、双短句与自愿录音
+
+在上一轮未提交路线改动上增量实现，保留原工作区。复用 MediaService 登记照片/录音，切新行程到 v2；旧行程仍读绑定内容。经用户同意，两条本地音频使用明确标注的普通话开发试音。验证结果与未验证项将在本轮完成时补记。

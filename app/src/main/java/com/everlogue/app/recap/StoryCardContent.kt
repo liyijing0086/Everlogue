@@ -14,11 +14,12 @@ data class StoryCardContent(
     val ending: String,
 ) {
     companion object {
-        fun fromData(data: StoryCardData): StoryCardContent = StoryCardContent(
+        fun fromData(data: StoryCardData, candidateAudio: Boolean = false): StoryCardContent = StoryCardContent(
             theme = themeName(data.themeId),
             places = data.places.joinToString(" → ") { it.displayName },
             scenery = sceneryName(data.sceneryTagId),
-            phrase = if (data.phraseId == "phrase_01") "开发提示音（非正式方言）"
+            phrase = if (candidateAudio) "${data.phraseDisplayName ?: data.phraseId} · 普通话试音（非正式方言）"
+                else if (data.phraseId == "phrase_01") "开发提示音（非正式方言）"
                 else data.phraseDisplayName?.takeIf(String::isNotBlank) ?: data.phraseId,
             ending = data.endingText,
         )
