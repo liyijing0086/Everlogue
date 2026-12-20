@@ -1,14 +1,4 @@
-"""AB0 crosswalk guard: the A0 mock payload against the AB0 canonical contract.
-
-The tables below are the executable form of decisions D2/D3/D4 in
-docs/AB0-decision.md. They pin today's A0 payload: any key that A adds to
-docs/phase-0/interfaces.json must be given a decision here, otherwise this
-suite fails instead of letting the two sides drift silently.
-
-Nothing here validates or replaces A's Android code, and no planning request
-is executed. It only proves that the agreed field mapping, ID rules, version
-mechanism and conflict codes stay consistent with B's public models.
-"""
+"""Historical A0 mapping guards plus strict A0.5 wire compatibility checks."""
 
 import json
 from pathlib import Path
@@ -16,7 +6,8 @@ from typing import get_args
 
 from pydantic import TypeAdapter
 
-from backend.models.planning import Conflict, Id, Versions
+from backend.models.planning import (CandidateResult, Conflict, Failure, Id, PlanRequest,
+                                      ReplanRequest, ToolRequest, Versions)
 
 INTERFACES = Path(__file__).parents[2] / "docs" / "phase-0" / "interfaces.json"
 
@@ -93,7 +84,7 @@ DEMO_PACK = ("demo_west_lake", 1)
 
 
 def sample():
-    return json.loads(INTERFACES.read_text(encoding="utf-8"))
+    return json.loads((INTERFACES.parent / "history-a0/interfaces.json").read_text(encoding="utf-8"))
 
 
 def pairs(node, key=None, path=""):
@@ -188,11 +179,54 @@ def test_tool_name_is_registered():
     assert TOOL_ALIAS[tool] == "replan"
 
 
-def test_pinned_gaps_that_block_the_t2_adapter():
-    """Pinned on purpose. When A closes a gap, delete the line here and update
-    the matching R item in docs/AB0-decision.md so the decision stays testable."""
-    plan = sample()["repair"]["request"]["plan"]
-    assert "route" not in plan, "A now sends the route: build Snapshot in D2 and drop this pin"
-    candidate = sample()["repair"]["success"]["candidate"]
-    for missing in ("taskInstanceId", "eventId"):
-        assert missing not in candidate, f"A now sends {missing}: extend D2 and drop this pin"
+def test_complete_replan_and_positive_instance_crosswalk():
+    active = json.loads(INTERFACES.read_text(encoding="utf8"))
+    assert set(active) == {"initial", "replan", "agentTool", "errors", "mockMinutes"}
+    assert set(active["initial"]) == {"request", "success", "failure", "failureRequest"}
+    assert set(active["replan"]) == {"request", "success", "failure"}
+    assert set(active["agentTool"]) == {"request", "success", "failure", "failureContext"}
+    cases = {}
+    for name, model in [("initial", PlanRequest), ("replan", ReplanRequest), ("agentTool", ToolRequest)]:
+        group = active[name]
+        for key, cls in [("request", model), ("success", CandidateResult), ("failure", Failure)]:
+            data = group[key]
+            obj = cls.model_validate_json(json.dumps(data))
+            assert json.loads(obj.model_dump_json()) == data
+        cases[name] = model.model_validate_json(json.dumps(group["request"]))
+    plan, replan, tool = cases.values()
+    snap = replan.snapshot
+    assert tool.tool == "replan" and tool.arguments == replan
+    assert active["agentTool"]["success"] == active["replan"]["success"]
+    assert snap.currentStopId == "s2" and snap.visitedStopIds == ["s1"]
+    assert snap.completedTaskInstanceIds == ["item_1"]
+    assert snap.request.model_dump(exclude={"base"}) == plan.model_dump(exclude={"base"})
+    assert snap.route == CandidateResult.model_validate(active["initial"]["success"]).candidate.remainingRoute
+    assert (plan.budgetMinutes, replan.remainingMinutes) == (120, 30)
+    assert (plan.base.planVersion, plan.base.stateVersion) == (0, 0)
+    assert (plan.base.scenePackId, plan.base.scenePackVersion) == DEMO_PACK
+    assert plan.base.schemaVersion == SCHEMA_VERSION
+    assert replan.skipStopIds == ["s2"]
+    assert plan.startTime.utcoffset() is not None and replan.currentTime.utcoffset() is not None
+    invalid_budget = PlanRequest.model_validate_json(json.dumps(active["initial"]["failureRequest"]))
+    assert invalid_budget.budgetMinutes < active["initial"]["success"]["candidate"]["preview"]["totalMinutes"]
+    assert Versions.model_validate(active["agentTool"]["failureContext"]) != snap.request.base
+    for name, base, limit in [("initial", plan.base, 120), ("replan", snap.request.base, 30)]:
+        candidate = CandidateResult.model_validate(active[name]["success"]).candidate
+        assert candidate.base == base and candidate.preview.totalMinutes <= limit
+        assert candidate.endingId == "shouxin_zaihui"
+        for stop in candidate.remainingRoute.stops:
+            assert stop.tasks and all(t.taskInstanceId and t.eventId for t in stop.tasks)
+    assert candidate.projectedFactIds == ["heard_doubt"]
+    assert not set(candidate.projectedFactIds) & set(snap.acquiredFactIds)
+    assert [s.stopId for s in candidate.remainingRoute.stops] == ["s4"]
+    assert candidate.preview.placeIdsInOrder == ["sudi"]
+    assert all(v != "ex_su" for _, _, v in pairs(active))
+    assert not {"allowTestimony", "feedback", "goal", "missingFacts", "validationRef"} & set(keys_of(active))
+
+
+def test_current_conflicts_and_retry_permission():
+    active = json.loads(INTERFACES.read_text(encoding="utf8"))
+    errors = active["errors"] + [active[k]["failure"] for k in ("initial", "replan", "agentTool")]
+    conflicts = [Failure.model_validate(x).error for x in errors]
+    assert {x.code for x in conflicts} == set(get_args(Conflict.model_fields["code"].annotation))
+    assert all(x.retryable == (x.code == "TIMEOUT") for x in conflicts)

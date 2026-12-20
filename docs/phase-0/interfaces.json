@@ -1,225 +1,422 @@
 {
   "initial": {
     "request": {
-      "themeId": "draft_romance",
+      "base": {
+        "schemaVersion": "p0.4-draft",
+        "scenePackId": "demo_west_lake",
+        "scenePackVersion": 1,
+        "tripId": "demo",
+        "planVersion": 0,
+        "stateVersion": 0
+      },
       "roleId": "draft_xu",
+      "themeId": "draft_romance",
+      "startPlaceId": "draft_duanqiao",
+      "endPlaceId": "sudi",
+      "startTime": "2026-12-21T09:00:00+08:00",
       "budgetMinutes": 120,
-      "startPoint": "draft_duanqiao",
       "preferences": [
-        "story"
+        "继续故事"
       ]
     },
     "success": {
-      "candidateId": "mock_initial",
-      "estimatedMinutes": 100,
-      "stops": [
-        {
-          "stopId": "s1",
-          "placeId": "draft_duanqiao",
-          "taskId": "meet"
-        },
-        {
-          "stopId": "s2",
-          "placeId": "draft_baidi",
-          "taskId": "observe"
-        },
-        {
-          "stopId": "s3",
-          "placeId": "ex_su",
-          "taskId": "verify"
-        }
-      ],
-      "requiresConfirmation": true
-    },
-    "failureRequestPatch": {
-      "budgetMinutes": 10
-    },
-    "failure": {
-      "violation": {
-        "code": "BUDGET",
-        "path": "budgetMinutes",
-        "reason": "示例预算不足"
-      }
-    }
-  },
-  "repair": {
-    "request": {
-      "plan": {
-        "snapshot": {
+      "candidate": {
+        "proposalId": "mock_plan",
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "demo_west_lake",
+          "scenePackVersion": 1,
           "tripId": "demo",
-          "planVersion": 2,
-          "stateVersion": 5,
-          "themeId": "draft_romance",
-          "roleId": "draft_xu",
-          "originalMinutes": 120,
-          "placeId": "draft_duanqiao",
-          "nextStopId": "s2",
-          "nextPlaceId": "draft_baidi",
-          "facts": [
-            "met_bai"
-          ],
-          "choices": [
-            "trust_bai"
-          ],
-          "completedTasks": [
-            "meet"
+          "planVersion": 0,
+          "stateVersion": 0
+        },
+        "operation": "PLAN",
+        "preview": {
+          "summary": "从断桥经白堤到苏堤。",
+          "totalMinutes": 90,
+          "placeIdsInOrder": [
+            "draft_duanqiao",
+            "draft_baidi",
+            "sudi"
           ]
         },
-        "intent": {
-          "remainingMinutes": 60,
-          "skipNext": true,
-          "continueStory": true,
-          "replacePlace": true
+        "remainingRoute": {
+          "stops": [
+            {
+              "placeId": "draft_duanqiao",
+              "stopId": "s1",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_1",
+                  "taskId": "meet",
+                  "eventId": "meet_bai"
+                }
+              ]
+            },
+            {
+              "placeId": "draft_baidi",
+              "stopId": "s2",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_2",
+                  "taskId": "observe",
+                  "eventId": "see_doubt"
+                }
+              ]
+            },
+            {
+              "placeId": "sudi",
+              "stopId": "s3",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_3",
+                  "taskId": "verify",
+                  "eventId": "verify_doubt"
+                }
+              ]
+            }
+          ]
         },
-        "excludedStopId": "s2"
-      },
-      "goal": "保留信任回应，查明疑点",
-      "missingFacts": [
-        "doubt"
-      ],
-      "allowTestimony": true,
-      "feedback": {
-        "code": "CAUSAL_GAP",
-        "path": "s2.doubt",
-        "reason": "跳过白堤后缺少疑点来源"
+        "reason": "从断桥经白堤到苏堤。",
+        "projectedFactIds": [
+          "met_bai",
+          "doubt"
+        ],
+        "endingId": "shouxin_zaihui"
       }
     },
-    "success": {
-      "tripId": "demo",
-      "planVersion": 2,
-      "stateVersion": 5,
-      "candidate": {
-        "stopId": "s4",
-        "placeId": "ex_su",
-        "taskId": "ask_qing",
-        "minutes": 48,
-        "preservedChoices": [
-          "trust_bai"
-        ],
-        "pendingFact": "heard_doubt",
-        "validationRef": "mock-only"
+    "failure": {
+      "error": {
+        "code": "BUDGET_EXCEEDED",
+        "field": "budgetMinutes",
+        "message": "预算不足，请调整行程。",
+        "retryable": false
       }
     },
     "failureRequest": {
-      "plan": {
-        "snapshot": {
-          "tripId": "demo",
-          "planVersion": 2,
-          "stateVersion": 5,
-          "themeId": "draft_romance",
+      "base": {
+        "schemaVersion": "p0.4-draft",
+        "scenePackId": "demo_west_lake",
+        "scenePackVersion": 1,
+        "tripId": "demo",
+        "planVersion": 0,
+        "stateVersion": 0
+      },
+      "roleId": "draft_xu",
+      "themeId": "draft_romance",
+      "startPlaceId": "draft_duanqiao",
+      "endPlaceId": "sudi",
+      "startTime": "2026-12-21T09:00:00+08:00",
+      "budgetMinutes": 1,
+      "preferences": [
+        "继续故事"
+      ]
+    }
+  },
+  "replan": {
+    "request": {
+      "snapshot": {
+        "request": {
+          "base": {
+            "schemaVersion": "p0.4-draft",
+            "scenePackId": "demo_west_lake",
+            "scenePackVersion": 1,
+            "tripId": "demo",
+            "planVersion": 1,
+            "stateVersion": 4
+          },
           "roleId": "draft_xu",
-          "originalMinutes": 120,
-          "placeId": "draft_duanqiao",
-          "nextStopId": "s2",
-          "nextPlaceId": "draft_baidi",
-          "facts": [
-            "met_bai"
-          ],
-          "choices": [
-            "trust_bai"
-          ],
-          "completedTasks": [
-            "meet"
+          "themeId": "draft_romance",
+          "startPlaceId": "draft_duanqiao",
+          "endPlaceId": "sudi",
+          "startTime": "2026-12-21T09:00:00+08:00",
+          "budgetMinutes": 120,
+          "preferences": [
+            "继续故事"
           ]
         },
-        "intent": {
-          "remainingMinutes": 60,
-          "skipNext": true,
-          "continueStory": true,
-          "replacePlace": true
+        "route": {
+          "stops": [
+            {
+              "placeId": "draft_duanqiao",
+              "stopId": "s1",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_1",
+                  "taskId": "meet",
+                  "eventId": "meet_bai"
+                }
+              ]
+            },
+            {
+              "placeId": "draft_baidi",
+              "stopId": "s2",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_2",
+                  "taskId": "observe",
+                  "eventId": "see_doubt"
+                }
+              ]
+            },
+            {
+              "placeId": "sudi",
+              "stopId": "s3",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_3",
+                  "taskId": "verify",
+                  "eventId": "verify_doubt"
+                }
+              ]
+            }
+          ]
         },
-        "excludedStopId": "s2"
+        "currentStopId": "s2",
+        "acquiredFactIds": [
+          "met_bai",
+          "trust_bai"
+        ],
+        "selectedChoiceIds": [
+          "trust_bai"
+        ],
+        "completedTaskInstanceIds": [
+          "item_1"
+        ],
+        "visitedStopIds": [
+          "s1"
+        ]
       },
-      "goal": "保留信任回应，查明疑点",
-      "missingFacts": [
-        "doubt"
+      "currentPlaceId": "draft_duanqiao",
+      "currentTime": "2026-12-21T10:30:00+08:00",
+      "remainingMinutes": 30,
+      "skipStopIds": [
+        "s2"
       ],
-      "allowTestimony": false
+      "refusedTaskInstanceIds": []
+    },
+    "success": {
+      "candidate": {
+        "proposalId": "mock_replan",
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "demo_west_lake",
+          "scenePackVersion": 1,
+          "tripId": "demo",
+          "planVersion": 1,
+          "stateVersion": 4
+        },
+        "operation": "REPLAN",
+        "preview": {
+          "summary": "跳过白堤，改到苏堤询问小青，保留此前的信任选择。",
+          "totalMinutes": 25,
+          "placeIdsInOrder": [
+            "sudi"
+          ]
+        },
+        "remainingRoute": {
+          "stops": [
+            {
+              "placeId": "sudi",
+              "stopId": "s4",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_4",
+                  "taskId": "ask_qing",
+                  "eventId": "qing_testimony"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "跳过白堤，改到苏堤询问小青，保留此前的信任选择。",
+        "projectedFactIds": [
+          "heard_doubt"
+        ],
+        "endingId": "shouxin_zaihui"
+      }
     },
     "failure": {
-      "tripId": "demo",
-      "planVersion": 2,
-      "stateVersion": 5,
-      "violation": {
+      "error": {
         "code": "CAUSAL_GAP",
-        "path": "s2.doubt",
-        "reason": "跳过白堤后缺少疑点来源"
+        "field": "doubt",
+        "message": "本分支要求亲见疑点，听闻无法替代。",
+        "retryable": false
       }
     }
   },
   "agentTool": {
     "request": {
-      "tool": "repair",
+      "tool": "replan",
       "arguments": {
-        "plan": {
-          "snapshot": {
-            "tripId": "demo",
-            "planVersion": 2,
-            "stateVersion": 5,
-            "themeId": "draft_romance",
+        "snapshot": {
+          "request": {
+            "base": {
+              "schemaVersion": "p0.4-draft",
+              "scenePackId": "demo_west_lake",
+              "scenePackVersion": 1,
+              "tripId": "demo",
+              "planVersion": 1,
+              "stateVersion": 4
+            },
             "roleId": "draft_xu",
-            "originalMinutes": 120,
-            "placeId": "draft_duanqiao",
-            "nextStopId": "s2",
-            "nextPlaceId": "draft_baidi",
-            "facts": [
-              "met_bai"
-            ],
-            "choices": [
-              "trust_bai"
-            ],
-            "completedTasks": [
-              "meet"
+            "themeId": "draft_romance",
+            "startPlaceId": "draft_duanqiao",
+            "endPlaceId": "sudi",
+            "startTime": "2026-12-21T09:00:00+08:00",
+            "budgetMinutes": 120,
+            "preferences": [
+              "继续故事"
             ]
           },
-          "intent": {
-            "remainingMinutes": 60,
-            "skipNext": true,
-            "continueStory": true,
-            "replacePlace": true
+          "route": {
+            "stops": [
+              {
+                "placeId": "draft_duanqiao",
+                "stopId": "s1",
+                "tasks": [
+                  {
+                    "taskInstanceId": "item_1",
+                    "taskId": "meet",
+                    "eventId": "meet_bai"
+                  }
+                ]
+              },
+              {
+                "placeId": "draft_baidi",
+                "stopId": "s2",
+                "tasks": [
+                  {
+                    "taskInstanceId": "item_2",
+                    "taskId": "observe",
+                    "eventId": "see_doubt"
+                  }
+                ]
+              },
+              {
+                "placeId": "sudi",
+                "stopId": "s3",
+                "tasks": [
+                  {
+                    "taskInstanceId": "item_3",
+                    "taskId": "verify",
+                    "eventId": "verify_doubt"
+                  }
+                ]
+              }
+            ]
           },
-          "excludedStopId": "s2"
+          "currentStopId": "s2",
+          "acquiredFactIds": [
+            "met_bai",
+            "trust_bai"
+          ],
+          "selectedChoiceIds": [
+            "trust_bai"
+          ],
+          "completedTaskInstanceIds": [
+            "item_1"
+          ],
+          "visitedStopIds": [
+            "s1"
+          ]
         },
-        "goal": "保留信任回应，查明疑点",
-        "missingFacts": [
-          "doubt"
+        "currentPlaceId": "draft_duanqiao",
+        "currentTime": "2026-12-21T10:30:00+08:00",
+        "remainingMinutes": 30,
+        "skipStopIds": [
+          "s2"
         ],
-        "allowTestimony": true,
-        "feedback": {
-          "code": "CAUSAL_GAP",
-          "path": "s2.doubt",
-          "reason": "跳过白堤后缺少疑点来源"
-        }
+        "refusedTaskInstanceIds": []
       }
     },
     "success": {
-      "tripId": "demo",
-      "planVersion": 2,
-      "stateVersion": 5,
       "candidate": {
-        "stopId": "s4",
-        "placeId": "ex_su",
-        "taskId": "ask_qing",
-        "minutes": 48,
-        "preservedChoices": [
-          "trust_bai"
+        "proposalId": "mock_replan",
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "demo_west_lake",
+          "scenePackVersion": 1,
+          "tripId": "demo",
+          "planVersion": 1,
+          "stateVersion": 4
+        },
+        "operation": "REPLAN",
+        "preview": {
+          "summary": "跳过白堤，改到苏堤询问小青，保留此前的信任选择。",
+          "totalMinutes": 25,
+          "placeIdsInOrder": [
+            "sudi"
+          ]
+        },
+        "remainingRoute": {
+          "stops": [
+            {
+              "placeId": "sudi",
+              "stopId": "s4",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_4",
+                  "taskId": "ask_qing",
+                  "eventId": "qing_testimony"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "跳过白堤，改到苏堤询问小青，保留此前的信任选择。",
+        "projectedFactIds": [
+          "heard_doubt"
         ],
-        "pendingFact": "heard_doubt",
-        "validationRef": "mock-only"
+        "endingId": "shouxin_zaihui"
+      }
+    },
+    "failure": {
+      "error": {
+        "code": "STALE_VERSION",
+        "field": "base.stateVersion",
+        "message": "请刷新快照。",
+        "retryable": false
       }
     },
     "failureContext": {
-      "currentStateVersion": 6
-    },
-    "failure": {
+      "schemaVersion": "p0.4-draft",
+      "scenePackId": "demo_west_lake",
+      "scenePackVersion": 1,
       "tripId": "demo",
-      "planVersion": 2,
-      "stateVersion": 5,
-      "violation": {
-        "code": "STALE_VERSION",
-        "path": "stateVersion",
-        "reason": "请刷新快照后重算"
+      "planVersion": 1,
+      "stateVersion": 5
+    }
+  },
+  "errors": [
+    {
+      "error": {
+        "code": "TIMEOUT",
+        "field": "solver",
+        "message": "求解超时。",
+        "retryable": true
       }
+    },
+    {
+      "error": {
+        "code": "INVALID_REFERENCE",
+        "field": "stopId",
+        "message": "未知停靠实例。",
+        "retryable": false
+      }
+    }
+  ],
+  "mockMinutes": {
+    "initial": {
+      "meet": 20,
+      "walkToBaidi": 15,
+      "observe": 15,
+      "walkToSudi": 20,
+      "verify": 20
+    },
+    "replan": {
+      "walkToSudi": 15,
+      "askQing": 10
     }
   }
 }

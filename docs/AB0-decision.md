@@ -1,5 +1,7 @@
 # AB0 联合评审决议：接口、稳定 ID、版本与主展示旅程
 
+**2026-12-20 A0.5 复签增量**　见 [A 端正式意见与复现记录](AB0-A-review.md)。A 接受 D1、D4、D5、D7；D2、D3、D6 的历史实例、活动站语义和证据类型附条件接受。R1–R9 已逐项回复。当前 [Mock 报文](phase-0/interfaces.json) 和 [离线轨迹](phase-0/demo.json) 已切换至 120/30。下文保留 B 原始评审时点，§3 的旧字段指 [A0 归档](phase-0/history-a0/interfaces.json)，§10–11 的环境与测试状态见新报告。
+
 2026-12-20 · B 侧已决议，待 A 复签 · 基线 `origin/main` a5e8cd3（PR #14 合并提交）
 
 本页把 A0（[交接稿](phase-0/06-ab-handoff.md)、[报文样例](phase-0/interfaces.json)、[智能体契约](phase-0/05-agent-contracts.md)、[改造清单](phase-0/02-dynamic-refactor.md)）与 B0（[契约草案](B-planning-contract.md)、[模型](../backend/models/planning.py)、[样例](../backend/tests/fixtures/p04/)）逐项对照后，给出 AB0-3、AB0-4、AB0-5、AB0-6 的决议。默认线上契约以 B 的严格模型为准，A 的 A0 报文按[字段映射](#3-d2-字段映射a0-mock--ab0)转换后使用。凡涉双方语义的条目都列入[复签清单](#9-a-复签清单r1r9)，A 回复前不算共同确认，周表 AB0-1～6 保持未勾选。

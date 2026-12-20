@@ -1,5 +1,7 @@
 # A → B 首日交接 · 全部待 B 确认
 
+**历史 A0 记录**　以下为 958a357 时点的设计、样例或实测。当前契约、复签结论及复现命令请看 [A0.5 复签](../AB0-A-review.md)、[新报文](interfaces.json) 和 [新轨迹](demo.json)。历史模型日志不代表新输入实测。
+
 ## AB0-1 / 2 仓库与联调
 
 正式目录 Everlogue-publish，origin https://github.com/liyijing0086/Everlogue.git 。开工时 dev-a-android、origin/dev-a-android、main、origin/main 本地引用均 f614792，origin/B 为 8a07f85。未 fetch，未确认 B 工作树。建议双方保留各自分支，从共同基线开 PR，先合公共模型与样例，再合适配器，双人复跑后合主线。现有未提交架构、周表和素材说明需由原作者纳入交付。
@@ -20,7 +22,7 @@ A 维护 Android 页面、媒体、路由、工程、backend/agents、services/l
 
 ## AB0-4 / 5 报文和名单
 
-请共读 [interfaces.json](interfaces.json) 的 initial、repair、agentTool 三组请求、成功与失败。初始预算不足、缺证、过期均为合成反例。预算不足按失败响应的更小预算复测，过期按更新后的服务版本复测。工具适配入口为 run(text, snapshot, tool)，tool.repair(request) 返回 ToolResult，接口未冻结。
+请共读 [interfaces.json](history-a0/interfaces.json) 的 initial、repair、agentTool 三组请求、成功与失败。初始预算不足、缺证、过期均为合成反例。预算不足按失败响应的更小预算复测，过期按更新后的服务版本复测。工具适配入口为 run(text, snapshot, tool)，tool.repair(request) 返回 ToolResult，接口未冻结。
 
 七个文件中 assets 有 61 项、61 个不同 assetId，其余六表均为 []，无可统计的正式实体重复，所有正式业务 ID 和跨表引用均待填。以下按来源分组，不把多张头像和标题重复计为角色或主题。
 

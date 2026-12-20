@@ -1,5 +1,11 @@
 # 代码修改日志
 
+## 2026-12-20 · A0.5 契约复签、只读适配与交叉验证
+
+- [A 端复签](docs/AB0-A-review.md) 记录 D1–D7、R1–R9、Android 依赖和 A1 边界。采用 B 公共模型，更新 A 智能体、Mock、模型探针输入、报文和轨迹；旧报文归档，历史真实日志未改。
+- 共享交叉测试保留 A0 字段映射，改为正向验证 A0.5 完整报文。未改 B 模型、TripService、Room、正式素材。周表保留 AB 共同复验。
+- A unittest 16→30、B 范围 pytest 31→32、联合 47→62 通过。规划专项 16、交叉 9 通过。离线 120→30 演示仅预览，必须亲见时一次 CAUSAL_GAP。未调用付费模型，未接真实求解、Android 持久化或实地验证。
+
 ## 2026-12-20 · 同步 main a5e8cd3 并完成 AB0 接口评审
 
 - 范围：合并 origin/main（PR #14）；新增 [AB0 决议](docs/AB0-decision.md)、[交叉测试](backend/tests/test_ab0_crosswalk.py)、[因果缺口样例](backend/tests/fixtures/p04/causal_gap.json)；修改 `backend/models/planning.py`、`backend/tests/test_planning_contract.py`、[契约草案](docs/B-planning-contract.md)、[B 验收](docs/B-acceptance.md) 与 [B→A 交接](B-to-A-handoff.md)。未改 Kotlin、Room、Android 页面、正式公共契约或素材。

@@ -1,140 +1,42 @@
-"""A0 internal drafts. No persistence or commit capability."""
+"""A0.5: synthetic, read-only T3 orchestration. Use --live only for a paid intent call."""
 import json
 import re
-from pathlib import Path
-from typing import Literal, Protocol
+import sys
+from typing import Callable
 
 from langgraph.graph import END, START, StateGraph
-from pydantic import BaseModel, ConfigDict, PositiveInt, ValidationError, model_validator
+from pydantic import BaseModel, ValidationError
 
-from backend.services.llm.chat import Intent as UserIntent, QUESTION
-
-
-class Draft(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True,
-                              str_min_length=1)
-
-
-class Version(Draft):
-    tripId: str
-    planVersion: PositiveInt
-    stateVersion: PositiveInt
+from backend.agents.adapters.planning import (
+    ADVICE, AgentProposal, Response, check, failure, replan, tool_request,
+)
+from backend.agents.mock_planning import MockB, ROOT, WITNESS, demo_policy, sample_snapshot
+from backend.models.planning import Conflict, Snapshot, ToolRequest, Versions
+from backend.services.llm.chat import Chat, Intent, QUESTION
 
 
-class TripSnapshot(Version):
-    themeId: str
-    roleId: str
-    originalMinutes: PositiveInt
-    placeId: str
-    nextStopId: str
-    nextPlaceId: str
-    facts: tuple[str, ...]
-    choices: tuple[str, ...]
-    completedTasks: tuple[str, ...]
-
-
-class PlanningRequest(Draft):
-    snapshot: TripSnapshot
-    intent: UserIntent
-    excludedStopId: str
-
-
-class ConstraintViolation(Draft):
-    code: Literal["CAUSAL_GAP", "STALE_VERSION", "BUDGET", "TIMEOUT", "INVALID"]
-    path: str
-    reason: str
-
-
-class RepairRequest(Draft):
-    plan: PlanningRequest
-    goal: str
-    missingFacts: tuple[str, ...]
-    allowTestimony: bool
-    feedback: ConstraintViolation | None = None
-
-
-class Candidate(Draft):
-    stopId: str
-    placeId: str
-    taskId: str
-    minutes: PositiveInt
-    preservedChoices: tuple[str, ...]
-    pendingFact: str
-    validationRef: str
-
-
-class ToolResult(Version):
-    candidate: Candidate | None = None
-    violation: ConstraintViolation | None = None
-
-    @model_validator(mode="after")
-    def exclusive(self):
-        if (self.candidate is None) == (self.violation is None):
-            raise ValueError("expected one candidate or violation")
-        return self
-
-
-class NPCDialogue(Draft):
+class NPCDialogue(BaseModel):
     npcId: str
     knownFacts: tuple[str, ...]
     text: str
 
 
-class AgentProposal(Version):
-    operation: Literal["PREVIEW_REPAIR"] = "PREVIEW_REPAIR"
-    requiresConfirmation: Literal[True] = True
-    removedStopId: str
-    reason: str
-    change: Candidate
-
-
-class AgentTrace(Draft):
-    node: str
-    detail: str
-
-
-class AgentState(Draft):
+class AgentState(BaseModel):
     text: str
-    snapshot: TripSnapshot
-    intent: UserIntent | None = None
-    plan: PlanningRequest | None = None
-    requests: tuple[RepairRequest, ...] = ()
-    responses: tuple[ToolResult, ...] = ()
-    trace: tuple[AgentTrace, ...] = ()
+    snapshot: Snapshot
+    place: str
+    now: str
+    intent: Intent | None = None
+    analysis: list[str] = []
+    calls: list[dict] = []
+    requests: list[ToolRequest] = []
+    responses: list[Response] = []
+    trace: list[str] = []
+    error: Conflict | None = None
+    advice: str | None = None
+    proposal: AgentProposal | None = None
     culture: tuple[dict, ...] = ()
     dialogue: NPCDialogue | None = None
-    proposal: AgentProposal | None = None
-    error: ConstraintViolation | None = None
-
-
-SAMPLE = TripSnapshot(tripId="demo", planVersion=2, stateVersion=5,
-                      themeId="draft_romance", roleId="draft_xu", originalMinutes=120,
-                      placeId="draft_duanqiao", nextStopId="s2", nextPlaceId="draft_baidi",
-                      facts=("met_bai",), choices=("trust_bai",), completedTasks=("meet",))
-MAX_REVISIONS = 1
-
-
-def version(s):
-    return s.model_dump(include=set(Version.model_fields))
-
-
-class RepairTool(Protocol):
-    def repair(self, request: RepairRequest) -> ToolResult: ...
-
-
-class MockB:
-    """Scripted fixture only. Never infer feasibility."""
-    def repair(self, request):
-        if request.plan.snapshot != SAMPLE:
-            return ToolResult(**version(request.plan.snapshot), violation=ConstraintViolation(
-                code="INVALID", path="snapshot", reason="无匹配样例"))
-        if not request.allowTestimony:
-            return ToolResult(**version(SAMPLE), violation=ConstraintViolation(
-                code="CAUSAL_GAP", path="s2.doubt", reason="跳过白堤后缺少疑点来源"))
-        return ToolResult(**version(SAMPLE), candidate=Candidate(
-            stopId="s4", placeId="ex_su", taskId="ask_qing", minutes=48,
-            preservedChoices=("trust_bai",), pendingFact="heard_doubt",
-            validationRef="mock-only"))
 
 
 def culture(place_id, places):
@@ -144,112 +46,126 @@ def culture(place_id, places):
                  and n.get("sourceUrls") and all(url.startswith("https://") for url in n["sourceUrls"]))
 
 
-def character(snapshot):
-    if (snapshot.roleId == "draft_xu" and snapshot.placeId == "draft_duanqiao"
-            and "met_bai" in snapshot.facts and "trust_bai" in snapshot.choices):
+def character(snap, place):
+    if (snap.request.roleId == "draft_xu" and place == "draft_duanqiao"
+            and "met_bai" in snap.acquiredFactIds and "trust_bai" in snap.selectedChoiceIds):
         return NPCDialogue(npcId="draft_bai", knownFacts=("met_bai",),
                            text="许公子，多谢你肯信我。换条路走也好。")
 
 
-def interpret(text):
-    match = re.search(r"(一|两|[1-9][0-9]*)个?(小时|分钟)", text)
-    if not match:
-        return None
-    value, unit = match.groups()
-    return UserIntent(remainingMinutes=int({"一": "1", "两": "2"}.get(value, value))
-                      * (60 if unit == "小时" else 1),
-                      skipNext=bool(re.search("不想去下一站|跳过下一站", text)),
-                      replacePlace="换个地方" in text, continueStory="继续" in text and "故事" in text)
+def interpret(text, correction=False):
+    match = re.search(r"半小时|([1-9][0-9]*)分钟", text)
+    intent = None
+    if match:
+        intent = Intent(remainingMinutes=int(match[1] or 30),
+                        skipNext=bool(re.search("不想去下一站|跳过下一站", text)),
+                        replacePlace="换个地方" in text,
+                        continueStory="继续" in text and "故事" in text)
+    return intent, {"source": "rule"}
 
 
-def run(text: str, snapshot: TripSnapshot, tool: RepairTool, parser=interpret):
+def online(text, correction=False):
+    prompt = "仅输出 JSON，remainingMinutes 正整数，skipNext、continueStory、replacePlace 布尔。"
+    if correction:
+        prompt += "上次结构不合规，请按字段类型修正，不要添加字段。"
+    message, log = Chat().call(prompt + text, response_format={"type": "json_object"})
+    if not message:
+        return None, log
+    try:
+        return Intent.model_validate_json(message["content"]), log
+    except (ValidationError, KeyError, TypeError):
+        return None, dict(log, invalidOutput=True)
+
+
+def run(text: str, snap: Snapshot, tool: Callable[[str], str], parser=interpret, *,
+        place="draft_duanqiao", now="2026-12-21T10:30:00+08:00",
+        read_base: Callable[[], Versions] | None = None, permitted=None):
     graph = StateGraph(AgentState)
-
-    def event(s, node, detail, **changes):
-        return dict(trace=s.trace + (AgentTrace(node=node, detail=detail),), **changes)
+    if permitted is None:
+        permitted = tool.permits if isinstance(tool, MockB) else demo_policy
+    current = read_base or (lambda: snap.request.base)
 
     def supervise(s):
-        intent = parser(s.text)
-        if s.snapshot != SAMPLE or not intent or not (intent.skipNext and intent.continueStory and intent.replacePlace):
-            return event(s, "Supervisor", "询问需求", error=ConstraintViolation(
-                code="INVALID", path="intent", reason="请确认剩余时间、换站与续篇需求"))
-        return event(s, "Supervisor", "读取快照，分派换站续篇",
-                     intent=intent)
+        intent, log = parser(s.text)
+        calls = [log]
+        if log.get("invalidOutput"):
+            intent, log = parser(s.text, correction=True)
+            calls.append(log)
+        if not intent or not (intent.skipNext and intent.replacePlace and intent.continueStory):
+            return dict(calls=calls, error=failure("INVALID", "intent", "请确认换站续篇需求").error,
+                        advice="请确认剩余时间和换站需求。", trace=["Supervisor 询问需求"])
+        return dict(intent=intent, calls=calls, trace=["Supervisor 分派换站续篇"])
 
     def itinerary(s):
-        return event(s, "Itinerary", f"从 {s.snapshot.placeId} 出发，限 {s.intent.remainingMinutes} 分钟",
-                     plan=PlanningRequest(snapshot=s.snapshot, intent=s.intent,
-                                          excludedStopId=s.snapshot.nextStopId))
+        try:
+            args = replan(s.snapshot, place=s.place, now=s.now, minutes=s.intent.remainingMinutes,
+                          skip=[s.snapshot.currentStopId], refused=[])
+        except ValidationError:
+            return dict(error=failure("INVALID_REFERENCE", "arguments", "请核对活动站与时间").error,
+                        advice=ADVICE["INVALID_REFERENCE"], trace=[*s.trace, "Itinerary 拒绝无效上下文"])
+        return dict(requests=[*s.requests, tool_request(args)],
+                    trace=[*s.trace, f"Itinerary 排除 {args.skipStopIds}，剩余 {args.remainingMinutes} 分钟"])
 
     def director(s):
-        feedback = s.responses[-1].violation if s.responses else None
-        request = RepairRequest(plan=s.plan, goal="保留信任回应，查明疑点",
-                                missingFacts=() if "heard_doubt" in s.snapshot.facts else ("doubt",),
-                                allowTestimony=bool(feedback), feedback=feedback)
+        request = s.requests[-1]
+        skipped = [t.taskId for stop in s.snapshot.route.stops
+                   if stop.stopId in request.arguments.skipStopIds for t in stop.tasks]
+        notes = [f"需保留选择 {choice}" for choice in s.snapshot.selectedChoiceIds]
+        if "observe" in skipped and "doubt" not in s.snapshot.acquiredFactIds:
+            notes.append("跳站可能失去亲见疑点的机会，交 B 检查是否存在合法替代")
+        trace = [*s.trace, "Story Director 核对选择与观察依赖，向 B 请求替代方案"]
+        if current() != request.arguments.snapshot.request.base:
+            result = failure("STALE_VERSION", "base", "先刷新快照")
+            return dict(error=result.error, advice=ADVICE[result.error.code],
+                        trace=[*trace, "Supervisor 阻止过期请求"])
         try:
-            result = ToolResult.model_validate(tool.repair(request))
-        except ValidationError:
-            result = ToolResult(**version(snapshot), violation=ConstraintViolation(
-                code="INVALID", path="repair", reason="工具响应格式错误"))
+            raw = tool(request.model_dump_json())
         except TimeoutError:
-            result = ToolResult(**version(snapshot), violation=ConstraintViolation(
-                code="TIMEOUT", path="repair", reason="暂未找到方案"))
-        return event(s, "StoryDirector", "请求证词替代" if feedback else "请求保留原依赖",
-                     requests=s.requests + (request,), responses=s.responses + (result,))
+            raw = failure("TIMEOUT", "tool", "请求超时").model_dump_json()
+        exchange = check(request, raw, current(), permitted)
+        return dict(analysis=notes, responses=[*s.responses, exchange.result], proposal=exchange.preview,
+                    trace=[*trace, "replan 返回并完成程序校验"])
 
     def review(s):
         result = s.responses[-1]
-        error = result.violation
-        if version(result) != version(snapshot):
-            error = ConstraintViolation(code="STALE_VERSION", path="snapshot", reason="刷新后重算")
-        elif (error and error.code == "CAUSAL_GAP" and error.path == "s2.doubt"
-              and len(s.requests) <= MAX_REVISIONS):
-            return event(s, "Supervisor", "退回导演核对替代条件")
-        elif c := result.candidate:
-            if c.minutes > s.intent.remainingMinutes:
-                error = ConstraintViolation(code="BUDGET", path="minutes", reason="候选超出剩余时间")
-            elif (c.stopId == snapshot.nextStopId or c.placeId != "ex_su" or c.taskId != "ask_qing"
-                    or c.placeId == snapshot.nextPlaceId or c.preservedChoices != snapshot.choices
-                    or c.pendingFact != "heard_doubt" or not s.requests[-1].allowTestimony):
-                error = ConstraintViolation(code="INVALID", path="candidate", reason="候选与请求不符")
-            else:
-                return event(s, "Supervisor", "仅预览", proposal=AgentProposal(
-                    **version(snapshot), removedStopId=snapshot.nextStopId, change=c,
-                    reason="缩时并跳过白堤，保留信任选择。完成询问后才可获得传闻。"))
-        return event(s, "Supervisor", "保持原进度，提示调整", error=error)
+        if s.proposal:
+            if current() == result.candidate.base:
+                return dict(trace=[*s.trace, "Supervisor 仅预览，等待游客确认"])
+            error = failure("STALE_VERSION", "base", "刷新快照").error
+        else:
+            error = result.error
+        if error.code == "TIMEOUT" and len(s.requests) == 1:
+            return dict(trace=[*s.trace, "Supervisor 超时，仅重试一次"])
+        advice = ADVICE[error.code]
+        if error.code == "CAUSAL_GAP" and error.field == "doubt":
+            advice = "这条分支需要亲眼观察疑点，听闻不能替代。请保留白堤或另选分支。"
+        detail = f"Supervisor {error.code} at {error.field}"
+        if error.code == "CAUSAL_GAP":
+            detail += "，导演保留事实缺口，不生成证词"
+        return dict(proposal=None, error=error, advice=advice, trace=[*s.trace, detail])
 
     def guide(s):
-        path = Path(__file__).resolve().parents[2] / "west-lake-content/places.json"
-        notes = culture(snapshot.placeId, json.loads(path.read_text("utf-8-sig")))
-        return event(s, "Culture", "仅返回有出处的已核验条目", culture=notes)
+        rows = json.loads((ROOT / "west-lake-content/places.json").read_text("utf-8-sig"))
+        return dict(culture=culture(s.place, rows), trace=[*s.trace, "Culture 过滤未核验资料"])
 
     def speak(s):
-        return event(s, "Character", "按当前事实回应", dialogue=character(snapshot))
+        return dict(dialogue=character(s.snapshot, s.place),
+                    trace=[*s.trace, "Character 仅回应已发生的选择"])
 
     for node in (supervise, itinerary, director, review, guide, speak):
         graph.add_node(node.__name__, node)
     graph.add_edge(START, "supervise")
     graph.add_conditional_edges("supervise", lambda s: END if s.error else "itinerary")
-    graph.add_edge("itinerary", "director")
-    graph.add_edge("director", "review")
-    graph.add_conditional_edges("review", lambda s: END if s.error else "guide" if s.proposal else "director")
+    graph.add_conditional_edges("itinerary", lambda s: END if s.error else "director")
+    graph.add_conditional_edges("director", lambda s: END if s.error else "review")
+    graph.add_conditional_edges("review", lambda s: END if s.error else "guide" if s.proposal else "itinerary")
     graph.add_edge("guide", "speak")
     graph.add_edge("speak", END)
-    return AgentState.model_validate(graph.compile().invoke(AgentState(text=text, snapshot=snapshot)))
+    state = AgentState(text=text, snapshot=snap.model_copy(deep=True), place=place, now=now)
+    return AgentState.model_validate(graph.compile().invoke(state))
 
 
 if __name__ == "__main__":
-    import sys
-    from backend.services.llm.chat import Chat
-
-    def online(text):
-        message, log = Chat().call(
-            "仅输出 JSON，remainingMinutes 整数，skipNext、continueStory、replacePlace 布尔。" + text,
-            response_format={"type": "json_object"})
-        print(json.dumps(log), file=sys.stderr)
-        try:
-            return UserIntent.model_validate_json(message["content"])
-        except (ValueError, TypeError, KeyError):
-            return None
-
-    print(run(QUESTION, SAMPLE, MockB(), online if "--live" in sys.argv else interpret).model_dump_json(indent=2, exclude_none=True))
+    mock = MockB(WITNESS) if "--witness" in sys.argv else MockB()
+    state = run(QUESTION, sample_snapshot(), mock, online if "--live" in sys.argv else interpret)
+    print(state.model_dump_json(indent=2, exclude_none=True))

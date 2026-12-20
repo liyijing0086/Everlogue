@@ -17,7 +17,7 @@ class Intent(BaseModel):
     replacePlace: bool
 
 
-QUESTION = "我现在只剩下一个小时了，而且不想去下一站，能不能换个地方，但继续刚才的故事？"
+QUESTION = "我不想去下一站了，现在只剩半小时，还能不能换个地方继续刚才的故事？"
 
 
 class Chat:
@@ -77,11 +77,11 @@ def probe():
                 parameters=dict(type="object", properties={}, additionalProperties=False)))
     cases = [
         ("text", "仅回复：西湖", {}, lambda m: "西湖" in m["content"]),
-        ("json", '仅输出 JSON {"minutes":60}', dict(response_format=schema),
-         lambda m: json.loads(m["content"]) == {"minutes": 60}),
+        ("json", '仅输出 JSON {"minutes":30}', dict(response_format=schema),
+         lambda m: json.loads(m["content"]) == {"minutes": 30}),
         ("intent", "仅输出 JSON，remainingMinutes 整数，skipNext、continueStory、replacePlace 布尔。" + QUESTION,
          dict(response_format=schema), lambda m: Intent.model_validate_json(m["content"]).model_dump() ==
-         dict(remainingMinutes=60, skipNext=True, continueStory=True, replacePlace=True)),
+         dict(remainingMinutes=30, skipNext=True, continueStory=True, replacePlace=True)),
         ("dialogue", "你是画坊师傅，对学徒说一句含‘学徒’的问候，限20字，无后续剧情。",
          {}, lambda m: "学徒" in m["content"] and len(m["content"]) <= 20),
         ("tool", "必须调用 read_snapshot 读取当前旅程，无参数。", dict(tools=[tool]),
