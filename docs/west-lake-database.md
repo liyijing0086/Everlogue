@@ -1,8 +1,8 @@
 # 入景 · 西湖篇｜素材库建设与 AB 分工
 
-首轮先让游客完成一次从选主题到导出故事卡的游览，再扩展素材数量和任务类型。A 管客户端与资源，B 管内容、生成与行程。两人共同定主题、人物、地点、任务和体验。
+> [12 月 21–27 日任务清单与 AB 分工](week-2026-12-21.md) · [项目总体架构](architecture.md) · [JSON 填写手册](../west-lake-content/README.md) · [资源索引](../west-lake-content/assets.json) · [Android 现行契约](../west-lake-team-specs-v0.1.1/docs/contracts.md)
 
-[直接填写素材](../west-lake-content/README.md) · [查看完整 AI 输入输出](../west-lake-content/ai-rules.md) · [核对已有图片和声音](../west-lake-content/assets.json) · [Android 接口](../west-lake-team-specs-v0.1.1/docs/contracts.md)
+A 负责内容、AI 与客户端交互，B 负责地理与因果规则、算法、服务和旅程状态。按稳定 ID 交接，共用一份西湖数据。第 4 节仅保留历史任务记录，旧编号不与周清单对应。
 
 ## 1. 素材在哪里
 
@@ -11,14 +11,14 @@
 | 文件 | 维护 | 字段及用途 |
 |---|---|---|
 | README.md | B | 每类必填、可选、枚举、核验条件与可复制 JSON。示例 ID 仅供文档演算 |
-| themes.json | B | themeId、displayName、intro 用于选题。experience、emotion、styles 区分玩法、情绪和文风。playableCharacterIds 管可选人物，culture、directions、limits 限定创作 |
-| characters.json | B | characterId、characterType、isPlayable、canBeNpc 定身份。era、background、personality、abilities、behavior、speechStyle、relationships、placeIds、visual 供创作与展示 |
-| places.json | B，A 核点 | placeId、area、entrance、经纬度、coordinateSystem、triggerRadiusMeters、coordinateStatus 管到站。openingHours、restrictions、visitMinutes 管可游性。observables、cultureNotes、meaning、sourceUrls 管景观与出处 |
-| tasks.json | AB，B 录入 | taskId、placeIds、taskType、action、observe 说明做什么。cultureLink、meaning、plotUses 说明为何做。restrictions、estimatedMinutes、completion、resultType 和允许选项约束执行 |
-| dialects.json | B，A 配音 | phraseId、dialectText、mandarinMeaning、context、culture、placeIds、audioAssetId、verificationStatus、sourceUrls 连接原文、场合和录音 |
-| stories.json | B | storyId、motif、conflict、emotion、goal、turns、endings、culture、tags 提供母题与转折，路线在生成时确定 |
+| themes.json | A | themeId、displayName、intro 用于选题。experience、emotion、styles 区分玩法、情绪和文风。playableCharacterIds 管可选人物，culture、directions、limits 限定创作 |
+| characters.json | A | characterId、characterType、isPlayable、canBeNpc 定身份。era、background、personality、abilities、behavior、speechStyle、relationships、placeIds、visual 供创作与展示 |
+| places.json | B 地理，A 文化 | placeId、area、entrance、经纬度、coordinateSystem、triggerRadiusMeters、coordinateStatus 管到站。openingHours、restrictions、visitMinutes 管可游性。observables、cultureNotes、meaning、sourceUrls 管景观与出处 |
+| tasks.json | A 玩法，B 规则 | taskId、placeIds、taskType、action、observe 说明做什么。cultureLink、meaning、plotUses 说明为何做。restrictions、estimatedMinutes、completion、resultType 和允许选项约束执行 |
+| dialects.json | A | phraseId、dialectText、mandarinMeaning、context、culture、placeIds、audioAssetId、verificationStatus、sourceUrls 连接原文、场合和录音 |
+| stories.json | A 叙事，B 触发条件 | storyId、motif、conflict、emotion、goal、turns、endings、culture、tags 提供母题与转折，路线在生成时确定 |
 | assets.json | A | assetId、type、scope、path、purpose、usage 记录实物、用途和可用范围 |
-| ai-rules.md | B | 候选筛选、一次生成、输出校验、回退和客户端推进示例 |
+| ai-rules.md | 旧版（B） | 仅供回归。 候选筛选、一次生成、输出校验、回退和客户端推进示例 |
 
 ### 关联与追加
 
@@ -32,11 +32,11 @@
 
 ```mermaid
 flowchart TD
-  A["主题与风格 → 可选人物 → 起终点与时长"] --> B["地图核对可达性和总时长"]
+  A["主题与风格 → 可选人物 → 起终点与时长"] --> B["核对点间时间与开放条件"]
   B --> C{"有可行方案？"}
   C -->|无| A
   C -->|有| D["关联人物、文化、可执行任务和故事灵感"]
-  D --> E["AI 一次选路线并生成完整故事"]
+  D --> E["联合求解站序与剧情骨架，模型按站生成内容"]
   E --> F{"结构与业务校验"}
   F -->|失败| G["有限重试或匹配备用剧本"]
   G -->|可用| H["预览故事与路线"]
@@ -45,6 +45,9 @@ flowchart TD
   H -->|改选| A
   H -->|确认| I["TripService 绑定路线、场景和剧本"]
   I --> J["到站 → NPC 互动 → 真实任务提交"]
+  J -->|跳站或缩时| R["冻结历史，修复受影响的后续任务"]
+  R -->|游客确认可行的变更| T["TripService 更新剩余计划"]
+  T --> J
   J --> K{"校验并保存结果"}
   K -->|失败重试| J
   K -->|本站还有任务| M["继续本站互动并提交下一项"]
@@ -53,7 +56,7 @@ flowchart TD
   K -->|行程完成| L["结局与总结 → 预览、保存或分享 PNG"]
 ```
 
-**A 提供地图能力，B 组织候选。** 步行包含起点和终点接驳，加上驻足、任务与等待后须在预算内。仅将少量可行顺序、可用 ID、核实资料和人物风格交给模型。模型返回所选路线、标题简介、开场、逐站引导、结果分支、结局与总结。程序核对候选成员、顺序、时间及分支覆盖，模型没有完成任务的写入权限。
+**A 提供到站与外部导航入口，B 组织联合规划。** 步行包含起点和终点接驳，加上驻足、任务与等待后须在预算内。求解器检查地点、顺序、时间和剧情依赖。模型依照已核实资料、角色认知与当前事实生成内容，无权写入任务结果。
 
 **用户确认前只展示预览。** 确认后绑定本次采用的剧本和内容版本。页面提交命令、观察快照。真实任务通过 TaskRules 后才记录结果，下一站读取同一 tripId 的任务结果与选择。重启按已绑定资料回放，卡片读取本趟结局及当前获准素材。
 
@@ -64,23 +67,26 @@ flowchart TD
 | 对话选择 | selectChoice 和快照对白 | 可作剧情互动。现场任务仍须独立提交 |
 | 候选扩展 | 观察比对、线索排序、听景辨声等待开发 | 每种先补 Compose 组件、结果类型、判定与恢复，再加入模型能力列表 |
 
-## 3. 两阶段规模
+## 3. 正式数据集 V1.0
 
-| 素材 | 首轮联调 | 比赛展示 |
-|---|---:|---:|
-| 主题 | 2 | 3～4 |
-| 可选人物 | 4 | 8～10 |
-| NPC | 4 | 8～12 |
-| 候选景点 | 5 | 10～12 |
-| 每景点文化条目 | 2～3 | 3～5 |
-| 每景点任务 | 2 | 2～3 |
-| 可执行任务类型 | 2 | 4～6 |
-| 方言短句 | 3～5 | 8～12 |
-| 故事灵感 | 3～5 | 6～10 |
+12 月 21 日确定字段和名单，22 日集中填充，23 日核对关联，24 日校验并冻结。后续修正保留版本记录。开发、测试和演示从同一套数据筛选，不维护第二套精简库。
 
-按可用身份分别计数，兼任者只存一条记录。五个景点是候选池，每趟按预算抽取。先用一条短线验证选择、生成、现场操作、恢复和导出，再扩大候选池。资料或录音待核实时保留缺口，数量按已核实且可用的条目统计。
+| 内容 | 目标 | 数据交接 |
+|---|---|---|
+| 主题、可选身份、NPC | 3 个、6 个、6～8 个 | A 定义关系与认知范围，兼任角色使用同一人物 ID |
+| 景点与步行时间矩阵 | 6～8 个景点，覆盖全部景点的双向步行时间矩阵，按方向分别记录 | B 核对地点、时间与来源，估算值仅用于明确标注的调试 |
+| 文化素材、方言短句 | 60 条、8 条 | A 记录出处、性质和核验状态 |
+| 剧情母题、结局 | 6 个、12 个 | A 写内容，B 绑定结局条件 |
+| 剧情事件、互动任务 | 各 40 个 | A 写动机、玩法、文化含义，B 补任务判定、前置事实与产出 |
+| 剧情事实与线索、替代组 | 30 个、15 组 | B 定义可计算规则，A 复核补偿在故事中是否成立 |
 
-## 4. AB 分阶段任务
+现有七份 JSON 是字段设计起点。新增事实、事件、替代与步行时间的存放位置由 AB0-3 确定。数量按唯一记录统计，待核实数据单列，未核实的历史信息、坐标和音频不作为正式依据。
+
+## 4. 历史任务表 · 两站演示及旧版素材分工
+
+<details>
+<summary>展开旧版 AB0–AB3 任务与状态，仅供追溯</summary>
+
 
 ### AB0 · 确定框架
 
@@ -112,7 +118,7 @@ A、B 可先按 AB0 的样例并行实现页面和读取逻辑。先贯通短线
 | A2-3 | A | MainActivity、TripViewModel 按 taskType 分派组件，解除拍照只限首站、录音只限末站，按站隔离媒体。DialectAudioCatalog 按短句取音 | 任务页、播放与结果回调 | A0-1、AB1-1 | 连续两次拍照无串图，未播完不能提交方言 | 待办 |
 | A2-4 | A | 在 app/build.gradle.kts、AppGraph 确认 JSON 打包和服务装配，映射 drawable 与音频，适配 StoryCardContent 和渲染器 | 可运行入口和动态成果页 | A1-2、B2-1 | APK 能读指定内容，缺图或无短句可出卡 | 待办 |
 | B2-1 | B | 为 ScenePackRepository 补静态读取、引用校验与版本绑定，调整 Contracts.kt、ScenePackValidation 的固定站序和短句必填条件 | 读取器、能力与候选数据 | B0-1 | 空库可提示，坏引用可定位，单站及多站可校验 | 待办 |
-| B2-2 | B | 结合 A 的路段和预算筛选方案。扩展 ScriptRequest、HttpScriptModelClient 和 ValidatingStoryService，补人物、文化、风格、路线选择与分支校验 | 单次生成、预览和匹配备用剧本 | B0-2、B2-1，实测需 A2-2 | 超预算、未知 NPC、跳站、缺分支均拒收，断网有明确结果 | 待办 |
+| B2-2 | B | 联合规划站序与剧情，扩展 ScriptRequest、HttpScriptModelClient 和 ValidatingStoryService，校验角色、文化、前置条件和分支 | 计划预览、分站生成、变更提案与兼容备用内容 | B0-2、B2-1，实测需 A2-2 | 超预算、未知 NPC、缺前置均拒收，主动跳站触发修复，断网有明确结果 | 待办 |
 | B2-3 | B | 调整 FixtureTripService、LocalArrivalScript、LocalPhotoTrip、PersistedTripService 的两站逻辑、事件编解码和成果读取，解除固定照片加短句结局 | 按站推进、真实结果校验和恢复 | B2-1、AB1-1 | 不同站数可重放，重复提交只推进一次，无方言也能结局 | 待办 |
 | AB2-1 | AB | 联调预览确认、实际选择传递、失败提示、备用来源与行程绑定，同步契约和样例 | 可演示短线 | A2-1～4、B2-1～3 | 用户确认的路线和故事与保存结果一致，恢复不重新生成 | 待办 |
 
@@ -126,7 +132,9 @@ A、B 可先按 AB0 的样例并行实现页面和读取逻辑。先贯通短线
 | B3-1 | B | 抽查事实、角色口吻、引用和路线，测断网、非法响应、重复命令与重启 | 生成对照与恢复记录 | B2-2、B2-3 | 无越站，回退可追溯，存档可回放 | 待办 |
 | AB3-1 | AB | 按下方清单走完两种主题并交换角色复验 | 演示流程与问题清单 | A3-1、B3-1 | 两人均能独立完成并解释分支和成果 | 待办 |
 
-## 5. A 的美术与音频清单
+</details>
+
+## 5. 既有美术与音频清单（本周只复用）
 
 | 范围 | 可复用 | 仍需准备 |
 |---|---|---|
@@ -141,7 +149,7 @@ A、B 可先按 AB0 的样例并行实现页面和读取逻辑。先贯通短线
 
 索引按当前工作区实物登记。共享联调时，A 核对队友工作区是否同时具备 drawable-nodpi 原文件。每次生成复用同一组资源。
 
-## 6. 首轮联合验收
+## 6. 既有联调与回归用例
 
 | 场景 | 操作 | 通过条件 |
 |---|---|---|
