@@ -1,0 +1,13 @@
+{
+  "case": "graph_intent",
+  "model": "deepseek-flash",
+  "cost": null,
+  "usage": {
+    "prompt_tokens": 68,
+    "completion_tokens": 21,
+    "total_tokens": 89
+  },
+  "attempts": 1,
+  "status": "ok",
+  "ms": 4315
+}
