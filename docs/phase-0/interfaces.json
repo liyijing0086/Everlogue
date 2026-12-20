@@ -1,0 +1,225 @@
+{
+  "initial": {
+    "request": {
+      "themeId": "draft_romance",
+      "roleId": "draft_xu",
+      "budgetMinutes": 120,
+      "startPoint": "draft_duanqiao",
+      "preferences": [
+        "story"
+      ]
+    },
+    "success": {
+      "candidateId": "mock_initial",
+      "estimatedMinutes": 100,
+      "stops": [
+        {
+          "stopId": "s1",
+          "placeId": "draft_duanqiao",
+          "taskId": "meet"
+        },
+        {
+          "stopId": "s2",
+          "placeId": "draft_baidi",
+          "taskId": "observe"
+        },
+        {
+          "stopId": "s3",
+          "placeId": "ex_su",
+          "taskId": "verify"
+        }
+      ],
+      "requiresConfirmation": true
+    },
+    "failureRequestPatch": {
+      "budgetMinutes": 10
+    },
+    "failure": {
+      "violation": {
+        "code": "BUDGET",
+        "path": "budgetMinutes",
+        "reason": "示例预算不足"
+      }
+    }
+  },
+  "repair": {
+    "request": {
+      "plan": {
+        "snapshot": {
+          "tripId": "demo",
+          "planVersion": 2,
+          "stateVersion": 5,
+          "themeId": "draft_romance",
+          "roleId": "draft_xu",
+          "originalMinutes": 120,
+          "placeId": "draft_duanqiao",
+          "nextStopId": "s2",
+          "nextPlaceId": "draft_baidi",
+          "facts": [
+            "met_bai"
+          ],
+          "choices": [
+            "trust_bai"
+          ],
+          "completedTasks": [
+            "meet"
+          ]
+        },
+        "intent": {
+          "remainingMinutes": 60,
+          "skipNext": true,
+          "continueStory": true,
+          "replacePlace": true
+        },
+        "excludedStopId": "s2"
+      },
+      "goal": "保留信任回应，查明疑点",
+      "missingFacts": [
+        "doubt"
+      ],
+      "allowTestimony": true,
+      "feedback": {
+        "code": "CAUSAL_GAP",
+        "path": "s2.doubt",
+        "reason": "跳过白堤后缺少疑点来源"
+      }
+    },
+    "success": {
+      "tripId": "demo",
+      "planVersion": 2,
+      "stateVersion": 5,
+      "candidate": {
+        "stopId": "s4",
+        "placeId": "ex_su",
+        "taskId": "ask_qing",
+        "minutes": 48,
+        "preservedChoices": [
+          "trust_bai"
+        ],
+        "pendingFact": "heard_doubt",
+        "validationRef": "mock-only"
+      }
+    },
+    "failureRequest": {
+      "plan": {
+        "snapshot": {
+          "tripId": "demo",
+          "planVersion": 2,
+          "stateVersion": 5,
+          "themeId": "draft_romance",
+          "roleId": "draft_xu",
+          "originalMinutes": 120,
+          "placeId": "draft_duanqiao",
+          "nextStopId": "s2",
+          "nextPlaceId": "draft_baidi",
+          "facts": [
+            "met_bai"
+          ],
+          "choices": [
+            "trust_bai"
+          ],
+          "completedTasks": [
+            "meet"
+          ]
+        },
+        "intent": {
+          "remainingMinutes": 60,
+          "skipNext": true,
+          "continueStory": true,
+          "replacePlace": true
+        },
+        "excludedStopId": "s2"
+      },
+      "goal": "保留信任回应，查明疑点",
+      "missingFacts": [
+        "doubt"
+      ],
+      "allowTestimony": false
+    },
+    "failure": {
+      "tripId": "demo",
+      "planVersion": 2,
+      "stateVersion": 5,
+      "violation": {
+        "code": "CAUSAL_GAP",
+        "path": "s2.doubt",
+        "reason": "跳过白堤后缺少疑点来源"
+      }
+    }
+  },
+  "agentTool": {
+    "request": {
+      "tool": "repair",
+      "arguments": {
+        "plan": {
+          "snapshot": {
+            "tripId": "demo",
+            "planVersion": 2,
+            "stateVersion": 5,
+            "themeId": "draft_romance",
+            "roleId": "draft_xu",
+            "originalMinutes": 120,
+            "placeId": "draft_duanqiao",
+            "nextStopId": "s2",
+            "nextPlaceId": "draft_baidi",
+            "facts": [
+              "met_bai"
+            ],
+            "choices": [
+              "trust_bai"
+            ],
+            "completedTasks": [
+              "meet"
+            ]
+          },
+          "intent": {
+            "remainingMinutes": 60,
+            "skipNext": true,
+            "continueStory": true,
+            "replacePlace": true
+          },
+          "excludedStopId": "s2"
+        },
+        "goal": "保留信任回应，查明疑点",
+        "missingFacts": [
+          "doubt"
+        ],
+        "allowTestimony": true,
+        "feedback": {
+          "code": "CAUSAL_GAP",
+          "path": "s2.doubt",
+          "reason": "跳过白堤后缺少疑点来源"
+        }
+      }
+    },
+    "success": {
+      "tripId": "demo",
+      "planVersion": 2,
+      "stateVersion": 5,
+      "candidate": {
+        "stopId": "s4",
+        "placeId": "ex_su",
+        "taskId": "ask_qing",
+        "minutes": 48,
+        "preservedChoices": [
+          "trust_bai"
+        ],
+        "pendingFact": "heard_doubt",
+        "validationRef": "mock-only"
+      }
+    },
+    "failureContext": {
+      "currentStateVersion": 6
+    },
+    "failure": {
+      "tripId": "demo",
+      "planVersion": 2,
+      "stateVersion": 5,
+      "violation": {
+        "code": "STALE_VERSION",
+        "path": "stateVersion",
+        "reason": "请刷新快照后重算"
+      }
+    }
+  }
+}

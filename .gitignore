@@ -34,3 +34,8 @@ Desktop.ini
 # Keep the Gradle Wrapper in version control
 !gradle/wrapper/gradle-wrapper.jar
 !**/gradle/wrapper/gradle-wrapper.jar
+
+# A Python environment
+.venv-a/
+__pycache__/
+*.pyc

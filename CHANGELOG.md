@@ -1,5 +1,12 @@
 # 代码修改日志
 
+## 2026-12-20 · A 端首日审查、智能体与 AB0 草案
+
+- backend/ 增加 A 端隔离依赖、配置模板、OpenAI 兼容适配、五角色 LangGraph 示例和测试；.gitignore 排除虚拟环境与缓存。新增 [阶段报告](docs/phase-0/07-test-report.md)、[改造清单](docs/phase-0/02-dynamic-refactor.md)、[交接稿](docs/phase-0/06-ab-handoff.md) 和 JSON 样例，周表仅勾选 A0。未改 Kotlin、Room、正式契约或素材。
+- 正式中文路径直接构建遇 AGP 路径检查和测试类加载失败。英文目录联接下 Gradle 8.7 执行 :app:testDebugUnitTest :app:assembleDebug 成功，40 项通过。API 35 模拟器两主题均以演示到站、内置剧本和本地试音完成；首趟验证 PNG 和重启恢复。
+- pip check 通过，unittest 16 项通过。deepseek-flash 实测文本、JSON、中文意图、角色问候、工具请求与主动超时；真实意图驱动 Mock B 一次修正得到待确认预览。
+- 未验证真机、实地定位、真实方言、拍摄录音分享、在线 Android 链路、真实 T1/T2、版本提交和 AB 联调。候选数据待共同审核。
+
 ## 2026-12-20 · 排定 12 月 21–27 日任务与 AB 分工
 
 - 新增[七天任务清单](docs/week-2026-12-21.md)，记录 A、B 任务和共同验收，明确接口、素材字段交接和周日原型交付范围。
