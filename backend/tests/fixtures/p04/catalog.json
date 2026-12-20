@@ -1,0 +1,223 @@
+{
+  "places": [
+    {
+      "placeId": "bridge",
+      "displayName": "桥",
+      "entrance": null,
+      "coordinateStatus": "PENDING",
+      "latitude": null,
+      "longitude": null,
+      "coordinateSystem": null,
+      "triggerRadiusMeters": null,
+      "openingHours": null,
+      "visitMinutes": 2,
+      "sourceUrls": []
+    },
+    {
+      "placeId": "bank",
+      "displayName": "堤",
+      "entrance": null,
+      "coordinateStatus": "PENDING",
+      "latitude": null,
+      "longitude": null,
+      "coordinateSystem": null,
+      "triggerRadiusMeters": null,
+      "openingHours": null,
+      "visitMinutes": 2,
+      "sourceUrls": []
+    },
+    {
+      "placeId": "market",
+      "displayName": "集市",
+      "entrance": null,
+      "coordinateStatus": "PENDING",
+      "latitude": null,
+      "longitude": null,
+      "coordinateSystem": null,
+      "triggerRadiusMeters": null,
+      "openingHours": null,
+      "visitMinutes": 2,
+      "sourceUrls": []
+    }
+  ],
+  "edges": [
+    {
+      "fromPlaceId": "bridge",
+      "toPlaceId": "bank",
+      "minutes": 10,
+      "source": "ESTIMATED",
+      "evidence": "合成测试值"
+    },
+    {
+      "fromPlaceId": "bank",
+      "toPlaceId": "market",
+      "minutes": 10,
+      "source": "ESTIMATED",
+      "evidence": "合成测试值"
+    },
+    {
+      "fromPlaceId": "bridge",
+      "toPlaceId": "market",
+      "minutes": 8,
+      "source": "ESTIMATED",
+      "evidence": "合成测试值"
+    }
+  ],
+  "characters": [
+    {
+      "characterId": "artist",
+      "displayName": "画师",
+      "characterType": "ORIGINAL",
+      "isPlayable": true,
+      "canBeNpc": false,
+      "verificationStatus": null,
+      "sourceUrls": []
+    }
+  ],
+  "facts": [
+    {
+      "factId": "start",
+      "acquisition": "WITNESSED",
+      "description": "看过桥景"
+    },
+    {
+      "factId": "seen",
+      "acquisition": "WITNESSED",
+      "description": "亲见线索"
+    },
+    {
+      "factId": "heard",
+      "acquisition": "HEARD",
+      "description": "听闻线索"
+    },
+    {
+      "factId": "trust",
+      "acquisition": "CHOICE",
+      "description": "选择相信"
+    }
+  ],
+  "events": [
+    {
+      "eventId": "event_0",
+      "placeIds": [
+        "bridge"
+      ],
+      "taskIds": [
+        "photo"
+      ],
+      "roleIds": [
+        "artist"
+      ],
+      "requiresAny": [],
+      "producesFactIds": [
+        "start"
+      ],
+      "excludesEventIds": []
+    },
+    {
+      "eventId": "event_1",
+      "placeIds": [
+        "bank"
+      ],
+      "taskIds": [
+        "photo"
+      ],
+      "roleIds": [
+        "artist"
+      ],
+      "requiresAny": [
+        [
+          "start",
+          "trust"
+        ]
+      ],
+      "producesFactIds": [
+        "seen"
+      ],
+      "excludesEventIds": []
+    },
+    {
+      "eventId": "event_2",
+      "placeIds": [
+        "market"
+      ],
+      "taskIds": [
+        "listen"
+      ],
+      "roleIds": [
+        "artist"
+      ],
+      "requiresAny": [
+        [
+          "start",
+          "trust"
+        ]
+      ],
+      "producesFactIds": [
+        "heard"
+      ],
+      "excludesEventIds": []
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "photo",
+      "placeIds": [
+        "bridge",
+        "bank",
+        "market"
+      ],
+      "taskType": "PHOTO",
+      "completion": "确认本趟照片及标签",
+      "resultType": "PhotoResult",
+      "estimatedMinutes": 3,
+      "allowedTagIds": [
+        "view"
+      ],
+      "allowedPhraseIds": [],
+      "tagLabels": {
+        "view": "水景"
+      }
+    },
+    {
+      "taskId": "listen",
+      "placeIds": [
+        "market"
+      ],
+      "taskType": "DIALECT",
+      "completion": "示范播毕且确认",
+      "resultType": "DialectResult",
+      "tagLabels": {},
+      "estimatedMinutes": 2,
+      "allowedTagIds": [],
+      "allowedPhraseIds": [
+        "greeting"
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "endingId": "reunited",
+      "storyId": "story",
+      "requiresAny": [
+        [
+          "trust",
+          "seen"
+        ],
+        [
+          "trust",
+          "heard"
+        ]
+      ]
+    }
+  ],
+  "themeIds": [
+    "reunion"
+  ],
+  "storyIds": [
+    "story"
+  ],
+  "phraseIds": [
+    "greeting"
+  ]
+}

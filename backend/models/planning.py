@@ -1,0 +1,295 @@
+"""P0.4 draft. Planning projections, not replacements for the content files."""
+
+from typing import Annotated, Literal, Self
+
+from pydantic import (
+    AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt,
+    StringConstraints, model_validator,
+)
+
+
+class Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+
+
+Id = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]*$")]
+Text = Annotated[str, StringConstraints(min_length=1)]
+
+
+def unique(values: list[str]) -> list[str]:
+    if len(set(values)) != len(values):
+        raise ValueError("duplicate ID")
+    return values
+
+
+Ids = Annotated[list[Id], AfterValidator(unique)]
+RequiredIds = Annotated[Ids, Field(min_length=1)]
+
+
+class Place(Contract):
+    placeId: Id
+    displayName: Text
+    entrance: Text | None
+    coordinateStatus: Literal["PENDING", "VERIFIED"]
+    latitude: Annotated[float, Field(ge=-90, le=90)] | None
+    longitude: Annotated[float, Field(ge=-180, le=180)] | None
+    coordinateSystem: Literal["GCJ02", "WGS84"] | None
+    triggerRadiusMeters: PositiveInt | None
+    openingHours: Text | None
+    visitMinutes: PositiveInt
+    sourceUrls: list[Text]
+
+    @model_validator(mode="after")
+    def check_coordinates(self) -> Self:
+        fields = self.latitude, self.longitude, self.coordinateSystem, self.triggerRadiusMeters
+        if self.coordinateStatus == "PENDING":
+            if any(value is not None for value in fields):
+                raise ValueError("pending coordinates must be null")
+        elif None in fields or not self.entrance or not self.sourceUrls:
+            raise ValueError("verified coordinates require entrance, values and sources")
+        return self
+
+
+class WalkEdge(Contract):
+    fromPlaceId: Id
+    toPlaceId: Id
+    minutes: PositiveInt | None
+    source: Literal["MEASURED", "ESTIMATED", "PENDING"]
+    evidence: Text | None
+
+    @model_validator(mode="after")
+    def check_edge(self) -> Self:
+        if self.fromPlaceId == self.toPlaceId:
+            raise ValueError("expected two different places")
+        if self.source == "PENDING":
+            if self.minutes is not None:
+                raise ValueError("pending edge has no travel time")
+        elif self.minutes is None or self.evidence is None:
+            raise ValueError("time and evidence required")
+        return self
+
+
+class Character(Contract):
+    characterId: Id
+    displayName: Text
+    characterType: Literal["ORIGINAL", "HISTORICAL", "FOLKLORE", "LITERARY"]
+    isPlayable: bool
+    canBeNpc: bool
+    verificationStatus: Literal["PENDING", "VERIFIED"] | None
+    sourceUrls: list[Text]
+
+    @model_validator(mode="after")
+    def check_role(self) -> Self:
+        if not (self.isPlayable or self.canBeNpc):
+            raise ValueError("character has no role")
+        if self.characterType != "ORIGINAL" and self.verificationStatus is None:
+            raise ValueError("verification status missing")
+        if self.verificationStatus == "VERIFIED" and not self.sourceUrls:
+            raise ValueError("sources missing")
+        return self
+
+
+class Fact(Contract):
+    factId: Id
+    acquisition: Literal["WITNESSED", "HEARD", "CHOICE"]
+    description: Text
+
+
+class Event(Contract):
+    eventId: Id
+    placeIds: RequiredIds
+    taskIds: RequiredIds
+    roleIds: Ids
+    requiresAny: list[RequiredIds]
+    producesFactIds: Ids
+    excludesEventIds: Ids
+
+
+class Ending(Contract):
+    endingId: Id
+    storyId: Id
+    requiresAny: list[RequiredIds]
+
+
+class TaskTemplate(Contract):
+    taskId: Id
+    placeIds: RequiredIds
+    taskType: Literal["PHOTO", "DIALECT"]
+    completion: Text
+    resultType: Literal["PhotoResult", "DialectResult"]
+    estimatedMinutes: PositiveInt
+    allowedTagIds: Ids
+    allowedPhraseIds: Ids
+    tagLabels: dict[Id, Text] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def check_result(self) -> Self:
+        photo = self.taskType == "PHOTO"
+        if photo != (self.resultType == "PhotoResult"):
+            raise ValueError("result type mismatch")
+        if bool(self.allowedTagIds) != photo or bool(self.allowedPhraseIds) == photo:
+            raise ValueError("invalid task options")
+        if set(self.tagLabels) != set(self.allowedTagIds):
+            raise ValueError("label keys must match allowed tags")
+        return self
+
+
+class TaskInstance(Contract):
+    taskInstanceId: Id
+    taskId: Id
+    eventId: Id
+
+
+class Stop(Contract):
+    stopId: Id
+    placeId: Id
+    tasks: list[TaskInstance]
+
+
+class Route(Contract):
+    stops: list[Stop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_instances(self) -> Self:
+        unique([s.stopId for s in self.stops])
+        unique([t.taskInstanceId for s in self.stops for t in s.tasks])
+        return self
+
+
+class Versions(Contract):
+    schemaVersion: Literal["p0.4-draft"]
+    scenePackId: Id
+    scenePackVersion: PositiveInt
+    tripId: Text
+    planVersion: NonNegativeInt
+    stateVersion: NonNegativeInt
+
+
+class PlanRequest(Contract):
+    base: Versions
+    roleId: Id
+    themeId: Id
+    startPlaceId: Id
+    endPlaceId: Id
+    startTime: AwareDatetime
+    budgetMinutes: PositiveInt
+    preferences: list[Text]
+
+
+class Snapshot(Contract):
+    request: PlanRequest
+    route: Route
+    currentStopId: Id
+    acquiredFactIds: Ids
+    selectedChoiceIds: Ids
+    completedTaskInstanceIds: Ids
+    visitedStopIds: Ids
+
+    @model_validator(mode="after")
+    def check_progress(self) -> Self:
+        stops = {s.stopId for s in self.route.stops}
+        if not {self.currentStopId, *self.visitedStopIds} <= stops:
+            raise ValueError("unknown stop")
+        done = {t.taskInstanceId for s in self.route.stops
+                if s.stopId in self.visitedStopIds for t in s.tasks}
+        if not set(self.completedTaskInstanceIds) <= done:
+            raise ValueError("unknown or unvisited task instance")
+        return self
+
+
+class ReplanRequest(Contract):
+    snapshot: Snapshot
+    currentPlaceId: Id
+    currentTime: AwareDatetime
+    remainingMinutes: PositiveInt
+    skipStopIds: Ids
+    refusedTaskInstanceIds: Ids
+
+    @model_validator(mode="after")
+    def check_targets(self) -> Self:
+        snap = self.snapshot
+        stops = {s.stopId for s in snap.route.stops}
+        tasks = {t.taskInstanceId for s in snap.route.stops for t in s.tasks}
+        if not set(self.skipStopIds) <= stops - set(snap.visitedStopIds):
+            raise ValueError("unknown or visited stop")
+        if not set(self.refusedTaskInstanceIds) <= tasks - set(snap.completedTaskInstanceIds):
+            raise ValueError("unknown or completed task")
+        return self
+
+
+class Preview(Contract):
+    summary: Text
+    totalMinutes: PositiveInt
+    placeIdsInOrder: list[Id] = Field(min_length=1)
+
+
+class Proposal(Contract):
+    proposalId: Id
+    base: Versions
+    operation: Literal["PLAN", "REPLAN"]
+    preview: Preview
+    remainingRoute: Route
+    reason: Text
+    projectedFactIds: Ids
+    endingId: Id
+
+    @model_validator(mode="after")
+    def check_preview(self) -> Self:
+        if self.preview.placeIdsInOrder != [s.placeId for s in self.remainingRoute.stops]:
+            raise ValueError("preview does not match route")
+        return self
+
+
+class Conflict(Contract):
+    """Deterministic no-solution (BUDGET_EXCEEDED, CAUSAL_GAP) must not be
+    confused with TIMEOUT, which allows a bounded retry."""
+    code: Literal["INVALID_REFERENCE", "BUDGET_EXCEEDED", "CAUSAL_GAP", "TIMEOUT", "STALE_VERSION"]
+    field: Text
+    message: Text
+    retryable: bool
+
+
+class ToolRequest(Contract):
+    tool: Literal["plan", "replan"]
+    arguments: PlanRequest | ReplanRequest
+
+    @model_validator(mode="after")
+    def check_tool(self) -> Self:
+        if (self.tool == "plan") != isinstance(self.arguments, PlanRequest):
+            raise ValueError("tool and arguments disagree")
+        return self
+
+
+class ConfirmCommand(Contract):
+    commandId: Text
+    proposal: Proposal
+
+    def matches_base(self, local: Versions) -> bool:
+        """Compare the full proposal context without applying a command."""
+        return self.proposal.base == local
+
+
+class Confirmed(Contract):
+    commandId: Text
+    committed: Versions
+
+
+class CandidateResult(Contract):
+    candidate: Proposal
+
+
+class Failure(Contract):
+    error: Conflict
+
+
+class Catalog(Contract):
+    places: list[Place]
+    edges: list[WalkEdge]
+    characters: list[Character]
+    facts: list[Fact]
+    events: list[Event]
+    tasks: list[TaskTemplate]
+    endings: list[Ending]
+    themeIds: Ids
+    storyIds: Ids
+    phraseIds: Ids

@@ -1,11 +1,43 @@
 # 代码修改日志
 
+## 2026-12-20 · 同步 main a5e8cd3 并完成 AB0 接口评审
+
+- 范围：合并 origin/main（PR #14）；新增 [AB0 决议](docs/AB0-decision.md)、[交叉测试](backend/tests/test_ab0_crosswalk.py)、[因果缺口样例](backend/tests/fixtures/p04/causal_gap.json)；修改 `backend/models/planning.py`、`backend/tests/test_planning_contract.py`、[契约草案](docs/B-planning-contract.md)、[B 验收](docs/B-acceptance.md) 与 [B→A 交接](B-to-A-handoff.md)。未改 Kotlin、Room、Android 页面、正式公共契约或素材。
+- 合并：B 分支与 origin/main 无分叉，快进至 a5e8cd3；仅 `CHANGELOG.md` 冲突，按"双方记录都保留"解决。合并前把未提交成果（含未跟踪目录）整体 stash，恢复后 5 张 PNG 哈希不变，`.py`/`.json`/`.md` 内容一致、仅换行符由 LF 变 CRLF。
+- AB0：线上契约定为 B 的严格模型，A0 报文降为适配层输入并逐字段登记 45 项映射或丢弃理由；冲突码统一为五值闭集并新增 `CAUSAL_GAP` 区分确定性无解与超时；版本内嵌 `base`、从 0 起算、预览不发号；演示集冻结 `sudi`、`shouxin_zaihui` 与 `met_bai`/`doubt`/`heard_doubt`/`trust_bai`；主展示旅程定为断桥→（可跳）白堤→苏堤，预算 120、扰动剩余 30，A0 的 100/60/48 分钟作废。
+- 验证：Python 3.12.7 的 `.venv` 下 `pytest backend/tests -q -W error --ignore=backend/tests/agents` 31 项通过（契约 16、交叉 8、原 HTTP 与求解器回归 7）；交叉测试单跑 8 项通过；读 `causal_gap.json` 输出 `CAUSAL_GAP`；`tool.json` 预览仍为 12 分钟与 `market`。A 的 agents 依赖不在该环境，未复跑其 16 项 unittest。
+- 未验证/未完成：`/plan`、`/replan` 未实现；Kotlin 快照尚未承载 `route` 与实例 ID（B4-5/B4-7）；A 未复签 R1～R9；正式数据集、步行矩阵、内容时长与结局可达性未冻结。
+
 ## 2026-12-20 · A 端首日审查、智能体与 AB0 草案
 
 - backend/ 增加 A 端隔离依赖、配置模板、OpenAI 兼容适配、五角色 LangGraph 示例和测试；.gitignore 排除虚拟环境与缓存。新增 [阶段报告](docs/phase-0/07-test-report.md)、[改造清单](docs/phase-0/02-dynamic-refactor.md)、[交接稿](docs/phase-0/06-ab-handoff.md) 和 JSON 样例，周表仅勾选 A0。未改 Kotlin、Room、正式契约或素材。
 - 正式中文路径直接构建遇 AGP 路径检查和测试类加载失败。英文目录联接下 Gradle 8.7 执行 :app:testDebugUnitTest :app:assembleDebug 成功，40 项通过。API 35 模拟器两主题均以演示到站、内置剧本和本地试音完成；首趟验证 PNG 和重启恢复。
 - pip check 通过，unittest 16 项通过。deepseek-flash 实测文本、JSON、中文意图、角色问候、工具请求与主动超时；真实意图驱动 Mock B 一次修正得到待确认预览。
 - 未验证真机、实地定位、真实方言、拍摄录音分享、在线 Android 链路、真实 T1/T2、版本提交和 AB 联调。候选数据待共同审核。
+
+## 2026-12-20 · B P0.4 共用规划模型与契约草案
+
+- 新增规划数据模型、四组成功与失败 JSON、合成内容样例、契约测试及[字段字典](docs/B-planning-contract.md)。同步后端说明、周清单、B 验收和 A 侧交接，保留旧档及现有服务行为。
+- 执行样例试读、契约测试和后端严格回归，预览为 12 分钟，15 项契约及全部 22 项后端测试通过。
+- AB0 联合评审、真实 HTTP 规划与修复、模型工具调用及 Android 确认写入未验证。
+
+## 2026-12-20 · B P0.3 图与求解器验证
+
+- 在 backend/requirements.txt 固定 NetworkX、OR-Tools 及新增依赖，补充官方示例和三点有向图测试，更新启动说明、[选型记录](docs/B-solver-selection.md)、周清单和验收记录。
+- Windows 11、Python 3.12.7 下 pip check 通过，后端严格测试 7 项通过。保留先后依赖时 9 分钟可行、8 分钟确定无解，取消依赖后最优耗时 5 分钟。
+- 仅验证合成数据。未测正式旅程、真实模型、其他平台及规模性能。未修改服务接口与 Android 行为。
+
+## 2026-12-20 · B P0.2 本地 FastAPI 服务
+
+- 新增 backend 入口、健康路由、Pydantic 响应、依赖清单、配置示例、启动说明和请求测试。忽略虚拟环境及测试缓存，更新周清单、B 验收记录和 A 侧交接。
+- Python 3.12.7 两个隔离环境 pip check 均通过，严格请求测试各 2 项通过。干净环境按固定版本安装后实际启动 Uvicorn，验证 /health 与 /openapi.json，无模型时明确返回不可用。
+- 未验证 Python 3.14、其他平台、Android 真机、在线模型和算法。本次未修改 Android 代码。
+
+## 2026-12-20 · B P0.1 旧旅程链路审查与基线回归
+
+- 新增 [B 验收记录](docs/B-acceptance.md)，勾选周清单 B0-1。记录固定身份、两站顺序、任务结果索引、重复提交与旧档回放限制。未改应用代码或公共接口。
+- 强制重跑 Android Debug 单测及构建，40 项测试全部通过，生成 APK。运行 tools/verify-arrival.ps1 通过，覆盖拍照后恢复、无录音结局、重复提交和写入回滚。
+- 未验证真实 Room 并发、杀进程恢复、真机定位与媒体、在线模型。新命令 ID 重交相同结果的事件数待核对。
 
 ## 2026-12-20 · 排定 12 月 21–27 日任务与 AB 分工
 
