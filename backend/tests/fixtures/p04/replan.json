@@ -1,0 +1,217 @@
+{
+  "success": {
+    "request": {
+      "snapshot": {
+        "request": {
+          "base": {
+            "schemaVersion": "p0.4-draft",
+            "scenePackId": "fixture_lake",
+            "scenePackVersion": 1,
+            "tripId": "demo-01",
+            "planVersion": 1,
+            "stateVersion": 3
+          },
+          "roleId": "artist",
+          "themeId": "reunion",
+          "startPlaceId": "bridge",
+          "endPlaceId": "market",
+          "startTime": "2026-12-21T10:00:00+08:00",
+          "budgetMinutes": 45,
+          "preferences": [
+            "观察"
+          ]
+        },
+        "route": {
+          "stops": [
+            {
+              "stopId": "stop_0",
+              "placeId": "bridge",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_0",
+                  "taskId": "photo",
+                  "eventId": "event_0"
+                }
+              ]
+            },
+            {
+              "stopId": "stop_1",
+              "placeId": "bank",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_1",
+                  "taskId": "photo",
+                  "eventId": "event_1"
+                }
+              ]
+            },
+            {
+              "stopId": "stop_2",
+              "placeId": "market",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_2",
+                  "taskId": "listen",
+                  "eventId": "event_2"
+                }
+              ]
+            }
+          ]
+        },
+        "currentStopId": "stop_1",
+        "acquiredFactIds": [
+          "start",
+          "trust"
+        ],
+        "selectedChoiceIds": [
+          "believe"
+        ],
+        "completedTaskInstanceIds": [
+          "item_0"
+        ],
+        "visitedStopIds": [
+          "stop_0"
+        ]
+      },
+      "currentPlaceId": "bridge",
+      "currentTime": "2026-12-21T10:05:00+08:00",
+      "remainingMinutes": 30,
+      "skipStopIds": [
+        "stop_1"
+      ],
+      "refusedTaskInstanceIds": []
+    },
+    "response": {
+      "candidate": {
+        "proposalId": "shorter",
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "fixture_lake",
+          "scenePackVersion": 1,
+          "tripId": "demo-01",
+          "planVersion": 1,
+          "stateVersion": 3
+        },
+        "operation": "REPLAN",
+        "preview": {
+          "summary": "跳过堤，直接去集市听读",
+          "totalMinutes": 12,
+          "placeIdsInOrder": [
+            "market"
+          ]
+        },
+        "remainingRoute": {
+          "stops": [
+            {
+              "stopId": "stop_2",
+              "placeId": "market",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_2",
+                  "taskId": "listen",
+                  "eventId": "event_2"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "保留相信的选择，结局允许听闻，仍须完成听读",
+        "projectedFactIds": [
+          "heard"
+        ],
+        "endingId": "reunited"
+      }
+    }
+  },
+  "failure": {
+    "request": {
+      "snapshot": {
+        "request": {
+          "base": {
+            "schemaVersion": "p0.4-draft",
+            "scenePackId": "fixture_lake",
+            "scenePackVersion": 1,
+            "tripId": "demo-01",
+            "planVersion": 1,
+            "stateVersion": 3
+          },
+          "roleId": "artist",
+          "themeId": "reunion",
+          "startPlaceId": "bridge",
+          "endPlaceId": "market",
+          "startTime": "2026-12-21T10:00:00+08:00",
+          "budgetMinutes": 45,
+          "preferences": [
+            "观察"
+          ]
+        },
+        "route": {
+          "stops": [
+            {
+              "stopId": "stop_0",
+              "placeId": "bridge",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_0",
+                  "taskId": "photo",
+                  "eventId": "event_0"
+                }
+              ]
+            },
+            {
+              "stopId": "stop_1",
+              "placeId": "bank",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_1",
+                  "taskId": "photo",
+                  "eventId": "event_1"
+                }
+              ]
+            },
+            {
+              "stopId": "stop_2",
+              "placeId": "market",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_2",
+                  "taskId": "listen",
+                  "eventId": "event_2"
+                }
+              ]
+            }
+          ]
+        },
+        "currentStopId": "stop_1",
+        "acquiredFactIds": [
+          "start",
+          "trust"
+        ],
+        "selectedChoiceIds": [
+          "believe"
+        ],
+        "completedTaskInstanceIds": [
+          "item_0"
+        ],
+        "visitedStopIds": [
+          "stop_0"
+        ]
+      },
+      "currentPlaceId": "bridge",
+      "currentTime": "2026-12-21T10:05:00+08:00",
+      "remainingMinutes": 1,
+      "skipStopIds": [
+        "stop_1"
+      ],
+      "refusedTaskInstanceIds": []
+    },
+    "response": {
+      "error": {
+        "code": "BUDGET_EXCEEDED",
+        "field": "remainingMinutes",
+        "message": "仅步行已需 8 分钟",
+        "retryable": false
+      }
+    }
+  }
+}

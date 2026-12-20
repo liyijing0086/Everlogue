@@ -1,0 +1,125 @@
+{
+  "success": {
+    "request": {
+      "commandId": "confirm-01",
+      "proposal": {
+        "proposalId": "shorter",
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "fixture_lake",
+          "scenePackVersion": 1,
+          "tripId": "demo-01",
+          "planVersion": 1,
+          "stateVersion": 3
+        },
+        "operation": "REPLAN",
+        "preview": {
+          "summary": "跳过堤，直接去集市听读",
+          "totalMinutes": 12,
+          "placeIdsInOrder": [
+            "market"
+          ]
+        },
+        "remainingRoute": {
+          "stops": [
+            {
+              "stopId": "stop_2",
+              "placeId": "market",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_2",
+                  "taskId": "listen",
+                  "eventId": "event_2"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "保留相信的选择，结局允许听闻，仍须完成听读",
+        "projectedFactIds": [
+          "heard"
+        ],
+        "endingId": "reunited"
+      }
+    },
+    "local": {
+      "schemaVersion": "p0.4-draft",
+      "scenePackId": "fixture_lake",
+      "scenePackVersion": 1,
+      "tripId": "demo-01",
+      "planVersion": 1,
+      "stateVersion": 3
+    },
+    "response": {
+      "commandId": "confirm-01",
+      "committed": {
+        "schemaVersion": "p0.4-draft",
+        "scenePackId": "fixture_lake",
+        "scenePackVersion": 1,
+        "tripId": "demo-01",
+        "planVersion": 2,
+        "stateVersion": 4
+      }
+    }
+  },
+  "failure": {
+    "request": {
+      "commandId": "confirm-01",
+      "proposal": {
+        "proposalId": "shorter",
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "fixture_lake",
+          "scenePackVersion": 1,
+          "tripId": "demo-01",
+          "planVersion": 1,
+          "stateVersion": 3
+        },
+        "operation": "REPLAN",
+        "preview": {
+          "summary": "跳过堤，直接去集市听读",
+          "totalMinutes": 12,
+          "placeIdsInOrder": [
+            "market"
+          ]
+        },
+        "remainingRoute": {
+          "stops": [
+            {
+              "stopId": "stop_2",
+              "placeId": "market",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_2",
+                  "taskId": "listen",
+                  "eventId": "event_2"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "保留相信的选择，结局允许听闻，仍须完成听读",
+        "projectedFactIds": [
+          "heard"
+        ],
+        "endingId": "reunited"
+      }
+    },
+    "local": {
+      "schemaVersion": "p0.4-draft",
+      "scenePackId": "fixture_lake",
+      "scenePackVersion": 1,
+      "tripId": "demo-01",
+      "planVersion": 1,
+      "stateVersion": 4
+    },
+    "response": {
+      "error": {
+        "code": "STALE_VERSION",
+        "field": "base.stateVersion",
+        "message": "状态已变化，请重新计算",
+        "retryable": false
+      }
+    }
+  }
+}

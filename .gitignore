@@ -1,3 +1,9 @@
+# Local Python environment and test caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
 # Local Android configuration and caches
 local.properties
 .gradle/

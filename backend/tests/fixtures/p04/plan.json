@@ -1,0 +1,119 @@
+{
+  "success": {
+    "request": {
+      "base": {
+        "schemaVersion": "p0.4-draft",
+        "scenePackId": "fixture_lake",
+        "scenePackVersion": 1,
+        "tripId": "demo-01",
+        "planVersion": 0,
+        "stateVersion": 0
+      },
+      "roleId": "artist",
+      "themeId": "reunion",
+      "startPlaceId": "bridge",
+      "endPlaceId": "market",
+      "startTime": "2026-12-21T10:00:00+08:00",
+      "budgetMinutes": 45,
+      "preferences": [
+        "观察"
+      ]
+    },
+    "response": {
+      "candidate": {
+        "proposalId": "original",
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "fixture_lake",
+          "scenePackVersion": 1,
+          "tripId": "demo-01",
+          "planVersion": 0,
+          "stateVersion": 0
+        },
+        "operation": "PLAN",
+        "preview": {
+          "summary": "沿桥、堤到集市",
+          "totalMinutes": 34,
+          "placeIdsInOrder": [
+            "bridge",
+            "bank",
+            "market"
+          ]
+        },
+        "remainingRoute": {
+          "stops": [
+            {
+              "stopId": "stop_0",
+              "placeId": "bridge",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_0",
+                  "taskId": "photo",
+                  "eventId": "event_0"
+                }
+              ]
+            },
+            {
+              "stopId": "stop_1",
+              "placeId": "bank",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_1",
+                  "taskId": "photo",
+                  "eventId": "event_1"
+                }
+              ]
+            },
+            {
+              "stopId": "stop_2",
+              "placeId": "market",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_2",
+                  "taskId": "listen",
+                  "eventId": "event_2"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "含两次观察和一次听读",
+        "projectedFactIds": [
+          "start",
+          "seen",
+          "heard"
+        ],
+        "endingId": "reunited"
+      }
+    }
+  },
+  "failure": {
+    "request": {
+      "base": {
+        "schemaVersion": "p0.4-draft",
+        "scenePackId": "fixture_lake",
+        "scenePackVersion": 1,
+        "tripId": "demo-01",
+        "planVersion": 0,
+        "stateVersion": 0
+      },
+      "roleId": "artist",
+      "themeId": "reunion",
+      "startPlaceId": "bridge",
+      "endPlaceId": "missing",
+      "startTime": "2026-12-21T10:00:00+08:00",
+      "budgetMinutes": 45,
+      "preferences": [
+        "观察"
+      ]
+    },
+    "response": {
+      "error": {
+        "code": "INVALID_REFERENCE",
+        "field": "endPlaceId",
+        "message": "未知地点",
+        "retryable": false
+      }
+    }
+  }
+}

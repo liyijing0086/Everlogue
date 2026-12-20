@@ -1,5 +1,29 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-20 · AB0 决议：接口、ID、版本与主展示旅程（B → A，待复签）
+
+- 先读 [AB0 联合评审决议](docs/AB0-decision.md)。B 侧已就 D1～D7 给出结论，并列出 [R1～R9 复签清单](docs/AB0-decision.md#9-a-复签清单r1r9)；A 回复前周表 AB0-1～6 保持未勾选。
+- 接口：线上只认 B 的严格模型。A 的 [interfaces.json](docs/phase-0/interfaces.json) 降为 Mock 样例。初始请求需补 `endPlaceId`、`startTime`、`base` 六字段；修复请求需补 `snapshot.route`、`visitedStopIds` 与任务实例 ID；输出候选需补 `taskInstanceId`、`eventId`，并去掉 `validationRef`。
+- 冲突码：`BUDGET`→`BUDGET_EXCEEDED`、`INVALID`→`INVALID_REFERENCE`，其余同名；B 新增 `CAUSAL_GAP` 以区分确定性无解与 `TIMEOUT`（样例见 [causal_gap.json](backend/tests/fixtures/p04/causal_gap.json)）。A 的 `allowTestimony`、`feedback`、`goal`、`missingFacts` 不再上线。
+- 版本：`base` 六字段，从 0 起算；预览与拒绝不发号，确认后 `planVersion` 与 `stateVersion` 同时 +1；`base` 与本地快照不一致即 `STALE_VERSION`，须重新观察后再算。A 的 `Version` 需改为非负。
+- ID：形态规则不变；演示集苏堤 `ex_su`→`sudi`（`ex_` 是仅演算前缀），结局 `shouxin_zaihui`，事实 `met_bai`、`doubt`、`heard_doubt`、`trust_bai`。`s4` 是补偿新增实例，`s3` 保留历史且不复用。
+- 旅程：断桥 →（可跳）白堤 → 苏堤；原预算 120，扰动剩余 30。听闻分支由结局条件第二组表达；若必须亲见，则 `/replan` 返回 `CAUSAL_GAP`。A0 的 100、60、48 分钟均为占位值，不再作为验收依据。
+- A 需调整的位置：`docs/phase-0/interfaces.json`、`backend/agents/demo.py` 的 `RepairRequest`/`ToolResult`/`AgentProposal`、`backend/tests/agents/test_demo.py` 的断言，以及 Android 的版本类型与快照字段。快照里的 `route` 依赖 B4-5/B4-7（12/25），此前 T2 只用样例路线联调。
+- 旧数据：不迁移、不回写。旧 v1–v3 仍按原内容与剧本回放，现有两站演示不受影响。
+- 联调验收：B 侧 `pytest backend/tests -q -W error --ignore=backend/tests/agents` 应 31 项通过（含交叉测试 8 项），交叉测试 [test_ab0_crosswalk.py](backend/tests/test_ab0_crosswalk.py) 单跑 8 项通过；A 侧需独立读通 `causal_gap.json` 并逐条回复复签项。`/plan`、`/replan` 尚未实现，本轮不宣称真实规划可用。
+
+## 2026-12-20 · P0.4 共享契约草案，待 A 评审
+
+- 先读[字段字典与 AB0 清单](docs/B-planning-contract.md)，按其中命令试读 [JSON](backend/tests/fixtures/p04/)。核对 plan、replan、tool 和 confirm 的 success、failure 两种响应。当前无在线规划接口。
+- A 的 agents 后续传 tool 与 arguments，Android TripViewModel 后续只展示 candidate.preview。拒绝丢弃候选，接受后交本地 TripService 确认，再观察新快照。命令重试沿用 commandId，任一版本过期则重新读取和计算。页面与模型均不写进度。
+- 本次 A 不用改生产代码或迁移旧数据。现有两站和 Room 回放仍按旧契约。请 A 核对字段、正式名单、分支、演示路线和证据替代限制。联合验收需 A 实际读通样例，确认 34 分钟原计划、12 分钟调整预览、四类错误和无写入边界。
+
+## 2026-12-20 · P0.2 本机服务入口
+
+- 按 [后端说明](backend/README.md) 创建 Python 3.12 虚拟环境并安装依赖。先启动 backend.main:app，再 GET /health，最后 GET /openapi.json 核对响应模型。
+- 本机默认地址为 http://127.0.0.1:8000。验收时应得到 200、status=ok、model_available=false，文档含 HealthResponse。服务可用不代表模型已接通。
+- A 无需修改 Android 页面、网络配置或旧数据。手机的回环地址指向手机自身，真机接入另行联调。当前接口不读写旅程或 Room。
+
 ## 2026-12-13 · 西湖素材库与 AB2 接入准备
 
 接口草案见 [建设清单](docs/west-lake-database.md)、[字段与样例](west-lake-content/README.md) 和 [一次生成示例](west-lake-content/ai-rules.md)。本轮只交付静态文件与说明。新目录独立于 Android sourceSets，现有 Kotlin、Room 和 Debug 装配继续使用当前契约。
