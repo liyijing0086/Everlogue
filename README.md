@@ -1,17 +1,23 @@
-# 入景 Android 演示工程
+# 入景 Everlogue
+
+**[项目总体架构 · 西湖篇](docs/architecture.md)**　新版开发从这里开始。入景负责景剧联合规划与途中修复，行囊保留听景、识景、拾遗，行迹仅输出故事卡。需要导航时跳转外部应用。
+
+**[12 月 21–27 日任务清单与 AB 分工](docs/week-2026-12-21.md)**　A 负责多智能体、内容生成与 Android 交互，B 负责联合规划、因果修复、服务与旅程状态。12 月 27 日验收原型，1 月 10 日交付稳定基础版。
 
 ## 西湖篇协作入口
 
-- [素材库设计与 AB 分工](docs/west-lake-database.md) · [JSON 填写手册](west-lake-content/README.md) · [AI 输入输出示例](west-lake-content/ai-rules.md) · [资源索引](west-lake-content/assets.json)
+- [素材库设计与 AB 分工](docs/west-lake-database.md) · [JSON 填写手册](west-lake-content/README.md) · [旧版 AI 输入输出示例](west-lake-content/ai-rules.md) · [资源索引](west-lake-content/assets.json)
 - [UI 设计与分层素材](docs/design/assets/README.md) · [主题和人物预览](docs/design/assets/theme-role/overview.jpg) · [设计组件清单](docs/design/assets/catalog.csv)
 
 [01 首页](docs/design/01-home.md) · [02 选择主题风格](docs/design/02-theme.md) · [03 选择人物](docs/design/03-role.md) · [04 行程设置](docs/design/04-trip-settings.md) · [05 地图选点](docs/design/05-map-picker.md) · [06 生成行程](docs/design/06-generating.md) · [07 行程预览](docs/design/07-trip-preview.md) · [08 故事序章与画坊师傅](docs/design/08-prologue.md)
 
-当前 Android Demo 已包含首页与身份选择页，仍按身份、主题的顺序进入固定两站体验。设计稿采用先主题、后人物的流程，动态路线和新内容包接入安排在 AB2。六个业务 JSON 是待填写的空数组，候选图保存在 `west-lake-content/art/`。
+当前 Android Demo 已包含首页与身份选择页，仍按身份、主题的顺序进入固定两站体验。设计稿采用先主题、后人物的流程，动态路线和正式内容包的接入按本周清单推进。六个业务 JSON 是待填写的空数组，候选图保存在 `west-lake-content/art/`。
 
 成员 A 的 Android 工程从仓库根目录以单 `app` 模块打开；团队规范与样例位于 `west-lake-team-specs-v0.1.1/`。
 
 ## 环境与构建
+
+> 以下构建、联调与回归步骤适用于现有两站 Demo。新版功能及验收以七天任务清单为准。
 
 需要 JDK 17、Android SDK Platform 35、Android SDK Build-Tools 35.x 与可访问 Google Maven、Maven Central、Gradle distributions 的网络。Android Studio 用 JDK 17 同步。Windows PowerShell：
 
@@ -28,7 +34,7 @@ Debug 版支持两个西湖主题。页面通过 AppGraph 调用 B 的 TripServi
 
 到站提供演示、手动和 GPS 入口，三者都调用 `reportArrival`。GPS 需授予位置权限，且场景 Place 须提供已核实的 WGS84 坐标和触发半径。当前共享样例缺少这些字段，GPS 会提示改用手动或演示到站。柳浪闻莺须从系统文件选择器选一张有效本地照片，再选择柳影或湖光并确认。照片登记到当前行程，默认不用于故事卡；打开独立的故事卡授权开关后，预览和导出 PNG 才包含照片。拒绝授权仍可完成任务并导出文字卡。方言联调提示音只打包在 Debug APK 中。
 
-两人分工、P0/P1/P2 出口条件与设备验收步骤见 [阶段计划](ROADMAP.md)。
+P0/P1/P2 演示记录与旧版设备验收步骤见 [阶段计划](ROADMAP.md)。
 
 ### P2 演示候选包（2026-12-11）
 
