@@ -6,6 +6,8 @@
 
 **[12 月 21–27 日任务清单与 AB 分工](docs/week-2026-12-21.md)**　A 负责多智能体、内容生成与 Android 交互，B 负责联合规划、因果修复、服务与旅程状态。12 月 27 日验收原型，1 月 10 日交付稳定基础版。
 
+参赛队伍为「游点东西」队。[项目 Logo 与队伍 Logo 定稿](docs/design/brand.md)
+
 ## 西湖篇协作入口
 
 - [素材库设计与 AB 分工](docs/west-lake-database.md) · [JSON 填写手册](west-lake-content/README.md) · [旧版 AI 输入输出示例](west-lake-content/ai-rules.md) · [资源索引](west-lake-content/assets.json)
