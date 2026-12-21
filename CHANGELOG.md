@@ -1,5 +1,28 @@
 # 代码修改日志
 
+## 2026-12-21 · 西湖经典原型版与离线检索
+
+- 备份旧内容和校验套件。重填三主题、六身份、十驻点与 13 条去重人物记录，关联 15 个故事、45 个事件、40 个任务、60 条知识、8 条方言及 12 个结局。新增 Catalogue 与五例演示，更新校验、测试、填写说明与[交接](docs/west-lake-v1/03-ab-handoff.md)。
+- python -m backend.services.knowledge.check_content 通过。python -m backend.services.knowledge.demo_content 实测三次对话上下文、一次隔代读卷、一次本人回忆。python -m pytest backend/tests -q 通过 92 项和 10 个子测试，单跑原契约与智能体通过 62 项和 6 个子测试。离线演示得到 heard_doubt，--witness 得到 CAUSAL_GAP。
+- 尚未验证真实模型输出、连续会话、实地可达性、扩展任务执行、结局触发、音频授权与 UI。B 的地理数据仍为空。
+
+## 2026-12-21 · 西湖素材库 V1.0 A 端数据与校验
+
+- 正式写入 3 个主题、6 个游客身份、6 个 NPC、6 个母题和 8 条方言文字。按[合并交接](docs/west-lake-v1/03-ab-handoff.md)提供 8 组地点字段、60 条文化记录和 12 个结局，不占用 B 的地理与触发字段。周表更新 A1-1～7。
+- 新增 backend/services/knowledge/check_content.py 和测试。运行 python -m backend.services.knowledge.check_content 通过。python -m pytest backend/tests -q -W error 通过 80 项及 17 个子测试。排除新版及历史内容套件后通过 62 项及 6 个子测试。离线 demo 和 --witness 分别得到 heard_doubt 与 CAUSAL_GAP。手工复核人物关系、来源和分主题使用限制。
+- 未验证真实游览、地理成本、结局可达性、音频授权及 UI。没有将候选位置作为有效外键，40 个事件、40 个任务和 15 组替代尚未建设。未改 Android 或规划模型。
+
+## 2026-12-21 · 撤回 A1.1 初稿，按新版架构重建
+
+- 将旧主题、人物与专用检查器隔离到 backend/tests，旧交接单停用，重新打开 A1-1～3。见[重建说明](docs/content-restart.md)。
+- python -m pytest backend/tests -q -W error -p no:cacheprovider 通过 69 项及 10 个子测试。含历史样例，未验证新内容、Android 或实地路线。
+
+## 2026-12-21 · A1.1 西湖主题、人物和候选名单
+
+- A1-1～3 写入 3 个主题、6 位游客和 8 位 NPC（共 12 人），关联 27 个资源。新增[盘点](docs/phase-1/01-content-inventory.md)、人物设计、ID 登记、五张矩阵与 [AB0-5 复核单](docs/phase-1/05-ab1-handoff.md)。同步周表，未勾选共同验收。
+- 新增只读检查器与回归测试。联合环境运行 python -m backend.services.knowledge.check_content 通过，8 个候选地点、31 个主题内搭档组合。python -m pytest backend/tests -q -W error 通过 69 项和 10 个子测试，排除 test_content.py 的原套件通过 62 项和 6 个子测试。python -m backend.agents.demo 与追加 --witness 的离线演示分别得到听闻候选和 CAUSAL_GAP。
+- 未验证现场可达、馆藏授权、小青传本与运行时披露控制。地点外键待 B 落库，五位原创 NPC 缺图。未改 Android、B 端模型与数据，未接真实求解或付费模型。
+
 ## 2026-12-20 · A0.5 契约复签、只读适配与交叉验证
 
 - [A 端复签](docs/AB0-A-review.md) 记录 D1–D7、R1–R9、Android 依赖和 A1 边界。采用 B 公共模型，更新 A 智能体、Mock、模型探针输入、报文和轨迹；旧报文归档，历史真实日志未改。
