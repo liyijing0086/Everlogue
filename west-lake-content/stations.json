@@ -1,0 +1,12 @@
+[
+  {"placeId":"duanqiao","displayName":"断桥残雪","area":"白堤东端","intro":"在桥外看堤线断续，分辨相遇和重逢。","restrictions":["勿在桥心停步，不要求积雪"],"npcId":"xiao_qing","coordinateStatus":"PENDING"},
+  {"placeId":"qingbo_gate","displayName":"清波门","area":"西湖东南岸","intro":"沿地名读城门旧事，比对信中地址。","restrictions":["只看公共标识，不寻访私人住宅"],"npcId":"xu_xian","coordinateStatus":"PENDING"},
+  {"placeId":"leifeng_pagoda","displayName":"雷峰塔","area":"夕照山","intro":"分别读塔的年代与塔下的传说。","restrictions":["不取砖、不越栏，塔内另核"],"npcId":"bai_suzhen","coordinateStatus":"PENDING"},
+  {"placeId":"wansong_academy","displayName":"万松书院","area":"万松岭","intro":"从门堂与讲学记录进入同窗想象。","restrictions":["不打扰教学和礼仪"],"npcId":"liang_shanbo","coordinateStatus":"PENDING"},
+  {"placeId":"long_bridge","displayName":"长桥","area":"西湖东南岸","intro":"从短桥与长别的反差理解送行。","restrictions":["岸上观察，不在桥面折返"],"npcId":"zhu_yingtai","coordinateStatus":"PENDING"},
+  {"placeId":"sudi","displayName":"苏堤春晓","area":"西湖堤线","intro":"把湖景中的堤、桥看作治水与往来的线索。","restrictions":["远离车道，不靠近水沿"],"npcId":"su_shi","coordinateStatus":"PENDING"},
+  {"placeId":"crane_pavilion","displayName":"放鹤亭","area":"孤山北麓","intro":"用梅影和书迹理解来访与独处。","restrictions":["不折枝，不入墓园索迹"],"npcId":"lin_bu","coordinateStatus":"PENDING"},
+  {"placeId":"yue_temple","displayName":"岳王庙","area":"栖霞岭南麓","intro":"区分将军生平、史书和后人题刻。","restrictions":["安静肃立，不拍祭扫者，不触碑"],"npcId":"yue_fei","coordinateStatus":"PENDING"},
+  {"placeId":"yu_shrine","displayName":"于谦祠","area":"三台山","intro":"从诗作、祠名和守城记忆看民生抉择。","restrictions":["静读，不组织表演或拓印"],"npcId":"yu_qian","coordinateStatus":"PENDING"},
+  {"placeId":"qiu_jin_tomb","displayName":"西泠桥·秋瑾墓","area":"西泠桥畔","intro":"从办报、友人和墓地沿革理解行动与纪念。","restrictions":["静默，不摆拍、不献置物品、不打扰祭扫"],"npcId":"qiu_jin","coordinateStatus":"PENDING"}
+]

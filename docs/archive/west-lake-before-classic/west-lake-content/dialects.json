@@ -1,0 +1,122 @@
+[
+  {
+    "phraseId": "hz_chat",
+    "displayName": "聊得投机",
+    "dialectText": "从早间头话到夜到头",
+    "mandarinMeaning": "从早说到晚",
+    "context": "旧友重逢，亲热，适合挑选回信开场",
+    "culture": "杭州方言采集报道以此说明交谈时长",
+    "placeIds": [],
+    "audioAssetId": null,
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://mdaily.hangzhou.com.cn/hzrb/2026/02/13/article_detail_1_20260213A088.html"
+    ],
+    "sourceGap": "只核文字和语义，未录音、未获音频许可，不可用于播放任务。"
+  },
+  {
+    "phraseId": "hz_close",
+    "displayName": "就快到",
+    "dialectText": "一耐耐路",
+    "mandarinMeaning": "只剩一点路",
+    "context": "同伴问路，安慰，适合辨别路程口语",
+    "culture": "老杭州公交问路记忆中的相对距离，不作路线估时",
+    "placeIds": [],
+    "audioAssetId": null,
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_0.htm"
+    ],
+    "sourceGap": "只核文字和语义，未录音、未获音频许可，不可用于播放任务。"
+  },
+  {
+    "phraseId": "hz_leisure",
+    "displayName": "过得舒坦",
+    "dialectText": "日子过得蛮惬意！",
+    "mandarinMeaning": "近来过得挺舒心",
+    "context": "朋友互报近况，轻松，适合选读问候回应",
+    "culture": "报刊杭州话对照中表示近况不错",
+    "placeIds": [],
+    "audioAssetId": null,
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_2.htm"
+    ],
+    "sourceGap": "只核文字和语义，未录音、未获音频许可，不可用于播放任务。"
+  },
+  {
+    "phraseId": "hz_praise",
+    "displayName": "称赞",
+    "dialectText": "你毛来赛嘛！",
+    "mandarinMeaning": "你真有本事",
+    "context": "朋友接好画面时由衷赞叹，适合选择鼓励语",
+    "culture": "杭州口语里的强化赞美，取报道例句前半句",
+    "placeIds": [],
+    "audioAssetId": null,
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_2.htm"
+    ],
+    "sourceGap": "只核文字和语义，未录音、未获音频许可，不可用于播放任务。"
+  },
+  {
+    "phraseId": "hz_early",
+    "displayName": "早起",
+    "dialectText": "我清个老早爬起来",
+    "mandarinMeaning": "我一大早就起来了",
+    "context": "朋友讲清晨赴约的准备时，轻快，适合选读时间提示",
+    "culture": "杭州方言采集测试例句前半句",
+    "placeIds": [],
+    "audioAssetId": null,
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://mdaily.hangzhou.com.cn/hzrb/2026/02/13/article_detail_1_20260213A088.html"
+    ],
+    "sourceGap": "只核文字和语义，未录音、未获音频许可，不可用于播放任务。"
+  },
+  {
+    "phraseId": "hz_first",
+    "displayName": "初见",
+    "dialectText": "头一毛碰到，就看相你的！",
+    "mandarinMeaning": "第一次见面就看上你了！",
+    "context": "虚构双方自愿表达好感时，直率，适合辨别情书语气",
+    "culture": "报道用初遇表达一见钟情，不对陌生人下发",
+    "placeIds": [],
+    "audioAssetId": null,
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_2.htm"
+    ],
+    "sourceGap": "只核文字和语义，未录音、未获音频许可，不可用于播放任务。"
+  },
+  {
+    "phraseId": "hz_impressed",
+    "displayName": "心服",
+    "dialectText": "服帖",
+    "mandarinMeaning": "我服了你了",
+    "context": "伙伴解开疑点时，佩服，适合辨析多义词",
+    "culture": "杭州话课堂记录还可形容衣服妥帖，这里只取感叹义",
+    "placeIds": [],
+    "audioAssetId": null,
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://www.hzzx.gov.cn/cshz/content/2024-08/20/content_8775967.htm"
+    ],
+    "sourceGap": "只核文字和语义，未录音、未获音频许可，不可用于播放任务。"
+  },
+  {
+    "phraseId": "hz_petals",
+    "displayName": "落花",
+    "dialectText": "花跌落在眠床高头",
+    "mandarinMeaning": "花掉在床上",
+    "context": "读到写花的短篇时，轻柔，适合把地方说法配给普通话意思",
+    "culture": "高任飞访谈中举出的杭州话写作实例",
+    "placeIds": [],
+    "audioAssetId": null,
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://www.hzzx.gov.cn/cshz/content/2024-08/20/content_8775967.htm"
+    ],
+    "sourceGap": "只核文字和语义，未录音、未获音频许可，不可用于播放任务。"
+  }
+]

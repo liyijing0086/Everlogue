@@ -1,5 +1,7 @@
 # 入景 Everlogue
 
+> [经典原型版交接](docs/west-lake-v1/03-ab-handoff.md)　友情、爱情、家国情怀。十处驻点已定，路线动态生成，美术后续制作。
+
 **[项目总体架构 · 西湖篇](docs/architecture.md)**　新版开发从这里开始。入景负责景剧联合规划与途中修复，行囊保留听景、识景、拾遗，行迹仅输出故事卡。需要导航时跳转外部应用。
 
 **[12 月 21–27 日任务清单与 AB 分工](docs/week-2026-12-21.md)**　A 负责多智能体、内容生成与 Android 交互，B 负责联合规划、因果修复、服务与旅程状态。12 月 27 日验收原型，1 月 10 日交付稳定基础版。
@@ -11,13 +13,11 @@
 
 [01 首页](docs/design/01-home.md) · [02 选择主题风格](docs/design/02-theme.md) · [03 选择人物](docs/design/03-role.md) · [04 行程设置](docs/design/04-trip-settings.md) · [05 地图选点](docs/design/05-map-picker.md) · [06 生成行程](docs/design/06-generating.md) · [07 行程预览](docs/design/07-trip-preview.md) · [08 故事序章与画坊师傅](docs/design/08-prologue.md)
 
-当前 Android Demo 已包含首页与身份选择页，仍按身份、主题的顺序进入固定两站体验。设计稿采用先主题、后人物的流程，动态路线和正式内容包的接入按本周清单推进。六个业务 JSON 是待填写的空数组，候选图保存在 `west-lake-content/art/`。
+当前 Android Demo 已包含首页与身份选择页，仍按身份、主题的顺序进入固定两站体验。设计稿采用先主题、后人物的流程，动态路线和正式内容包的接入按本周清单推进。西湖 V1.0 正式素材（3 主题、6 身份、10 驻点、13 人物）已写入 `west-lake-content/`，候选图保存在 `west-lake-content/art/`。
 
 成员 A 的 Android 工程从仓库根目录以单 `app` 模块打开；团队规范与样例位于 `west-lake-team-specs-v0.1.1/`。
 
 ## 环境与构建
-
-> 以下构建、联调与回归步骤适用于现有两站 Demo。新版功能及验收以七天任务清单为准。
 
 需要 JDK 17、Android SDK Platform 35、Android SDK Build-Tools 35.x 与可访问 Google Maven、Maven Central、Gradle distributions 的网络。Android Studio 用 JDK 17 同步。Windows PowerShell：
 

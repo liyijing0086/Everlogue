@@ -1,0 +1,14 @@
+[
+  {"endingId":"resonance","displayName":"高山流水","themeId":"friendship","emotion":"共鸣","conditionMeaning":"回应过彼此表达并确认一处共同理解","preserve":"保留双方各自的措辞","forbid":"单方留言不等于回应","guidance":"用两人各选的一个细节收束"},
+  {"endingId":"meet_again","displayName":"故人重逢","themeId":"friendship","emotion":"欣喜","conditionMeaning":"有过往联系且本趟已实际重识","preserve":"保留相认凭据","forbid":"不得让隔代作者重逢","guidance":"写认出彼此的瞬间"},
+  {"endingId":"part_friends","displayName":"江湖再见","themeId":"friendship","emotion":"洒脱","conditionMeaning":"已确认告别并尊重分行","preserve":"保留分开的决定","forbid":"不补新约或同行","guidance":"写各自带走的记忆"},
+  {"endingId":"blank_invite","displayName":"留白之约","themeId":"friendship","emotion":"惦念","conditionMeaning":"选择保留待回应的内容","preserve":"保留未完部分","forbid":"无回音不称接受","guidance":"给未来留出回应位置"},
+  {"endingId":"umbrella","displayName":"伞下相逢","themeId":"romance","emotion":"心动","conditionMeaning":"确有伞与当面相助，双方愿意停留","preserve":"保留谁先相助","forbid":"无伞或仅转述不触发","guidance":"只用本趟确认的伞下细节"},
+  {"endingId":"lake_message","displayName":"湖上有信","themeId":"romance","emotion":"期待","conditionMeaning":"已获准并完成故事内传递","preserve":"注明送达层级","forbid":"投出不等于获爱","guidance":"落在交付的动作"},
+  {"endingId":"brief_love","displayName":"情深缘浅","themeId":"romance","emotion":"怅然","conditionMeaning":"已表达心意并选择分别","preserve":"尊重不继续的决定","forbid":"不能强行复合","guidance":"从最后共有的景物告别"},
+  {"endingId":"held_letter","displayName":"未寄之书","themeId":"romance","emotion":"克制","conditionMeaning":"留有未传出的心意且选择暂缓","preserve":"保留未寄","forbid":"不得生成收信回复","guidance":"允许以心中草稿作结"},
+  {"endingId":"public_good","displayName":"山河有志","themeId":"patriotism","emotion":"担当","conditionMeaning":"读到一项民生实践并作出具体选择","preserve":"保留受益对象","forbid":"不改变历史成败","guidance":"从具体的人和事写起"},
+  {"endingId":"pure_heart","displayName":"丹心长存","themeId":"patriotism","emotion":"肃敬","conditionMeaning":"核实一位人物的行动并区分后人赞词","preserve":"保留出处和个人判断","forbid":"不写历史人物答谢","guidance":"把史实和感想分开"},
+  {"endingId":"carry_forward","displayName":"薪火相传","themeId":"patriotism","emotion":"自勉","conditionMeaning":"核过材料且自愿选择一项传承行动","preserve":"标明只是计划还是完成","forbid":"不能虚报践行","guidance":"以今日可做的小事落笔"},
+  {"endingId":"evidence","displayName":"湖山为证","themeId":"patriotism","emotion":"审慎","conditionMeaning":"辨明两类资料的时代或证据差异","preserve":"留下未核部分","forbid":"不能写未去过的地点","guidance":"用已查证的两条线索并置"}
+]

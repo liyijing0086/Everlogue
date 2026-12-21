@@ -1,0 +1,248 @@
+{
+  "text": "我不想去下一站了，现在只剩半小时，还能不能换个地方继续刚才的故事？",
+  "snapshot": {
+    "request": {
+      "base": {
+        "schemaVersion": "p0.4-draft",
+        "scenePackId": "demo_west_lake",
+        "scenePackVersion": 1,
+        "tripId": "demo",
+        "planVersion": 1,
+        "stateVersion": 4
+      },
+      "roleId": "draft_xu",
+      "themeId": "draft_romance",
+      "startPlaceId": "draft_duanqiao",
+      "endPlaceId": "sudi",
+      "startTime": "2026-12-21T09:00:00+08:00",
+      "budgetMinutes": 120,
+      "preferences": [
+        "继续故事"
+      ]
+    },
+    "route": {
+      "stops": [
+        {
+          "stopId": "s1",
+          "placeId": "draft_duanqiao",
+          "tasks": [
+            {
+              "taskInstanceId": "item_1",
+              "taskId": "meet",
+              "eventId": "meet_bai"
+            }
+          ]
+        },
+        {
+          "stopId": "s2",
+          "placeId": "draft_baidi",
+          "tasks": [
+            {
+              "taskInstanceId": "item_2",
+              "taskId": "observe",
+              "eventId": "see_doubt"
+            }
+          ]
+        },
+        {
+          "stopId": "s3",
+          "placeId": "sudi",
+          "tasks": [
+            {
+              "taskInstanceId": "item_3",
+              "taskId": "verify",
+              "eventId": "verify_doubt"
+            }
+          ]
+        }
+      ]
+    },
+    "currentStopId": "s2",
+    "acquiredFactIds": [
+      "met_bai",
+      "trust_bai"
+    ],
+    "selectedChoiceIds": [
+      "trust_bai"
+    ],
+    "completedTaskInstanceIds": [
+      "item_1"
+    ],
+    "visitedStopIds": [
+      "s1"
+    ]
+  },
+  "place": "draft_duanqiao",
+  "now": "2026-12-21T10:30:00+08:00",
+  "intent": {
+    "remainingMinutes": 30,
+    "skipNext": true,
+    "continueStory": true,
+    "replacePlace": true
+  },
+  "analysis": [
+    "需保留选择 trust_bai",
+    "跳站可能失去亲见疑点的机会，交 B 检查是否存在合法替代"
+  ],
+  "calls": [
+    {
+      "source": "rule"
+    }
+  ],
+  "requests": [
+    {
+      "tool": "replan",
+      "arguments": {
+        "snapshot": {
+          "request": {
+            "base": {
+              "schemaVersion": "p0.4-draft",
+              "scenePackId": "demo_west_lake",
+              "scenePackVersion": 1,
+              "tripId": "demo",
+              "planVersion": 1,
+              "stateVersion": 4
+            },
+            "roleId": "draft_xu",
+            "themeId": "draft_romance",
+            "startPlaceId": "draft_duanqiao",
+            "endPlaceId": "sudi",
+            "startTime": "2026-12-21T09:00:00+08:00",
+            "budgetMinutes": 120,
+            "preferences": [
+              "继续故事"
+            ]
+          },
+          "route": {
+            "stops": [
+              {
+                "stopId": "s1",
+                "placeId": "draft_duanqiao",
+                "tasks": [
+                  {
+                    "taskInstanceId": "item_1",
+                    "taskId": "meet",
+                    "eventId": "meet_bai"
+                  }
+                ]
+              },
+              {
+                "stopId": "s2",
+                "placeId": "draft_baidi",
+                "tasks": [
+                  {
+                    "taskInstanceId": "item_2",
+                    "taskId": "observe",
+                    "eventId": "see_doubt"
+                  }
+                ]
+              },
+              {
+                "stopId": "s3",
+                "placeId": "sudi",
+                "tasks": [
+                  {
+                    "taskInstanceId": "item_3",
+                    "taskId": "verify",
+                    "eventId": "verify_doubt"
+                  }
+                ]
+              }
+            ]
+          },
+          "currentStopId": "s2",
+          "acquiredFactIds": [
+            "met_bai",
+            "trust_bai"
+          ],
+          "selectedChoiceIds": [
+            "trust_bai"
+          ],
+          "completedTaskInstanceIds": [
+            "item_1"
+          ],
+          "visitedStopIds": [
+            "s1"
+          ]
+        },
+        "currentPlaceId": "draft_duanqiao",
+        "currentTime": "2026-12-21T10:30:00+08:00",
+        "remainingMinutes": 30,
+        "skipStopIds": [
+          "s2"
+        ],
+        "refusedTaskInstanceIds": []
+      }
+    }
+  ],
+  "responses": [
+    {
+      "candidate": {
+        "proposalId": "mock_replan",
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "demo_west_lake",
+          "scenePackVersion": 1,
+          "tripId": "demo",
+          "planVersion": 1,
+          "stateVersion": 4
+        },
+        "operation": "REPLAN",
+        "preview": {
+          "summary": "跳过白堤，改到苏堤询问小青，保留此前的信任选择。",
+          "totalMinutes": 25,
+          "placeIdsInOrder": [
+            "sudi"
+          ]
+        },
+        "remainingRoute": {
+          "stops": [
+            {
+              "stopId": "s4",
+              "placeId": "sudi",
+              "tasks": [
+                {
+                  "taskInstanceId": "item_4",
+                  "taskId": "ask_qing",
+                  "eventId": "qing_testimony"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": "跳过白堤，改到苏堤询问小青，保留此前的信任选择。",
+        "projectedFactIds": [
+          "heard_doubt"
+        ],
+        "endingId": "shouxin_zaihui"
+      }
+    }
+  ],
+  "trace": [
+    "Supervisor 分派换站续篇",
+    "Itinerary 排除 ['s2']，剩余 30 分钟",
+    "Story Director 核对选择与观察依赖，向 B 请求替代方案",
+    "replan 返回并完成程序校验",
+    "Supervisor 仅预览，等待游客确认",
+    "Culture 过滤未核验资料",
+    "Character 仅回应已发生的选择"
+  ],
+  "proposal": {
+    "preview": {
+      "summary": "跳过白堤，改到苏堤询问小青，保留此前的信任选择。",
+      "totalMinutes": 25,
+      "placeIdsInOrder": [
+        "sudi"
+      ]
+    },
+    "requiresConfirmation": true
+  },
+  "culture": [],
+  "dialogue": {
+    "npcId": "draft_bai",
+    "knownFacts": [
+      "met_bai"
+    ],
+    "text": "许公子，多谢你肯信我。换条路走也好。"
+  }
+}

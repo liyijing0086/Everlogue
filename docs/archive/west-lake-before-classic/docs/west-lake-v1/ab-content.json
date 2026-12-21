@@ -1,0 +1,2765 @@
+{
+  "version": "1.0",
+  "purpose": "MERGE_ONLY",
+  "placePatches": [
+    {
+      "placeId": "guo_villa",
+      "displayName": "郭庄",
+      "area": "湖西·杨公堤",
+      "research": "P06",
+      "geoStatus": "AWAITING_B",
+      "intro": "在宅院与池岸之间，看同一扇窗怎样分开两个人的视野。",
+      "meaning": "留给合作者的余地，也可能是赴约者的盲区",
+      "restrictions": [
+        "不占门洞，不进非开放房间"
+      ],
+      "observables": [
+        "宅院入口",
+        "现名标牌",
+        "两区导图",
+        "曲廊内缘",
+        "匾额或导览",
+        "门窗边界",
+        "可见的远景层数"
+      ],
+      "tags": [
+        "friendship",
+        "romance"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "HISTORY",
+          "text": "晚清丝商宋端甫营建这座宅园。 试着找一处既能住人又适合看水的地方。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/yjls/content/2016-06/18/content_6218545.htm",
+            "https://hznews.hangzhou.com.cn/wghz/content/2025-02/24/content_8867213.htm"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "园子原称宋庄，后归郭氏，又称汾阳别墅。 名字记录了园主的变化。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://hznews.hangzhou.com.cn/wghz/content/2025-02/24/content_8867213.htm"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "静必居偏重起居会客，一镜天开偏重园林游赏。 门里门外，等人的理由也许不同。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/yjls/content/2016-06/18/content_6218545.htm"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "园中曲廊、小桥和叠石围绕池水展开。 不妨让视线沿廊边走一小段。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/yjls/content/2016-06/18/content_6218545.htm"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "乘风邀月、香雪分春都是园中景名。 即使此刻无花无月，题名也在邀请你想象别的时节。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/yjls/content/2016-06/18/content_6218545.htm"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "花港管理处以门窗框取梅枝来介绍郭庄的园林审美。 无花时也可找框里的空隙。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://hznews.hangzhou.com.cn/wghz/content/2025-02/24/content_8867213.htm"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "陈从周谈郭庄时把园外的湖、堤、山和塔串成层次。 园墙外的远景也可以是画面的一部分。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://hznews.hangzhou.com.cn/wghz/content/2025-02/24/content_8867213.htm",
+            "https://whc.unesco.org/en/list/1334/"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://ywhz.hangzhou.com.cn/yjls/content/2016-06/18/content_6218545.htm",
+        "https://hznews.hangzhou.com.cn/wghz/content/2025-02/24/content_8867213.htm",
+        "https://whc.unesco.org/en/list/1334/"
+      ]
+    },
+    {
+      "placeId": "quyuan_lotus",
+      "displayName": "曲院风荷",
+      "area": "西北湖滨",
+      "research": "P05",
+      "geoStatus": "AWAITING_B",
+      "intro": "先听风，再看看园名中的东西今天还剩下多少。",
+      "meaning": "同一处风声在笔记和回信里各有用途",
+      "restrictions": [
+        "不得靠岸探身，不录旁人谈话"
+      ],
+      "observables": [
+        "园名解说",
+        "景题",
+        "可见花瓣",
+        "水榭前能见度",
+        "园区图上的分区",
+        "景名牌",
+        "景名与实景"
+      ],
+      "tags": [
+        "friendship",
+        "romance"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "HISTORY",
+          "text": "杭州市资料把景名渊源追到宋代洪春桥附近的酿酒场所。 今天从园名仍能追问酒与荷的关系。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://eng.hangzhou.gov.cn/art/2021/3/10/art_811216_58875577.html"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "地方介绍将清代景名改题与康熙游湖联系。 看看今天的题名把注意力引向什么。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://eng.hangzhou.gov.cn/art/2021/3/10/art_811216_58875577.html"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "园方介绍列举了不同花色及重瓣荷花。 颜色相近时还可看花瓣的层次。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://eng.hangzhou.gov.cn/art/2021/3/10/art_811216_58875577.html"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "2026年夏季报道记录了湛碧楼附近的雾森设施。 看见白雾时，先给成因留个问号。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.hzzx.gov.cn/cshz/content/2026-07/14/content_9254990.htm"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "杭州的景点介绍把竹园和滨湖密林等也列入园区。 荷之外还有别的叶声可听。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://eng.hangzhou.gov.cn/art/2021/3/10/art_811216_58875577.html"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "曲院风荷属于西湖十景，四字题名把景物和感受合在一起。 试把风和荷分别交给两位观察者。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/hssj/content/2016-06/20/content_6220007.htm"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "西湖诗意命名景观的传统在东亚也产生过影响。 看一处小景，也可以想想景名怎样传到远方。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://whc.unesco.org/en/list/1334/"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://eng.hangzhou.gov.cn/art/2021/3/10/art_811216_58875577.html",
+        "https://www.hzzx.gov.cn/cshz/content/2026-07/14/content_9254990.htm",
+        "https://ywhz.hangzhou.com.cn/hssj/content/2016-06/20/content_6220007.htm",
+        "https://whc.unesco.org/en/list/1334/"
+      ]
+    },
+    {
+      "placeId": "maojia_port",
+      "displayName": "茅家埠",
+      "area": "湖西水网",
+      "research": "P08",
+      "geoStatus": "AWAITING_B",
+      "intro": "从岸上找桥孔、转弯和消失在树后的水路。",
+      "meaning": "辨明接头处，也为看不见的那段路留下余地",
+      "restrictions": [
+        "不登野径、不追鸟、不以船行视角冒充岸上观察"
+      ],
+      "observables": [
+        "水陆交界",
+        "远处桥孔",
+        "远处植被遮蔽",
+        "公共路边树行",
+        "水湾与山坡",
+        "村名牌",
+        "岸上视野宽窄"
+      ],
+      "tags": [
+        "friendship",
+        "romance"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "HISTORY",
+          "text": "茅家埠曾是通往天竺和龙井方向的通道。 水岸曾经也意味着出发。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/hssj/content/content_6218769.htm"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "卧龙桥和隐秀桥一带的水面与西里湖连通。 桥能连岸，也给水留了通道。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/hssj/content/content_6218769.htm"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "游线报道记下了茅家埠的鹭鸟和沉水植物。 别急着找鸟，先看看哪片水面适合留静。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://jrsh.hangzhou.com.cn/ent/content/2023-05/14/content_8533633.htm"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "地方资料记载景区曾以桑林和果园表现水乡田园风貌。 在画里，树行也能提示岸的位置。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/hssj/content/content_6218769.htm"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "地方资料记述南山诸泉和北山部分来水经此进入西湖。 眼前平静的水面也联系着山地。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ywhz.hangzhou.com.cn/hssj/content/content_6218769.htm"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "语言学者徐越把茅家埠列入杭州西南郊说杭州方言的村落。 这片水边还保留着地方话的线索。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://hznews.hangzhou.com.cn/chengshi/content/2018-08/05/content_7047206_0.htm"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "游船报道把进入茅家埠后的开阔感与此前连续穿桥相对照。 岸上的你可以不同意这个印象。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://jrsh.hangzhou.com.cn/ent/content/2023-05/14/content_8533633.htm"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://ywhz.hangzhou.com.cn/hssj/content/content_6218769.htm",
+        "https://jrsh.hangzhou.com.cn/ent/content/2023-05/14/content_8533633.htm",
+        "https://hznews.hangzhou.com.cn/chengshi/content/2018-08/05/content_7047206_0.htm"
+      ]
+    },
+    {
+      "placeId": "xiling_seal",
+      "displayName": "西泠印社孤山社址",
+      "area": "孤山西麓",
+      "research": "P01",
+      "geoStatus": "AWAITING_B",
+      "intro": "山坡上的文字，记录了一群人怎样共同做成一件事。",
+      "meaning": "从集资、捐建和题刻讨论共作署名",
+      "restrictions": [
+        "只在开放步道看字，不触摸和拓印"
+      ],
+      "observables": [
+        "社名与宗旨说明",
+        "社史人名",
+        "石室门框",
+        "园中可见聚会空间",
+        "社史介绍",
+        "捐建说明",
+        "远观塔身"
+      ],
+      "tags": [
+        "friendship"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "HISTORY",
+          "text": "西泠印社以金石篆刻创作与研究为中心，也兼及书画。 共同爱好可以把不同手艺的人聚在一起。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.ihchina.cn/Article/Index/detail?id=14008"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1913年吴昌硕被推为印社首任社长。 担任社长和创作一件作品是两种署名。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.ihchina.cn/Article/Index/detail?id=14008",
+            "https://www.ihchina.cn/news_1_details/10941.html"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "汉三老石室的门联将古石的留存与西泠的书写相连。 读门上的字，也读它在保护什么。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.ihchina.cn/news_1_details/10941.html"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "非遗项目资料记录了印社春秋雅集和相应仪式。 朋友反复相聚，也能长成一种惯例。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.ihchina.cn/Article/Index/detail?id=14008"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "非遗专题回述丁仁和叶铭在读书交谈中萌生结社想法。 大事也可以先是两个人的一次商量。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.ihchina.cn/news_1_details/10941.html"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "非遗专题记述创始人出资购地，后来又有社员和赞助者出力。 同一座园子可以有许多贡献者。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.ihchina.cn/news_1_details/10941.html"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "社址山顶的华严经塔有经文刻在塔身。 看字的尺度从一方印变到整座塔。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.ihchina.cn/news_1_details/10941.html"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ihchina.cn/Article/Index/detail?id=14008",
+        "https://www.ihchina.cn/news_1_details/10941.html"
+      ]
+    },
+    {
+      "placeId": "crane_pavilion",
+      "displayName": "放鹤亭",
+      "area": "孤山北麓",
+      "research": "P03",
+      "geoStatus": "AWAITING_B",
+      "intro": "在梅枝与湖面之间，辨认一首诗给你的期待。",
+      "meaning": "给远方的人写一段自己真正看到的景",
+      "restrictions": [
+        "墓园外围保持安静，不折枝不寻鹤"
+      ],
+      "observables": [
+        "亭与山坡",
+        "枝间留白",
+        "后山树冠",
+        "外围说明",
+        "亭名",
+        "获准阅读的卷后说明",
+        "授权书影或评论"
+      ],
+      "tags": [
+        "friendship",
+        "romance"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "HISTORY",
+          "text": "林逋在北宋时隐居孤山二十余年，以诗书和种梅养鹤闻名。 这座山也可以是一处长久的家。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://z.hangzhou.com.cn/2022/syjy/content/content_8420749.html"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "林逋的咏梅名句以疏枝、水影与暗香写梅。 先找枝间的空隙，再看诗意是否出现。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html",
+            "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "2025年赏梅资料把放鹤亭附近列为孤山沿湖梅树集中处之一。 梅花未开时也可看枝条朝向。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "林和靖墓曾在1986年重建，2009年又结合旧墓冢和挡墙发现进行修复。 今天的纪念空间有不同年代。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://z.hangzhou.com.cn/2022/syjy/content/content_8420749.html"
+          ]
+        },
+        {
+          "kind": "LEGEND",
+          "text": "地方文章讲述童子放鹤通知林逋有客到访的故事。 把它当作一则传闻，想想朋友间会用什么信号。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "林逋《自书诗帖》卷后有苏轼和诗，两位作者并未见面。 回应一段文字不一定需要同处一时。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "书法研究者沈乐平以章法疏朗解读林逋的书写。 你可以把字间的空白与梅枝的空白并看。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://z.hangzhou.com.cn/2022/syjy/content/content_8420749.html",
+        "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html",
+        "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+      ]
+    },
+    {
+      "placeId": "wansong_academy",
+      "displayName": "万松书院",
+      "area": "万松岭",
+      "research": "P17",
+      "geoStatus": "AWAITING_B",
+      "intro": "一处书院有讲学的历史，也有流传的同窗故事。",
+      "meaning": "把传说寄给对方时，决定怎样说明自己的心意",
+      "restrictions": [
+        "不打扰讲学或仪式，不拍他人"
+      ],
+      "observables": [
+        "沿革说明",
+        "功能说明",
+        "允许阅读的建筑名",
+        "传说说明",
+        "公开改编介绍",
+        "讲学人物说明",
+        "正谊堂名称"
+      ],
+      "tags": [
+        "romance"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "HISTORY",
+          "text": "万松书院始建于明弘治十一年，即1498年。 先给建筑史找一个时间坐标。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://zschina.nanjing.gov.cn/lyzx/202507/t20250702_5598556.html"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "明清时期书院兼有讲学、祭祀和藏书功能。 同窗相伴之外，这里也有严肃的礼仪。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "地方资料列有仰圣门、明道堂和大成殿。 从三个名字里找出不同的空间提示。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm"
+          ]
+        },
+        {
+          "kind": "LEGEND",
+          "text": "杭州流传梁山伯与祝英台在万松书院同窗的说法。 这是一处传说寄托，不能当成学籍记录。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm",
+            "https://www.ihchina.cn/Article/Index/detail?id=12188"
+          ]
+        },
+        {
+          "kind": "POETRY",
+          "text": "梁祝传说有越剧、电影和小提琴协奏曲等改编。 同一段相识可以被唱、演或奏出来。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.ihchina.cn/Article/Index/detail?id=12188"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "明代王阳明曾在万松书院讲学，传播心学。 讲学的历史与同窗的传说可分别查证。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://zschina.nanjing.gov.cn/lyzx/202507/t20250702_5598556.html"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "2009年段怀清在书院正谊堂面向市民谈梁祝传说与书院的关系。 传说本身也可以成为课堂上的问题。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://ori.hangzhou.com.cn/ornews/content/2009-10/08/content_2809152.htm"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://zschina.nanjing.gov.cn/lyzx/202507/t20250702_5598556.html",
+        "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm",
+        "https://www.ihchina.cn/Article/Index/detail?id=12188",
+        "https://ori.hangzhou.com.cn/ornews/content/2009-10/08/content_2809152.htm"
+      ]
+    },
+    {
+      "placeId": "hangzhou_party_history",
+      "displayName": "中国共产党杭州历史馆",
+      "area": "北山街",
+      "research": "补研",
+      "geoStatus": "AWAITING_B",
+      "intro": "从一份工人刊物和几个人的名字，认识杭州早期党团组织。",
+      "meaning": "分清历史发生地、纪念地与今天阅读的地方",
+      "restrictions": [
+        "安静阅读，史料与个人批注分栏，不假设展项常在"
+      ],
+      "observables": [
+        "展厅标题",
+        "组织名称",
+        "刊名或资料摘记",
+        "事件地名",
+        "团组织日期",
+        "组织与职务表",
+        "相关地名",
+        "省委成立条目",
+        "旧址纪念说明"
+      ],
+      "tags": [
+        "red_culture"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "LOCAL",
+          "text": "党史馆以四个展厅呈现杭州从新民主主义革命到新时代的历程。 先看目录，确认自己正在读哪一段历史。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785517.shtml"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1920年夏杭州成立印刷公司工作互助会。 这里的印刷工人也组织起了自己的团体。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.hzzx.gov.cn/content/2022-07/04/content_8299815.htm"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "互助会创办工人刊物《曲江工潮》，徐梅坤负责出版工作。 出版职责是这条线索的关键。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.hzzx.gov.cn/content/2022-07/04/content_8299815.htm"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1921年9月萧山衙前发生农民运动，成为浙江早期革命活动的重要一页。 这条记录指向的是萧山。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.zjda.gov.cn/art/2012/7/26/art_1378535_14726764.html",
+            "https://www.hzzx.gov.cn/content/2022-07/04/content_8299815.htm"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1922年4月中国社会主义青年团杭州支部在皮市巷3号成立，俞秀松任书记。 先记下组织全名和月份。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.zjda.gov.cn/art/2012/7/26/art_1378535_14726764.html",
+            "https://www.hzzx.gov.cn/content/2022-07/04/content_8299815.htm"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1922年9月初，徐梅坤召集于树德、金佛庄、沈干城在皮市巷3号成立中共杭州小组，于树德任组长。 同一地址出现两个时间，召集和担任组长也有区别。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.hzzx.gov.cn/content/2022-07/04/content_8299815.htm",
+            "https://www.zjda.gov.cn/art/2012/7/26/art_1378535_14726764.html"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "杭州党组织成立后派人到绍兴、台州、宁波、嘉兴等地开展建党工作。 城市之间的联系也能进入一张小小的索引。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.hzzx.gov.cn/content/2022-07/04/content_8299815.htm"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1927年6月中共浙江省委正式成立，机关设在杭州。 小组与省委是不同历史节点。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.zjda.gov.cn/art/2012/7/26/art_1378535_14726764.html"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1992年杭州为建党建团旧址纪念地揭碑，地方资料还记载原住宅已拆除。 今天看到的纪念物与当年的住宅要分开。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.hzzx.gov.cn/zxyw/content/2025-04/07/content_8968192.htm"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785517.shtml",
+        "https://www.hzzx.gov.cn/content/2022-07/04/content_8299815.htm",
+        "https://www.zjda.gov.cn/art/2012/7/26/art_1378535_14726764.html",
+        "https://www.hzzx.gov.cn/zxyw/content/2025-04/07/content_8968192.htm"
+      ]
+    },
+    {
+      "placeId": "constitution_1954",
+      "displayName": "“五四宪法”历史资料陈列馆北山街馆区",
+      "area": "北山街",
+      "research": "补研",
+      "geoStatus": "AWAITING_B",
+      "intro": "看看一条意见怎样进入修改稿，再走进通过的文本。",
+      "meaning": "沿版本和出处回看新中国首部宪法的起草",
+      "restrictions": [
+        "不假扮历史人物，不演绎原话，资料阅读不算入馆"
+      ],
+      "observables": [
+        "馆区地址",
+        "初稿题名",
+        "文本目录",
+        "起草过程介绍",
+        "初稿条号和批示转录",
+        "1954年通过文本注明的条号",
+        "讨论资料中的统计口径",
+        "通过日期",
+        "公开表决票说明"
+      ],
+      "tags": [
+        "red_culture"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "HISTORY",
+          "text": "杭州北山街84号院30号楼是新中国首部宪法起草地旧址，现为陈列馆北山街馆区。 这里见证的是起草。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.jyg.gov.cn/ztzl/dsjy/art/2023/art_226de0dc40b444479c3104b3b1026bd6.html"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1953年12月至1954年3月，毛泽东率起草小组在杭州工作77个日夜，形成被称为西湖稿的初稿。 初稿还要继续讨论。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.jyg.gov.cn/ztzl/dsjy/art/2023/art_226de0dc40b444479c3104b3b1026bd6.html"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "起草时参考多国宪法，毛泽东从苏俄宪法得到启发，决定在总纲前写序言。 读目录时可以留意序言的位置。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.jyg.gov.cn/ztzl/dsjy/art/2023/art_226de0dc40b444479c3104b3b1026bd6.html",
+            "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "北京方面的讨论意见送到杭州，起草小组修改后再送北京。 一份稿子背后有多次往返。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "初稿油印打字稿第五十八条涉及地方人大和地方政府联系群众等要求，毛泽东批示建议将该条移入总纲。 看清条文原来指向哪些机关。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1954年通过的宪法总纲第十七条要求一切国家机关联系群众、听取意见并接受监督。 把适用对象与初稿对照，变化不止是条号。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1954年6月宪法草案向社会公布，全国有一亿五千多万人参加讨论。 这是草案公开之后的参与阶段。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "1954年9月20日第一届全国人民代表大会第一次会议在北京全票通过新中国第一部宪法。 记下通过的日期和会议名称。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a",
+            "https://www.jyg.gov.cn/ztzl/dsjy/art/2023/art_226de0dc40b444479c3104b3b1026bd6.html"
+          ]
+        },
+        {
+          "kind": "HISTORY",
+          "text": "相关报道记述表决票以汉、蒙、藏、维吾尔四种文字印出表决内容。 一张票也可以从文字布局来读。",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://www.jyg.gov.cn/ztzl/dsjy/art/2023/art_226de0dc40b444479c3104b3b1026bd6.html",
+        "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a"
+      ]
+    }
+  ],
+  "materialIndex": [
+    {
+      "materialId": "villa_owner",
+      "placeId": "guo_villa",
+      "noteIndex": 0,
+      "title": "丝商的宅园",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "宅院入口",
+      "plotHook": "判断画的是家还是游园一角",
+      "restriction": "不认定家具为原物",
+      "researchRef": "K21",
+      "noteDigest": "7432334e7d08ccc25645e6de1d0a1a113b8cd6c7cf461543efbc1d7dc20ede5a",
+      "storyIds": [
+        "shared_frame",
+        "blind_spot"
+      ],
+      "contrast": "手绘一张会客的空椅，另写一份赴约者的站位说明"
+    },
+    {
+      "materialId": "villa_rename",
+      "placeId": "guo_villa",
+      "noteIndex": 1,
+      "title": "为何叫郭庄",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "现名标牌",
+      "plotHook": "先核名称的来历，再判断名称和人物的关系",
+      "restriction": "不扩写产权纠纷",
+      "researchRef": "K86",
+      "noteDigest": "384c5a4ec6da6ec1e9f2f03701a983cd5d3b0e59ff5f8a1478c0e10332da17bb",
+      "storyIds": [
+        "joint_credit",
+        "blind_spot"
+      ],
+      "contrast": "合作者讨论更名后是否保留旧署名，赴约者核对两人说的是否为同一座园。"
+    },
+    {
+      "materialId": "villa_rooms",
+      "placeId": "guo_villa",
+      "noteIndex": 2,
+      "title": "会客的地方",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "两区导图",
+      "plotHook": "决定把画中的约定标在哪类空间",
+      "restriction": "不称现仍居住",
+      "researchRef": "K22",
+      "noteDigest": "0d141853be50c7c567358dc77182936bf7365e5aa441d50ca9b56152a6289e72",
+      "storyIds": [
+        "shared_frame",
+        "blind_spot"
+      ],
+      "contrast": "同一处房门，合画要对上接缝，相约要说明谁看不见谁"
+    },
+    {
+      "materialId": "villa_corridor",
+      "placeId": "guo_villa",
+      "noteIndex": 3,
+      "title": "廊随池转",
+      "category": "ART",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "曲廊内缘",
+      "plotHook": "给半幅画找一条续线",
+      "restriction": "不能挡住廊口",
+      "researchRef": "K23",
+      "noteDigest": "0bc6cd5d54e7609d9ff7d1b50d71e7b49d0fb79c2eb2532c7ff173fd563770bd",
+      "storyIds": [
+        "shared_frame",
+        "blind_spot"
+      ],
+      "contrast": "用廊线续画，或标出廊转角遮住的身影"
+    },
+    {
+      "materialId": "villa_names",
+      "placeId": "guo_villa",
+      "noteIndex": 4,
+      "title": "景名里的时令",
+      "category": "ART",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "匾额或导览",
+      "plotHook": "选借景写信还是只写眼前",
+      "restriction": "不报实时花期",
+      "researchRef": "K24",
+      "noteDigest": "123d2d391c36c8bcce96b8e5289f297cf4dbd6bcdaa1deda0d43ff6eba84251e",
+      "storyIds": [
+        "unsent_letter"
+      ]
+    },
+    {
+      "materialId": "villa_frame",
+      "placeId": "guo_villa",
+      "noteIndex": 5,
+      "title": "门洞里的一幅梅",
+      "category": "ART",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "门窗边界",
+      "plotHook": "比较两侧被截去的画面",
+      "restriction": "不预设两处均开放",
+      "researchRef": "K87",
+      "noteDigest": "2ebc8ce666b81b2431d81340036ff0ff50fe1adfd274b4b8a9c4813589fda5b3",
+      "storyIds": [
+        "shared_frame",
+        "blind_spot"
+      ],
+      "contrast": "共作时看框边，赴约时看框外的盲区"
+    },
+    {
+      "materialId": "villa_borrow",
+      "placeId": "guo_villa",
+      "noteIndex": 6,
+      "title": "园外也入画",
+      "category": "ART",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "可见的远景层数",
+      "plotHook": "选择给远方朋友留下哪一层",
+      "restriction": "雾天不补画成亲见",
+      "researchRef": null,
+      "noteDigest": "871834c6411d634aba1d6b0d6d717caca613fbbd89b3502e35325270b53d3e6e",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "让同伴补远山，或借一层未见的远景写思念"
+    },
+    {
+      "materialId": "lotus_wine",
+      "placeId": "quyuan_lotus",
+      "noteIndex": 0,
+      "title": "酒务留下的名字",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "园名解说",
+      "plotHook": "对比两人记得的旧景",
+      "restriction": "不把今园指作酒坊原址",
+      "researchRef": "K17",
+      "noteDigest": "771dafeb562454f130883404f957affe544ab8b32bb0473e440c5491da8534dc",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "朋友互找园名遗失的半边，情书只借酒香作比"
+    },
+    {
+      "materialId": "lotus_title",
+      "placeId": "quyuan_lotus",
+      "noteIndex": 1,
+      "title": "风荷改题",
+      "category": "ART",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "景题",
+      "plotHook": "从听觉或花形各拟半个题目",
+      "restriction": "不鉴定碑刻真伪",
+      "researchRef": "K18",
+      "noteDigest": "f4521cfdfb089199f336fb8b1331aa5c5537bce7561d9e7316e732e1bd630e31",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "合题时改一个字，寄信时讲自己为什么改"
+    },
+    {
+      "materialId": "lotus_petals",
+      "placeId": "quyuan_lotus",
+      "noteIndex": 2,
+      "title": "一池多种花形",
+      "category": "NATURE",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "可见花瓣",
+      "plotHook": "选两人都能认出的形状",
+      "restriction": "未见花就不判品种",
+      "researchRef": "K19",
+      "noteDigest": "3f89b02f7376316e0d1c728f5aebacc37ef46695a43c2bbd37638c0cf4a9e719",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "朋友认形，写信人选愿意说明的颜色"
+    },
+    {
+      "materialId": "lotus_mist",
+      "placeId": "quyuan_lotus",
+      "noteIndex": 3,
+      "title": "夏雾的来处",
+      "category": "LOCAL",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "水榭前能见度",
+      "plotHook": "让两种模糊记忆暂时并存",
+      "restriction": "不认定当下雾源",
+      "researchRef": "K20",
+      "noteDigest": "fec56e6384bcdbc2149d25efe703244938cd711d25c4a7a8687ee2de38918c51",
+      "storyIds": [
+        "blind_spot"
+      ]
+    },
+    {
+      "materialId": "lotus_zones",
+      "placeId": "quyuan_lotus",
+      "noteIndex": 4,
+      "title": "园中还有竹园",
+      "category": "LOCAL",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "园区图上的分区",
+      "plotHook": "无荷时改找风过树冠的节奏",
+      "restriction": "不保证分区通行",
+      "researchRef": null,
+      "noteDigest": "1a20c92052f66805c5f249b18f6b12a761bd5578d5c1f8a5fdba5ce7283a024e",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "同伴用两种叶声合拍，写信人保留一句停顿"
+    },
+    {
+      "materialId": "lotus_four",
+      "placeId": "quyuan_lotus",
+      "noteIndex": 5,
+      "title": "四字景目",
+      "category": "ART",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "景名牌",
+      "plotHook": "两人各贡献一种感受",
+      "restriction": "不把主观解读当命名原意",
+      "researchRef": null,
+      "noteDigest": "439c688f55c60f455a97d1ee52307c0ca02489a4de59a7c1ee10eea5d6c71857",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "两人分写风与荷，寄件人决定是否点名收信人"
+    },
+    {
+      "materialId": "lotus_views",
+      "placeId": "quyuan_lotus",
+      "noteIndex": 6,
+      "title": "景目远行",
+      "category": "ART",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "景名与实景",
+      "plotHook": "给异地来信写一条景题说明",
+      "restriction": "不声称具体海外园仿此处",
+      "researchRef": "K82",
+      "noteDigest": "610961a937c74a2a63507353aa11b8e8fb9e153bdd8739ff7ca8169545c4ff03",
+      "storyIds": [
+        "shared_frame"
+      ]
+    },
+    {
+      "materialId": "port_pass",
+      "placeId": "maojia_port",
+      "noteIndex": 0,
+      "title": "水边进山路",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "水陆交界",
+      "plotHook": "解释旧信为什么用埠头作记号",
+      "restriction": "不据此导航",
+      "researchRef": "K29",
+      "noteDigest": "7d49cfc54d681fe9ea1ecfacc26a51a6c3faa63f83c0f37c82cf1e3a2a8cf128",
+      "storyIds": [
+        "shared_frame",
+        "blind_spot"
+      ],
+      "contrast": "合画先定两岸，赴约先辨哪个转角使人消失"
+    },
+    {
+      "materialId": "port_link",
+      "placeId": "maojia_port",
+      "noteIndex": 1,
+      "title": "桥孔连湖",
+      "category": "NATURE",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "远处桥孔",
+      "plotHook": "比对两幅水路草图",
+      "restriction": "不推断流向",
+      "researchRef": "K30",
+      "noteDigest": "1df3a259c1bd2afa9704728b125546d63e88ce4596c0109932cc56b0b96724a4",
+      "storyIds": [
+        "shared_frame",
+        "blind_spot"
+      ],
+      "contrast": "一幅图画相通，一份证词写看不清"
+    },
+    {
+      "materialId": "port_heron",
+      "placeId": "maojia_port",
+      "noteIndex": 2,
+      "title": "水鸟与水草",
+      "category": "NATURE",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "远处植被遮蔽",
+      "plotHook": "约定绕开安静水域",
+      "restriction": "不追鸟不公开巢址",
+      "researchRef": "K32",
+      "noteDigest": "55ded4ba6791fc42ffa7328e31c759058224331462b795f9742557a395a8018a",
+      "storyIds": [
+        "shared_frame"
+      ]
+    },
+    {
+      "materialId": "port_mulberry",
+      "placeId": "maojia_port",
+      "noteIndex": 3,
+      "title": "岸边的果木",
+      "category": "LOCAL",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "公共路边树行",
+      "plotHook": "用岸树接续缺失的线",
+      "restriction": "不采摘不保证树种",
+      "researchRef": null,
+      "noteDigest": "e33090c04b94f87f7aa0939a5edfa7e73ee0f3cab20e22302e99021b624d23c0",
+      "storyIds": [
+        "shared_frame"
+      ]
+    },
+    {
+      "materialId": "port_inflow",
+      "placeId": "maojia_port",
+      "noteIndex": 4,
+      "title": "南北来水",
+      "category": "NATURE",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "水湾与山坡",
+      "plotHook": "给合画补背景方向",
+      "restriction": "不以水纹证明水源",
+      "researchRef": null,
+      "noteDigest": "73fffe012e4321c7c502eb4f32b376d27f2fd7ac7b2851c1a6344f80c66ab1fe",
+      "storyIds": [
+        "shared_frame"
+      ]
+    },
+    {
+      "materialId": "port_voice",
+      "placeId": "maojia_port",
+      "noteIndex": 5,
+      "title": "山坞里的杭州话",
+      "category": "LOCAL",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "村名牌",
+      "plotHook": "给回信选一条有出处的杭州话",
+      "restriction": "不录路人不推断个体口音",
+      "researchRef": null,
+      "noteDigest": "5923b876ef8228048b2a5d7b1be5e8fbc5795973682a55b5f28cdfce00c9be20",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "把地方说法当旧友暗号，或改成不催答的问候"
+    },
+    {
+      "materialId": "port_scale",
+      "placeId": "maojia_port",
+      "noteIndex": 6,
+      "title": "从船上看开阔",
+      "category": "ART",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "岸上视野宽窄",
+      "plotHook": "用两种视点解释记忆差异",
+      "restriction": "不能把游记记成乘船经历",
+      "researchRef": null,
+      "noteDigest": "8dec337e8c67299def54db7d18288f352793ba7599c727ea6f977b46199a6c57",
+      "storyIds": [
+        "shared_frame",
+        "blind_spot"
+      ],
+      "contrast": "合画分配宽窄，误会线比较视点"
+    },
+    {
+      "materialId": "seal_society",
+      "placeId": "xiling_seal",
+      "noteIndex": 0,
+      "title": "以金石结社",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "社名与宗旨说明",
+      "plotHook": "为两人认领不同贡献",
+      "restriction": "不把故事人物写成社员",
+      "researchRef": "K01",
+      "noteDigest": "078c08a3be2c27452f5b3cdfc786eb676fdcab8fc088da4393a15d6931de7e72",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "seal_head",
+      "placeId": "xiling_seal",
+      "noteIndex": 1,
+      "title": "首任社长",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "社史人名",
+      "plotHook": "分清发起与主持",
+      "restriction": "不由职务推作者",
+      "researchRef": "K02",
+      "noteDigest": "54b2d6bec6a00b0f7ad40484c9c3ff1756f5bb7874fa900895950ced93146800",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "seal_room",
+      "placeId": "xiling_seal",
+      "noteIndex": 2,
+      "title": "石室门前",
+      "category": "ART",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "石室门框",
+      "plotHook": "商量在册首写作品还是写保管人",
+      "restriction": "不入禁区",
+      "researchRef": "K03",
+      "noteDigest": "b236314d1daad956780c8c5a1913ddd2a5cbf1862c91b2517cbc6ca066cc8ac1",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "seal_meet",
+      "placeId": "xiling_seal",
+      "noteIndex": 3,
+      "title": "春秋有约",
+      "category": "LOCAL",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "园中可见聚会空间",
+      "plotHook": "给合作者留下一次再聚邀请",
+      "restriction": "不预告活动",
+      "researchRef": "K04",
+      "noteDigest": "f277e7f82ae815f81ccb90353a8076e00c8278ebe5f0f61afa2a4b7bda1f151e",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "seal_pair",
+      "placeId": "xiling_seal",
+      "noteIndex": 4,
+      "title": "读书时的商量",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "社史介绍",
+      "plotHook": "把发起和共同完成分开",
+      "restriction": "不编造交谈原话",
+      "researchRef": null,
+      "noteDigest": "544b8a433f517495acecf8d712de8f2442d5bb073c5c4ad5a42137579c3bd0e3",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "seal_gift",
+      "placeId": "xiling_seal",
+      "noteIndex": 5,
+      "title": "众人出资",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "捐建说明",
+      "plotHook": "讨论致谢和作者的区别",
+      "restriction": "不按金额评判友情",
+      "researchRef": null,
+      "noteDigest": "330b52b6b0c035a8c301b4334caed0b08d78b1c487c45aa80dde88b82313ff06",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "seal_tower",
+      "placeId": "xiling_seal",
+      "noteIndex": 6,
+      "title": "塔上的文字",
+      "category": "ART",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "远观塔身",
+      "plotHook": "选择把题名放在页角还是跨页",
+      "restriction": "不要求登高辨字",
+      "researchRef": null,
+      "noteDigest": "bd00f4fd980afd768d5910308f3d9a2cc915f83f908ffc69ba0a9883efda0398",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "crane_life",
+      "placeId": "crane_pavilion",
+      "noteIndex": 0,
+      "title": "孤山隐居",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "亭与山坡",
+      "plotHook": "给久未见面的朋友写一处可久留的景",
+      "restriction": "不认作原居",
+      "researchRef": "K09",
+      "noteDigest": "f9a2a166660694a117db026c7567ffdbba0149f32e96c0d2be15f349e9dcf430",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "给朋友留一处可久居的想象，或写下等候的长度"
+    },
+    {
+      "materialId": "crane_shadow",
+      "placeId": "crane_pavilion",
+      "noteIndex": 1,
+      "title": "梅影与水",
+      "category": "ART",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "枝间留白",
+      "plotHook": "给信中未说出口的话留位置",
+      "restriction": "不指定作诗原点",
+      "researchRef": "K10",
+      "noteDigest": "f53d48616cf6ddb6230eb04374558b8321076b18c80a6e17b0854cd5bff75e9d",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "空处让同伴续笔，或给对方留下不回答的余地"
+    },
+    {
+      "materialId": "crane_bank",
+      "placeId": "crane_pavilion",
+      "noteIndex": 2,
+      "title": "梅在后山",
+      "category": "NATURE",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "后山树冠",
+      "plotHook": "两人分别记树形和远岸",
+      "restriction": "不预告花期",
+      "researchRef": "K11",
+      "noteDigest": "52d8cf01e98509e71dc1ffb8a10a85729ad7bf168b14ccf10ea3720c2da65dc2",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "两人各取一个方向，寄信人只说自己见到的花况"
+    },
+    {
+      "materialId": "crane_memory",
+      "placeId": "crane_pavilion",
+      "noteIndex": 3,
+      "title": "修复的痕迹",
+      "category": "HISTORY",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "外围说明",
+      "plotHook": "区分旧记忆与后来修补",
+      "restriction": "禁止进入墓区寻迹",
+      "researchRef": "K12",
+      "noteDigest": "c06aff2c039f013d84b047b4d83bed823f760eb72701835605095d23a4744193",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "crane_call",
+      "placeId": "crane_pavilion",
+      "noteIndex": 4,
+      "title": "放鹤迎客",
+      "category": "LEGEND",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "亭名",
+      "plotHook": "用原创约定传递邀约",
+      "restriction": "只核流传，不称史实",
+      "researchRef": null,
+      "noteDigest": "54daf1b7aee88e5652f9dd208c450f79e050777e39ba1dc528269f0acf62d128",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "友人约好讯号，情书只能把传闻写成比喻"
+    },
+    {
+      "materialId": "crane_reply",
+      "placeId": "crane_pavilion",
+      "noteIndex": 5,
+      "title": "隔代和诗",
+      "category": "ART",
+      "themeIds": [
+        "friendship"
+      ],
+      "observable": "获准阅读的卷后说明",
+      "plotHook": "为缺席的合作者另附回应",
+      "restriction": "不说原卷在亭内",
+      "researchRef": null,
+      "noteDigest": "97af5f9ebb062ed0c983d606e9a5c188ffa39441825d6fe251ec98a1e1846f55",
+      "storyIds": [
+        "joint_credit"
+      ]
+    },
+    {
+      "materialId": "crane_script",
+      "placeId": "crane_pavilion",
+      "noteIndex": 6,
+      "title": "书法也有疏密",
+      "category": "ART",
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "observable": "授权书影或评论",
+      "plotHook": "在信里用空行表示停顿",
+      "restriction": "评价注明为个人解读",
+      "researchRef": null,
+      "noteDigest": "65d5596fe9e3a151d1ff6c0dc4311d94c0f753a14cef716cf1744b2044263adf",
+      "storyIds": [
+        "shared_frame",
+        "unsent_letter"
+      ],
+      "contrast": "空白分配给共同作者，或换成私人信的停顿"
+    },
+    {
+      "materialId": "school_origin",
+      "placeId": "wansong_academy",
+      "noteIndex": 0,
+      "title": "明代开院",
+      "category": "HISTORY",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "沿革说明",
+      "plotHook": "将建院年代与传说分栏",
+      "restriction": "不等于今建筑年代",
+      "researchRef": null,
+      "noteDigest": "81ec2a028e82f56cac0931b533e503a46b7c5c8278cde467c3131f4a6d0a9cbe",
+      "storyIds": [
+        "unsent_letter"
+      ]
+    },
+    {
+      "materialId": "school_duty",
+      "placeId": "wansong_academy",
+      "noteIndex": 1,
+      "title": "一院多用",
+      "category": "HISTORY",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "功能说明",
+      "plotHook": "选求学或同行的角度落笔",
+      "restriction": "不推定今日用途",
+      "researchRef": "K65",
+      "noteDigest": "1901d11af678889be1ec978d4ceb1a290b5dd9e63b61f518c0084f568e1d81e8",
+      "storyIds": [
+        "unsent_letter"
+      ]
+    },
+    {
+      "materialId": "school_halls",
+      "placeId": "wansong_academy",
+      "noteIndex": 2,
+      "title": "门堂殿",
+      "category": "HISTORY",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "允许阅读的建筑名",
+      "plotHook": "以门或堂作约定记号",
+      "restriction": "不杜撰建筑先后",
+      "researchRef": "K66",
+      "noteDigest": "6546d66149eeb43e332c0cd1e62f3839ea9163419e4867590642c7729d523462",
+      "storyIds": [
+        "unsent_letter"
+      ]
+    },
+    {
+      "materialId": "school_legend",
+      "placeId": "wansong_academy",
+      "noteIndex": 3,
+      "title": "同窗之说",
+      "category": "LEGEND",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "传说说明",
+      "plotHook": "选择借故事开头或改用自己的话",
+      "restriction": "只核故事流传",
+      "researchRef": "K67",
+      "noteDigest": "add6a1f9cc14e6b4329e2a9f988c786f274eaf3237223b7361e6ec5cccfb2630",
+      "storyIds": [
+        "unsent_letter"
+      ]
+    },
+    {
+      "materialId": "school_stage",
+      "placeId": "wansong_academy",
+      "noteIndex": 4,
+      "title": "故事换媒介",
+      "category": "ART",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "公开改编介绍",
+      "plotHook": "选择用节奏或文字表达",
+      "restriction": "不播放未授权作品",
+      "researchRef": "K68",
+      "noteDigest": "1c104fdcf05fee700b399375e83a7544b377a90f30e5741edac845400cc1b955",
+      "storyIds": [
+        "unsent_letter"
+      ]
+    },
+    {
+      "materialId": "school_teacher",
+      "placeId": "wansong_academy",
+      "noteIndex": 5,
+      "title": "书院讲学",
+      "category": "HISTORY",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "讲学人物说明",
+      "plotHook": "从争论中保留可查依据",
+      "restriction": "不编写讲学原话",
+      "researchRef": null,
+      "noteDigest": "96a9e83b048d3568586b57cdc19efd6c6c9da2dd6c94ae4b7e8547a809021930",
+      "storyIds": [
+        "unsent_letter"
+      ]
+    },
+    {
+      "materialId": "school_retold",
+      "placeId": "wansong_academy",
+      "noteIndex": 6,
+      "title": "传说再讲",
+      "category": "LOCAL",
+      "themeIds": [
+        "romance"
+      ],
+      "observable": "正谊堂名称",
+      "plotHook": "把信末的断言改成一个邀请",
+      "restriction": "不声称常设讲座",
+      "researchRef": null,
+      "noteDigest": "6ec35fd7ade0526a37a870ff5339f9dd8af752523ca92bf03c967c803ff008d0",
+      "storyIds": [
+        "unsent_letter"
+      ]
+    },
+    {
+      "materialId": "party_gallery",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 0,
+      "title": "展馆的四段时间",
+      "category": "LOCAL",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "展厅标题",
+      "plotHook": "给折页选时间范围",
+      "restriction": "参观前复核展线",
+      "researchRef": null,
+      "noteDigest": "a0a95b624258c503ab48970a97f938f2edc6c7f69ccb3aa80ce64951a1c61e18",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "party_mutual",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 1,
+      "title": "工人的互助会",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "组织名称",
+      "plotHook": "辨别工人团体与后来成立的党组织",
+      "restriction": "不当成同一机构",
+      "researchRef": null,
+      "noteDigest": "0e916b7b0b26c5dd43ad886bc08e4837dc8e5eadd16fad16482e003ed0d6e1a3",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "party_press",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 2,
+      "title": "办刊人和刊名",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "刊名或资料摘记",
+      "plotHook": "留下出版分工",
+      "restriction": "不称唯一作者",
+      "researchRef": null,
+      "noteDigest": "ecb0508c1e8eb58431928058dc882d11996969bc7f756bb7c589f4fad5f56519",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "party_qian",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 3,
+      "title": "从杭州看衙前",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "事件地名",
+      "plotHook": "在历史地图上分开城区与衙前",
+      "restriction": "不写成馆址事件",
+      "researchRef": null,
+      "noteDigest": "d86150ad9a53a0b50a0d57c0a86feb3a7bdd420317e0586d29704a0ab2275789",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "party_youth",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 4,
+      "title": "四月的团支部",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "团组织日期",
+      "plotHook": "将团支部与党小组分栏",
+      "restriction": "不简写成建党日期",
+      "researchRef": null,
+      "noteDigest": "b18d65bd2cdd4c027fe8d73ab6536821c6b37e9c5a262ca98d953c609cb862a7",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "party_group",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 5,
+      "title": "九月的杭州小组",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "组织与职务表",
+      "plotHook": "校正角色和旧址",
+      "restriction": "不混写召集人与组长",
+      "researchRef": null,
+      "noteDigest": "b2390e76cd40ba766d890ab9427158cff600dcf23d9c38d2fda6674c1ff505c1",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "party_network",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 6,
+      "title": "从杭州向外",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "相关地名",
+      "plotHook": "给组织沿革补地域背景",
+      "restriction": "不编造个人行程",
+      "researchRef": null,
+      "noteDigest": "8405b4212ddc9deb6ecc4d8432ec9ea09680446d815c873d9d4d07a315b1f790",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "party_province",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 7,
+      "title": "省级组织",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "省委成立条目",
+      "plotHook": "分开组织层级",
+      "restriction": "不推定具体办公房间",
+      "researchRef": null,
+      "noteDigest": "4f5fffabfb035634c79ec0a69759d4af1545d0dcf04d4af85aba4d728ed40c3b",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "party_marker",
+      "placeId": "hangzhou_party_history",
+      "noteIndex": 8,
+      "title": "旧址和纪念地",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "旧址纪念说明",
+      "plotHook": "给资料卡标记地点性质",
+      "restriction": "不称馆内能见原宅",
+      "researchRef": null,
+      "noteDigest": "ac3c151f007b10c56095e28ac5f90b7ab203f3d4e0cdad7e0f5db74149cca6e4",
+      "storyIds": [
+        "print_trace"
+      ]
+    },
+    {
+      "materialId": "charter_site",
+      "placeId": "constitution_1954",
+      "noteIndex": 0,
+      "title": "北山街的工作地点",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "馆区地址",
+      "plotHook": "区分起草地与表决地",
+      "restriction": "不把旧址写成大会会场",
+      "researchRef": null,
+      "noteDigest": "e07c10d4bebcd0bcd1fac737863a78ff4f317872bdeda13ac724eb36668e0e2e",
+      "storyIds": [
+        "draft_margin"
+      ]
+    },
+    {
+      "materialId": "charter_days",
+      "placeId": "constitution_1954",
+      "noteIndex": 1,
+      "title": "西湖稿",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "初稿题名",
+      "plotHook": "标注文件阶段",
+      "restriction": "不称在杭州通过",
+      "researchRef": null,
+      "noteDigest": "c7b06c79ef5e536b379e06b1127765aacaecb6ba88c19e6b1536c2377772b802",
+      "storyIds": [
+        "draft_margin"
+      ]
+    },
+    {
+      "materialId": "charter_preface",
+      "placeId": "constitution_1954",
+      "noteIndex": 2,
+      "title": "总纲之前",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "文本目录",
+      "plotHook": "将参考和最终决定分写",
+      "restriction": "不推测未记载的动机",
+      "researchRef": null,
+      "noteDigest": "92a7a65212a7a8d8c32baa6d2fd1cf5e4af7eb84e803e6abc43545d2cb3ce06d",
+      "storyIds": [
+        "draft_margin"
+      ]
+    },
+    {
+      "materialId": "charter_exchange",
+      "placeId": "constitution_1954",
+      "noteIndex": 3,
+      "title": "京杭往返",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "起草过程介绍",
+      "plotHook": "在折页上用双向线标记反馈",
+      "restriction": "不杜撰传递人员",
+      "researchRef": null,
+      "noteDigest": "d87fbe2c5865be0b3f9618975ffcfb53e82ab0f4515fe41834c36835a5f24a7f",
+      "storyIds": [
+        "draft_margin"
+      ]
+    },
+    {
+      "materialId": "charter_move",
+      "placeId": "constitution_1954",
+      "noteIndex": 4,
+      "title": "一条移入总纲的建议",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "初稿条号和批示转录",
+      "plotHook": "决定保留修改建议还是只解读定稿",
+      "restriction": "不冒称亲见手迹",
+      "researchRef": null,
+      "noteDigest": "a7076e523e3ca260b08217b084bfff87a89404c66df1841d5781cbe8f4e2cb7c",
+      "storyIds": [
+        "draft_margin"
+      ]
+    },
+    {
+      "materialId": "charter_final",
+      "placeId": "constitution_1954",
+      "noteIndex": 5,
+      "title": "正式文本的第十七条",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "1954年通过文本注明的条号",
+      "plotHook": "分清通过稿和个人解释",
+      "restriction": "仅述历史文本，不作现行法解释",
+      "researchRef": null,
+      "noteDigest": "13295574764d321e94cd8eaf307100dd755dccfc83b23fa756b52bcf3afda5c0",
+      "storyIds": [
+        "draft_margin"
+      ]
+    },
+    {
+      "materialId": "charter_public",
+      "placeId": "constitution_1954",
+      "noteIndex": 6,
+      "title": "草案公开讨论",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "讨论资料中的统计口径",
+      "plotHook": "把参与人数与建议数分开",
+      "restriction": "不代表表决人数",
+      "researchRef": null,
+      "noteDigest": "470ff5e7ebcd0a9faf42049e741deda0c2b15b24bec1185133f722820c372e59",
+      "storyIds": [
+        "draft_margin"
+      ]
+    },
+    {
+      "materialId": "charter_vote",
+      "placeId": "constitution_1954",
+      "noteIndex": 7,
+      "title": "九月通过",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "通过日期",
+      "plotHook": "为时间轴补最后一格",
+      "restriction": "不混同初稿完成",
+      "researchRef": null,
+      "noteDigest": "e3ccf9ce3c33b2ef4e3d8f142ed913887050cd89fc454afe7c9cef1a950d5fe4",
+      "storyIds": [
+        "draft_margin"
+      ]
+    },
+    {
+      "materialId": "charter_ballot",
+      "placeId": "constitution_1954",
+      "noteIndex": 8,
+      "title": "四种文字的表决票",
+      "category": "HISTORY",
+      "themeIds": [
+        "red_culture"
+      ],
+      "observable": "公开表决票说明",
+      "plotHook": "为折页选择解释文字布局的角度",
+      "restriction": "不声称馆内常设该票",
+      "researchRef": null,
+      "noteDigest": "56d52b38d065e7d2eefe7b2892ac09e4c1f703d0214dc0a87da62645d47585d8",
+      "storyIds": [
+        "draft_margin"
+      ]
+    }
+  ],
+  "storyBindings": [
+    {
+      "storyId": "shared_frame",
+      "themeId": "friendship",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "gu_wen"
+      ],
+      "npcId": "lu_zhi",
+      "candidatePlaceIds": [
+        "guo_villa",
+        "quyuan_lotus",
+        "maojia_port",
+        "crane_pavilion"
+      ],
+      "emotion": "会心",
+      "motive": "旧友寄来半页画，怕再一次挤掉他的空位。",
+      "clues": "共同记号与一段自己选的轮廓",
+      "alternative": "可用已有记号写邀请，不冒认旧窗",
+      "irreducible": "补线必须有本人观察和明确选择",
+      "endingIds": [
+        "join_lines",
+        "leave_space"
+      ],
+      "materialIds": [
+        "villa_owner",
+        "villa_rooms",
+        "villa_corridor",
+        "villa_frame",
+        "villa_borrow",
+        "lotus_wine",
+        "lotus_title",
+        "lotus_petals",
+        "lotus_zones",
+        "lotus_four",
+        "lotus_views",
+        "port_pass",
+        "port_link",
+        "port_heron",
+        "port_mulberry",
+        "port_inflow",
+        "port_voice",
+        "port_scale",
+        "crane_life",
+        "crane_shadow",
+        "crane_bank",
+        "crane_call",
+        "crane_script"
+      ]
+    },
+    {
+      "storyId": "joint_credit",
+      "themeId": "friendship",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "gu_wen"
+      ],
+      "npcId": "he_qing",
+      "candidatePlaceIds": [
+        "xiling_seal",
+        "guo_villa",
+        "crane_pavilion"
+      ],
+      "emotion": "尊重",
+      "motive": "合印纪念册前，旧友把落款页退了回来。",
+      "clues": "作品贡献说明及双方授权范围",
+      "alternative": "可读社史理解协作，不能代签",
+      "irreducible": "公开双署要两份独立许可",
+      "endingIds": [
+        "two_names",
+        "private_leaf"
+      ],
+      "materialIds": [
+        "villa_rename",
+        "seal_society",
+        "seal_head",
+        "seal_room",
+        "seal_meet",
+        "seal_pair",
+        "seal_gift",
+        "seal_tower",
+        "crane_memory",
+        "crane_reply"
+      ]
+    },
+    {
+      "storyId": "blind_spot",
+      "themeId": "romance",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "su_yin"
+      ],
+      "npcId": "yan_qiu",
+      "candidatePlaceIds": [
+        "guo_villa",
+        "maojia_port",
+        "quyuan_lotus"
+      ],
+      "emotion": "释疑",
+      "motive": "相约的人从视野里消失，想问清那一步。",
+      "clues": "自身视角记录、对方自述",
+      "alternative": "退到单一视角只记疑问",
+      "irreducible": "说清动作需要主动询问及真实回应",
+      "endingIds": [
+        "ask_turn",
+        "keep_question"
+      ],
+      "materialIds": [
+        "villa_owner",
+        "villa_rename",
+        "villa_rooms",
+        "villa_corridor",
+        "villa_frame",
+        "lotus_mist",
+        "port_pass",
+        "port_link",
+        "port_scale"
+      ]
+    },
+    {
+      "storyId": "unsent_letter",
+      "themeId": "romance",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "su_yin"
+      ],
+      "npcId": "shu_xian",
+      "candidatePlaceIds": [
+        "wansong_academy",
+        "quyuan_lotus",
+        "crane_pavilion",
+        "guo_villa",
+        "maojia_port"
+      ],
+      "emotion": "坦诚",
+      "motive": "听完同窗传说，想写一句不借别人结局的心意。",
+      "clues": "一个明确标为传说或个人观察的意象",
+      "alternative": "可改用有出处的传说概要，不记到访",
+      "irreducible": "寄出须本人授权，不等于对方同意",
+      "endingIds": [
+        "post_words",
+        "fold_words"
+      ],
+      "materialIds": [
+        "villa_names",
+        "villa_borrow",
+        "lotus_wine",
+        "lotus_title",
+        "lotus_petals",
+        "lotus_zones",
+        "lotus_four",
+        "port_voice",
+        "crane_life",
+        "crane_shadow",
+        "crane_bank",
+        "crane_call",
+        "crane_script",
+        "school_origin",
+        "school_duty",
+        "school_halls",
+        "school_legend",
+        "school_stage",
+        "school_teacher",
+        "school_retold"
+      ]
+    },
+    {
+      "storyId": "print_trace",
+      "themeId": "red_culture",
+      "roleIds": [
+        "gu_wen",
+        "su_yin",
+        "ji_an"
+      ],
+      "npcId": "han_ce",
+      "candidatePlaceIds": [
+        "hangzhou_party_history"
+      ],
+      "emotion": "郑重",
+      "motive": "读报会请你解释一份工人刊物如何联系到杭州早期党组织。",
+      "clues": "刊名、出版分工、成立时间与地点的分别出处",
+      "alternative": "允许读对应公开档案和署名报道，须标资料阅读",
+      "irreducible": "只见馆名不能推出成立地点",
+      "endingIds": [
+        "credit_print",
+        "hold_address"
+      ],
+      "materialIds": [
+        "party_gallery",
+        "party_mutual",
+        "party_press",
+        "party_qian",
+        "party_youth",
+        "party_group",
+        "party_network",
+        "party_province",
+        "party_marker"
+      ]
+    },
+    {
+      "storyId": "draft_margin",
+      "themeId": "red_culture",
+      "roleIds": [
+        "gu_wen",
+        "su_yin",
+        "ji_an"
+      ],
+      "npcId": "cheng_jian",
+      "candidatePlaceIds": [
+        "constitution_1954"
+      ],
+      "emotion": "审慎",
+      "motive": "读本上出现两个条号，需要还原它们各自所在的版本。",
+      "clues": "初稿第五十八条、移条建议、正式总纲第十七条",
+      "alternative": "可用人大网站对应转录，不称看过原件",
+      "irreducible": "版本对读须同时有两文及修改依据",
+      "endingIds": [
+        "trace_revision",
+        "read_final"
+      ],
+      "materialIds": [
+        "charter_site",
+        "charter_days",
+        "charter_preface",
+        "charter_exchange",
+        "charter_move",
+        "charter_final",
+        "charter_public",
+        "charter_vote",
+        "charter_ballot"
+      ]
+    }
+  ],
+  "endingContent": [
+    {
+      "endingId": "join_lines",
+      "name": "沿水接笔",
+      "themeId": "friendship",
+      "storyId": "shared_frame",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "gu_wen"
+      ],
+      "npcId": "lu_zhi",
+      "emotion": "会心",
+      "conditionMeaning": "确认共同记号，亲自选线并决定补画",
+      "consequence": "留下本人的接笔，仍待朋友辨认",
+      "body": "纸边那条细线有了去处。你把亲手接上的部分折到外面，让朋友先看见。",
+      "reply": "我先看你的这一笔，再想怎么接。",
+      "cardTitle": "接到水边",
+      "cardText": "我按约定续了一笔，把解释留给重看的那天。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "leave_space",
+      "name": "等你续画",
+      "themeId": "friendship",
+      "storyId": "shared_frame",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "gu_wen"
+      ],
+      "npcId": "lu_zhi",
+      "emotion": "会心",
+      "conditionMeaning": "选择留白并写下邀请",
+      "consequence": "不补画，不认定已相认",
+      "body": "你把纸摊平，只在背面问，下次能不能一起看。那半页留着。",
+      "reply": "空着也行，我会带一支笔。",
+      "cardTitle": "半页的约定",
+      "cardText": "我没有替你画完，空出来的地方是一封邀请。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "two_names",
+      "name": "并列的名字",
+      "themeId": "friendship",
+      "storyId": "joint_credit",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "gu_wen"
+      ],
+      "npcId": "he_qing",
+      "emotion": "尊重",
+      "conditionMeaning": "确认双方贡献与公开许可后选择双署",
+      "consequence": "允许公开共同落款",
+      "body": "你把两份同意放在校样旁，撤掉主次字号。两个人的名字在同一行。",
+      "reply": "这一版，名字和许可都对上了。",
+      "cardTitle": "并肩一行",
+      "cardText": "我们为共同完成的部分一起署名。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "private_leaf",
+      "name": "夹在册中",
+      "themeId": "friendship",
+      "storyId": "joint_credit",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "gu_wen"
+      ],
+      "npcId": "he_qing",
+      "emotion": "尊重",
+      "conditionMeaning": "主动选择仅保留私稿",
+      "consequence": "停止公开，不推断他人拒绝",
+      "body": "你抽出准备刊印的那张纸，把贡献说明折进私人样册。",
+      "reply": "我把公开那栏空着。",
+      "cardTitle": "不公开的一页",
+      "cardText": "我记下了分工，没有替同伴决定公开。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "ask_turn",
+      "name": "那半步",
+      "themeId": "romance",
+      "storyId": "blind_spot",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "su_yin"
+      ],
+      "npcId": "yan_qiu",
+      "emotion": "释疑",
+      "conditionMeaning": "主动询问且收到本人关于让路的说明，选择采信其自述",
+      "consequence": "解释动作，未确认感情结果",
+      "body": "你在“离开”旁边添了一行小字，注明那半步来自对方的解释。",
+      "reply": "那时我侧了侧身。你看见的那一边，我也想听。",
+      "cardTitle": "多听一面",
+      "cardText": "我听到了转身的另一种解释，没把它写成亲眼看见。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "keep_question",
+      "name": "先不猜",
+      "themeId": "romance",
+      "storyId": "blind_spot",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "su_yin"
+      ],
+      "npcId": "yan_qiu",
+      "emotion": "释疑",
+      "conditionMeaning": "选择暂缓判断，不要求对方作答",
+      "consequence": "保留不确定，停止追问",
+      "body": "你把问号留在转身的地方。空着的下一行，没有被填成告别。",
+      "reply": "这句话可以等一等。",
+      "cardTitle": "未落的句号",
+      "cardText": "我还不能确定那一步的意思。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "post_words",
+      "name": "把话寄出",
+      "themeId": "romance",
+      "storyId": "unsent_letter",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "su_yin"
+      ],
+      "npcId": "shu_xian",
+      "emotion": "坦诚",
+      "conditionMeaning": "选定有依据的意象，亲写心意并授权故事内寄出",
+      "consequence": "只确认故事内投递，不写收到或接受",
+      "body": "信里最后一句换成了自己的话。你点头后，通信员才把信封合上。",
+      "reply": "我照你写的寄，不替你添结尾。",
+      "cardTitle": "落款是我",
+      "cardText": "寄出的是我的心意，回音仍属于对方。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "fold_words",
+      "name": "信留身边",
+      "themeId": "romance",
+      "storyId": "unsent_letter",
+      "roleIds": [
+        "lin_mo",
+        "ye_he",
+        "tang_yu",
+        "su_yin"
+      ],
+      "npcId": "shu_xian",
+      "emotion": "坦诚",
+      "conditionMeaning": "选择不寄并收回信稿",
+      "consequence": "不投递、不触发回信",
+      "body": "你把借来的故事还给书页，把自己的句子留在口袋里。",
+      "reply": "信还给你，什么时候改都可以。",
+      "cardTitle": "未寄封",
+      "cardText": "我给这句话留了一点时间。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "credit_print",
+      "name": "把职责写清",
+      "themeId": "red_culture",
+      "storyId": "print_trace",
+      "roleIds": [
+        "gu_wen",
+        "su_yin",
+        "ji_an"
+      ],
+      "npcId": "han_ce",
+      "emotion": "郑重",
+      "conditionMeaning": "已核刊名与出版职责、召集与组长及旧址，选择刊出分工",
+      "consequence": "分开标注徐梅坤的工作与于树德的职务",
+      "body": "你删掉含混的称谓，把办刊、召集和小组负责人的出处分行列好。",
+      "reply": "这回读者能沿着人名找到各自的记录。",
+      "cardTitle": "不同的职责",
+      "cardText": "一份刊物和一次成立会议，我为它们分别注明依据。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "hold_address",
+      "name": "只刊能证的一行",
+      "themeId": "red_culture",
+      "storyId": "print_trace",
+      "roleIds": [
+        "gu_wen",
+        "su_yin",
+        "ji_an"
+      ],
+      "npcId": "han_ce",
+      "emotion": "郑重",
+      "conditionMeaning": "有刊名与出版职责的可靠资料，选择暂缓地点叙述",
+      "consequence": "只收录刊物记录，地址不发布",
+      "body": "你保留《曲江工潮》的出版线索，把需要再查的地点移到工作笔记。",
+      "reply": "我会把待查的地址另存，读者页先不印。",
+      "cardTitle": "留待核对",
+      "cardText": "我为刊名留下出处，也留下一个尚未发表的问题。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "trace_revision",
+      "name": "一条意见的去向",
+      "themeId": "red_culture",
+      "storyId": "draft_margin",
+      "roleIds": [
+        "gu_wen",
+        "su_yin",
+        "ji_an"
+      ],
+      "npcId": "cheng_jian",
+      "emotion": "审慎",
+      "conditionMeaning": "读过两版对应转录和移条建议，选择并列说明",
+      "consequence": "分明标注初稿、修改建议和通过文本",
+      "body": "你把初稿第五十八条与正式文本总纲第十七条分列，把修改建议放在两者之间。",
+      "reply": "读者现在能看见，条号和文字都变了。",
+      "cardTitle": "条文的来路",
+      "cardText": "我沿着两版文字，读到一条修改意见的去向。",
+      "triggerStatus": "AWAITING_B"
+    },
+    {
+      "endingId": "read_final",
+      "name": "读清通过稿",
+      "themeId": "red_culture",
+      "storyId": "draft_margin",
+      "roleIds": [
+        "gu_wen",
+        "su_yin",
+        "ji_an"
+      ],
+      "npcId": "cheng_jian",
+      "emotion": "审慎",
+      "conditionMeaning": "已核1954年通过文本及出处，选择只做定稿释读",
+      "consequence": "不推断起草过程，不称核过初稿",
+      "body": "你留下总纲第十七条的版本和出处，把自己的理解放在另一栏。",
+      "reply": "这样，读者知道从哪儿起是你的话。",
+      "cardTitle": "原文旁边",
+      "cardText": "我分开记录了通过的文本和今天的理解。",
+      "triggerStatus": "AWAITING_B"
+    }
+  ],
+  "characterNotes": [
+    {
+      "characterId": "lin_mo",
+      "identity": "街景速写员",
+      "boundary": "只知自己画过的线，不知他人为何转身",
+      "storyIds": [
+        "shared_frame",
+        "joint_credit",
+        "blind_spot",
+        "unsent_letter"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "actions": [
+        {
+          "storyId": "shared_frame",
+          "action": "找出能与旧稿相接的负形"
+        },
+        {
+          "storyId": "joint_credit",
+          "action": "以字间空白安排两人姓名"
+        },
+        {
+          "storyId": "blind_spot",
+          "action": "画出遮挡线而不画想象的动作"
+        },
+        {
+          "storyId": "unsent_letter",
+          "action": "留一个空框请对方回应"
+        }
+      ]
+    },
+    {
+      "characterId": "ye_he",
+      "identity": "装帧学徒",
+      "boundary": "懂装订方式，不能由缺页断定删信的人",
+      "storyIds": [
+        "shared_frame",
+        "joint_credit",
+        "blind_spot",
+        "unsent_letter"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "actions": [
+        {
+          "storyId": "shared_frame",
+          "action": "辨纸边接缝决定是否合页"
+        },
+        {
+          "storyId": "joint_credit",
+          "action": "把许可夹页与公开页分开"
+        },
+        {
+          "storyId": "blind_spot",
+          "action": "翻动折页模拟两人的视线差"
+        },
+        {
+          "storyId": "unsent_letter",
+          "action": "选择封缄或保留草稿"
+        }
+      ]
+    },
+    {
+      "characterId": "tang_yu",
+      "identity": "声音采集师",
+      "boundary": "只知自己的听感，不能从声响确认身份",
+      "storyIds": [
+        "shared_frame",
+        "joint_credit",
+        "blind_spot",
+        "unsent_letter"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "actions": [
+        {
+          "storyId": "shared_frame",
+          "action": "用风声的停顿代替一笔"
+        },
+        {
+          "storyId": "joint_credit",
+          "action": "分开记录两人的节奏贡献"
+        },
+        {
+          "storyId": "blind_spot",
+          "action": "标记声音中断处，不能证明已经离开"
+        },
+        {
+          "storyId": "unsent_letter",
+          "action": "用句间停顿取代告白套话"
+        }
+      ]
+    },
+    {
+      "characterId": "gu_wen",
+      "identity": "地方刊物编辑",
+      "boundary": "能核对所给署名，不知道未记录的分工",
+      "storyIds": [
+        "shared_frame",
+        "joint_credit",
+        "print_trace",
+        "draft_margin"
+      ],
+      "themeIds": [
+        "friendship",
+        "red_culture"
+      ],
+      "actions": [
+        {
+          "storyId": "shared_frame",
+          "action": "为接上的一笔附说明"
+        },
+        {
+          "storyId": "joint_credit",
+          "action": "核验是否允许同字号署名"
+        },
+        {
+          "storyId": "print_trace",
+          "action": "核清刊物分工和纪念地点"
+        },
+        {
+          "storyId": "draft_margin",
+          "action": "标明采用稿次和引用层次"
+        }
+      ]
+    },
+    {
+      "characterId": "su_yin",
+      "identity": "口述整理员",
+      "boundary": "仅掌握已提供的文本，不代他人讲未说出口的意思",
+      "storyIds": [
+        "blind_spot",
+        "unsent_letter",
+        "print_trace",
+        "draft_margin"
+      ],
+      "themeIds": [
+        "romance",
+        "red_culture"
+      ],
+      "actions": [
+        {
+          "storyId": "blind_spot",
+          "action": "把对方解释与亲见分栏"
+        },
+        {
+          "storyId": "unsent_letter",
+          "action": "把传说开头改成自己的话"
+        },
+        {
+          "storyId": "print_trace",
+          "action": "按原文和采访按语分栏"
+        },
+        {
+          "storyId": "draft_margin",
+          "action": "把读者提问同条文分开"
+        }
+      ]
+    },
+    {
+      "characterId": "ji_an",
+      "identity": "档案修读志愿者",
+      "boundary": "只知获准阅读的版本，不接触未开放档案",
+      "storyIds": [
+        "print_trace",
+        "draft_margin"
+      ],
+      "themeIds": [
+        "red_culture"
+      ],
+      "actions": [
+        {
+          "storyId": "print_trace",
+          "action": "区分团支部与党小组的时间"
+        },
+        {
+          "storyId": "draft_margin",
+          "action": "并排比对条号、主语和修改意见"
+        }
+      ]
+    },
+    {
+      "characterId": "lu_zhi",
+      "identity": "合画发起人",
+      "boundary": "仅知自己寄出的部分，不知游客看过哪扇窗",
+      "storyIds": [
+        "shared_frame"
+      ],
+      "themeIds": [
+        "friendship"
+      ],
+      "actions": [
+        {
+          "storyId": "shared_frame",
+          "action": "收到对方给出的接缝线索才说明约定，可接受留空"
+        }
+      ]
+    },
+    {
+      "characterId": "he_qing",
+      "identity": "社区印谱保管员",
+      "boundary": "只读委托上已授权的名字，不替人许诺",
+      "storyIds": [
+        "joint_credit"
+      ],
+      "themeIds": [
+        "friendship"
+      ],
+      "actions": [
+        {
+          "storyId": "joint_credit",
+          "action": "展示已公开的落款规则，只在收到授权记录后列名"
+        }
+      ]
+    },
+    {
+      "characterId": "yan_qiu",
+      "identity": "赴约的旧识",
+      "boundary": "知道自己为何移动，不知游客看见多少",
+      "storyIds": [
+        "blind_spot"
+      ],
+      "themeIds": [
+        "romance"
+      ],
+      "actions": [
+        {
+          "storyId": "blind_spot",
+          "action": "被询问才讲自己的动作，可以接受对方不再追问"
+        }
+      ]
+    },
+    {
+      "characterId": "shu_xian",
+      "identity": "读书会通信员",
+      "boundary": "只知寄件意图和公开故事，不知收件人态度",
+      "storyIds": [
+        "unsent_letter"
+      ],
+      "themeIds": [
+        "romance"
+      ],
+      "actions": [
+        {
+          "storyId": "unsent_letter",
+          "action": "仅在游客明确选择后封缄或退回，不拆私人信"
+        }
+      ]
+    },
+    {
+      "characterId": "han_ce",
+      "identity": "社区读报员",
+      "boundary": "仅知公开文献，不知未展档案和真实人物心理",
+      "storyIds": [
+        "print_trace"
+      ],
+      "themeIds": [
+        "red_culture"
+      ],
+      "actions": [
+        {
+          "storyId": "print_trace",
+          "action": "只依据所附资料讨论人名与旧址，不模拟旧人发言"
+        }
+      ]
+    },
+    {
+      "characterId": "cheng_jian",
+      "identity": "公民读本校对员",
+      "boundary": "只核已授权资料，不代历史人物解释动机",
+      "storyIds": [
+        "draft_margin"
+      ],
+      "themeIds": [
+        "red_culture"
+      ],
+      "actions": [
+        {
+          "storyId": "draft_margin",
+          "action": "展示已引用的版本差异，缺文本时只标待查"
+        }
+      ]
+    }
+  ],
+  "dialectRights": [
+    {
+      "phraseId": "hz_chat",
+      "audioStatus": "NOT_RECORDED",
+      "licenseStatus": "NOT_OBTAINED",
+      "usage": "TEXT_ONLY",
+      "taskUse": "选读或语境辨析，录音授权前禁用播音任务"
+    },
+    {
+      "phraseId": "hz_close",
+      "audioStatus": "NOT_RECORDED",
+      "licenseStatus": "NOT_OBTAINED",
+      "usage": "TEXT_ONLY",
+      "taskUse": "选读或语境辨析，录音授权前禁用播音任务"
+    },
+    {
+      "phraseId": "hz_leisure",
+      "audioStatus": "NOT_RECORDED",
+      "licenseStatus": "NOT_OBTAINED",
+      "usage": "TEXT_ONLY",
+      "taskUse": "选读或语境辨析，录音授权前禁用播音任务"
+    },
+    {
+      "phraseId": "hz_praise",
+      "audioStatus": "NOT_RECORDED",
+      "licenseStatus": "NOT_OBTAINED",
+      "usage": "TEXT_ONLY",
+      "taskUse": "选读或语境辨析，录音授权前禁用播音任务"
+    },
+    {
+      "phraseId": "hz_early",
+      "audioStatus": "NOT_RECORDED",
+      "licenseStatus": "NOT_OBTAINED",
+      "usage": "TEXT_ONLY",
+      "taskUse": "选读或语境辨析，录音授权前禁用播音任务"
+    },
+    {
+      "phraseId": "hz_first",
+      "audioStatus": "NOT_RECORDED",
+      "licenseStatus": "NOT_OBTAINED",
+      "usage": "TEXT_ONLY",
+      "taskUse": "选读或语境辨析，录音授权前禁用播音任务"
+    },
+    {
+      "phraseId": "hz_impressed",
+      "audioStatus": "NOT_RECORDED",
+      "licenseStatus": "NOT_OBTAINED",
+      "usage": "TEXT_ONLY",
+      "taskUse": "选读或语境辨析，录音授权前禁用播音任务"
+    },
+    {
+      "phraseId": "hz_petals",
+      "audioStatus": "NOT_RECORDED",
+      "licenseStatus": "NOT_OBTAINED",
+      "usage": "TEXT_ONLY",
+      "taskUse": "选读或语境辨析，录音授权前禁用播音任务"
+    }
+  ],
+  "sources": {
+    "https://ywhz.hangzhou.com.cn/yjls/content/2016-06/18/content_6218545.htm": "郭庄_韵味杭州",
+    "https://hznews.hangzhou.com.cn/wghz/content/2025-02/24/content_8867213.htm": "郭庄与梅，中式审美的具象化",
+    "https://whc.unesco.org/en/list/1334/": "West Lake Cultural Landscape of Hangzhou",
+    "https://eng.hangzhou.gov.cn/art/2021/3/10/art_811216_58875577.html": "Breeze-Ruffled Lotus at Quyuan Garden",
+    "https://www.hzzx.gov.cn/cshz/content/2026-07/14/content_9254990.htm": "“雾”里赏荷 _ 杭州政协网",
+    "https://ywhz.hangzhou.com.cn/hssj/content/2016-06/20/content_6220007.htm": "西湖十景_韵味杭州",
+    "https://ywhz.hangzhou.com.cn/hssj/content/content_6218769.htm": "茅家埠_韵味杭州",
+    "https://jrsh.hangzhou.com.cn/ent/content/2023-05/14/content_8533633.htm": "这条“宝藏”水上游线 带你进入西湖深处的美妙风景 -今日生活-杭州网",
+    "https://hznews.hangzhou.com.cn/chengshi/content/2018-08/05/content_7047206_0.htm": "老杭州新杭州 说声“谢谢”都不同！杭州话 为啥这么五花八门-杭州新闻中心-杭州网",
+    "https://www.ihchina.cn/Article/Index/detail?id=14008": "金石篆刻（西泠印社） - 中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+    "https://www.ihchina.cn/news_1_details/10941.html": "百年西泠凿刻风云：篆刻时间的光线 - 中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+    "https://z.hangzhou.com.cn/2022/syjy/content/content_8420749.html": "林和靖墓（西湖景区）_宋韵迹忆",
+    "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html": "2025年杭州西湖第一场“梅”事开启，这份“西湖寻梅指南”请收好-今日生活-杭州网",
+    "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html": "文化寻根·约会古今书法大家④丨林逋：梅鹤相伴，墨韵清孤",
+    "https://zschina.nanjing.gov.cn/lyzx/202507/t20250702_5598556.html": "我们的长三角 | 水墨千年书院，解码江南千年文脉_旅游资讯_南京市中山陵园管理局",
+    "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm": "三评西湖十景印谱-杭州新闻中心-杭州网",
+    "https://www.ihchina.cn/Article/Index/detail?id=12188": "梁祝传说 - 中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+    "https://ori.hangzhou.com.cn/ornews/content/2009-10/08/content_2809152.htm": "万松书院开讲梁祝传说_杭州网",
+    "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785517.shtml": "中国共产党杭州历史馆",
+    "https://www.hzzx.gov.cn/content/2022-07/04/content_8299815.htm": "中共杭州小组的创建及其历史意义 _ 杭州政协网",
+    "https://www.zjda.gov.cn/art/2012/7/26/art_1378535_14726764.html": "革命历史档案",
+    "https://www.hzzx.gov.cn/zxyw/content/2025-04/07/content_8968192.htm": "寻梦上城 | 中共杭州小组、中国社会主义青年团杭州支部建立旧址纪念碑 _ 杭州政协网",
+    "https://www.jyg.gov.cn/ztzl/dsjy/art/2023/art_226de0dc40b444479c3104b3b1026bd6.html": "新中国第一部宪法，起笔于西湖山水间",
+    "https://www.xjpcsc.gov.cn/article/60f3bc4191d24268b7349706ad27321a": "“五四宪法”：开启社会主义民主法治建设新纪元",
+    "https://mdaily.hangzhou.com.cn/hzrb/2026/02/13/article_detail_1_20260213A088.html": "杭州日报-紧急招募“老杭州”",
+    "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_0.htm": "杭州话报站名蛮多人说“毛发靥嘞” 这张压箱底的杭州话八级考卷你来做做看-杭州新闻中心-杭州网",
+    "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_2.htm": "杭州话报站名蛮多人说“毛发靥嘞” 这张压箱底的杭州话八级考卷你来做做看-杭州新闻中心-杭州网",
+    "https://www.hzzx.gov.cn/cshz/content/2024-08/20/content_8775967.htm": "他曾到梅家坞一带寻访杭州话的古音 他研究杭州话，还用杭州话写小说 “我就喜欢说杭州话，更喜欢推广杭州话” _ 杭州政协网"
+  }
+}

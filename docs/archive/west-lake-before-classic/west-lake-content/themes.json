@@ -1,0 +1,94 @@
+[
+  {
+    "themeId": "friendship",
+    "displayName": "友情·给你留一半",
+    "intro": "旧友寄回半幅湖景。你愿意替他接完，还是把最后一笔送回去？",
+    "experience": "认出共同记号，决定谁来续笔、谁可以署名。",
+    "emotion": "生疏、会心、尊重分寸",
+    "styles": [
+      "轻快",
+      "协作"
+    ],
+    "playableCharacterIds": [
+      "lin_mo",
+      "ye_he",
+      "tang_yu",
+      "gu_wen"
+    ],
+    "culture": "从湖上酬答与金石结社理解共同创作。",
+    "directions": [
+      "半幅画缺的也许是位置，也许是许可。",
+      "对齐岸线、辨认约定、商量署名，或把未决的地方留给朋友。"
+    ],
+    "limits": [
+      "不冒签，不凭巧合认人。",
+      "没有回音就不宣称对方认出。"
+    ],
+    "tags": [
+      "shared_frame",
+      "joint_credit"
+    ],
+    "assetIds": []
+  },
+  {
+    "themeId": "romance",
+    "displayName": "爱情·隔窗有信",
+    "intro": "一个人看见转身，另一个人记得让路。你想把哪一幕说给对方听？",
+    "experience": "试换视角，选择追问、寄出心意或收住一句话。",
+    "emotion": "期待、迟疑、坦诚",
+    "styles": [
+      "含蓄",
+      "双视角"
+    ],
+    "playableCharacterIds": [
+      "lin_mo",
+      "ye_he",
+      "tang_yu",
+      "su_yin"
+    ],
+    "culture": "借园林遮挡和梁祝传说的多种讲法理解不同记忆。",
+    "directions": [
+      "视线中断让人误判离开。",
+      "比对遮挡、辨认花信、改写结尾，让措辞随真实见闻变化。"
+    ],
+    "limits": [
+      "不能猜定他人内心或代替同意。",
+      "民间故事标传说，虚构相约只发生在当代。"
+    ],
+    "tags": [
+      "blind_spot",
+      "unsent_letter"
+    ],
+    "assetIds": []
+  },
+  {
+    "themeId": "red_culture",
+    "displayName": "红色文化·纸上的来路",
+    "intro": "给第一次读杭州党史的读者做一张折页。版面只够一段，你把哪条依据留下？",
+    "experience": "辨别历史地址、人物职责和版本变化，选择收录有据的内容或退回待查。",
+    "emotion": "好奇、审慎、郑重",
+    "styles": [
+      "纪实",
+      "静读"
+    ],
+    "playableCharacterIds": [
+      "gu_wen",
+      "su_yin",
+      "ji_an"
+    ],
+    "culture": "从杭州早期工人刊物和党团组织，到西湖边的宪法起草与公众讨论。",
+    "directions": [
+      "醒目的标题可能混淆起草与通过、展馆与原址。",
+      "比署名、排版本、分出原文与按语，保留出处。"
+    ],
+    "limits": [
+      "只引用有依据的史事，不补历史人物心理和对白。",
+      "缺材料就暂缓，不以纪念空间代替历史现场。"
+    ],
+    "tags": [
+      "print_trace",
+      "draft_margin"
+    ],
+    "assetIds": []
+  }
+]
