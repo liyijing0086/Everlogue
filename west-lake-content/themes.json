@@ -1,1 +1,5 @@
-[]
+[
+  {"themeId":"friendship","displayName":"山水知音","intro":"有人和你看见同一片湖，也有人隔着数百年才读懂一行字。","emotion":"从相识到信任，允许告别与重逢","culture":"陪伴、守约、知己","experience":"辨认默契，决定陪伴、回应还是给朋友留下余地。","directions":["交换不同的观看方式","让拒绝和等待也有意义"],"limits":["不将友情自动转成爱情","隔代只能借作品、信件与记录相知"],"styles":["温润","畅叙"],"playableCharacterIds":["scholar","painter","messenger","su_shi","bai_suzhen"],"tags":["friendship","陪伴","守约","知己"]},
+  {"themeId":"romance","displayName":"湖上有情","intro":"相遇有许多讲法，哪句话应由你自己说？","emotion":"心动、疑虑、守护、遗憾与重逢","culture":"自主、理解、信任","experience":"在误会、离别与相思之间选择表达的方式。","directions":["对照两种视角","用真实经历改变情感走向"],"limits":["不得替对方同意或读心","不鼓励现实危险行为"],"styles":["含蓄","双视角"],"playableCharacterIds":["scholar","painter","messenger","bai_suzhen"],"tags":["romance","自主","理解","信任"]},
+  {"themeId":"patriotism","displayName":"山河有志","intro":"一条堤、一方碑、一页报纸，各自留下了怎样的担当？","emotion":"敬意、追问、责任与传承","culture":"忠义、民生、革命精神与建设","experience":"从可查证的选择理解理想与公共责任，形成个人回应。","directions":["从行动读历史","透过遗迹比较时代并回应今天"],"limits":["不虚构史实和历史原话","不混同朝代、革命性质或个人立场"],"styles":["纪实","静思"],"playableCharacterIds":["scholar","painter","messenger","su_shi","yue_fei"],"tags":["patriotism","忠义","民生","革命精神与建设"]}
+]

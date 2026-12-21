@@ -1,5 +1,7 @@
 # 内部模型与样例边界
 
+**历史 A0 记录**　以下为 958a357 时点的设计、样例或实测。当前契约、复签结论及复现命令请看 [A0.5 复签](../AB0-A-review.md)、[新报文](interfaces.json) 和 [新轨迹](demo.json)。历史模型日志不代表新输入实测。
+
 仅用于 A0 演练。以 [Pydantic 定义](../../backend/agents/demo.py)、[完整轨迹](demo.json) 和 [三组报文](interfaces.json) 为准。后续由 B 维护公共 DTO 和适配器，不覆盖 Kotlin 同名类。示例 JSON 中数组在 Python 内用 tuple 表示。禁止额外字段，未提供候选时不得伪造进度。
 
 |内部类型|关键字段与约束|

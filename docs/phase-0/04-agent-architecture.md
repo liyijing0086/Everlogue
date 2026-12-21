@@ -1,5 +1,7 @@
 # A0 智能体设计（待 B 确认）
 
+**历史 A0 记录**　以下为 958a357 时点的设计、样例或实测。当前契约、复签结论及复现命令请看 [A0.5 复签](../AB0-A-review.md)、[新报文](interfaces.json) 和 [新轨迹](demo.json)。历史模型日志不代表新输入实测。
+
 ```mermaid
 flowchart LR
   UI[Android ViewModel] --> API[B FastAPI]

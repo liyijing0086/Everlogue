@@ -1,0 +1,227 @@
+{
+  "text": "我现在只剩下一个小时了，而且不想去下一站，能不能换个地方，但继续刚才的故事？",
+  "snapshot": {
+    "tripId": "demo",
+    "planVersion": 2,
+    "stateVersion": 5,
+    "themeId": "draft_romance",
+    "roleId": "draft_xu",
+    "originalMinutes": 120,
+    "placeId": "draft_duanqiao",
+    "nextStopId": "s2",
+    "nextPlaceId": "draft_baidi",
+    "facts": [
+      "met_bai"
+    ],
+    "choices": [
+      "trust_bai"
+    ],
+    "completedTasks": [
+      "meet"
+    ]
+  },
+  "intent": {
+    "remainingMinutes": 60,
+    "skipNext": true,
+    "continueStory": true,
+    "replacePlace": true
+  },
+  "plan": {
+    "snapshot": {
+      "tripId": "demo",
+      "planVersion": 2,
+      "stateVersion": 5,
+      "themeId": "draft_romance",
+      "roleId": "draft_xu",
+      "originalMinutes": 120,
+      "placeId": "draft_duanqiao",
+      "nextStopId": "s2",
+      "nextPlaceId": "draft_baidi",
+      "facts": [
+        "met_bai"
+      ],
+      "choices": [
+        "trust_bai"
+      ],
+      "completedTasks": [
+        "meet"
+      ]
+    },
+    "intent": {
+      "remainingMinutes": 60,
+      "skipNext": true,
+      "continueStory": true,
+      "replacePlace": true
+    },
+    "excludedStopId": "s2"
+  },
+  "requests": [
+    {
+      "plan": {
+        "snapshot": {
+          "tripId": "demo",
+          "planVersion": 2,
+          "stateVersion": 5,
+          "themeId": "draft_romance",
+          "roleId": "draft_xu",
+          "originalMinutes": 120,
+          "placeId": "draft_duanqiao",
+          "nextStopId": "s2",
+          "nextPlaceId": "draft_baidi",
+          "facts": [
+            "met_bai"
+          ],
+          "choices": [
+            "trust_bai"
+          ],
+          "completedTasks": [
+            "meet"
+          ]
+        },
+        "intent": {
+          "remainingMinutes": 60,
+          "skipNext": true,
+          "continueStory": true,
+          "replacePlace": true
+        },
+        "excludedStopId": "s2"
+      },
+      "goal": "保留信任回应，查明疑点",
+      "missingFacts": [
+        "doubt"
+      ],
+      "allowTestimony": false
+    },
+    {
+      "plan": {
+        "snapshot": {
+          "tripId": "demo",
+          "planVersion": 2,
+          "stateVersion": 5,
+          "themeId": "draft_romance",
+          "roleId": "draft_xu",
+          "originalMinutes": 120,
+          "placeId": "draft_duanqiao",
+          "nextStopId": "s2",
+          "nextPlaceId": "draft_baidi",
+          "facts": [
+            "met_bai"
+          ],
+          "choices": [
+            "trust_bai"
+          ],
+          "completedTasks": [
+            "meet"
+          ]
+        },
+        "intent": {
+          "remainingMinutes": 60,
+          "skipNext": true,
+          "continueStory": true,
+          "replacePlace": true
+        },
+        "excludedStopId": "s2"
+      },
+      "goal": "保留信任回应，查明疑点",
+      "missingFacts": [
+        "doubt"
+      ],
+      "allowTestimony": true,
+      "feedback": {
+        "code": "CAUSAL_GAP",
+        "path": "s2.doubt",
+        "reason": "跳过白堤后缺少疑点来源"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "tripId": "demo",
+      "planVersion": 2,
+      "stateVersion": 5,
+      "violation": {
+        "code": "CAUSAL_GAP",
+        "path": "s2.doubt",
+        "reason": "跳过白堤后缺少疑点来源"
+      }
+    },
+    {
+      "tripId": "demo",
+      "planVersion": 2,
+      "stateVersion": 5,
+      "candidate": {
+        "stopId": "s4",
+        "placeId": "ex_su",
+        "taskId": "ask_qing",
+        "minutes": 48,
+        "preservedChoices": [
+          "trust_bai"
+        ],
+        "pendingFact": "heard_doubt",
+        "validationRef": "mock-only"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "node": "Supervisor",
+      "detail": "读取快照，分派换站续篇"
+    },
+    {
+      "node": "Itinerary",
+      "detail": "从 draft_duanqiao 出发，限 60 分钟"
+    },
+    {
+      "node": "StoryDirector",
+      "detail": "请求保留原依赖"
+    },
+    {
+      "node": "Supervisor",
+      "detail": "退回导演核对替代条件"
+    },
+    {
+      "node": "StoryDirector",
+      "detail": "请求证词替代"
+    },
+    {
+      "node": "Supervisor",
+      "detail": "仅预览"
+    },
+    {
+      "node": "Culture",
+      "detail": "仅返回有出处的已核验条目"
+    },
+    {
+      "node": "Character",
+      "detail": "按当前事实回应"
+    }
+  ],
+  "culture": [],
+  "dialogue": {
+    "npcId": "draft_bai",
+    "knownFacts": [
+      "met_bai"
+    ],
+    "text": "许公子，多谢你肯信我。换条路走也好。"
+  },
+  "proposal": {
+    "tripId": "demo",
+    "planVersion": 2,
+    "stateVersion": 5,
+    "operation": "PREVIEW_REPAIR",
+    "requiresConfirmation": true,
+    "removedStopId": "s2",
+    "reason": "缩时并跳过白堤，保留信任选择。完成询问后才可获得传闻。",
+    "change": {
+      "stopId": "s4",
+      "placeId": "ex_su",
+      "taskId": "ask_qing",
+      "minutes": 48,
+      "preservedChoices": [
+        "trust_bai"
+      ],
+      "pendingFact": "heard_doubt",
+      "validationRef": "mock-only"
+    }
+  }
+}

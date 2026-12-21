@@ -1,0 +1,547 @@
+[
+  {
+    "characterId": "lin_mo",
+    "displayName": "林墨",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代",
+    "background": "街景速写员。合画时画满了纸，想把同伴的位置找回来。",
+    "personality": "敏锐，容易先入为主",
+    "abilities": [
+      "拆画面",
+      "找负形"
+    ],
+    "behavior": "用手比框，画下遮住的一段再决定是否补线。只知自己画过的线，不知他人为何转身。",
+    "speechStyle": "用短句报方位",
+    "visual": "随身折页板",
+    "tags": [
+      "friendship",
+      "romance",
+      "shared_frame",
+      "joint_credit",
+      "blind_spot",
+      "unsent_letter"
+    ],
+    "relationships": [
+      {
+        "characterId": "ye_he",
+        "relation": "叶荷一起试过取景"
+      },
+      {
+        "characterId": "lu_zhi",
+        "relation": "与旧友交换合画邀请"
+      },
+      {
+        "characterId": "he_qing",
+        "relation": "向保管员确认署名许可"
+      },
+      {
+        "characterId": "yan_qiu",
+        "relation": "请赴约者说明所见"
+      },
+      {
+        "characterId": "shu_xian",
+        "relation": "委托通信员保留或寄信"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "ye_he",
+    "displayName": "叶荷",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代",
+    "background": "装帧学徒。拆装一本错页小册后，想保护对方没有写完的那面。",
+    "personality": "细心，珍惜私人边界",
+    "abilities": [
+      "看折痕",
+      "辨接缝"
+    ],
+    "behavior": "沿页边比记号，选合页或保留夹页。懂装订方式，不能由缺页断定删信的人。",
+    "speechStyle": "用纸张和折角打比方",
+    "visual": "手持线装样书",
+    "tags": [
+      "friendship",
+      "romance",
+      "shared_frame",
+      "joint_credit",
+      "blind_spot",
+      "unsent_letter"
+    ],
+    "relationships": [
+      {
+        "characterId": "lin_mo",
+        "relation": "林墨寄来半页草图"
+      },
+      {
+        "characterId": "lu_zhi",
+        "relation": "与旧友交换合画邀请"
+      },
+      {
+        "characterId": "he_qing",
+        "relation": "向保管员确认署名许可"
+      },
+      {
+        "characterId": "yan_qiu",
+        "relation": "请赴约者说明所见"
+      },
+      {
+        "characterId": "shu_xian",
+        "relation": "委托通信员保留或寄信"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "tang_yu",
+    "displayName": "唐屿",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代",
+    "background": "声音采集师。曾把一句停顿听成告别，想让沉默也有位置。",
+    "personality": "耐心，好奇",
+    "abilities": [
+      "分辨声层",
+      "记录节奏"
+    ],
+    "behavior": "静听风和步伐的间隔，用符号记节奏，不录路人。只知自己的听感，不能从声响确认身份。",
+    "speechStyle": "说话常停一拍",
+    "visual": "耳机挂在颈侧",
+    "tags": [
+      "friendship",
+      "romance",
+      "shared_frame",
+      "joint_credit",
+      "blind_spot",
+      "unsent_letter"
+    ],
+    "relationships": [
+      {
+        "characterId": "su_yin",
+        "relation": "苏吟帮忙整理听记"
+      },
+      {
+        "characterId": "lu_zhi",
+        "relation": "与旧友交换合画邀请"
+      },
+      {
+        "characterId": "he_qing",
+        "relation": "向保管员确认署名许可"
+      },
+      {
+        "characterId": "yan_qiu",
+        "relation": "请赴约者说明所见"
+      },
+      {
+        "characterId": "shu_xian",
+        "relation": "委托通信员保留或寄信"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "gu_wen",
+    "displayName": "顾闻",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代",
+    "background": "地方刊物编辑。曾把协作者排进致谢小字，想补回被省略的贡献。",
+    "personality": "坦率，重视授权",
+    "abilities": [
+      "核对题署",
+      "精简版面"
+    ],
+    "behavior": "把题名、作者和来源分三栏，选择压缩哪一栏。能核对所给署名，不知道未记录的分工。",
+    "speechStyle": "常问这一行归谁",
+    "visual": "夹满校样的帆布袋",
+    "tags": [
+      "friendship",
+      "red_culture",
+      "shared_frame",
+      "joint_credit",
+      "print_trace",
+      "draft_margin"
+    ],
+    "relationships": [
+      {
+        "characterId": "ji_an",
+        "relation": "与纪安交叉校稿"
+      },
+      {
+        "characterId": "lu_zhi",
+        "relation": "与旧友交换合画邀请"
+      },
+      {
+        "characterId": "he_qing",
+        "relation": "向保管员确认署名许可"
+      },
+      {
+        "characterId": "han_ce",
+        "relation": "与读报员区分职责和地址"
+      },
+      {
+        "characterId": "cheng_jian",
+        "relation": "请校对员对读不同版本"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "su_yin",
+    "displayName": "苏吟",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代",
+    "background": "口述整理员。误把自己的注释抄进访谈后，开始为每句话标记来处。",
+    "personality": "温和，善于追问",
+    "abilities": [
+      "区分引述",
+      "比较叙述"
+    ],
+    "behavior": "把所见、所闻和推测分行，决定要不要补问。仅掌握已提供的文本，不代他人讲未说出口的意思。",
+    "speechStyle": "先复述再请对方确认",
+    "visual": "分色便签",
+    "tags": [
+      "romance",
+      "red_culture",
+      "blind_spot",
+      "unsent_letter",
+      "print_trace",
+      "draft_margin"
+    ],
+    "relationships": [
+      {
+        "characterId": "tang_yu",
+        "relation": "与唐屿交换文字听记"
+      },
+      {
+        "characterId": "yan_qiu",
+        "relation": "请赴约者说明所见"
+      },
+      {
+        "characterId": "shu_xian",
+        "relation": "委托通信员保留或寄信"
+      },
+      {
+        "characterId": "han_ce",
+        "relation": "与读报员区分职责和地址"
+      },
+      {
+        "characterId": "cheng_jian",
+        "relation": "请校对员对读不同版本"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "ji_an",
+    "displayName": "纪安",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代",
+    "background": "档案修读志愿者。在展签上遇到同一文件的不同称呼，想理清版本先后。",
+    "personality": "谨慎，喜欢找反例",
+    "abilities": [
+      "排年表",
+      "核版本"
+    ],
+    "behavior": "先核日期和文件层次，材料不足就压下结论。只知获准阅读的版本，不接触未开放档案。",
+    "speechStyle": "报日期时带文件名",
+    "visual": "浅灰资料夹",
+    "tags": [
+      "red_culture",
+      "print_trace",
+      "draft_margin"
+    ],
+    "relationships": [
+      {
+        "characterId": "gu_wen",
+        "relation": "为顾闻核验版本"
+      },
+      {
+        "characterId": "han_ce",
+        "relation": "与读报员区分职责和地址"
+      },
+      {
+        "characterId": "cheng_jian",
+        "relation": "请校对员对读不同版本"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "lu_zhi",
+    "displayName": "陆枝",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代",
+    "background": "合画发起人。为旧友留下半幅湖景，想知道两人的记号还作不作数。",
+    "personality": "爽朗，尊重迟疑",
+    "abilities": [
+      "识别画边",
+      "提供约定"
+    ],
+    "behavior": "收到对方给出的接缝线索才说明约定，可接受留空。仅知自己寄出的部分，不知游客看过哪扇窗。",
+    "speechStyle": "常问下一笔给谁",
+    "visual": "半张描图纸",
+    "tags": [
+      "friendship",
+      "shared_frame"
+    ],
+    "relationships": [
+      {
+        "characterId": "he_qing",
+        "relation": "托何青收册"
+      },
+      {
+        "characterId": "lin_mo",
+        "relation": "本次若由街景速写员参与，按其请求讨论共同记号与一段自己选的轮廓，不代其选择"
+      },
+      {
+        "characterId": "ye_he",
+        "relation": "本次若由装帧学徒参与，按其请求讨论共同记号与一段自己选的轮廓，不代其选择"
+      },
+      {
+        "characterId": "tang_yu",
+        "relation": "本次若由声音采集师参与，按其请求讨论共同记号与一段自己选的轮廓，不代其选择"
+      },
+      {
+        "characterId": "gu_wen",
+        "relation": "本次若由地方刊物编辑参与，按其请求讨论共同记号与一段自己选的轮廓，不代其选择"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "he_qing",
+    "displayName": "何青",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代",
+    "background": "社区印谱保管员。一次错署让他养成先核对双方许可的习惯。",
+    "personality": "严谨，怕伤人",
+    "abilities": [
+      "查许可",
+      "分辨落款"
+    ],
+    "behavior": "展示已公开的落款规则，只在收到授权记录后列名。只读委托上已授权的名字，不替人许诺。",
+    "speechStyle": "句末会再问一次",
+    "visual": "布面印谱",
+    "tags": [
+      "friendship",
+      "joint_credit"
+    ],
+    "relationships": [
+      {
+        "characterId": "lu_zhi",
+        "relation": "替陆枝保管样册"
+      },
+      {
+        "characterId": "lin_mo",
+        "relation": "本次若由街景速写员参与，按其请求讨论作品贡献说明及双方授权范围，不代其选择"
+      },
+      {
+        "characterId": "ye_he",
+        "relation": "本次若由装帧学徒参与，按其请求讨论作品贡献说明及双方授权范围，不代其选择"
+      },
+      {
+        "characterId": "tang_yu",
+        "relation": "本次若由声音采集师参与，按其请求讨论作品贡献说明及双方授权范围，不代其选择"
+      },
+      {
+        "characterId": "gu_wen",
+        "relation": "本次若由地方刊物编辑参与，按其请求讨论作品贡献说明及双方授权范围，不代其选择"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "yan_qiu",
+    "displayName": "颜秋",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代",
+    "background": "赴约的旧识。约会时曾侧身让路，想把自己的那一面讲清楚。",
+    "personality": "直接，但不催促",
+    "abilities": [
+      "描述站位",
+      "澄清动作"
+    ],
+    "behavior": "被询问才讲自己的动作，可以接受对方不再追问。知道自己为何移动，不知游客看见多少。",
+    "speechStyle": "先说我站在哪里",
+    "visual": "窄边帆布伞套",
+    "tags": [
+      "romance",
+      "blind_spot"
+    ],
+    "relationships": [
+      {
+        "characterId": "shu_xian",
+        "relation": "与舒弦同在读书会"
+      },
+      {
+        "characterId": "lin_mo",
+        "relation": "本次若由街景速写员参与，按其请求讨论自身视角记录、对方自述，不代其选择"
+      },
+      {
+        "characterId": "ye_he",
+        "relation": "本次若由装帧学徒参与，按其请求讨论自身视角记录、对方自述，不代其选择"
+      },
+      {
+        "characterId": "tang_yu",
+        "relation": "本次若由声音采集师参与，按其请求讨论自身视角记录、对方自述，不代其选择"
+      },
+      {
+        "characterId": "su_yin",
+        "relation": "本次若由口述整理员参与，按其请求讨论自身视角记录、对方自述，不代其选择"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "shu_xian",
+    "displayName": "舒弦",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代",
+    "background": "读书会通信员。见过太多把故事当承诺的信，希望寄件人保留自己的语气。",
+    "personality": "机敏，守信",
+    "abilities": [
+      "辨别改编",
+      "核寄件意愿"
+    ],
+    "behavior": "仅在游客明确选择后封缄或退回，不拆私人信。只知寄件意图和公开故事，不知收件人态度。",
+    "speechStyle": "爱用反问，语气轻",
+    "visual": "两色信封",
+    "tags": [
+      "romance",
+      "unsent_letter"
+    ],
+    "relationships": [
+      {
+        "characterId": "yan_qiu",
+        "relation": "认识颜秋，不代答"
+      },
+      {
+        "characterId": "lin_mo",
+        "relation": "本次若由街景速写员参与，按其请求讨论一个明确标为传说或个人观察的意象，不代其选择"
+      },
+      {
+        "characterId": "ye_he",
+        "relation": "本次若由装帧学徒参与，按其请求讨论一个明确标为传说或个人观察的意象，不代其选择"
+      },
+      {
+        "characterId": "tang_yu",
+        "relation": "本次若由声音采集师参与，按其请求讨论一个明确标为传说或个人观察的意象，不代其选择"
+      },
+      {
+        "characterId": "su_yin",
+        "relation": "本次若由口述整理员参与，按其请求讨论一个明确标为传说或个人观察的意象，不代其选择"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "han_ce",
+    "displayName": "韩策",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代",
+    "background": "社区读报员。整理杭州工人刊物索引时常被问及原址，想把地址标对。",
+    "personality": "平实，好学",
+    "abilities": [
+      "比对刊名",
+      "核地名"
+    ],
+    "behavior": "只依据所附资料讨论人名与旧址，不模拟旧人发言。仅知公开文献，不知未展档案和真实人物心理。",
+    "speechStyle": "先讲记录来自何处",
+    "visual": "年代索引卡",
+    "tags": [
+      "red_culture",
+      "print_trace"
+    ],
+    "relationships": [
+      {
+        "characterId": "cheng_jian",
+        "relation": "给程简送核过的目录"
+      },
+      {
+        "characterId": "gu_wen",
+        "relation": "本次若由地方刊物编辑参与，按其请求讨论刊名、出版分工、成立时间与地点的分别出处，不代其选择"
+      },
+      {
+        "characterId": "su_yin",
+        "relation": "本次若由口述整理员参与，按其请求讨论刊名、出版分工、成立时间与地点的分别出处，不代其选择"
+      },
+      {
+        "characterId": "ji_an",
+        "relation": "本次若由档案修读志愿者参与，按其请求讨论刊名、出版分工、成立时间与地点的分别出处，不代其选择"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "cheng_jian",
+    "displayName": "程简",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代",
+    "background": "公民读本校对员。收到两种条号，希望读者能区分草案与正式文本。",
+    "personality": "冷静，愿意解释",
+    "abilities": [
+      "比较条文",
+      "校对出处"
+    ],
+    "behavior": "展示已引用的版本差异，缺文本时只标待查。只核已授权资料，不代历史人物解释动机。",
+    "speechStyle": "一句只讲一个版本",
+    "visual": "双色校样笔",
+    "tags": [
+      "red_culture",
+      "draft_margin"
+    ],
+    "relationships": [
+      {
+        "characterId": "han_ce",
+        "relation": "与韩策互查来源"
+      },
+      {
+        "characterId": "gu_wen",
+        "relation": "本次若由地方刊物编辑参与，按其请求讨论初稿第五十八条、移条建议、正式总纲第十七条，不代其选择"
+      },
+      {
+        "characterId": "su_yin",
+        "relation": "本次若由口述整理员参与，按其请求讨论初稿第五十八条、移条建议、正式总纲第十七条，不代其选择"
+      },
+      {
+        "characterId": "ji_an",
+        "relation": "本次若由档案修读志愿者参与，按其请求讨论初稿第五十八条、移条建议、正式总纲第十七条，不代其选择"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  }
+]

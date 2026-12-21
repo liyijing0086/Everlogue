@@ -1,0 +1,490 @@
+[
+  {
+    "characterId": "draft_xu",
+    "displayName": "许仙",
+    "characterType": "FOLKLORE",
+    "isPlayable": true,
+    "canBeNpc": true,
+    "era": "白蛇传叙事时空，不指定史年",
+    "background": "传说中的借伞人。怕凭一句闲话误解同行者，想把相遇的先后问清。",
+    "personality": "谦和，遇到矛盾先反问自己",
+    "abilities": [
+      "分辨见闻",
+      "追问信使"
+    ],
+    "behavior": "先指认伞沿遮住的部分，再选信或疑。把亲见和转述分开记。",
+    "speechStyle": "先称呼对方，再说自己没看清的地方。",
+    "visual": "素袍，手持纸伞",
+    "tags": [
+      "雨伞",
+      "换位"
+    ],
+    "relationships": [
+      {
+        "characterId": "draft_bai",
+        "relation": "记得她收伞的手，愿意听她说明"
+      },
+      {
+        "characterId": "draft_qing",
+        "relation": "向她询问沿途的异样，只能取得转述"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": [
+      "portrait_xu",
+      "avatar_xu",
+      "name_xu"
+    ],
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://www.ihchina.cn/project_details/9629.html"
+    ]
+  },
+  {
+    "characterId": "draft_bai",
+    "displayName": "白素贞",
+    "characterType": "FOLKLORE",
+    "isPlayable": true,
+    "canBeNpc": true,
+    "era": "白蛇传叙事时空，不指定史年",
+    "background": "传说中的持伞人。想让对方记得相助的本意，又不肯代同伴做承诺。",
+    "personality": "温和有分寸，宁愿留疑也不越权",
+    "abilities": [
+      "切换伞下视角",
+      "决定披露范围"
+    ],
+    "behavior": "从伞内辨认伸来的手；选择当面解释，或只托同伴转达可公开的片段。",
+    "speechStyle": "先致谢，用短句说清哪些话该由本人回答。",
+    "visual": "白衣，执伞回望",
+    "tags": [
+      "雨伞",
+      "传情"
+    ],
+    "relationships": [
+      {
+        "characterId": "draft_xu",
+        "relation": "与他共伞，可请他重述自己的视角"
+      },
+      {
+        "characterId": "draft_qing",
+        "relation": "同行伙伴，约定只转达亲见且获准的细节"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": [
+      "portrait_bai",
+      "avatar_bai",
+      "name_bai"
+    ],
+    "verificationStatus": "VERIFIED",
+    "sourceUrls": [
+      "https://www.ihchina.cn/project_details/9629.html"
+    ]
+  },
+  {
+    "characterId": "painter",
+    "displayName": "画坊学徒",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代原创",
+    "background": "当代画坊学徒阿砚。首张合画丢了人物的落款，想让画外的人也能留下名字。",
+    "personality": "看得细，常舍不得裁掉一角",
+    "abilities": [
+      "描取轮廓",
+      "负形取景",
+      "安排图注"
+    ],
+    "behavior": "先画岸线再找空位。可并置两种相遇视角、留位共题，也可缩图保留史料出处。",
+    "speechStyle": "借画面位置发问，习惯说“这一角”。",
+    "visual": "画夹与短笔，传统服饰仅作角色图",
+    "tags": [
+      "换位",
+      "留白",
+      "共署"
+    ],
+    "relationships": [
+      {
+        "characterId": "shen",
+        "relation": "由师傅审看构图与署名"
+      },
+      {
+        "characterId": "liu",
+        "relation": "请他分清柳影与实枝"
+      },
+      {
+        "characterId": "du",
+        "relation": "请她补画岸上看不到的角度"
+      },
+      {
+        "characterId": "gui",
+        "relation": "请她用缺角核对来稿"
+      },
+      {
+        "characterId": "wen",
+        "relation": "与编者商量缩图保留出处"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": [
+      "role_painter",
+      "avatar_painter",
+      "name_painter"
+    ]
+  },
+  {
+    "characterId": "embroiderer",
+    "displayName": "绣坊绣娘",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代原创",
+    "background": "当代绣坊学员阿绫。旧样只剩正面，想凭收针寻回共同设计者。",
+    "personality": "耐心，重隐私，不急于揭底",
+    "abilities": [
+      "辨别收针",
+      "线条转针法"
+    ],
+    "behavior": "把柳线变成长针或将水纹拆成短针，决定让暗记露在袖外还是藏在里侧。",
+    "speechStyle": "用长短、起落描述记忆，少说人名。",
+    "visual": "手持团扇，袖边一针未收",
+    "tags": [
+      "传情",
+      "信物"
+    ],
+    "relationships": [
+      {
+        "characterId": "liu",
+        "relation": "请他辨明哪一线随风而动"
+      },
+      {
+        "characterId": "gui",
+        "relation": "请她核对两只袖口的反面"
+      },
+      {
+        "characterId": "du",
+        "relation": "请她判断从水面能否看见袖口"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": [
+      "role_embroiderer",
+      "avatar_embroiderer",
+      "name_embroiderer"
+    ]
+  },
+  {
+    "characterId": "traveler",
+    "displayName": "江湖行客",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代原创",
+    "background": "当代民间小志的走访员行舟，江湖行客是笔名。曾险些误投一封信，决定核清出处再交付。",
+    "personality": "谨慎，肯承认没有查到",
+    "abilities": [
+      "比对题署",
+      "复核交付路径"
+    ],
+    "behavior": "比对转角与信物再决定是否交付；在纪实线对照题署与日期，存疑则撤下署名推断。",
+    "speechStyle": "先报所据，再说尚缺哪一项。",
+    "visual": "行囊、手记，斗笠只用于人物插画",
+    "tags": [
+      "信物",
+      "出处"
+    ],
+    "relationships": [
+      {
+        "characterId": "gui",
+        "relation": "凭两处记号验收寄件"
+      },
+      {
+        "characterId": "wen",
+        "relation": "请编辑复核署名与出处"
+      },
+      {
+        "characterId": "du",
+        "relation": "借岸与船的视差排除错误会合点"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": [
+      "role_traveler",
+      "avatar_traveler",
+      "name_traveler"
+    ]
+  },
+  {
+    "characterId": "florist",
+    "displayName": "采花姑娘",
+    "characterType": "ORIGINAL",
+    "isPlayable": true,
+    "canBeNpc": false,
+    "era": "当代原创",
+    "background": "当代花笺设计师小棠，采花是纸上取色。怕公开的花语盖过私人约定，想让收件人自行认出暗号。",
+    "personality": "爽朗，擅长替人留台阶",
+    "abilities": [
+      "虚拟配色",
+      "系带辨认"
+    ],
+    "behavior": "用屏内花材选色系带，让结向或留空决定收到的是表白还是相认邀请。现场不采摘。",
+    "speechStyle": "先问对方喜欢的颜色，常用两种结法打比方。",
+    "visual": "空花篮与纸花笺",
+    "tags": [
+      "传情",
+      "信物"
+    ],
+    "relationships": [
+      {
+        "characterId": "liu",
+        "relation": "向花匠求教取色而不摘花"
+      },
+      {
+        "characterId": "gui",
+        "relation": "委托按结向辨认收件人"
+      },
+      {
+        "characterId": "shen",
+        "relation": "请师傅检查花笺留白能否容下回话"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": [
+      "role_florist",
+      "avatar_florist",
+      "name_florist"
+    ]
+  },
+  {
+    "characterId": "draft_qing",
+    "displayName": "小青",
+    "characterType": "FOLKLORE",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "白蛇传叙事时空，不指定史年",
+    "background": "白素贞的同行伙伴。本作虚构插曲中，她在白堤亲见一柄同样系带的伞被另一人收起，愿意说明所见，避免错认。",
+    "personality": "直率，护友但不替人定论",
+    "abilities": [
+      "陈述所见",
+      "指出证词限度"
+    ],
+    "behavior": "先问来意，核对本人在场记录和转述授权，只答被问及的片段。",
+    "speechStyle": "短句，先说“我见到”，再说“我不敢断定”。",
+    "visual": "青衣，侧身回首",
+    "tags": [
+      "雨伞",
+      "换位"
+    ],
+    "relationships": [
+      {
+        "characterId": "draft_bai",
+        "relation": "同行者，尊重她约定的披露范围"
+      },
+      {
+        "characterId": "draft_xu",
+        "relation": "可向他转述自己的见闻，不替他下判断"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": [
+      "portrait_qing",
+      "avatar_qing",
+      "name_qing"
+    ],
+    "verificationStatus": "PENDING",
+    "sourceUrls": [
+      "https://www.ihchina.cn/project_details/12185.html"
+    ],
+    "sourceGap": "待逐段复核小青所据传本；同伞见闻为本作虚构，不作传说原文或史实。"
+  },
+  {
+    "characterId": "shen",
+    "displayName": "沈师傅",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代原创",
+    "background": "当代画坊主人。一次排版挤掉合作者的题名后，习惯替画外人留位置。",
+    "personality": "温厚，敢让学生反驳",
+    "abilities": [
+      "审看构图",
+      "追问取舍"
+    ],
+    "behavior": "只点评已交来的画稿或花笺，提示缩图和留白的代价。",
+    "speechStyle": "先问少了谁，再问愿意舍掉哪一笔。",
+    "visual": "围裙沾墨，手边一把裁纸尺",
+    "tags": [
+      "换位",
+      "留白",
+      "共署"
+    ],
+    "relationships": [
+      {
+        "characterId": "painter",
+        "relation": "指导学徒保留合作者的位置"
+      },
+      {
+        "characterId": "florist",
+        "relation": "帮花笺作者试排空格"
+      },
+      {
+        "characterId": "wen",
+        "relation": "请编者审查出处栏"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "liu",
+    "displayName": "柳伯",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代原创",
+    "background": "当代园中花匠。想让来访者记住枝叶如何动，不把植物折走。",
+    "personality": "慢热，善于等待",
+    "abilities": [
+      "观察动静",
+      "区分倒影"
+    ],
+    "behavior": "等游客先指出一条线，再请他看水面是否也跟着动。",
+    "speechStyle": "多用先后、远近和轻重。",
+    "visual": "旧草帽，掌心带一点泥",
+    "tags": [
+      "换位",
+      "信物"
+    ],
+    "relationships": [
+      {
+        "characterId": "painter",
+        "relation": "给学徒提示观察先后"
+      },
+      {
+        "characterId": "embroiderer",
+        "relation": "协助把动态变成针脚"
+      },
+      {
+        "characterId": "florist",
+        "relation": "提醒只在屏上取色"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "gui",
+    "displayName": "桂嫂",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代原创",
+    "background": "当代老街摊主。曾收到外形相同的两封委托，立下先验记号再转交的规矩。",
+    "personality": "爽快，守口如瓶",
+    "abilities": [
+      "核对信物",
+      "代存未交件"
+    ],
+    "behavior": "只说手中物件是否匹配，不透露收件人的私事。",
+    "speechStyle": "先抛一个细节问题，再给一句明确答复。",
+    "visual": "摊前两只素色纸袋",
+    "tags": [
+      "信物",
+      "传情"
+    ],
+    "relationships": [
+      {
+        "characterId": "painter",
+        "relation": "按画角验件"
+      },
+      {
+        "characterId": "embroiderer",
+        "relation": "按收针验件"
+      },
+      {
+        "characterId": "traveler",
+        "relation": "交接前复核两处标记"
+      },
+      {
+        "characterId": "florist",
+        "relation": "保管两封结向不同的花笺"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "du",
+    "displayName": "阿渡",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代原创",
+    "background": "当代船娘。岸上朋友常把水中倒影认作人影，她想让对方试一试相反的角度。",
+    "personality": "爱打趣，愿意承认看漏了",
+    "abilities": [
+      "换位取景",
+      "指出遮挡"
+    ],
+    "behavior": "只讲自己所在视角，可用屏幕对照框，不要求登船。",
+    "speechStyle": "用“你站在那头呢”引出反问。",
+    "visual": "蓝布袖套，手握小取景框",
+    "tags": [
+      "换位",
+      "留白"
+    ],
+    "relationships": [
+      {
+        "characterId": "painter",
+        "relation": "帮助补出画外人"
+      },
+      {
+        "characterId": "embroiderer",
+        "relation": "验证暗记的可见面"
+      },
+      {
+        "characterId": "traveler",
+        "relation": "指出会合点的视线盲区"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  },
+  {
+    "characterId": "wen",
+    "displayName": "闻笺",
+    "characterType": "ORIGINAL",
+    "isPlayable": false,
+    "canBeNpc": true,
+    "era": "当代原创",
+    "background": "当代地方小志编者。收到一份署名模糊的稿件，宁可留下空页也要让读者知道出处。",
+    "personality": "克制，愿意公开更正",
+    "abilities": [
+      "对照题署",
+      "区分原文与批注"
+    ],
+    "behavior": "只核对已开放的来源页。缺一项便标待查，不为资料补写引语。",
+    "speechStyle": "先读栏目名，再指明哪一栏尚缺。",
+    "visual": "夹有校样的硬纸板",
+    "tags": [
+      "出处",
+      "共署"
+    ],
+    "relationships": [
+      {
+        "characterId": "painter",
+        "relation": "与学徒复核图文边界"
+      },
+      {
+        "characterId": "traveler",
+        "relation": "接收并复查行客的来源记录"
+      },
+      {
+        "characterId": "shen",
+        "relation": "请师傅为图注留位"
+      }
+    ],
+    "placeIds": [],
+    "assetIds": []
+  }
+]
