@@ -54,19 +54,25 @@ class WalkEdge(Contract):
     fromPlaceId: Id
     toPlaceId: Id
     minutes: PositiveInt | None
-    source: Literal["MEASURED", "ESTIMATED", "PENDING"]
+    source: Literal["MEASURED", "APPROVED", "ESTIMATED", "PENDING", "UNREACHABLE"]
     evidence: Text | None
 
     @model_validator(mode="after")
     def check_edge(self) -> Self:
         if self.fromPlaceId == self.toPlaceId:
             raise ValueError("expected two different places")
-        if self.source == "PENDING":
+        if self.source in ("PENDING", "UNREACHABLE"):
             if self.minutes is not None:
-                raise ValueError("pending edge has no travel time")
+                raise ValueError("pending or unreachable edge has no travel time")
+            if self.source == "UNREACHABLE" and self.evidence is None:
+                raise ValueError("unreachable edge requires evidence")
         elif self.minutes is None or self.evidence is None:
             raise ValueError("time and evidence required")
         return self
+
+    @property
+    def verified_minutes(self) -> int | None:
+        return self.minutes if self.source in ("MEASURED", "APPROVED") else None
 
 
 class Character(Contract):

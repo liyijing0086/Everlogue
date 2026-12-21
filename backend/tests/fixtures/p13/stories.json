@@ -1,0 +1,134 @@
+[
+  {
+    "storyId": "test_branch",
+    "motif": "合成分支测试",
+    "conflict": "选择互斥",
+    "emotion": "中性",
+    "goal": "核对证据路径",
+    "turns": [
+      "选择后获得对应依据"
+    ],
+    "endings": [
+      "亲见路径",
+      "听闻路径",
+      "任一路径"
+    ],
+    "culture": "无真实文化内容",
+    "tags": [],
+    "initialFactIds": ["seed"],
+    "facts": [
+      {
+        "factId": "seed",
+        "acquisition": "WITNESSED",
+        "description": "初始观察"
+      },
+      {
+        "factId": "choice_a",
+        "acquisition": "CHOICE",
+        "description": "选项甲"
+      },
+      {
+        "factId": "choice_b",
+        "acquisition": "CHOICE",
+        "description": "选项乙"
+      },
+      {
+        "factId": "seen",
+        "acquisition": "WITNESSED",
+        "description": "亲见依据"
+      },
+      {
+        "factId": "heard",
+        "acquisition": "HEARD",
+        "description": "听闻依据"
+      },
+      {
+        "factId": "response",
+        "acquisition": "WITNESSED",
+        "description": "收到回应"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "select_a",
+        "placeIds": ["test_site"],
+        "taskIds": ["test_task_0"],
+        "roleIds": [],
+        "requiresAny": [
+          ["seed"]
+        ],
+        "producesFactIds": ["choice_a"],
+        "excludesEventIds": ["select_b"]
+      },
+      {
+        "eventId": "select_b",
+        "placeIds": ["test_site"],
+        "taskIds": ["test_task_1"],
+        "roleIds": [],
+        "requiresAny": [
+          ["seed"]
+        ],
+        "producesFactIds": ["choice_b"],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "observe",
+        "placeIds": ["test_site"],
+        "taskIds": ["test_task_2"],
+        "roleIds": [],
+        "requiresAny": [
+          ["choice_a"]
+        ],
+        "producesFactIds": ["seen"],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "listen",
+        "placeIds": ["test_site"],
+        "taskIds": ["test_task_3"],
+        "roleIds": [],
+        "requiresAny": [
+          ["choice_b"]
+        ],
+        "producesFactIds": ["heard"],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "respond",
+        "placeIds": ["test_site"],
+        "taskIds": ["test_task_4"],
+        "roleIds": [],
+        "requiresAny": [
+          ["seen", "choice_a"],
+          ["heard", "choice_b"]
+        ],
+        "producesFactIds": ["response"],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "end_seen",
+        "storyId": "test_branch",
+        "requiresAny": [
+          ["seen", "response"]
+        ]
+      },
+      {
+        "endingId": "end_heard",
+        "storyId": "test_branch",
+        "requiresAny": [
+          ["heard", "response"]
+        ]
+      },
+      {
+        "endingId": "end_either",
+        "storyId": "test_branch",
+        "requiresAny": [
+          ["seen", "response"],
+          ["heard", "response"]
+        ]
+      }
+    ]
+  }
+]

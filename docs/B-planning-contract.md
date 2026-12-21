@@ -1,5 +1,9 @@
 # P0.4 共享规划契约草案
 
+P1.4 增加[任务规则草案](B-task-rules.md)。roleIds、substitutions 属于源表扩展，未更改现有线上 TaskTemplate、Route 或 Android 签名。Submission 用于本地规则测试，结果通过不等于已提交。
+
+P1.3 复用 Fact、Event、Ending。引用限定在单个故事内，排斥关系只需声明一侧，同一证明路径需要共同身份。详见[规则作用域与测试输入](B-causality.md)。旧演示仅用于回归，当前正式人物、景点和剧情未确定。
+
 2026-12-20 · B 分支 6197591 · B0-5、B0-6。以下新增字段、错误码和样例均待 A、B 共同确认。适用于新规划数据交换。现有 Android v0.1.1 公共方法、状态机、Room 格式、素材文件及 HTTP /health 保持原样。未注册 /plan、/replan 或任何写接口。
 
 AB0 的逐项决议（字段映射、稳定 ID、版本、冲突码、主展示旅程）见 [AB0 联合评审决议](AB0-decision.md)，A 复签后本页与决议页一起作为 T1/T2 的实现依据。
@@ -36,7 +40,7 @@ UTF-8、lowerCamelCase。默认字段必填，不接受额外字段。静态 ID 
 | 模型 | 字段及规则 |
 |---|---|
 | Place | placeId 是稳定景点 ID。displayName 为名称，entrance、openingHours 未知可空。coordinateStatus=PENDING 时 latitude、longitude、coordinateSystem、triggerRadiusMeters 全为 null。VERIFIED 需入口、来源 sourceUrls、数值坐标、WGS84 或 GCJ02 和正半径。visitMinutes 只计驻足 |
-| WalkEdge | fromPlaceId → toPlaceId 是单向边，反向独立。source 为 MEASURED、ESTIMATED 或 PENDING。前两者提供 minutes、evidence，待核实时 minutes=null。测试估算值不作实测 |
+| WalkEdge | fromPlaceId → toPlaceId 是单向边，反向独立。MEASURED、APPROVED、ESTIMATED 需正整数 minutes 和 evidence。PENDING、UNREACHABLE 的 minutes 为 null，不可达须有依据。新增的 APPROVED 和 UNREACHABLE 待 AB 评审。[矩阵口径](B-geography.md) |
 | Character | characterId 在请求中作为 roleId，兼任 NPC 时沿用该 ID。displayName、characterType、isPlayable、canBeNpc 继承手册。至少一种身份可用，玩家不能同时扮演自己的 NPC。原创 verificationStatus 可空，其余需核验状态。已核验需 sourceUrls |
 | Catalog | places、edges、characters、facts、events、tasks、endings 为对应对象数组。themeIds、storyIds、phraseIds 是为本次测试抽出的静态索引。正式库的核验缺口和来源继续按手册保存 |
 | Fact | factId、description、acquisition 分别表示事实 ID、含义和取得方式。WITNESSED 亲见、HEARD 听闻、CHOICE 选择必须分开记录 |

@@ -1,5 +1,7 @@
 # AB0 联合评审决议：接口、稳定 ID、版本与主展示旅程
 
+> 2026-12-21 更新。D3、D6、R7、R8 涉及的旧名单、演示 ID、路线、预算和情节仅保留为历史测试输入，取消正式选定或冻结建议。稳定 ID 的命名和实例分离规则继续供接口评审。A 先调研至少 20 个候选地点，双方再选 6～8 个正式景点并重新确认名单和主案例。
+
 2026-12-20 · B 侧已决议，待 A 复签 · 基线 `origin/main` a5e8cd3（PR #14 合并提交）
 
 本页把 A0（[交接稿](phase-0/06-ab-handoff.md)、[报文样例](phase-0/interfaces.json)、[智能体契约](phase-0/05-agent-contracts.md)、[改造清单](phase-0/02-dynamic-refactor.md)）与 B0（[契约草案](B-planning-contract.md)、[模型](../backend/models/planning.py)、[样例](../backend/tests/fixtures/p04/)）逐项对照后，给出 AB0-3、AB0-4、AB0-5、AB0-6 的决议。默认线上契约以 B 的严格模型为准，A 的 A0 报文按[字段映射](#3-d2-字段映射a0-mock--ab0)转换后使用。凡涉双方语义的条目都列入[复签清单](#9-a-复签清单r1r9)，A 回复前不算共同确认，周表 AB0-1～6 保持未勾选。

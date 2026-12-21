@@ -1,5 +1,65 @@
 # B 方开发验收记录
 
+## 2026-12-21 · P1.4 通用任务规则（B1-5、B1-6 工具部分）
+
+基线 B 018b5ec，沿用本地 P1.1～P1.3。输入、[全量缺口与命令](B-task-rules.md)采用同一套七表读取器，正式表未写入。
+
+| 操作 | 预期与实测 |
+|---|---|
+| `python -m pytest backend/tests/test_task_rules.py backend/tests/test_content.py -q -W error` | 58 项通过。临时 40 个任务和 15 条有向替代可通过发布检查，错误证据、未知组件、错误媒体和实例均被拒绝。目标耗时 3 分钟加 2 分钟，4 分钟预算被拒，5 分钟可预览 |
+| `python -m pytest backend/tests -q -W error` | B 环境追加 `--ignore=backend/tests/agents`，140 项通过。临时联合环境 156 项通过 |
+| `python -X utf8 -m backend.content.task_check` 和追加 `--mode release` | 正式 0 任务、0 替代，14 类缺口，61 项资源待核。开发检查允许空库，发布检查拒绝 |
+| `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug`、`powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` | 构建成功，47 项 UP-TO-DATE。离线脚本返回 0，10 组 PASS |
+
+首次校验发现旧合成替代缺少目标事件绑定，已同步样例和断言。负例发现目标事件排斥的已完成 ID 若不在候选列表内可能漏检，已直接检查已完成 ID 集合。待 A 提供正式玩法并核对文化含义和实际组件。未实测 Android 动态实例提交、真机媒体、模型、正式路线与补偿效果。
+
+## 2026-12-21 · P1.3 故事内因果检查（B1-3、B1-4、B1-7 工具部分）
+
+基线 B 018b5ec，接续本地 P1.1 和 P1.2。新[专项测试](../backend/tests/test_causality.py)使用独立合成输入，未引入真实主题、角色或路线。复核命令见[操作说明](B-causality.md)。
+
+| 输入与预期 | 实测 |
+|---|---|
+| `python -m backend.content.story_check --root backend/tests/fixtures/p13`，逐步重放三条路径并核对选择与证据来源 | 三个结局均可达，听闻分支不依赖亲见分支。保留初始事实，检查前置先于产出。timeFeasibility 为 NOT_CHECKED |
+| 破坏前置、制造无起点环、互斥选择或不兼容身份，另给可替代 OR 组 | 能定位缺失项、循环和冲突。存在合法替代来源时可重新证明。跨故事借事实与自我互斥被拒绝，达到分支检查上限返回 UNKNOWN |
+| `python -m pytest backend/tests/test_causality.py -q -W error` | 17 项通过。合成 30 事实、40 事件、12 结局全部可重放。固定种子 73 的 100 组小样本与独立穷举对照一致 |
+| `python -m pytest backend/tests -q -W error` | B 环境追加 `--ignore=backend/tests/agents`，112 项通过。独立联合环境 128 项通过 |
+| 正式 stories.json 为空 | 单独读到 0 个事实、0 个事件、0 个结局条件，列出 3 类缺口，无可展示的正式路径 |
+
+待 A 核实选择后果、证据可替代范围和正式 ID。尚未验证真实素材、计划时长、实地路线、模型和真机。没有改 Android 进度、旧档或正式数据。P1.4 未实施。
+
+## 2026-12-21 · P1.2 通用地点和矩阵工具（B1-1、B1-2 的工具部分）
+
+基线 B 018b5ec，沿用 P1.1 工作区和原两个 Python 3.12 环境。按[工具说明](B-geography.md)核对 [合成数据与测试](../backend/tests/test_geography.py)。未使用演示名单，正式地理数据未填写。
+
+| 输入与命令 | 预期与实测 |
+|---|---|
+| `python -m pytest backend/tests/test_geography.py -q -W error` | 34 项通过。6、7、8 点分别检查 30、42、56 个方向。正向 3 分钟、反向 2 分钟可独立保留。删除一个方向后仅 29/30 已核，不回填反向。6 点中一个入口未知时可用方向降至 20 |
+| 08:00–17:00，驻留 10 分钟，任务 5 分钟 | 16:45 到达可完成，16:46 无合规窗口。分段开放不跨午休。来源、非法分钟、冲突时段、不可达和只读检查通过 |
+| `python -X utf8 -m backend.content.matrix` 及追加 `--mode release` | 正式库 0 个地点、0 个方向，verifiedRatio=null、ready=false。开发模式退出 0，发布模式按预期退出 1，清单提示先选点 |
+| `python -m pytest backend/tests -q -W error` | B 环境追加 `--ignore=backend/tests/agents`，95 项通过。独立联合环境 111 项通过。未改 Android 或 HTTP 路由 |
+
+遗留工作为 A 完成文化与实景调研、AB 选点并确认新增字段、核实正式入口与逐向步行时间。未实测路线、媒体、真机或跨日及临时闭馆条件，未运行正式求解。B1-1、B1-2 保持未勾选。
+
+## 2026-12-21 · P1.1 按新版分工复核
+
+基线 018b5ec，保留工作区已有 P1.1 实现。新增独立候选清单检查，不设正式地点、主题、角色、剧情或演示 ID。使用[临时合成输入](../backend/tests/test_content.py)核对 0、19、20、24 处候选，缺口分别为 20、1、0、0。独立的 6 点正式样例保持 30 个有向成本，候选 ID 无法引用正式地点。已测未知来源、重复 ID、候选禁止发布和正式地点超过 8 个。
+
+执行 `python -m pytest backend/tests/test_content.py -q -W error`，30 项通过。沿用下方两个环境的回归命令，B 侧 61 项、联合 77 项通过。A 的真实调研清单尚未提供，未完成正式筛选、现场核验和后续矩阵生成。A 可选用[调研试读格式](B-content-checks.md)，具体业务内容待联合评审。
+
+## 2026-12-21 · P0 复核及 P1.1 内容读取器（B1-8）
+
+`git fetch origin` 后，B 与 origin/B 同为 e22a025，左右差异为 0/0。P0.1～P0.4 已通过 PR #15 进入 main。工作区原本干净，`git merge --ff-only origin/main` 快进到 018b5ec，双方文件树相同。AB0-1～6 等待 A 复签。
+
+| 操作与预期 | 实测 |
+|---|---|
+| P0 回归，Android 构建和到站检查正常 | `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` 成功，47 项 UP-TO-DATE。运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1`，10 组 PASS |
+| 完整 Python 回归，包含 A 的智能体测试 | B 的 .venv 初次全量收集缺 langgraph。保留原环境，在独立 Python 3.12 环境同时安装两份锁定依赖，pip check 无冲突。P1.1 前后分别执行 `python -m pytest backend/tests -q -W error`，47 → 70 项通过；B 环境追加 `--ignore=backend/tests/agents`，31 → 54 项通过 |
+| `python -m pytest backend/tests/test_content.py -q -W error`，合法样例可发布，空库和坏数据按规则拦截 | [专项测试](../backend/tests/test_content.py) 23 项通过。首轮重复 ID 只指向后一行，已改为同时标出两条记录。临时合法库校验前后文件字节一致 |
+| `python -X utf8 -m backend.content` 检查当前七份源文件 | dev 返回 0，0 项结构错误、14 类数量缺口。六份业务数组仍为空。61 个资产路径有效，58 LOCAL、3 DEBUG_ONLY，已核权 0 |
+| `python -X utf8 -m backend.content --mode release --json` 拦截当前未填库 | release 按预期返回 1，passed=false。未补写正式数据 |
+
+[统计口径和扩展字段](B-content-checks.md) 供 A 核对。待确认新增字段存放位置。未验证真实资料与授权、真机、在线模型或完整时空求解。P1.2 尚未实施。
+
 ## 2026-12-20 · AB0 决议与接口交叉校验（AB0-3、AB0-4，待 A 复签）
 
 基线 origin/main a5e8cd3（PR #14）并入 B 分支。新增 [AB0 联合评审决议](AB0-decision.md)、[交叉测试](../backend/tests/test_ab0_crosswalk.py) 和 [因果缺口样例](../backend/tests/fixtures/p04/causal_gap.json)，`Conflict.code` 增加 `CAUSAL_GAP`。数据仍为合成样例，不含真实地点测量或游客素材。
