@@ -229,6 +229,36 @@ class Preview(Contract):
     placeIdsInOrder: list[Id] = Field(min_length=1)
 
 
+class StopTiming(Contract):
+    stopId: Id
+    placeId: Id
+    walkMinutes: NonNegativeInt
+    waitMinutes: NonNegativeInt
+    visitMinutes: PositiveInt
+    taskMinutes: NonNegativeInt
+    overlapMinutes: NonNegativeInt
+    elapsedMinutes: PositiveInt
+
+
+class EventEvidence(Contract):
+    eventId: Id
+    requires: Ids
+    produces: Ids
+
+
+class PlanDetails(Contract):
+    """Internal explanation, never part of the visitor preview."""
+    status: Literal["OPTIMAL", "FEASIBLE"]
+    storyId: Id
+    stops: list[StopTiming]
+    endPlaceId: Id
+    endWalkMinutes: NonNegativeInt
+    evidence: list[EventEvidence]
+    endingRequires: Ids
+    score: int
+    points: dict[Id, int]
+
+
 class Proposal(Contract):
     proposalId: Id
     base: Versions
@@ -238,11 +268,29 @@ class Proposal(Contract):
     reason: Text
     projectedFactIds: Ids
     endingId: Id
+    details: PlanDetails | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def check_preview(self) -> Self:
         if self.preview.placeIdsInOrder != [s.placeId for s in self.remainingRoute.stops]:
             raise ValueError("preview does not match route")
+        if self.details:
+            d = self.details
+            elapsed = 0
+            for stop, timing in zip(self.remainingRoute.stops, d.stops, strict=True):
+                if (stop.stopId, stop.placeId) != (timing.stopId, timing.placeId):
+                    raise ValueError("timing does not match stop")
+                if timing.overlapMinutes > min(timing.taskMinutes, timing.visitMinutes):
+                    raise ValueError("invalid overlap")
+                elapsed += (timing.walkMinutes + timing.waitMinutes + timing.visitMinutes
+                            + timing.taskMinutes - timing.overlapMinutes)
+                if timing.elapsedMinutes != elapsed:
+                    raise ValueError("inconsistent stop time")
+            if elapsed + d.endWalkMinutes != self.preview.totalMinutes:
+                raise ValueError("inconsistent trip time")
+            events = [t.eventId for s in self.remainingRoute.stops for t in s.tasks]
+            if events != [e.eventId for e in d.evidence] or sum(d.points.values()) != d.score:
+                raise ValueError("inconsistent plan details")
         return self
 
 

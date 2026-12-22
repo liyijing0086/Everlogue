@@ -1,5 +1,9 @@
 # Everlogue 本地后端
 
+只读 POST /plan 已注册。[P2.4 调用示例与响应](../docs/B-plan-api.md) 包含本机 Uvicorn 测试和 A 适配器读取记录。默认库尚缺正式地点和剧情规则。
+
+P2.3 初始联合规划可用 `python -X utf8 -m backend.planner.solver --help` 查看参数。合成库复现、评分和状态见 [联合规划算法与实验](../docs/B-joint-planner.md)。
+
 运行 `.\.venv\Scripts\python.exe -X utf8 -m backend.content.task_check` 查看七表统计、任务与替代关系、引用和未支持组件清单。发布检查追加 `--mode release`。见 [P1.4 规则和验收口径](../docs/B-task-rules.md)。
 
 P1.3 可用 `.\.venv\Scripts\python.exe -X utf8 -m backend.content.story_check --root backend/tests/fixtures/p13` 查看合成样例的因果路径。省略 --root 及其参数时只读正式 stories.json。详见[事实字典与结局检查](../docs/B-causality.md)。

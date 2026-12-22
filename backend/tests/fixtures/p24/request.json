@@ -1,0 +1,19 @@
+{
+  "base": {
+    "schemaVersion": "p0.4-draft",
+    "scenePackId": "demo_west_lake",
+    "scenePackVersion": 1,
+    "tripId": "plan-check",
+    "planVersion": 0,
+    "stateVersion": 0
+  },
+  "roleId": "painter",
+  "themeId": "friendship",
+  "startPlaceId": "duanqiao",
+  "endPlaceId": "sudi",
+  "startTime": "2026-12-22T09:00:00+08:00",
+  "budgetMinutes": 120,
+  "preferences": [
+    "PHOTO"
+  ]
+}

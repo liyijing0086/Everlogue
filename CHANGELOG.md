@@ -1,5 +1,29 @@
 # 代码修改日志
 
+## 2026-12-22 · B P2.4 初始规划接口
+
+- 注册只读 POST /plan，服务端绑定内容版本，复用请求内双图，接入 CP-SAT、独立复核和预算诊断。Proposal 增加可选内部 details，旧样例可读。同步接口说明、真实 HTTP 样本及 A 交接。
+- pytest backend/tests/test_plan_api.py 通过 8 项，单独运行 backend/tests/plan_http_smoke.py 通过 1 项。后端联合 pytest backend/tests 通过 245 项与 10 个子测试。A 适配器读取合成库真实解，参见 [接口验收](docs/B-plan-api.md)。
+- 正式库四次请求均返回 503 DATA_NOT_READY。未验证正式旅程、线上部署、完整智能体和手机链路。
+
+## 2026-12-21 · B P2.3 CP-SAT 联合规划
+
+- 新增 backend/planner/joint.py、solver.py 及 test_joint.py。双图补充文化、标签和结局适配信息，检查器同步校验结局。联合决定动作、访问与时间，按收益和步行成本生成多条去重候选，逐条重放。
+- pytest backend/tests/test_joint.py 通过 20 项。pytest backend/tests 通过 237 项与 10 个子测试。穷举、时间边界和模拟状态测试见 [算法与实验](docs/B-joint-planner.md)。
+- 正式库检查返回 DATA_NOT_READY，尚无正式路线、实地或在线联调结论。未新增 HTTP 接口。
+
+## 2026-12-21 · B P2.2 独立路线检查
+
+- 新增 backend/planner/checker.py 和 backend/tests/test_route_checker.py。顺序检查剧情依赖、互斥、终点接驳、开放窗口和总预算。验证提案用时及预计事实，不写快照。
+- 运行 pytest backend/tests/test_route_checker.py，11 项通过。联合 pytest backend/tests，217 项及 10 个子测试通过。手算示例和复现步骤见 [验收记录](docs/B-acceptance.md)。
+- 使用合成库。正式地理、剧情条件、求解器输出、Android、模型及现场链路未验。
+
+## 2026-12-21 · B P2.1 双图与地点事件索引
+
+- 新增 backend/planner 和 backend/tests/test_graphs.py。复用 P1 读取器、矩阵、任务绑定与因果分析，单独展示 A 的 Catalogue 候选。未改内容、公共接口或行程状态。
+- 在 a49bc54 上运行 python -m backend.planner 和 pytest backend/tests，专项 5 项、联合回归 206 项及 10 个子测试通过。45 条事件可预览，3 条摄影任务缺正式地点。详见 [验收记录](docs/B-acceptance.md)。
+- 未验证正式路线、在线模型、Android 和实地到站。
+
 ## 2026-12-21 · 品牌资源与 A/B P1 联合验证
 
 - 收录项目标识与队徽的原图及透明版，补充首页和素材索引入口。四张 PNG 均成功解码，尺寸 1254 × 1254，透明版带 alpha 通道。

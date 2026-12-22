@@ -1,0 +1,156 @@
+{
+  "request": {
+    "base": {
+      "schemaVersion": "p0.4-draft",
+      "scenePackId": "fixture_lake",
+      "scenePackVersion": 1,
+      "tripId": "demo-01",
+      "planVersion": 0,
+      "stateVersion": 0
+    },
+    "roleId": "role0",
+    "themeId": "theme0",
+    "startPlaceId": "p2",
+    "endPlaceId": "p3",
+    "startTime": "2026-12-21T10:00:00+08:00",
+    "budgetMinutes": 32,
+    "preferences": [
+      "ink",
+      "ink"
+    ]
+  },
+  "response": {
+    "candidate": {
+      "proposalId": "plan_6aed11caacf8462186a029481fd2fe31",
+      "base": {
+        "schemaVersion": "p0.4-draft",
+        "scenePackId": "fixture_lake",
+        "scenePackVersion": 1,
+        "tripId": "demo-01",
+        "planVersion": 0,
+        "stateVersion": 0
+      },
+      "operation": "PLAN",
+      "preview": {
+        "summary": "共 2 站，预计用时 27 分钟。",
+        "totalMinutes": 27,
+        "placeIdsInOrder": [
+          "p1",
+          "p4"
+        ]
+      },
+      "remainingRoute": {
+        "stops": [
+          {
+            "stopId": "stop_0",
+            "placeId": "p1",
+            "tasks": [
+              {
+                "taskInstanceId": "item_0",
+                "taskId": "task2",
+                "eventId": "event6"
+              },
+              {
+                "taskInstanceId": "item_1",
+                "taskId": "task0",
+                "eventId": "event0"
+              }
+            ]
+          },
+          {
+            "stopId": "stop_1",
+            "placeId": "p4",
+            "tasks": [
+              {
+                "taskInstanceId": "item_2",
+                "taskId": "task3",
+                "eventId": "event12"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "已复核任务前置条件、开放窗口和终点接驳。",
+      "projectedFactIds": [
+        "fact0",
+        "fact12",
+        "fact6"
+      ],
+      "endingId": "end0",
+      "details": {
+        "status": "OPTIMAL",
+        "storyId": "story0",
+        "stops": [
+          {
+            "stopId": "stop_0",
+            "placeId": "p1",
+            "walkMinutes": 3,
+            "waitMinutes": 0,
+            "visitMinutes": 5,
+            "taskMinutes": 4,
+            "overlapMinutes": 0,
+            "elapsedMinutes": 12
+          },
+          {
+            "stopId": "stop_1",
+            "placeId": "p4",
+            "walkMinutes": 3,
+            "waitMinutes": 2,
+            "visitMinutes": 5,
+            "taskMinutes": 2,
+            "overlapMinutes": 0,
+            "elapsedMinutes": 24
+          }
+        ],
+        "endPlaceId": "p3",
+        "endWalkMinutes": 3,
+        "evidence": [
+          {
+            "eventId": "event6",
+            "requires": [],
+            "produces": [
+              "fact6"
+            ]
+          },
+          {
+            "eventId": "event0",
+            "requires": [],
+            "produces": [
+              "fact0"
+            ]
+          },
+          {
+            "eventId": "event12",
+            "requires": [
+              "fact6"
+            ],
+            "produces": [
+              "fact12"
+            ]
+          }
+        ],
+        "endingRequires": [
+          "fact12"
+        ],
+        "score": 27,
+        "points": {
+          "preference": 0,
+          "culture": 12,
+          "plot": 24,
+          "walk": -9
+        }
+      }
+    }
+  },
+  "agentPreview": {
+    "preview": {
+      "summary": "共 2 站，预计用时 27 分钟。",
+      "totalMinutes": 27,
+      "placeIdsInOrder": [
+        "p1",
+        "p4"
+      ]
+    },
+    "requiresConfirmation": true
+  }
+}

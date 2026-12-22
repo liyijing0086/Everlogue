@@ -1,5 +1,70 @@
 # B 方开发验收记录
 
+## 2026-12-22 · P2.4 发布 /plan（B2-8、AB2 部分）
+
+基线为 B `a49bc54` 加本地 P2.1～P2.3。完整输入、命令、预期、限制及 A 下一步见 [P2.4 复现说明](B-plan-api.md)，[请求与实测响应](../backend/tests/fixtures/p24/exchange.json) 可由严格模型再次读取。
+
+- `python -X utf8 -m pytest backend/tests/test_plan_api.py backend/tests/plan_http_smoke.py -q -s -W error` 通过 9 项。合成库真实 CP-SAT、预算放宽诊断、身份切换、无解、极短时限和 A 端原文读取通过。服务模型错误用替身触发。A 的 check 只输出 2 站 27 分钟待确认预览。
+- 联合环境 `python -X utf8 -m pytest backend/tests -q -W error --tb=short` 通过 245 项及 10 个子测试。显式本机网络测试单独运行。
+- 默认库基础、缩时、换身份和极低预算四次请求均为 503，缺核验地点与机器条件。待双方补齐并冻结正式包后复验 AB2-1～3。未运行完整智能体、线上模型、Android、模拟到站或真机 GPS。下一卡 P3.1。
+
+## 2026-12-21 · P2.3 CP-SAT 联合规划（B2-5～7）
+
+基线 B `a49bc54` 加工作区 P2.1、P2.2。输入、公式、边界、命令、手算与证据见 [联合规划算法与复现实验](B-joint-planner.md) 和 [测试](../backend/tests/test_joint.py)。
+
+- `python -m pytest backend/tests/test_joint.py -q -s -W error --tb=short` 通过 20 项。8 组固定参数的全部名次和 20 组非对称路网的前三名均与穷举的分数、耗时一致。40 事件合成库前两名达到目标上界，候选均经独立重放。
+- 联合环境 `python -m pytest backend/tests -q -W error --tb=short` 通过 237 项与 10 个子测试。限时、无解和最优检查走真实求解入口，仅可行及模型错误另用替身验证分支。
+- 用测试中的 PlanRequest 调用 solve 默认根目录，实测 DATA_NOT_READY。正式地点为空，三个摄影任务缺地点引用，故事缺机器事件和结局。A 待共同核对身份、主题、任务标签及权重含义，B 待补机器数据。正式案例逐条复核、模型、模拟到站、Android、真机 GPS 和 AB2 联调仍未验。下一步 P2.4。
+
+## 2026-12-21 · P2.2 独立路线检查（B2-4、B2-6 检查部分）
+
+基线 B `a49bc54` 加工作区 P2.1。输入为 [临时合成库与路线](../backend/tests/test_route_checker.py)，沿用 P0.4 请求、快照、提案和 P1 数据结构。仓库根执行以下命令。联合环境安装 B 和 A 两套依赖。
+
+```powershell
+python -m pytest backend/tests/test_route_checker.py -q -W error --tb=short
+python -m pytest backend/tests -q -W error --tb=short
+```
+
+专项 11 项通过，联合 217 项与 10 个子测试通过。
+
+| 手算与负例 | 实测 |
+|---|---|
+| 10:00 从 p2 出发，经 p0、p1 到 p3 | 首段 3，等开门 2，驻留 5，任务 2，10:12 恰好闭馆。步行 3，驻留 5，任务 2，第 22 分钟结束末站。接驳 3，共 25 分钟。预算 25 通过，24 报 BUDGET_EXCEEDED，overMinutes 为 1 |
+| p0 改为 10:11 闭馆 | NO_WINDOW 定位 s0。明确 task0 包含在驻留时间内时消除 2 分钟重叠，总计 23 分钟 |
+| 删除 p1 到终点的方向边，或提案漏算末段 | 分别报 NO_END_WALK 和 TOTAL_MISMATCH。相同地点零接驳，不以反向、未知或估计值补边 |
+| 先执行 event6，或仅执行 event0 | 前者报 CAUSAL_GAP，两组分别缺 fact18、fact0。后者报 NO_LEGAL_ENDING，缺 fact6 |
+| 其他边界 | 同站逐任务重放，驻留一次。正反向互斥及历史互斥均阻断。拒绝不适用身份、地点、重复已完成实例和伪造预计事实。成功与失败后请求和快照序列化内容不变 |
+
+### 内部复用
+
+从 [checker.py](../backend/planner/checker.py) 导入 RouteChecker。按可信 PlanRequest 或 ReplanRequest 建立 `checker = RouteChecker(request, root)`，同一请求可多次调用 `checker.check(route, ending_id)` 或 `checker.check_proposal(proposal)`。更换请求或内容后重建。通过时读取 stops、endWalkMinutes、totalMinutes 和 projectedFactIds。失败返回首个冲突 code 与定位字段。内部诊断未注册为 HTTP 错误码。
+
+- 初次使用故事初始事实，重规划额外读取真实已得事实及已完成事件，按当前位置、当前时刻和剩余分钟检查。每次只在临时集合推演。路线末站可与请求终点不同，终点只接驳时不重复驻留。
+- 使用西湖当地 UTC+8 同日窗口，整段活动须落在单一窗口，秒级等待向上计整分钟。默认驻留加串行任务。仅由可信调用方传入 `included_tasks=frozenset({("p0", "task0")})` 标记包含在驻留内的活动，最多扣掉本站驻留时长。当前素材无自动重叠标记。
+- 正式库仍缺地理和机器剧情。A 待核对活动重叠口径与内容绑定，当前页面、路由、旧档和公共契约无变化。未验证正式旅程、求解器、在线模型、模拟到站及真机 GPS。下一卡 P2.3。
+
+## 2026-12-21 · P2.1 双图、映射与主案例摘要（B2-1～3）
+
+基线为本地 B 与 GitHub main 同一提交 `a49bc54`。输入为 west-lake-content 及 test_content 的临时合成库。证据见 [建图实现](../backend/planner/graphs.py) 和 [专项测试](../backend/tests/test_graphs.py)。仓库根使用安装后端依赖的 Python，联合回归另需 requirements-a.txt。
+
+```powershell
+python -m backend.planner --event event_lake_frame
+python -m backend.planner --theme friendship --role painter --event event_lake_frame --capabilities PHOTO
+python -m pytest backend/tests/test_graphs.py -q -W error --tb=short
+python -m pytest backend/tests -q -W error --tb=short
+```
+
+| 核对项 | 预期与实测 |
+|---|---|
+| 当前西湖库 | Catalogue 10 站、45 事件、37 个内容交互、12 个文字结局。未筛选可追溯 45 个事件。按上述组合筛选剩 4 个，示例事件的候选地点为 sudi，任务为 task_lake_frame。该例仅用于核对 ID。 |
+| P1 机器数据 | 3 个模板节点。places 为空，地理节点和边均为 0。15 条故事未嵌入机器事件、事实和结局规则，这三类节点及正式映射均为 0。task_silhouette、task_reflection、task_lake_frame 分别缺 leifeng_pagoda、long_bridge、sudi 正式地点引用。 |
+| 合成库 | 6 地点、40 任务、40 事件、30 事实、12 结局与读取器一致。验证双向索引、角色主题和能力、单向不可达与绕行、前置组、初始事实豁免、无生产者和坏文件。专项 5 项通过。 |
+| 后端联合回归 | 206 项与 10 个子测试通过。 |
+
+调用 `build_graphs(root, theme=..., role=..., capabilities={"PHOTO"}, start=...)`。geography 按地点 ID 查 openingWindows、visitMinutes 和方向边 minutes、evidence。省略 start 时不判断起点连通性。causality 按 (类型, ID) 定位，all 节点保留组内全满足、组间任选语义。by_event 与 by_place 的第二层分别按地点与事件索引任务 ID。无扩展表的 P1 库按主题可玩身份过滤，有扩展表时再求同故事、事件、地点、任务和身份的交集。设备能力空集排除所有任务。
+
+missingProducers 查非初始事实的直接来源，unavailableFacts 查过滤后从初始事实正向推导仍缺失的事实。候选映射不保证互斥条件与开放时间可同时满足。A 核对扩展表，双方确认结果语义，B 待补地理和机器条件。未做正式排程、模型调用、模拟到站、真机 GPS 或旧档验证。下一卡为 P2.2 独立计划检查。
+
 ## 2026-12-21 · P1.4 通用任务规则（B1-5、B1-6 工具部分）
 
 基线 B 018b5ec，沿用本地 P1.1～P1.3。输入、[全量缺口与命令](B-task-rules.md)采用同一套七表读取器，正式表未写入。

@@ -1,5 +1,16 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-22 · P2.4 只读 POST /plan
+
+- [调用示例和状态表](docs/B-plan-api.md) · [实测交换](backend/tests/fixtures/p24/exchange.json)。同步 backend/models/planning.py，Proposal 新增可选 details，旧数据省略即可。路由、媒体、Room 和旧行程无需调整。
+- A 端 backend/agents/adapters/planning.py 先用 initial、tool_request 组装，再把 arguments 发到 /plan。500、503 按服务故障处理。其余响应原文交 check，传本地版本和可信内容校验策略。页面只显示通过检查的 preview，不能展示 details 或将预计事实写入快照。
+- 运行 `python -X utf8 -m pytest backend/tests/plan_http_smoke.py -q -s`，应看到 A 适配器读到 27 分钟预览。正式包仍缺地点和规则。A 后续在初始规划调用点使用真实传输与授权策略，旧 demo_policy 仅保留历史回归。当前没有 /replan。
+
+## 2026-12-21 · P2.1 候选核对
+
+- 仓库根运行 `python -m backend.planner --theme friendship --role painter --event event_lake_frame --capabilities PHOTO`。先看 previewTaskIdsByPlace 中 sudi 对应 task_lake_frame，再看 readerErrors 和 taskIdsByPlace。当前正式映射为空，预览结果不能作为 allowed 传回任务上下文。
+- 请 A 核对 storyLinks、events、taskLinks 的身份和主题范围，双方确认任务类型与事实语义。B 补核验地点及机器规则后按同一命令联调。页面、路由、媒体和工程配置无需调整，旧存档无需迁移。
+
 ## 2026-12-21 · P1.4 任务、结果与补偿
 
 - A 提供玩法、观察对象、文化意义和稳定任务 ID 后，B 按同一条记录补充角色、地点、时间、结果和替代条件。双方用 [task_check](docs/B-task-rules.md) 检查引用与组件缺口，复核目标事件是否真的能提供证据。P2 主案例待选点后确认。

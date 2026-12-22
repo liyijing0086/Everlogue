@@ -1,5 +1,7 @@
 # P0.4 共享规划契约草案
 
+2026-12-22 更新。P2.4 已注册只读 POST /plan。[接口约定与样例](B-plan-api.md) 补充 Proposal.details、HTTP 状态及服务故障处理。以下未注册接口的说明仅对应历史基线。旧 Proposal 缺省 details 时保持原格式。游客 Preview、TripService、状态机及存档不变。
+
 P1.4 增加[任务规则草案](B-task-rules.md)。roleIds、substitutions 属于源表扩展，未更改现有线上 TaskTemplate、Route 或 Android 签名。Submission 用于本地规则测试，结果通过不等于已提交。
 
 P1.3 复用 Fact、Event、Ending。引用限定在单个故事内，排斥关系只需声明一侧，同一证明路径需要共同身份。详见[规则作用域与测试输入](B-causality.md)。旧演示仅用于回归，当前正式人物、景点和剧情未确定。
