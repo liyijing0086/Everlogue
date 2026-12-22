@@ -1,5 +1,11 @@
 # 代码修改日志
 
+## 2026-12-22 · A2 至 A3.5 联合交付复验
+
+- 合入 main a49bc54 后运行 python -m pytest -q -W error，234 项和 10 个子测试通过。A 素材读取 10 站、45 事件、40 任务。B 七表仍缺正式地点、事实、任务映射及结局规则，公共模型和内容包未修改。
+- Android testDebugUnitTest 43 项通过，assembleDebug 成功。API 35 模拟器保留数据更新 APK，验证服务连接、存档入口和主题切换到身份选择。未重跑付费模型及真机采集。
+- [启动与 A4 联调边界](docs/A3-ANDROID.md)。本次未接入正式 TripService。
+
 ## 2026-12-22 · A3.5 体验启动和存档保护
 
 - 增加 tools/start-a35.cmd 和 PowerShell 脚本。检查本机环境和 A3 服务，优先选择已授权真机，回退 A0 模拟器，配置 adb reverse 后安装并启动 Debug APK。可单独停止回环服务。
