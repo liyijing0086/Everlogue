@@ -1,5 +1,11 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-22 · A3.5 与 B P2 同服联调
+
+- 安装两份 requirements 后按 [后端说明](backend/README.md) 启动 backend.joint_api:app，端口 8001。原 tools/start-a35.cmd 仍启动独立 A3 服务。两种方式勿同时占用该端口。
+- 先 GET /a3/catalog 核对主题、角色和地点，再按 [P2.4 契约](docs/B-plan-api.md) 补齐终点、出发时间与版本调用 POST /plan。A 的 /a3/preview 仍走开发逻辑。正式库未齐时 503 不应当作可确认方案。
+- A 无需迁移旧会话或 Room 存档。后续接线需在 A3 预告前传入完整规划请求，保留任务实例和版本，正式规划不得使用随机路线替代。联合验收见 backend/tests/agents/test_joint_api.py。
+
 ## 2026-12-22 · P2.4 只读 POST /plan
 
 - [调用示例和状态表](docs/B-plan-api.md) · [实测交换](backend/tests/fixtures/p24/exchange.json)。同步 backend/models/planning.py，Proposal 新增可选 details，旧数据省略即可。路由、媒体、Room 和旧行程无需调整。
