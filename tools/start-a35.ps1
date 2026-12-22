@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([switch]$Stop, [switch]$Build, [switch]$SkipInstall, [string]$Serial)
+param([switch]$Stop, [switch]$Build, [switch]$SkipInstall, [string]$Serial, [switch]$Joint)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $kit = Join-Path $env:LOCALAPPDATA 'EverlogueA0'
@@ -11,20 +11,23 @@ $sdk = if ($env:ANDROID_HOME -and (Test-Path -LiteralPath "$env:ANDROID_HOME\pla
 } else {
     "$env:LOCALAPPDATA\Android\Sdk"
 }
-$url = 'http://127.0.0.1:8001/a3/catalog'
+$servicePort = if ($Joint) { 8004 } else { 8001 }
+$entry = if ($Joint) { 'backend.joint_api:app' } else { 'backend.a3_api:app' }
+$mode = if ($Joint) { 'A4 T1' } else { 'A3.5' }
+$url = "http://127.0.0.1:$servicePort/a3/catalog"
 
 if ($Stop) {
-    $ids = @(Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue |
+    $ids = @(Get-NetTCPConnection -LocalPort $servicePort -State Listen -ErrorAction SilentlyContinue |
         Where-Object LocalAddress -EQ '127.0.0.1' | Select-Object -ExpandProperty OwningProcess -Unique)
-    if (!$ids) { Write-Host 'A3 后端已停止。'; return }
+    if (!$ids) { Write-Host "$mode 后端已停止。"; return }
     foreach ($id in $ids) {
         $process = Get-CimInstance Win32_Process -Filter "ProcessId=$id"
-        if ($process.CommandLine -notmatch '\buvicorn\s+backend\.a3_api:app\s+--host\s+127\.0\.0\.1\s+--port\s+8001(?:\s|$)') {
-            throw '8001 的监听者不是预期的 A3 服务，已保留该进程。'
+        if ($process.CommandLine -notmatch ("\buvicorn\s+" + [regex]::Escape($entry) + "\s+--host\s+127\.0\.0\.1\s+--port\s+$servicePort(?:\s|$)")) {
+            throw "$servicePort 的监听者不是预期的 $mode 服务，已保留该进程。"
         }
         Stop-Process -Id $id -ErrorAction Stop
     }
-    Write-Host 'A3 后端已停止。模拟器和旅程存档仍保留。'
+    Write-Host "$mode 后端已停止。模拟器和旅程存档仍保留。"
     return
 }
 
@@ -38,6 +41,10 @@ $env:ANDROID_HOME = $sdk
 function Test-EverlogueA3Service {
     try {
         $data = Invoke-RestMethod -Uri $url -TimeoutSec 2
+        if ($Joint) {
+            $health = Invoke-RestMethod -Uri "http://127.0.0.1:$servicePort/health" -TimeoutSec 3
+            if ($health.status -ne 'ok' -or !$data.t1Available) { return $false }
+        } elseif ($data.t1Available) { return $false }
         return ($data.themes.Count -eq 3 -and $data.roles.Count -eq 6 -and $null -ne $data.availability)
     } catch { return $false }
 }
@@ -56,7 +63,12 @@ function Get-EverlogueDeviceRows {
 
 Push-Location -LiteralPath $repo
 try {
-    & $python -c 'import uvicorn; from backend.services.llm.chat import Chat; Chat()'
+    if ($Joint) {
+        & $python -c 'import uvicorn, backend.joint_api'
+        if ($LASTEXITCODE -ne 0) { throw '缺少联合后端依赖，请按 backend/README.md 安装两份依赖。' }
+    } else {
+        & $python -c 'import uvicorn; from backend.services.llm.chat import Chat; Chat()'
+    }
     if ($LASTEXITCODE -ne 0) { throw '后端依赖或模型配置检查失败。请检查已有 Python 环境和 DeepSeek 配置。' }
     if ($Build -or (!$SkipInstall -and !(Test-Path -LiteralPath $apk))) {
         $env:JAVA_HOME = Join-Path $kit 'jdk'
@@ -77,20 +89,20 @@ try {
     }
 
     if (!(Test-EverlogueA3Service)) {
-        if (Get-NetTCPConnection -LocalPort 8001 -State Listen -ErrorAction SilentlyContinue) {
-            throw '8001 已被占用，且未检测到 A3 接口。请先检查监听进程。'
+        if (Get-NetTCPConnection -LocalPort $servicePort -State Listen -ErrorAction SilentlyContinue) {
+            throw "$servicePort 已被占用，且未检测到 $mode 接口。请先检查监听进程。"
         }
-        $logs = Join-Path $kit 'a35-logs'
+        $logs = Join-Path $kit $(if ($Joint) { 'a4-logs' } else { 'a35-logs' })
         New-Item -ItemType Directory -Path $logs -Force | Out-Null
         $prefix = Join-Path $logs (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
         $service = @{
             WindowStyle='Hidden'; FilePath=$python; WorkingDirectory=$repo
-            ArgumentList='-m uvicorn backend.a3_api:app --host 127.0.0.1 --port 8001 --no-access-log'
+            ArgumentList="-m uvicorn $entry --host 127.0.0.1 --port $servicePort --no-access-log"
             RedirectStandardOutput="$prefix.out"; RedirectStandardError="$prefix.err"
         }
         Start-Process @service
-        for ($i=0; $i -lt 16 -and !(Test-EverlogueA3Service); $i++) { Start-Sleep -Seconds 1 }
-        if (!(Test-EverlogueA3Service)) { throw "A3 后端启动失败。检查 $prefix.err" }
+        for ($i=0; $i -lt 60 -and !(Test-EverlogueA3Service); $i++) { Start-Sleep -Seconds 1 }
+        if (!(Test-EverlogueA3Service)) { throw "$mode 后端启动失败。检查 $prefix.err" }
     }
 
     $rows = @(Get-EverlogueDeviceRows)
@@ -135,9 +147,9 @@ try {
         }
         if (!$booted) { throw '模拟器还未完成启动。请等桌面出现后重跑脚本。' }
     }
-    Invoke-EverlogueAdb @('-s',$Serial,'reverse','tcp:8001','tcp:8001')
+    Invoke-EverlogueAdb @('-s',$Serial,'reverse', 'tcp:8001',"tcp:$servicePort")
     if (!$SkipInstall) { Invoke-EverlogueAdb @('-s',$Serial,'install','-r',$apk) }
-    Invoke-EverlogueAdb @('-s',$Serial,'shell','am','start','-n','com.everlogue.app/.MainActivity')
+    Invoke-EverlogueAdb @('-s',$Serial,'shell','am','start','-S','-n','com.everlogue.app/.MainActivity')
     if ($Serial -match '^emulator-') {
         $port = $Serial.Substring('emulator-'.Length)
         $window = Get-Process | Where-Object { $_.MainWindowTitle -like "Android Emulator -*:$port" } |
@@ -146,7 +158,7 @@ try {
             try { $null = (New-Object -ComObject WScript.Shell).AppActivate($window.Id) } catch {}
         }
     }
-    Write-Host "《入景》已启动。设备 $Serial，后端 127.0.0.1:8001。"
+    Write-Host "《入景》已启动。设备 $Serial，$mode 后端 127.0.0.1:$servicePort。"
 } finally {
     Pop-Location
 }

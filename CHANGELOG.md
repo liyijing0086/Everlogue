@@ -1,5 +1,14 @@
 # 代码修改日志
 
+## 2026-12-22 · A4-1～4 联合只读规划和内容审查
+
+- A4 启动入口复用 A3.5 的设备、构建及健康检查流程。联合服务位于本机 8004，设备仍访问 8001。旧服务 8001 与 A3 演示可单独使用。联合目录增加可选 t1Available，不改 B 公共契约。
+- Android 增加正式只读预览、终点、杭州时间和可选偏好。/a4/preview 通过 initial、tool_request 调 B 原 plan，再用 check、RouteChecker 和证据核对生成内部 Skeleton。仅投影来源、地点序列和总时长。超时最多重试一次，不回落至演示。
+- python -m backend.agents.a4_mapping 生成逐项 JSON 与 Markdown。A 侧内容校验通过。10 个驻点无正式地点，3 个公共任务引用未满足，37 个内容任务和 45 个事件待接入。详见 [交接](docs/A4-integration.md)。
+- Python 运行 pytest backend/tests backend/tests/plan_http_smoke.py -q -W error，301 项与 10 个子测试通过。Windows 临时目录受限，测试进程以工作区独立目录提供 tmp_path。真实回环 HTTP 合成包得到两站三任务 27 分钟，正式西湖 /plan 和 /a4/preview 均为 503 DATA_NOT_READY。未改正式素材、未调用在线模型、未接入 T2 或正式写入。
+- Android 离线 :app:assembleDebug 完成。:app:testDebugUnitTest 的 GradleWorkerMain 加载失败，使用本次编译的 13 个测试类和 Gradle 测试类路径运行 JUnitCore，45 项通过。未修改工程依赖或签名配置。
+- 本机手动启动 backend.joint_api:app 后，tools/start-a4.cmd -Serial emulator-5570 复用服务、覆盖安装 APK 并打开应用。湖上有情、书生、90 分钟、断桥到清波门触发真实 T1 数据缺口提示，见 [模拟器截图](docs/A4-emulator.png)。未验证脚本冷启服务、真机、手机成功路线及正式故事生成。
+
 ## 2026-12-22 · B 合并 A3.5 与 P2 联调
 
 - 整合 main 的 PR #19（3fe17ce）与 B 的 P2（7555282），保留双方开发记录。新增 backend/joint_api.py 供同端口联合调试，保留两个独立入口及 A3 会话边界。

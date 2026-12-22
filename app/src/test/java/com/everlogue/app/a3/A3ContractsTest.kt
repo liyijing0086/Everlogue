@@ -4,6 +4,20 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class A3ContractsTest {
+    @Test fun jointInputUsesHangzhouClockAndNoVersions() {
+        val time = departureTime("2026-12-23 09:00")
+        assertEquals("2026-12-23T09:00:00+08:00", time)
+        val data = t1Body("romance", "scholar", "duanqiao", "qingbo_gate", 60, time, "水， 诗,")
+        assertEquals(2, data.getJSONArray("preferences").length())
+        assertFalse(data.has("base"))
+        assertTrue(runCatching { departureTime("2026-02-30 12:00") }.isFailure)
+    }
+    @Test fun jointPreviewRejectsDemoAndOverBudget() {
+        val data = org.json.JSONObject("""{"source":"T1","totalMinutes":27,"placeIdsInOrder":["p1"]}""")
+        validatePreview(data, 30)
+        assertTrue(runCatching { validatePreview(data, 20) }.isFailure)
+        assertTrue(runCatching { validatePreview(data.put("source", "DEMO"), 30) }.isFailure)
+    }
     @Test fun wavEnvelopeHasCorrectSizes() {
         val header = wavHeader(16000, 32000)
         assertEquals(44, header.size)
