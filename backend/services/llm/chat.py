@@ -34,40 +34,104 @@ class Chat:
         if not self.key or not self.base.startswith("https://") or not 0 <= self.retries <= 3:
             raise ValueError("Check LLM key, HTTPS endpoint and retries")
 
-    def call(self, prompt, **options):
-        body = dict(model=self.model, messages=[dict(role="user", content=prompt)],
-                    temperature=self.temperature, max_tokens=256, **options)
+    def call(self, prompt=None, *, messages=None, system=None, max_tokens=256,
+             temperature=None, on_delta=None, **options):
+        """Return (message, trace). A partial stream never counts as success."""
+        if (prompt is None) == (messages is None):
+            raise ValueError("Provide prompt or messages")
+        messages = list(messages) if messages is not None else [{"role": "user", "content": prompt}]
+        if system:
+            messages.insert(0, {"role": "system", "content": system})
+        body = dict(model=self.model, messages=messages, max_tokens=max_tokens,
+                    temperature=self.temperature if temperature is None else temperature, **options)
         if self.base == "https://api.deepseek.com":
             body["thinking"] = {"type": "disabled"}
         trace = dict(model=self.model, cost=None, usage=None)
         start = time.monotonic()
         for attempt in range(self.retries + 1):
             trace["attempts"] = attempt + 1
+            emitted = False
+
+            def emit(text):
+                nonlocal emitted
+                emitted = True
+                on_delta(text)
+
+            retryable = False
             try:
-                response = httpx.post(self.base + "/chat/completions", json=body,
-                                      headers={"Authorization": "Bearer " + self.key},
-                                      timeout=self.timeout)
-                response.raise_for_status()
-                data = response.json()
+                if on_delta is None:
+                    response = httpx.post(self.base + "/chat/completions", json=body,
+                                          headers=self.headers, timeout=self.timeout)
+                    response.raise_for_status()
+                    data = response.json()
+                else:
+                    data = self._stream(body, emit)
+                choice = data["choices"][0]
+                message = choice["message"]
+                reason = choice["finish_reason"]
                 trace.update(model=data.get("model", self.model),
                              usage={k: v for k, v in (data.get("usage") or {}).items()
-                                    if isinstance(v, int)}, status="ok")
-                message = data["choices"][0]["message"]
-                break
+                                    if type(v) is int}, finish_reason=reason)
+                if reason == "length":
+                    trace["status"] = "truncated"
+                elif reason not in {"stop", "tool_calls"}:
+                    trace["status"] = "incomplete_response"
+                elif not message.get("tool_calls") and not (message.get("content") or "").strip():
+                    trace["status"] = "empty_response"
+                    retryable = True
+                else:
+                    trace["status"] = "ok"
+                    break
             except httpx.HTTPStatusError as exc:
                 code = exc.response.status_code
                 trace["status"] = f"http_{code}"
-                if code != 429 and code < 500:
-                    break
+                retryable = code in (408, 429) or code >= 500
             except httpx.RequestError as exc:
                 trace["status"] = type(exc).__name__
+                retryable = True
             except (ValueError, IndexError, KeyError, TypeError, AttributeError):
                 trace["status"] = "invalid_response"
+            if emitted or not retryable or attempt == self.retries:
                 break
-            if attempt < self.retries:
-                time.sleep(0.4 * (2 ** attempt))
+            time.sleep(0.4 * (2 ** attempt))
         trace["ms"] = round(1000 * (time.monotonic() - start))
         return (message if trace["status"] == "ok" else None), trace
+
+    @property
+    def headers(self):
+        return {"Authorization": "Bearer " + self.key}
+
+    def _stream(self, body, emit):
+        """Read the provider's text SSE stream and retain final usage."""
+        parts, finish, usage, model = [], None, None, self.model
+        done = False
+        with httpx.stream("POST", self.base + "/chat/completions", headers=self.headers,
+                          json=body | {"stream": True, "stream_options": {"include_usage": True}},
+                          timeout=self.timeout) as response:
+            response.raise_for_status()
+            for line in response.iter_lines():
+                if not line.startswith("data:"):
+                    continue
+                payload = line[5:].strip()
+                if payload == "[DONE]":
+                    done = True
+                    break
+                data = json.loads(payload)
+                if "error" in data:
+                    raise ValueError("stream error")
+                model = data.get("model", model)
+                if data.get("usage") is not None:
+                    usage = data["usage"]
+                for choice in data.get("choices", []):
+                    if choice.get("index", 0) != 0:
+                        continue
+                    finish = choice.get("finish_reason") or finish
+                    text = choice.get("delta", {}).get("content")
+                    if text:
+                        parts.append(text)
+                        emit(text)
+        return {"model": model, "usage": usage, "choices": [{
+            "message": {"content": "".join(parts)}, "finish_reason": finish if done else None}]}
 
 
 def probe():

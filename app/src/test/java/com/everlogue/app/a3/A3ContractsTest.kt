@@ -1,0 +1,32 @@
+package com.everlogue.app.a3
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class A3ContractsTest {
+    @Test fun wavEnvelopeHasCorrectSizes() {
+        val header = wavHeader(16000, 32000)
+        assertEquals(44, header.size)
+        assertEquals("RIFF", header.copyOfRange(0, 4).decodeToString())
+        assertEquals("WAVE", header.copyOfRange(8, 12).decodeToString())
+        val wrapped = java.nio.ByteBuffer.wrap(header).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        assertEquals(32036, wrapped.getInt(4))
+        assertEquals(16000, wrapped.getInt(24))
+        assertEquals(32000, wrapped.getInt(40))
+    }
+    @Test fun commandCarriesRevisionAndExplicitSkip() {
+        val command = requestBody(7, "close", "", true)
+        assertEquals(7, command.getInt("rev"))
+        assertEquals("close", command.getString("action"))
+        assertTrue(command.getBoolean("omit"))
+    }
+    @Test fun reopeningAndNewTripsPreserveOtherSavePointers() {
+        val old = "a".repeat(32)
+        val newest = A3Save("b".repeat(32), "新旅程")
+        val migrated = savedJourneys(null, old)
+        val afterNew = rememberJourney(migrated, newest)
+        assertEquals(listOf(newest.token, old), afterNew.map { it.token })
+        assertEquals(listOf(old, newest.token), rememberJourney(afterNew, migrated.single()).map { it.token })
+        assertTrue(savedJourneys("not json", "invalid").isEmpty())
+    }
+}

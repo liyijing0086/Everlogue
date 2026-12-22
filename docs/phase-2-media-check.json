@@ -1,0 +1,32 @@
+{
+  "inputs": "程序绘制的几何图与系统合成语音，无真实游客媒体",
+  "calls": [
+    {
+      "scene": "vision",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 379,
+        "completion_tokens": 62,
+        "total_tokens": 441,
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 251
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 1923
+    },
+    {
+      "scene": "transcription",
+      "model": "DeepSeek ASR",
+      "usage": null,
+      "attempts": 1,
+      "status": "ok",
+      "audioMs": 5659,
+      "ms": 2512
+    }
+  ],
+  "photo": "画面为正方形构图：浅蓝色纯色底铺满整个画面，中央有一个竖直的红色长方形，四边平直，无文字、无渐变、无其他可见元素；红色长方形上下居中，左右留白大致相等，呈平面色块式的极简图形。",
+  "audio": "This is a synthetic test. I will meet my friend by the lake."
+}

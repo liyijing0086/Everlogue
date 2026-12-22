@@ -51,14 +51,23 @@ import com.everlogue.app.ui.EverlogueHome
 import com.everlogue.app.ui.RoleSelectionScreen
 import com.everlogue.app.ui.TripViewModel
 import com.everlogue.app.ui.theme.EverlogueTheme
+import com.everlogue.app.a3.A3Screen
+import com.everlogue.app.a3.A3ViewModel
+import androidx.compose.runtime.saveable.rememberSaveable
 import java.io.File
 import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val demo = AppGraph.demoTrip(this)
+        val demo by lazy { AppGraph.demoTrip(this) }
         setContent {
+            var legacy by rememberSaveable { mutableStateOf(!BuildConfig.DEBUG) }
+            if (!legacy) {
+                val prototype: A3ViewModel = viewModel()
+                A3Screen(prototype) { legacy = true }
+                return@setContent
+            }
             val vm: TripViewModel = viewModel(factory = object : androidx.lifecycle.ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = TripViewModel(demo) as T

@@ -1,0 +1,161 @@
+package com.everlogue.app.a3
+
+import android.app.Application
+import android.util.Base64
+import androidx.compose.runtime.*
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+
+internal fun requestBody(revision: Int, action: String, text: String, omit: Boolean) =
+    JSONObject().put("rev", revision).put("action", action).put("text", text).put("omit", omit)
+
+internal data class A3Save(val token: String, val title: String)
+
+private val sessionToken = Regex("[0-9a-f]{32}")
+
+internal fun savedJourneys(json: String?, legacy: String?): List<A3Save> {
+    val rows = runCatching { JSONArray(json ?: "[]") }.getOrDefault(JSONArray())
+    val known = (0 until rows.length()).mapNotNull { i ->
+        val row = rows.optJSONObject(i) ?: return@mapNotNull null
+        val token = row.optString("token")
+        if (!sessionToken.matches(token)) return@mapNotNull null
+        A3Save(token, row.optString("title").ifBlank { "已存旅程" })
+    }.distinctBy { it.token }
+    return if (legacy != null && sessionToken.matches(legacy) && known.none { it.token == legacy })
+        listOf(A3Save(legacy, "上次旅程")) + known else known
+}
+
+internal fun rememberJourney(saves: List<A3Save>, next: A3Save): List<A3Save> =
+    listOf(next) + saves.filterNot { it.token == next.token }
+
+private class A3HttpError(val status: Int, message: String) : IllegalStateException(message)
+
+class A3ViewModel(app: Application) : AndroidViewModel(app) {
+    private val prefs = app.getSharedPreferences("everlogue-a3", Application.MODE_PRIVATE)
+    private val host = "http://127.0.0.1:8001/a3"
+    var catalog by mutableStateOf<JSONObject?>(null)
+        private set
+    var snapshot by mutableStateOf<JSONObject?>(null)
+        private set
+    var busy by mutableStateOf(false)
+        private set
+    var error by mutableStateOf("")
+        private set
+    internal var saves by mutableStateOf(savedJourneys(prefs.getString("journeys", null), prefs.getString("token", null)))
+        private set
+    var canRetry by mutableStateOf(false)
+        private set
+    private var retryAction: (() -> Unit)? = null
+
+    private fun request(path: String, body: JSONObject? = null): JSONObject {
+        val con = URL(host + path).openConnection() as HttpURLConnection
+        con.connectTimeout = 5000
+        con.readTimeout = 150_000
+        con.instanceFollowRedirects = false
+        try {
+            if (body != null) {
+                con.requestMethod = "POST"
+                con.doOutput = true
+                con.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                val data = body.toString().toByteArray(Charsets.UTF_8)
+                con.setFixedLengthStreamingMode(data.size)
+                con.outputStream.use { it.write(data) }
+            }
+            val status = con.responseCode
+            val stream = if (status in 200..299) con.inputStream else con.errorStream
+            val result = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                ?.let { runCatching { JSONObject(it) }.getOrNull() }
+            if (status !in 200..299 || result == null) throw A3HttpError(status,
+                result?.optString("detail").orEmpty().ifBlank { "服务暂不可用（HTTP $status）" }
+            )
+            return result
+        } finally {
+            con.disconnect()
+        }
+    }
+
+    private fun run(apply: (JSONObject) -> Unit, fetch: () -> JSONObject) {
+        if (busy) return
+        busy = true
+        error = ""
+        canRetry = false
+        retryAction = null
+        viewModelScope.launch {
+            try {
+                apply(withContext(Dispatchers.IO) { fetch() })
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (e: Exception) {
+                error = if (e is java.io.IOException)
+                    "连接或传输失败。请检查后端与 adb reverse，或重试。" else
+                    e.message ?: "操作未完成，请重试。"
+                // A 409 needs a fresh server revision. Replaying it cannot advance a journey.
+                if (e !is A3HttpError || e.status != 409) {
+                    retryAction = { run(apply, fetch) }
+                    canRetry = true
+                }
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    private fun receive(data: JSONObject) {
+        snapshot = data
+        if (!data.isNull("prologue")) {
+            val token = data.getString("token")
+            saves = rememberJourney(saves, A3Save(token, data.optString("title").ifBlank { "已存旅程" }))
+            val catalogue = JSONArray(saves.map { JSONObject().put("token", it.token).put("title", it.title) })
+            prefs.edit().putString("token", token).putString("journeys", catalogue.toString()).apply()
+        }
+    }
+
+    fun loadCatalog() = run({ catalog = it }) { request("/catalog") }
+
+    fun preview(theme: String, role: String, minutes: Int, place: String) = run(::receive) {
+        request("/preview", JSONObject().put("theme", theme).put("role", role)
+            .put("minutes", minutes).put("start", place))
+    }
+
+    fun restore() {
+        val token = snapshot?.optString("token") ?: saves.firstOrNull()?.token ?: return
+        restoreSaved(token)
+    }
+
+    fun restoreSaved(token: String) {
+        if (!sessionToken.matches(token)) return
+        run(::receive) { request("/session/$token") }
+    }
+
+    fun retry() { retryAction?.invoke() }
+
+    fun home() {
+        if (!busy) {
+            snapshot = null
+            error = ""
+            retryAction = null
+            canRetry = false
+        }
+    }
+
+    fun command(action: String, text: String = "", omit: Boolean = false,
+                file: File? = null, channel: String = "text", done: () -> Unit = {}) {
+        val prior = snapshot ?: return
+        run({ receive(it); done() }) {
+            val body = requestBody(prior.getInt("rev"), action, text, omit)
+            if (file != null) {
+                require(file.isFile && file.length() in 1L..8_388_608L) { "请选择不超过 8 MiB 的媒体。" }
+                body.put("channel", channel).put("encoded", Base64.encodeToString(file.readBytes(), Base64.NO_WRAP))
+            }
+            request("/session/" + prior.getString("token"), body)
+        }
+    }
+}
