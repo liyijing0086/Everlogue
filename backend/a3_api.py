@@ -62,7 +62,7 @@ def media_bytes(encoded):
     return data
 
 
-def build_app(chat_factory=Chat, session_root=None):
+def build_app(chat_factory=Chat, session_root=None, *, joint=False):
     app = FastAPI(title="Everlogue A3 开发体验")
     catalogue = Catalogue()
     root = Path(session_root) if session_root is not None else Path.home() / ".everlogue" / "a3"
@@ -79,6 +79,7 @@ def build_app(chat_factory=Chat, session_root=None):
     @app.get("/a3/catalog")
     def catalog():
         return {
+            **({"t1Available": True} if joint else {}),
             "themes": [{k: t[k] for k in ("themeId", "displayName", "playableCharacterIds")}
                        for t in catalogue.themes()],
             "roles": [{"id": r["characterId"], "name": r["displayName"], "description": r["personality"]}

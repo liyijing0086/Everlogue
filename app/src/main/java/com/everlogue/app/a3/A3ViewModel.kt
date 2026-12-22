@@ -56,7 +56,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
     private var retryAction: (() -> Unit)? = null
 
     private fun request(path: String, body: JSONObject? = null): JSONObject {
-        val con = URL(host + path).openConnection() as HttpURLConnection
+        val con = URL(if (path.startsWith("/a4/")) host.removeSuffix("/a3") + path else host + path).openConnection() as HttpURLConnection
         con.connectTimeout = 5000
         con.readTimeout = 150_000
         con.instanceFollowRedirects = false
@@ -98,7 +98,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
                     "连接或传输失败。请检查后端与 adb reverse，或重试。" else
                     e.message ?: "操作未完成，请重试。"
                 // A 409 needs a fresh server revision. Replaying it cannot advance a journey.
-                if (e !is A3HttpError || e.status != 409) {
+                if (e is java.io.IOException || (e is A3HttpError && e.status !in listOf(400, 409, 422, 504))) {
                     retryAction = { run(apply, fetch) }
                     canRetry = true
                 }
@@ -125,6 +125,13 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
             .put("minutes", minutes).put("start", place))
     }
 
+    var t1 by mutableStateOf<JSONObject?>(null)
+        private set
+
+    fun plan(body: JSONObject) = run({ t1 = it }) {
+        request("/a4/preview", body).also { validatePreview(it, body.getInt("minutes")) }
+    }
+
     fun restore() {
         val token = snapshot?.optString("token") ?: saves.firstOrNull()?.token ?: return
         restoreSaved(token)
@@ -140,6 +147,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
     fun home() {
         if (!busy) {
             snapshot = null
+            t1 = null
             error = ""
             retryAction = null
             canRetry = false

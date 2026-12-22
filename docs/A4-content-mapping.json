@@ -1,0 +1,4937 @@
+{
+  "bridgeAudit": [
+    {
+      "place": "duanqiao",
+      "npc": "xiao_qing",
+      "event": "event_token",
+      "task": "task_token",
+      "linked": true
+    },
+    {
+      "place": "qingbo_gate",
+      "npc": "xu_xian",
+      "event": "event_trust",
+      "task": "task_trust",
+      "linked": true
+    },
+    {
+      "place": "leifeng_pagoda",
+      "npc": "bai_suzhen",
+      "event": "event_wish",
+      "task": "task_wish",
+      "linked": true
+    }
+  ],
+  "externalDialectSources": [
+    {
+      "phrase": "hz_chat",
+      "url": "https://mdaily.hangzhou.com.cn/hzrb/2026/02/13/article_detail_1_20260213A088.html"
+    },
+    {
+      "phrase": "hz_close",
+      "url": "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_0.htm"
+    },
+    {
+      "phrase": "hz_leisure",
+      "url": "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_2.htm"
+    },
+    {
+      "phrase": "hz_praise",
+      "url": "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_2.htm"
+    },
+    {
+      "phrase": "hz_early",
+      "url": "https://mdaily.hangzhou.com.cn/hzrb/2026/02/13/article_detail_1_20260213A088.html"
+    },
+    {
+      "phrase": "hz_first",
+      "url": "https://hznews.hangzhou.com.cn/shehui/content/2018-07/20/content_7038944_2.htm"
+    },
+    {
+      "phrase": "hz_impressed",
+      "url": "https://www.hzzx.gov.cn/cshz/content/2024-08/20/content_8775967.htm"
+    },
+    {
+      "phrase": "hz_petals",
+      "url": "https://www.hzzx.gov.cn/cshz/content/2024-08/20/content_8775967.htm"
+    }
+  ],
+  "counts": {
+    "themes": 3,
+    "characters": 13,
+    "profiles": 13,
+    "places": 0,
+    "stations": 10,
+    "tasks": 3,
+    "interactions": 37,
+    "taskLinks": 40,
+    "stories": 15,
+    "storyLinks": 15,
+    "events": 45,
+    "endings": 12,
+    "culture": 60,
+    "sources": 25,
+    "assets": 61,
+    "dialects": 8
+  },
+  "issues": [],
+  "stations": {
+    "duanqiao": {
+      "npc": "xiao_qing",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "qingbo_gate": {
+      "npc": "xu_xian",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "leifeng_pagoda": {
+      "npc": "bai_suzhen",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "wansong_academy": {
+      "npc": "liang_shanbo",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "long_bridge": {
+      "npc": "zhu_yingtai",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "sudi": {
+      "npc": "su_shi",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "crane_pavilion": {
+      "npc": "lin_bu",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "yue_temple": {
+      "npc": "yue_fei",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "yu_shrine": {
+      "npc": "yu_qian",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    },
+    "qiu_jin_tomb": {
+      "npc": "qiu_jin",
+      "formal": "MISSING",
+      "coordinate": "PENDING"
+    }
+  },
+  "tasks": {
+    "task_silhouette": {
+      "file": "tasks.json",
+      "kind": "PHOTO",
+      "integration": "PUBLIC_TEMPLATE",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "leifeng_pagoda"
+      ],
+      "formal": "invalid",
+      "component": "PhotoResult",
+      "missing": [],
+      "executable": false
+    },
+    "task_reflection": {
+      "file": "tasks.json",
+      "kind": "PHOTO",
+      "integration": "PUBLIC_TEMPLATE",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "long_bridge"
+      ],
+      "formal": "invalid",
+      "component": "PhotoResult",
+      "missing": [],
+      "executable": false
+    },
+    "task_lake_frame": {
+      "file": "tasks.json",
+      "kind": "PHOTO",
+      "integration": "PUBLIC_TEMPLATE",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "sudi"
+      ],
+      "formal": "invalid",
+      "component": "PhotoResult",
+      "missing": [],
+      "executable": false
+    },
+    "task_span": {
+      "file": "interactions.json",
+      "kind": "OBSERVE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "duanqiao"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_token": {
+      "file": "interactions.json",
+      "kind": "CLUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "duanqiao"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_escort": {
+      "file": "interactions.json",
+      "kind": "DIALOGUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "duanqiao"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_guard": {
+      "file": "interactions.json",
+      "kind": "CHOICE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "duanqiao"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_gate": {
+      "file": "interactions.json",
+      "kind": "CLUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "qingbo_gate"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_address": {
+      "file": "interactions.json",
+      "kind": "READ",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "qingbo_gate"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_rumor": {
+      "file": "interactions.json",
+      "kind": "DIALOGUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "qingbo_gate"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_trust": {
+      "file": "interactions.json",
+      "kind": "DIALECT_TEXT",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "qingbo_gate"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_brick": {
+      "file": "interactions.json",
+      "kind": "READ",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "leifeng_pagoda"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_version": {
+      "file": "interactions.json",
+      "kind": "CHOICE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "leifeng_pagoda"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_wish": {
+      "file": "interactions.json",
+      "kind": "WRITE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "leifeng_pagoda"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_inscription": {
+      "file": "interactions.json",
+      "kind": "OBSERVE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "wansong_academy"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_peer": {
+      "file": "interactions.json",
+      "kind": "DIALOGUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "wansong_academy"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_page": {
+      "file": "interactions.json",
+      "kind": "CLUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "wansong_academy"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_mark": {
+      "file": "interactions.json",
+      "kind": "WRITE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "wansong_academy"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_hint": {
+      "file": "interactions.json",
+      "kind": "CHOICE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "long_bridge"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_say_it": {
+      "file": "interactions.json",
+      "kind": "DIALOGUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "long_bridge"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_butterfly": {
+      "file": "interactions.json",
+      "kind": "WRITE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "long_bridge"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_weather": {
+      "file": "interactions.json",
+      "kind": "READ",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "sudi"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_channel": {
+      "file": "interactions.json",
+      "kind": "OBSERVE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "sudi"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_poem": {
+      "file": "interactions.json",
+      "kind": "WRITE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "sudi"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_branch": {
+      "file": "interactions.json",
+      "kind": "OBSERVE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "crane_pavilion"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_listen": {
+      "file": "interactions.json",
+      "kind": "LISTEN",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "crane_pavilion"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_visit": {
+      "file": "interactions.json",
+      "kind": "CHOICE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "crane_pavilion"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_scroll": {
+      "file": "interactions.json",
+      "kind": "WRITE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "crane_pavilion"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_wall": {
+      "file": "interactions.json",
+      "kind": "READ",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "yue_temple"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_chronicle": {
+      "file": "interactions.json",
+      "kind": "CLUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "yue_temple"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_attribution": {
+      "file": "interactions.json",
+      "kind": "CHOICE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "yue_temple"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_resolve": {
+      "file": "interactions.json",
+      "kind": "WRITE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "yue_temple"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_lime": {
+      "file": "interactions.json",
+      "kind": "READ",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "yu_shrine"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_defense": {
+      "file": "interactions.json",
+      "kind": "CLUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "yu_shrine"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_hand": {
+      "file": "interactions.json",
+      "kind": "CHOICE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "yu_shrine"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_inherit": {
+      "file": "interactions.json",
+      "kind": "WRITE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "yu_shrine"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_byline": {
+      "file": "interactions.json",
+      "kind": "READ",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "qiu_jin_tomb"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_years": {
+      "file": "interactions.json",
+      "kind": "CLUE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "qiu_jin_tomb"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_friend": {
+      "file": "interactions.json",
+      "kind": "CHOICE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "qiu_jin_tomb"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    },
+    "task_reader": {
+      "file": "interactions.json",
+      "kind": "WRITE",
+      "integration": "CONTENT_ONLY",
+      "adjudication": "AWAITING_B",
+      "places": [
+        "qiu_jin_tomb"
+      ],
+      "formal": "MISSING",
+      "component": null,
+      "missing": [
+        "completion",
+        "resultType",
+        "estimatedMinutes",
+        "allowedTagIds",
+        "allowedPhraseIds"
+      ],
+      "executable": false
+    }
+  },
+  "events": {
+    "event_span": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_span",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_span",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_span",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_span",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "bridge_meeting",
+        "green_white"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "duanqiao"
+      ],
+      "characterIds": [
+        "xiao_qing"
+      ],
+      "taskIds": [
+        "task_span"
+      ]
+    },
+    "event_token": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_token",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_token",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "bridge_meeting"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "duanqiao"
+      ],
+      "characterIds": [
+        "xiao_qing"
+      ],
+      "taskIds": [
+        "task_token"
+      ]
+    },
+    "event_escort": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_escort",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_escort",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_escort",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_escort",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "green_white",
+        "bridge_meeting"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "duanqiao"
+      ],
+      "characterIds": [
+        "xiao_qing"
+      ],
+      "taskIds": [
+        "task_escort"
+      ]
+    },
+    "event_guard": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_guard",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_guard",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "green_white"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "duanqiao"
+      ],
+      "characterIds": [
+        "xiao_qing"
+      ],
+      "taskIds": [
+        "task_guard"
+      ]
+    },
+    "event_gate": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "qingbo_gate",
+          "task": "task_gate",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "qingbo_gate",
+          "task": "task_gate",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "between_worlds",
+          "place": "qingbo_gate",
+          "task": "task_gate",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "bridge_meeting",
+        "between_worlds"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "qingbo_gate"
+      ],
+      "characterIds": [
+        "xu_xian"
+      ],
+      "taskIds": [
+        "task_gate"
+      ]
+    },
+    "event_address": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "romance",
+          "story": "between_worlds",
+          "place": "qingbo_gate",
+          "task": "task_address",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "qingbo_gate",
+          "task": "task_address",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "qingbo_gate",
+          "task": "task_address",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "between_worlds",
+        "bridge_meeting"
+      ],
+      "themeIds": [
+        "romance",
+        "friendship"
+      ],
+      "placeIds": [
+        "qingbo_gate"
+      ],
+      "characterIds": [
+        "xu_xian"
+      ],
+      "taskIds": [
+        "task_address"
+      ]
+    },
+    "event_rumor": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "romance",
+          "story": "between_worlds",
+          "place": "qingbo_gate",
+          "task": "task_rumor",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "between_worlds"
+      ],
+      "themeIds": [
+        "romance"
+      ],
+      "placeIds": [
+        "qingbo_gate"
+      ],
+      "characterIds": [
+        "xu_xian"
+      ],
+      "taskIds": [
+        "task_rumor"
+      ]
+    },
+    "event_trust": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "qingbo_gate",
+          "task": "task_trust",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "qingbo_gate",
+          "task": "task_trust",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "between_worlds",
+          "place": "qingbo_gate",
+          "task": "task_trust",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "bridge_meeting",
+        "between_worlds"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "qingbo_gate"
+      ],
+      "characterIds": [
+        "xu_xian"
+      ],
+      "taskIds": [
+        "task_trust"
+      ]
+    },
+    "event_silhouette": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "romance",
+          "story": "sunset_vow",
+          "place": "leifeng_pagoda",
+          "task": "task_silhouette",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "green_white",
+          "place": "leifeng_pagoda",
+          "task": "task_silhouette",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "green_white",
+          "place": "leifeng_pagoda",
+          "task": "task_silhouette",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "sunset_vow",
+        "green_white"
+      ],
+      "themeIds": [
+        "romance",
+        "friendship"
+      ],
+      "placeIds": [
+        "leifeng_pagoda"
+      ],
+      "characterIds": [
+        "bai_suzhen"
+      ],
+      "taskIds": [
+        "task_silhouette"
+      ]
+    },
+    "event_brick": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "romance",
+          "story": "sunset_vow",
+          "place": "leifeng_pagoda",
+          "task": "task_brick",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "between_worlds",
+          "place": "leifeng_pagoda",
+          "task": "task_brick",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "sunset_vow",
+        "between_worlds"
+      ],
+      "themeIds": [
+        "romance"
+      ],
+      "placeIds": [
+        "leifeng_pagoda"
+      ],
+      "characterIds": [
+        "bai_suzhen"
+      ],
+      "taskIds": [
+        "task_brick"
+      ]
+    },
+    "event_version": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "romance",
+          "story": "between_worlds",
+          "place": "leifeng_pagoda",
+          "task": "task_version",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "sunset_vow",
+          "place": "leifeng_pagoda",
+          "task": "task_version",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "between_worlds",
+        "sunset_vow"
+      ],
+      "themeIds": [
+        "romance"
+      ],
+      "placeIds": [
+        "leifeng_pagoda"
+      ],
+      "characterIds": [
+        "bai_suzhen"
+      ],
+      "taskIds": [
+        "task_version"
+      ]
+    },
+    "event_wish": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "green_white",
+          "place": "leifeng_pagoda",
+          "task": "task_wish",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "green_white",
+          "place": "leifeng_pagoda",
+          "task": "task_wish",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "sunset_vow",
+          "place": "leifeng_pagoda",
+          "task": "task_wish",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "leifeng_pagoda",
+          "task": "task_wish",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "leifeng_pagoda",
+          "task": "task_wish",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "green_white",
+        "sunset_vow",
+        "bridge_meeting"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "leifeng_pagoda"
+      ],
+      "characterIds": [
+        "bai_suzhen"
+      ],
+      "taskIds": [
+        "task_wish"
+      ]
+    },
+    "event_inscription": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_inscription",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_inscription",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "classmates"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "wansong_academy"
+      ],
+      "characterIds": [
+        "liang_shanbo"
+      ],
+      "taskIds": [
+        "task_inscription"
+      ]
+    },
+    "event_peer": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_peer",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_peer",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "farewell",
+          "place": "wansong_academy",
+          "task": "task_peer",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "farewell",
+          "place": "wansong_academy",
+          "task": "task_peer",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "classmates",
+        "farewell"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "wansong_academy"
+      ],
+      "characterIds": [
+        "liang_shanbo"
+      ],
+      "taskIds": [
+        "task_peer"
+      ]
+    },
+    "event_page": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_page",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_page",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "butterfly",
+          "place": "wansong_academy",
+          "task": "task_page",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "classmates",
+        "butterfly"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "wansong_academy"
+      ],
+      "characterIds": [
+        "liang_shanbo"
+      ],
+      "taskIds": [
+        "task_page"
+      ]
+    },
+    "event_mark": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_mark",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_mark",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "farewell",
+          "place": "wansong_academy",
+          "task": "task_mark",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "farewell",
+          "place": "wansong_academy",
+          "task": "task_mark",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "classmates",
+        "farewell"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "wansong_academy"
+      ],
+      "characterIds": [
+        "liang_shanbo"
+      ],
+      "taskIds": [
+        "task_mark"
+      ]
+    },
+    "event_hint": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "farewell",
+          "place": "long_bridge",
+          "task": "task_hint",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "farewell",
+          "place": "long_bridge",
+          "task": "task_hint",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "classmates",
+          "place": "long_bridge",
+          "task": "task_hint",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "classmates",
+          "place": "long_bridge",
+          "task": "task_hint",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "farewell",
+        "classmates"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "long_bridge"
+      ],
+      "characterIds": [
+        "zhu_yingtai"
+      ],
+      "taskIds": [
+        "task_hint"
+      ]
+    },
+    "event_reflection": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "farewell",
+          "place": "long_bridge",
+          "task": "task_reflection",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "farewell",
+          "place": "long_bridge",
+          "task": "task_reflection",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "butterfly",
+          "place": "long_bridge",
+          "task": "task_reflection",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "farewell",
+        "butterfly"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "long_bridge"
+      ],
+      "characterIds": [
+        "zhu_yingtai"
+      ],
+      "taskIds": [
+        "task_reflection"
+      ]
+    },
+    "event_say_it": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "farewell",
+          "place": "long_bridge",
+          "task": "task_say_it",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "farewell",
+          "place": "long_bridge",
+          "task": "task_say_it",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "farewell"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "long_bridge"
+      ],
+      "characterIds": [
+        "zhu_yingtai"
+      ],
+      "taskIds": [
+        "task_say_it"
+      ]
+    },
+    "event_butterfly": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "romance",
+          "story": "butterfly",
+          "place": "long_bridge",
+          "task": "task_butterfly",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "farewell",
+          "place": "long_bridge",
+          "task": "task_butterfly",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "farewell",
+          "place": "long_bridge",
+          "task": "task_butterfly",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "butterfly",
+        "farewell"
+      ],
+      "themeIds": [
+        "romance",
+        "friendship"
+      ],
+      "placeIds": [
+        "long_bridge"
+      ],
+      "characterIds": [
+        "zhu_yingtai"
+      ],
+      "taskIds": [
+        "task_butterfly"
+      ]
+    },
+    "event_weather": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "lake_friends",
+          "place": "sudi",
+          "task": "task_weather",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "across_scroll",
+          "place": "sudi",
+          "task": "task_weather",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "across_scroll",
+          "place": "sudi",
+          "task": "task_weather",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        }
+      ],
+      "storyIds": [
+        "lake_friends",
+        "across_scroll"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "sudi"
+      ],
+      "characterIds": [
+        "su_shi"
+      ],
+      "taskIds": [
+        "task_weather"
+      ]
+    },
+    "event_lake_frame": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "lake_friends",
+          "place": "sudi",
+          "task": "task_lake_frame",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_lake_frame",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_lake_frame",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        }
+      ],
+      "storyIds": [
+        "lake_friends",
+        "dredge_lake"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "sudi"
+      ],
+      "characterIds": [
+        "su_shi"
+      ],
+      "taskIds": [
+        "task_lake_frame"
+      ]
+    },
+    "event_channel": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_channel",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_channel",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "sudi",
+          "task": "task_channel",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "dredge_lake",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "sudi"
+      ],
+      "characterIds": [
+        "su_shi"
+      ],
+      "taskIds": [
+        "task_channel"
+      ]
+    },
+    "event_poem": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "lake_friends",
+          "place": "sudi",
+          "task": "task_poem",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "across_scroll",
+          "place": "sudi",
+          "task": "task_poem",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "across_scroll",
+          "place": "sudi",
+          "task": "task_poem",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_poem",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_poem",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        }
+      ],
+      "storyIds": [
+        "lake_friends",
+        "across_scroll",
+        "dredge_lake"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "sudi"
+      ],
+      "characterIds": [
+        "su_shi"
+      ],
+      "taskIds": [
+        "task_poem"
+      ]
+    },
+    "event_branch": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "seek_hermit",
+          "place": "crane_pavilion",
+          "task": "task_branch",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "across_scroll",
+          "place": "crane_pavilion",
+          "task": "task_branch",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "across_scroll",
+          "place": "crane_pavilion",
+          "task": "task_branch",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        }
+      ],
+      "storyIds": [
+        "seek_hermit",
+        "across_scroll"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "crane_pavilion"
+      ],
+      "characterIds": [
+        "lin_bu"
+      ],
+      "taskIds": [
+        "task_branch"
+      ]
+    },
+    "event_listen": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "seek_hermit",
+          "place": "crane_pavilion",
+          "task": "task_listen",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "seek_hermit"
+      ],
+      "themeIds": [
+        "friendship"
+      ],
+      "placeIds": [
+        "crane_pavilion"
+      ],
+      "characterIds": [
+        "lin_bu"
+      ],
+      "taskIds": [
+        "task_listen"
+      ]
+    },
+    "event_visit": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "seek_hermit",
+          "place": "crane_pavilion",
+          "task": "task_visit",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "across_scroll",
+          "place": "crane_pavilion",
+          "task": "task_visit",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "across_scroll",
+          "place": "crane_pavilion",
+          "task": "task_visit",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        }
+      ],
+      "storyIds": [
+        "seek_hermit",
+        "across_scroll"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "crane_pavilion"
+      ],
+      "characterIds": [
+        "lin_bu"
+      ],
+      "taskIds": [
+        "task_visit"
+      ]
+    },
+    "event_scroll": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "across_scroll",
+          "place": "crane_pavilion",
+          "task": "task_scroll",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "across_scroll",
+          "place": "crane_pavilion",
+          "task": "task_scroll",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "seek_hermit",
+          "place": "crane_pavilion",
+          "task": "task_scroll",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "across_scroll",
+        "seek_hermit"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "crane_pavilion"
+      ],
+      "characterIds": [
+        "lin_bu"
+      ],
+      "taskIds": [
+        "task_scroll"
+      ]
+    },
+    "event_wall": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "patriotism",
+          "story": "loyalty",
+          "place": "yue_temple",
+          "task": "task_wall",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "yue_fei"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "yue_temple",
+          "task": "task_wall",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "loyalty",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "patriotism"
+      ],
+      "placeIds": [
+        "yue_temple"
+      ],
+      "characterIds": [
+        "yue_fei"
+      ],
+      "taskIds": [
+        "task_wall"
+      ]
+    },
+    "event_chronicle": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "patriotism",
+          "story": "loyalty",
+          "place": "yue_temple",
+          "task": "task_chronicle",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "loyalty"
+      ],
+      "themeIds": [
+        "patriotism"
+      ],
+      "placeIds": [
+        "yue_temple"
+      ],
+      "characterIds": [
+        "yue_fei"
+      ],
+      "taskIds": [
+        "task_chronicle"
+      ]
+    },
+    "event_attribution": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "patriotism",
+          "story": "loyalty",
+          "place": "yue_temple",
+          "task": "task_attribution",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "yue_fei"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "yue_temple",
+          "task": "task_attribution",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "loyalty",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "patriotism"
+      ],
+      "placeIds": [
+        "yue_temple"
+      ],
+      "characterIds": [
+        "yue_fei"
+      ],
+      "taskIds": [
+        "task_attribution"
+      ]
+    },
+    "event_resolve": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "patriotism",
+          "story": "loyalty",
+          "place": "yue_temple",
+          "task": "task_resolve",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "yue_fei"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "yue_temple",
+          "task": "task_resolve",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "loyalty",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "patriotism"
+      ],
+      "placeIds": [
+        "yue_temple"
+      ],
+      "characterIds": [
+        "yue_fei"
+      ],
+      "taskIds": [
+        "task_resolve"
+      ]
+    },
+    "event_lime": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "patriotism",
+          "story": "clear_conscience",
+          "place": "yu_shrine",
+          "task": "task_lime",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "clear_conscience"
+      ],
+      "themeIds": [
+        "patriotism"
+      ],
+      "placeIds": [
+        "yu_shrine"
+      ],
+      "characterIds": [
+        "yu_qian"
+      ],
+      "taskIds": [
+        "task_lime"
+      ]
+    },
+    "event_defense": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "patriotism",
+          "story": "clear_conscience",
+          "place": "yu_shrine",
+          "task": "task_defense",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "yu_shrine",
+          "task": "task_defense",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "clear_conscience",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "patriotism"
+      ],
+      "placeIds": [
+        "yu_shrine"
+      ],
+      "characterIds": [
+        "yu_qian"
+      ],
+      "taskIds": [
+        "task_defense"
+      ]
+    },
+    "event_hand": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "patriotism",
+          "story": "clear_conscience",
+          "place": "yu_shrine",
+          "task": "task_hand",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "yu_shrine",
+          "task": "task_hand",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "clear_conscience",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "patriotism"
+      ],
+      "placeIds": [
+        "yu_shrine"
+      ],
+      "characterIds": [
+        "yu_qian"
+      ],
+      "taskIds": [
+        "task_hand"
+      ]
+    },
+    "event_inherit": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "patriotism",
+          "story": "clear_conscience",
+          "place": "yu_shrine",
+          "task": "task_inherit",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "clear_conscience"
+      ],
+      "themeIds": [
+        "patriotism"
+      ],
+      "placeIds": [
+        "yu_shrine"
+      ],
+      "characterIds": [
+        "yu_qian"
+      ],
+      "taskIds": [
+        "task_inherit"
+      ]
+    },
+    "event_byline": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_byline",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_byline",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "mirror_lake"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "qiu_jin_tomb"
+      ],
+      "characterIds": [
+        "qiu_jin"
+      ],
+      "taskIds": [
+        "task_byline"
+      ]
+    },
+    "event_years": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_years",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_years",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "qiu_jin_tomb",
+          "task": "task_years",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "mirror_lake",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "qiu_jin_tomb"
+      ],
+      "characterIds": [
+        "qiu_jin"
+      ],
+      "taskIds": [
+        "task_years"
+      ]
+    },
+    "event_friend": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_friend",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_friend",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "qiu_jin_tomb",
+          "task": "task_friend",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "mirror_lake",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "qiu_jin_tomb"
+      ],
+      "characterIds": [
+        "qiu_jin"
+      ],
+      "taskIds": [
+        "task_friend"
+      ]
+    },
+    "event_reader": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_reader",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_reader",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "qiu_jin_tomb",
+          "task": "task_reader",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "mirror_lake",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "qiu_jin_tomb"
+      ],
+      "characterIds": [
+        "qiu_jin"
+      ],
+      "taskIds": [
+        "task_reader"
+      ]
+    },
+    "event_bridge": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_token",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_escort",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_token",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "bridge_meeting",
+          "place": "duanqiao",
+          "task": "task_escort",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_token",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_escort",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_token",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "green_white",
+          "place": "duanqiao",
+          "task": "task_escort",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "bridge_meeting",
+        "green_white"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "duanqiao"
+      ],
+      "characterIds": [
+        "xiao_qing"
+      ],
+      "taskIds": [
+        "task_token",
+        "task_escort"
+      ]
+    },
+    "event_medicine": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "romance",
+          "story": "between_worlds",
+          "place": "qingbo_gate",
+          "task": "task_address",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "between_worlds",
+          "place": "qingbo_gate",
+          "task": "task_rumor",
+          "roles": [
+            "bai_suzhen",
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "between_worlds"
+      ],
+      "themeIds": [
+        "romance"
+      ],
+      "placeIds": [
+        "qingbo_gate"
+      ],
+      "characterIds": [
+        "xu_xian"
+      ],
+      "taskIds": [
+        "task_address",
+        "task_rumor"
+      ]
+    },
+    "event_school": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_page",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_peer",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_page",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "classmates",
+          "place": "wansong_academy",
+          "task": "task_peer",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "farewell",
+          "place": "wansong_academy",
+          "task": "task_page",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "farewell",
+          "place": "wansong_academy",
+          "task": "task_peer",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "farewell",
+          "place": "wansong_academy",
+          "task": "task_page",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "romance",
+          "story": "farewell",
+          "place": "wansong_academy",
+          "task": "task_peer",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        }
+      ],
+      "storyIds": [
+        "classmates",
+        "farewell"
+      ],
+      "themeIds": [
+        "friendship",
+        "romance"
+      ],
+      "placeIds": [
+        "wansong_academy"
+      ],
+      "characterIds": [
+        "liang_shanbo"
+      ],
+      "taskIds": [
+        "task_page",
+        "task_peer"
+      ]
+    },
+    "event_shore": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "lake_friends",
+          "place": "sudi",
+          "task": "task_lake_frame",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "lake_friends",
+          "place": "sudi",
+          "task": "task_poem",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_lake_frame",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_poem",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_lake_frame",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "dredge_lake",
+          "place": "sudi",
+          "task": "task_poem",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi"
+          ]
+        }
+      ],
+      "storyIds": [
+        "lake_friends",
+        "dredge_lake"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "sudi"
+      ],
+      "characterIds": [
+        "su_shi"
+      ],
+      "taskIds": [
+        "task_lake_frame",
+        "task_poem"
+      ]
+    },
+    "event_memory": {
+      "logicStatus": "AWAITING_B",
+      "formal": "MISSING",
+      "missing": [
+        "eventId",
+        "excludesEventIds",
+        "placeIds",
+        "producesFactIds",
+        "requiresAny",
+        "roleIds",
+        "taskIds"
+      ],
+      "paths": [
+        {
+          "theme": "friendship",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_friend",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "friendship",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_reader",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_friend",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "mirror_lake",
+          "place": "qiu_jin_tomb",
+          "task": "task_reader",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "qiu_jin_tomb",
+          "task": "task_friend",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        },
+        {
+          "theme": "patriotism",
+          "story": "witness_hills",
+          "place": "qiu_jin_tomb",
+          "task": "task_reader",
+          "roles": [
+            "messenger",
+            "painter",
+            "scholar",
+            "su_shi",
+            "yue_fei"
+          ]
+        }
+      ],
+      "storyIds": [
+        "mirror_lake",
+        "witness_hills"
+      ],
+      "themeIds": [
+        "friendship",
+        "patriotism"
+      ],
+      "placeIds": [
+        "qiu_jin_tomb"
+      ],
+      "characterIds": [
+        "qiu_jin"
+      ],
+      "taskIds": [
+        "task_friend",
+        "task_reader"
+      ]
+    }
+  },
+  "endings": {
+    "resonance": {
+      "theme": "friendship",
+      "formal": "MISSING",
+      "stories": [
+        "bridge_meeting",
+        "green_white",
+        "classmates",
+        "farewell",
+        "lake_friends",
+        "seek_hermit",
+        "across_scroll",
+        "dredge_lake",
+        "mirror_lake"
+      ]
+    },
+    "meet_again": {
+      "theme": "friendship",
+      "formal": "MISSING",
+      "stories": [
+        "classmates",
+        "lake_friends"
+      ]
+    },
+    "part_friends": {
+      "theme": "friendship",
+      "formal": "MISSING",
+      "stories": [
+        "green_white",
+        "classmates",
+        "farewell",
+        "lake_friends",
+        "seek_hermit",
+        "dredge_lake",
+        "mirror_lake"
+      ]
+    },
+    "blank_invite": {
+      "theme": "friendship",
+      "formal": "MISSING",
+      "stories": [
+        "bridge_meeting",
+        "green_white",
+        "classmates",
+        "farewell",
+        "lake_friends",
+        "seek_hermit",
+        "across_scroll",
+        "mirror_lake"
+      ]
+    },
+    "umbrella": {
+      "theme": "romance",
+      "formal": "MISSING",
+      "stories": [
+        "bridge_meeting"
+      ]
+    },
+    "lake_message": {
+      "theme": "romance",
+      "formal": "MISSING",
+      "stories": [
+        "bridge_meeting",
+        "green_white",
+        "between_worlds",
+        "sunset_vow",
+        "classmates",
+        "farewell",
+        "butterfly"
+      ]
+    },
+    "brief_love": {
+      "theme": "romance",
+      "formal": "MISSING",
+      "stories": [
+        "bridge_meeting",
+        "green_white",
+        "between_worlds",
+        "sunset_vow",
+        "classmates",
+        "farewell",
+        "butterfly"
+      ]
+    },
+    "held_letter": {
+      "theme": "romance",
+      "formal": "MISSING",
+      "stories": [
+        "green_white",
+        "between_worlds",
+        "sunset_vow",
+        "farewell",
+        "butterfly"
+      ]
+    },
+    "public_good": {
+      "theme": "patriotism",
+      "formal": "MISSING",
+      "stories": [
+        "across_scroll",
+        "dredge_lake",
+        "loyalty",
+        "clear_conscience",
+        "witness_hills"
+      ]
+    },
+    "pure_heart": {
+      "theme": "patriotism",
+      "formal": "MISSING",
+      "stories": [
+        "dredge_lake",
+        "loyalty",
+        "clear_conscience",
+        "mirror_lake",
+        "witness_hills"
+      ]
+    },
+    "carry_forward": {
+      "theme": "patriotism",
+      "formal": "MISSING",
+      "stories": [
+        "across_scroll",
+        "loyalty",
+        "clear_conscience",
+        "mirror_lake",
+        "witness_hills"
+      ]
+    },
+    "evidence": {
+      "theme": "patriotism",
+      "formal": "MISSING",
+      "stories": [
+        "across_scroll",
+        "dredge_lake",
+        "loyalty",
+        "clear_conscience",
+        "mirror_lake",
+        "witness_hills"
+      ]
+    }
+  },
+  "release": {
+    "mode": "release",
+    "passed": false,
+    "counts": {
+      "themes": {
+        "target": 3,
+        "actual": 3,
+        "usable": 3,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "playable": {
+        "target": 6,
+        "actual": 6,
+        "usable": 6,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "npcs": {
+        "target": 6,
+        "actual": 10,
+        "usable": 10,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "places": {
+        "target": 6,
+        "actual": 0,
+        "usable": 0,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 6
+      },
+      "cultureNotes": {
+        "target": 60,
+        "actual": 0,
+        "usable": 0,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 60
+      },
+      "stories": {
+        "target": 6,
+        "actual": 15,
+        "usable": 15,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "endingTexts": {
+        "target": 12,
+        "actual": 67,
+        "usable": 67,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "dialects": {
+        "target": 8,
+        "actual": 8,
+        "usable": 8,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "tasks": {
+        "target": 40,
+        "actual": 3,
+        "usable": 0,
+        "pending": 0,
+        "invalid": 3,
+        "missing": 37
+      },
+      "facts": {
+        "target": 30,
+        "actual": 0,
+        "usable": 0,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 30
+      },
+      "events": {
+        "target": 40,
+        "actual": 0,
+        "usable": 0,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 40
+      },
+      "substitutions": {
+        "target": 15,
+        "actual": 0,
+        "usable": 0,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 15
+      },
+      "endingRules": {
+        "target": 12,
+        "actual": 0,
+        "usable": 0,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 12
+      },
+      "walkEdges": {
+        "target": 30,
+        "actual": 0,
+        "usable": 0,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 30
+      },
+      "characters": {
+        "target": null,
+        "actual": 13,
+        "usable": 13,
+        "pending": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "assets": {
+        "target": null,
+        "actual": 61,
+        "usable": 0,
+        "pending": 61,
+        "invalid": 0,
+        "missing": 0
+      }
+    },
+    "issues": [
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_west_lake",
+        "field": "[0].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_west_lake",
+        "field": "[1].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_arc",
+        "field": "[2].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_boat",
+        "field": "[3].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_book",
+        "field": "[4].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_button",
+        "field": "[5].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_button_pressed",
+        "field": "[6].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_diamond",
+        "field": "[7].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_down",
+        "field": "[8].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_location",
+        "field": "[9].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_seal",
+        "field": "[10].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_sound_off",
+        "field": "[11].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_sound_on",
+        "field": "[12].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_tagline",
+        "field": "[13].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_title",
+        "field": "[14].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "home_wordmark",
+        "field": "[15].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_back",
+        "field": "[16].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_brush_ring",
+        "field": "[17].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_next",
+        "field": "[18].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_prev",
+        "field": "[19].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_selected",
+        "field": "[20].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_stamp",
+        "field": "[21].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_embroiderer",
+        "field": "[22].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "avatar_embroiderer",
+        "field": "[23].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "name_embroiderer",
+        "field": "[24].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_florist",
+        "field": "[25].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "avatar_florist",
+        "field": "[26].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "name_florist",
+        "field": "[27].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_painter",
+        "field": "[28].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "avatar_painter",
+        "field": "[29].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "name_painter",
+        "field": "[30].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "role_traveler",
+        "field": "[31].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "avatar_traveler",
+        "field": "[32].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "name_traveler",
+        "field": "[33].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "mandarin_greeting",
+        "field": "[34].usage",
+        "reason": "DEBUG_ONLY",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "mandarin_farewell",
+        "field": "[35].usage",
+        "reason": "DEBUG_ONLY",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "demo_dialect_tone",
+        "field": "[36].usage",
+        "reason": "DEBUG_ONLY",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "west_lake_boat",
+        "field": "[37].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "bg_theme_lake",
+        "field": "[38].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "bg_role_lake",
+        "field": "[39].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "theme_lake_header",
+        "field": "[40].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "ic_next_step",
+        "field": "[41].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "ic_parasol",
+        "field": "[42].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "ic_swap_theme",
+        "field": "[43].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "theme_checked",
+        "field": "[44].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "theme_outline",
+        "field": "[45].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "portrait_bai",
+        "field": "[46].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "avatar_bai",
+        "field": "[47].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "name_bai",
+        "field": "[48].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "portrait_qing",
+        "field": "[49].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "avatar_qing",
+        "field": "[50].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "name_qing",
+        "field": "[51].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "portrait_xu",
+        "field": "[52].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "avatar_xu",
+        "field": "[53].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "name_xu",
+        "field": "[54].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "cover_romance",
+        "field": "[55].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "title_romance",
+        "field": "[56].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "cover_friendship",
+        "field": "[57].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "title_friendship",
+        "field": "[58].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "cover_heritage",
+        "field": "[59].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "pending",
+        "file": "assets.json",
+        "recordId": "title_heritage",
+        "field": "[60].usage",
+        "reason": "LOCAL",
+        "fix": "发布使用前核权，调试素材不得发布"
+      },
+      {
+        "severity": "error",
+        "file": "tasks.json",
+        "recordId": "task_silhouette",
+        "field": "[0].placeIds",
+        "reason": "places 引用不存在或无效：leifeng_pagoda",
+        "fix": "修正 ID 或补齐目标记录"
+      },
+      {
+        "severity": "error",
+        "file": "tasks.json",
+        "recordId": "task_reflection",
+        "field": "[1].placeIds",
+        "reason": "places 引用不存在或无效：long_bridge",
+        "fix": "修正 ID 或补齐目标记录"
+      },
+      {
+        "severity": "error",
+        "file": "tasks.json",
+        "recordId": "task_lake_frame",
+        "field": "[2].placeIds",
+        "reason": "places 引用不存在或无效：sudi",
+        "fix": "修正 ID 或补齐目标记录"
+      },
+      {
+        "severity": "gap",
+        "file": "places.json",
+        "recordId": "-",
+        "field": "places",
+        "reason": "目标 6，可用 0",
+        "fix": "补齐或核验 6 项"
+      },
+      {
+        "severity": "gap",
+        "file": "places.json",
+        "recordId": "-",
+        "field": "cultureNotes",
+        "reason": "目标 60，可用 0",
+        "fix": "补齐或核验 60 项"
+      },
+      {
+        "severity": "gap",
+        "file": "tasks.json",
+        "recordId": "-",
+        "field": "tasks",
+        "reason": "目标 40，可用 0",
+        "fix": "补齐或核验 40 项"
+      },
+      {
+        "severity": "gap",
+        "file": "stories.json",
+        "recordId": "-",
+        "field": "facts",
+        "reason": "目标 30，可用 0",
+        "fix": "补齐或核验 30 项"
+      },
+      {
+        "severity": "gap",
+        "file": "stories.json",
+        "recordId": "-",
+        "field": "events",
+        "reason": "目标 40，可用 0",
+        "fix": "补齐或核验 40 项"
+      },
+      {
+        "severity": "gap",
+        "file": "tasks.json",
+        "recordId": "-",
+        "field": "substitutions",
+        "reason": "目标 15，可用 0",
+        "fix": "补齐或核验 15 项"
+      },
+      {
+        "severity": "gap",
+        "file": "stories.json",
+        "recordId": "-",
+        "field": "endingRules",
+        "reason": "目标 12，可用 0",
+        "fix": "补齐或核验 12 项"
+      },
+      {
+        "severity": "gap",
+        "file": "places.json",
+        "recordId": "-",
+        "field": "walkEdges",
+        "reason": "目标 30，可用 0",
+        "fix": "补齐或核验 30 项"
+      }
+    ]
+  },
+  "cultureSources": {
+    "duanqiao_k1": [
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html"
+    ],
+    "duanqiao_k2": [
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html"
+    ],
+    "duanqiao_k3": [
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html"
+    ],
+    "duanqiao_k4": [
+      "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+    ],
+    "duanqiao_k5": [
+      "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+    ],
+    "duanqiao_k6": [
+      "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+    ],
+    "qingbo_gate_k1": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+    ],
+    "qingbo_gate_k2": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+    ],
+    "qingbo_gate_k3": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+    ],
+    "qingbo_gate_k4": [
+      "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+    ],
+    "qingbo_gate_k5": [
+      "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+    ],
+    "qingbo_gate_k6": [
+      "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+    ],
+    "leifeng_pagoda_k1": [
+      "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5138536.htm"
+    ],
+    "leifeng_pagoda_k2": [
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html"
+    ],
+    "leifeng_pagoda_k3": [
+      "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5138536.htm"
+    ],
+    "leifeng_pagoda_k4": [
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+    ],
+    "leifeng_pagoda_k5": [
+      "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+    ],
+    "leifeng_pagoda_k6": [
+      "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+    ],
+    "wansong_academy_k1": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm"
+    ],
+    "wansong_academy_k2": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm"
+    ],
+    "wansong_academy_k3": [
+      "https://ori.hangzhou.com.cn/ornews/content/2021-02/09/content_7909636.htm"
+    ],
+    "wansong_academy_k4": [
+      "https://www.ihchina.cn/Article/Index/detail?id=12188"
+    ],
+    "wansong_academy_k5": [
+      "https://hznews.hangzhou.com.cn/chengshi/content/2022-08/04/content_8322623.htm"
+    ],
+    "wansong_academy_k6": [
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+    ],
+    "long_bridge_k1": [
+      "https://ori.hangzhou.com.cn/ornews/content/2021-02/09/content_7909636.htm"
+    ],
+    "long_bridge_k2": [
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+    ],
+    "long_bridge_k3": [
+      "https://hznews.hangzhou.com.cn/chengshi/content/2022-08/04/content_8322623.htm"
+    ],
+    "long_bridge_k4": [
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+    ],
+    "long_bridge_k5": [
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+    ],
+    "long_bridge_k6": [
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+    ],
+    "sudi_k1": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2020-11/16/content_7854443.html"
+    ],
+    "sudi_k2": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2020-11/16/content_7854443.html"
+    ],
+    "sudi_k3": [
+      "https://z.hangzhou.com.cn/2022/syjy/content/content_8422087.html"
+    ],
+    "sudi_k4": [
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115752.html"
+    ],
+    "sudi_k5": [
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115752.html"
+    ],
+    "sudi_k6": [
+      "https://hznews.hangzhou.com.cn/chengshi/content/2024-06/15/content_8744604_0.htm"
+    ],
+    "crane_pavilion_k1": [
+      "https://z.hangzhou.com.cn/2022/syjy/content/content_8420749.html"
+    ],
+    "crane_pavilion_k2": [
+      "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html"
+    ],
+    "crane_pavilion_k3": [
+      "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html"
+    ],
+    "crane_pavilion_k4": [
+      "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+    ],
+    "crane_pavilion_k5": [
+      "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+    ],
+    "crane_pavilion_k6": [
+      "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+    ],
+    "yue_temple_k1": [
+      "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+    ],
+    "yue_temple_k2": [
+      "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+    ],
+    "yue_temple_k3": [
+      "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+    ],
+    "yue_temple_k4": [
+      "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+    ],
+    "yue_temple_k5": [
+      "https://www.hzzx.gov.cn/cshz/content/2023-01/18/content_8451455_0.htm"
+    ],
+    "yue_temple_k6": [
+      "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+    ],
+    "yu_shrine_k1": [
+      "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785526.shtml"
+    ],
+    "yu_shrine_k2": [
+      "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5140517.htm"
+    ],
+    "yu_shrine_k3": [
+      "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5140517.htm"
+    ],
+    "yu_shrine_k4": [
+      "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785526.shtml"
+    ],
+    "yu_shrine_k5": [
+      "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785526.shtml"
+    ],
+    "yu_shrine_k6": [
+      "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5140517.htm"
+    ],
+    "qiu_jin_tomb_k1": [
+      "https://zjdy.zjdafw.gov.cn/art/2012/9/12/art_25_6531.html"
+    ],
+    "qiu_jin_tomb_k2": [
+      "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html"
+    ],
+    "qiu_jin_tomb_k3": [
+      "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html"
+    ],
+    "qiu_jin_tomb_k4": [
+      "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html"
+    ],
+    "qiu_jin_tomb_k5": [
+      "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html"
+    ],
+    "qiu_jin_tomb_k6": [
+      "https://css.hunan.gov.cn/css/tslm/hxws/wssy/201604/sxrj_18/201703/t20170324_4114557.html"
+    ]
+  },
+  "noSource": []
+}

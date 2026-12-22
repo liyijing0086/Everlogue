@@ -61,7 +61,7 @@ fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("入景 · 西湖", style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.padding(vertical = 12.dp))
-                if (model != null) TextButton(onClick = vm::home, enabled = !vm.busy) { Text("首页") }
+                if (model != null || vm.t1 != null) TextButton(onClick = vm::home, enabled = !vm.busy) { Text("首页") }
             }
             if (vm.busy) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -74,10 +74,20 @@ fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
                     if (model != null) TextButton(onClick = vm::restore, enabled = !vm.busy) { Text("恢复最新进度") }
                 }
             }
-            key(model?.optString("token"), tab, model?.isNull("prologue"), model?.isNull("opening"), model?.isNull("recap")) {
+            key(vm.t1, model?.optString("token"), tab, model?.isNull("prologue"), model?.isNull("opening"), model?.isNull("recap")) {
                 Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (model == null) SetupPane(vm, legacy)
+                    val result = vm.t1
+                    if (result != null) {
+                        Head(if (result.getString("source") == "T1") "T1 联合规划 · 只读预览" else "合成测试 · 仅供验证")
+                        val names = vm.catalog?.rows("places").orEmpty().associate { it.words("id") to it.words("name") }
+                        result.strings("placeIdsInOrder").forEachIndexed { i, id ->
+                            Text("第${i + 1}站 · ${names[id] ?: id}")
+                        }
+                        Text("含终点接驳共 ${result.getInt("totalMinutes")} 分钟")
+                        Text("方案尚未写入旅程。可返回首页调整条件。")
+                        Button(vm::home) { Text("返回首页") }
+                    } else if (model == null) SetupPane(vm, legacy)
                     else {
                         Text("开发路线 · 时长为体验估算", color = Green, style = MaterialTheme.typography.labelLarge)
                         Head(model.words("title"))
@@ -163,6 +173,14 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
         val location = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
             if (it) locate() else locationNote = "已拒绝定位，可以继续使用模拟起点。"
         }
+        val joint = catalog.optBoolean("t1Available")
+        var formal by rememberSaveable(joint) { mutableStateOf(joint) }
+        if (joint) {
+            Row {
+                Pick("正式 T1 预览", formal, !vm.busy) { vm.home(); formal = true; place = "" }
+                Pick("A3.5 开发演示", !formal, !vm.busy) { vm.home(); formal = false; place = "" }
+            }
+        } else Text("A3.5 开发演示")
         Head("选择主题")
         catalog.rows("themes").forEach { row ->
             val id = row.words("themeId")
@@ -200,7 +218,7 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
                     Text(catalog.rows("places").find { it.words("id") == place }?.words("name") ?: "选择模拟起点")
                 }
                 DropdownMenu(open, { open = false }) {
-                    catalog.rows("places").filter { it.words("id") in available }.forEach { row ->
+                    catalog.rows("places").filter { formal || it.words("id") in available }.forEach { row ->
                         DropdownMenuItem(text = { Text(row.words("name")) }, onClick = {
                             place = row.words("id"); open = false
                         })
@@ -208,7 +226,32 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
                 }
             }
             val minutes = duration.toIntOrNull()
-            Button({ if (minutes != null) vm.preview(theme, role, minutes, place) },
+            if (formal) {
+                var end by rememberSaveable { mutableStateOf("") }
+                var expanded by remember { mutableStateOf(false) }
+                var time by rememberSaveable { mutableStateOf("") }
+                var tags by rememberSaveable { mutableStateOf("") }
+                Box {
+                    OutlinedButton({ expanded = true }, enabled = !vm.busy) {
+                        Text("终点 · " + (catalog.rows("places").find { it.words("id") == end }?.words("name") ?: "请选择"))
+                    }
+                    DropdownMenu(expanded, { expanded = false }) {
+                        catalog.rows("places").forEach { row ->
+                            DropdownMenuItem(text = { Text(row.words("name")) }, onClick = {
+                                end = row.words("id"); expanded = false
+                            })
+                        }
+                    }
+                }
+                OutlinedTextField(time, { time = it }, label = { Text("杭州出发时间，留空即现在") },
+                    placeholder = { Text("2026-12-23 09:00") }, enabled = !vm.busy)
+                OutlinedTextField(tags, { tags = it }, label = { Text("偏好标签（选填，逗号分隔）") }, enabled = !vm.busy)
+                val departure = runCatching { departureTime(time) }.getOrNull()
+                if (departure == null) Text("请输入有效时间，例如 2026-12-23 09:00")
+                Button({ vm.plan(t1Body(theme, role, place, end, duration.toInt(), departureTime(time), tags)) },
+                    enabled = !vm.busy && place.isNotBlank() && end.isNotBlank() &&
+                        minutes != null && minutes in 12..240 && departure != null) { Text("预览联合路线") }
+            } else Button({ if (minutes != null) vm.preview(theme, role, minutes, place) },
                 enabled = !vm.busy && place.isNotBlank() && minutes != null && minutes in 12..240) {
                 Text("生成我的故事")
             }
