@@ -6,6 +6,22 @@ P1.3 可用 `.\.venv\Scripts\python.exe -X utf8 -m backend.content.story_check -
 
 从仓库根目录运行以下 PowerShell 命令。已验证 Windows、CPython 3.12.7。requirements.txt 固定服务和测试依赖，包含 FastAPI、Pydantic、Uvicorn、HTTPX 和 pytest。无需激活环境或设置模型密钥。
 
+## A2 DeepSeek 终端体验
+
+从仓库根目录运行。复用包含两份 requirements 的环境，程序读取既有 `DEEPSEEK_API_KEY` 或 `backend/.env` 的模型配置。
+
+```powershell
+$python = Join-Path $env:LOCALAPPDATA 'EverlogueA0/ab05/Scripts/python.exe'
+& $python -X utf8 -m backend.agents.play
+```
+
+选 1 自定义需求，选 4 快速体验。先确认中文大纲，之后阅读流式序章。场景中可直接聊，也可用 T 查看任务、A 接受、S 提交、N 继续、J 调整、F 结束回顾、Q 保存。输入「我只剩30分钟了」等原句可预览调整。照片和方言任务接受本地媒体，也提供文字。只有经过明确同意的媒体文件才应上传，录音转写只供理解文本。
+
+旧存档可按原 A2 流程继续。完整旅程存档新增大纲、修订、任务判断与故事卡字段。保存位置默认个人目录 `.everlogue/a2-journey.json`，可用 `--save-file` 指定。调用方可先接入 `JourneyFlow.preview/start_confirmed/arrive/speak/submit/revision/finish`，依据计划版本确认修订。任务判断与正式 B 的规则包、站点实例和用户操作证据仍待联调。
+
+[两次完整旅程与任务反馈](../docs/phase-2-complete-tour.json) · [图片识别和语音转写实测](../docs/phase-2-media-check.json) · [早期五场景与连续十轮](../docs/phase-2-live-a2.json)
+
+
 ## 首次安装
 
 ```powershell

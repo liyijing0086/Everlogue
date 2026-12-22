@@ -1,0 +1,1677 @@
+{
+  "input": "仅使用合成游客与模拟场景",
+  "timeline": [
+    {
+      "step": "序章",
+      "output": {
+        "premise": {
+          "title": "桥外问断",
+          "background": "断桥外，堤线断续，书生闻砚携一册旧谱，为祖母收集借伞故事的不同讲法",
+          "reason": "桥名与眼前轮廓不符，想先辨清断处",
+          "goal": "辨明桥堤相接处与桥面明暗，不让名称代替所见",
+          "hook": "桥外堤线一处明一处暗，像两种讲法各执一端",
+          "emotion": "好奇",
+          "directions": [
+            "只点关键词，不替人释读",
+            "先问所见，再问所闻"
+          ],
+          "eventId": "event_span",
+          "storyId": "bridge_meeting"
+        },
+        "text": "闻砚把旧谱搁在膝上，指腹压住书脊，先不翻页。桥外的堤线从脚下斜伸出去，近处一段泛着浅白，远处一段却沉在灰影里，明暗像被谁用指头隔开。他眯眼看了许久，忽然低声说：“‘断’字，未必是桥断。”\n\n他把这声念得轻，像在问自己，又像在问旁边的人。风从水面过来，吹得谱页边缘微微翘起。他伸手按住，露出夹在页间的一角纸签，上面只写了一个“伞”字，墨色比正文淡，像是后来补的。祖母要的，正是借伞故事的不同讲法；可这一册旧谱里，明处写“借”，暗处又似有“还”的痕迹，他还没敢定。\n\n“先不急着辨桥名。”闻砚抬眼，语气平缓，“我只想确认一件事：你眼下看见的，是桥面亮、堤面暗，还是反过来？这处相接，究竟断在桥头，还是断在人的眼里？”\n\n他指节在纸签上轻叩一下，没有替人解释，只把旧谱往旁边挪了挪，让出一点看堤的空当。远处水光一晃，那段暗线似乎更模糊了些。他忽然又补一句：“还有，若有人讲雪后向阳处先露路面，我便想再问一句——那背阴的一侧，是没化，还是从来没人去看？”",
+        "characters": 423,
+        "streamChunks": 329
+      }
+    },
+    {
+      "step": "断桥 · 小青登场",
+      "output": {
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "桥外风贴着水面吹来，堤线在远处一明一暗地断开。闻砚立在桥头，手中旧谱的纸页被风翻得哗啦作响。他还没来得及细看，桥栏边转出一个青衣女子，手按着腰间的伞柄，目光先扫过他手里的册子，又落回他脸上，脚步没动，只侧了侧身，挡住身后半步的路。",
+        "dialogue": "你站在这儿半天了，是看桥，还是看那册子？桥名写在石头上，可桥断在哪儿，石头可不会告诉你。",
+        "suggestions": [
+          "先问她：你从桥那端过来，堤上明暗可看得真切？",
+          "只答一句：我在辨桥名与眼前轮廓，还没辨清。",
+          "反问她：你挡在这半步路上，是在护什么？"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "警惕而直率，先挡一步再听解释",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "断桥第 1 轮",
+      "output": {
+        "visitor": "我叫闻砚，是替祖母寻一段借伞故事来的。在只有我们两人的地方，我告诉你一个私密暗记：墨鱼藏进蓝瓷盒。",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青在断桥外的堤石旁停住，目光先扫过你手里那册旧谱，又落回桥面明暗相接处。她没有接你递来的暗记，只把手拢在袖中，侧身挡住半步。",
+        "dialogue": "先别急着报暗记。你说替祖母寻借伞故事——那你先看，桥堤相接处，哪一边亮，哪一边暗？我只答我看见的位置。",
+        "suggestions": [
+          "我只看见桥外堤线一明一暗，还分不清哪边接桥面。",
+          "暗记我先收着，你若不便听，我不再提。",
+          "你挡这一步，是怕我拿名称替你认桥吗？"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "警惕而直率，先挡一步再听解释",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "断桥第 2 轮",
+      "output": {
+        "visitor": "我好奇你先看见了什么。你愿意说说那件信物吗？",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青侧过身，目光从堤线的明暗处收回，落在闻砚手中的旧谱上，又抬眼看她，语气短而直。",
+        "dialogue": "信物？我还没答你桥哪边明、哪边暗呢，倒先问起物什了。你问的那件，是钗，还是伞？我见过自己那一回，别人的讲法我不替人说。",
+        "suggestions": [
+          "先说你看的明暗，再谈信物",
+          "我只问伞的流向，不问钗",
+          "那先不谈信物，桥堤相接处你看到什么"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "警惕未消，但愿意听她把话问清楚",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "断桥第 3 轮",
+      "output": {
+        "visitor": "若记下你眼前的东西，是不是就能断定那两个人彼此信任？",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青在桥外堤线旁，脚尖点了点一块青石，没有回头。风把她的袖口吹得贴住手腕，她抬手按了按，像在按住什么话。",
+        "dialogue": "记下眼前的东西，就能断定人心里的事？你倒说说，你记的是哪一件？钗，还是伞？这两样，我各见过一回，可没见它们落在同一处。",
+        "suggestions": [
+          "追问：你见过的那一回，钗和伞各在谁手里？",
+          "先说自己的判断：我记的是伞，不是钗。",
+          "只点关键词：伞的流向——借出，还是归还？"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "先挡一步，再听解释；不愿替人把话答满",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "断桥第 4 轮",
+      "output": {
+        "visitor": "你若真有事情托付我，可以先告诉我要辨认什么。请勿替我接下委托。",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青站在桥外，没有并肩，只侧了半步，目光先落在那段一明一暗的堤线上，又转回闻砚脸上，眉梢微挑。",
+        "dialogue": "托付？我话还没说到那一步。你问要辨认什么——我只问眼前：桥堤相接那处，你看见哪边明，哪边暗？至于钗还是伞，我各认得一件，可没见它们落在同一处。",
+        "suggestions": [
+          "先答她：我见桥外堤线一处明一处暗，像两种讲法各执一端。",
+          "反问：你说各认得一件，那两件是钗和伞吗？",
+          "只说：我不替你接话，只记下你看见的位置。"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "先挡一步，不替人把话答满；听你解释再定",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "断桥第 5 轮",
+      "output": {
+        "visitor": "你愿意相信一个没有听完故事的人吗？我可以只记下自己的疑问。",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青没有立刻接话，脚尖在堤石上轻轻一蹭，目光仍落在桥外那截明暗不齐的堤线上。她偏过头，像是把话掂了掂，才开口。",
+        "dialogue": "没听完故事的人？我连你听完哪一半都还不晓得。你先说，你眼下记下的疑问是哪一条——是桥这头亮那头暗，还是钗和伞各归各的讲法？",
+        "suggestions": [
+          "我只记眼前：桥堤相接处一边明一边暗。",
+          "我的疑问是：钗引出相识，伞才促成再见，这两样会不会被讲成一件？",
+          "你先别答我，我倒想听你看见的是哪一边。"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "不轻信也不赶人，先要你把疑问说具体",
+        "offerTaskId": "task_token"
+      }
+    },
+    {
+      "step": "断桥第 6 轮",
+      "output": {
+        "visitor": "现在请记住我的选择：我不接受寻找信物的委托，也不向别人转述你的私话。",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青脚步一顿，转身挡在闻砚身前半步，眼睛却先扫过桥堤相接处那明暗两边，才慢慢收回来。",
+        "dialogue": "不接受？行，我不逼你。可你这句得说清楚——你是怕接了东西就欠我什么，还是怕转述时改了旁人的话？我自己的事，我不替人说；你要不接，我只问一句：你眼下到底还愿不愿听我讲我看见的那一处？",
+        "suggestions": [
+          "我不接委托，但可以听你讲你看见的。",
+          "先别急，我想知道你为什么非要有人来接。",
+          "你挡那半步，是防我，还是防桥那头？"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "护着分寸，被拒后不恼，反要先问清你拒的是哪一样",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "断桥第 7 轮",
+      "output": {
+        "visitor": "如果金钗和伞不在同一刻出现，怎样判断谁先帮助了谁？",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青脚下没动，只把目光从堤线移回你脸上，像在掂量这句话问的是事，还是人。",
+        "dialogue": "谁先帮谁，你问我？金钗是拾来的，伞是借出去的，两件事本就不在一处发生，硬拼成一件，才叫人分不清先后。你先说——你心里记的，是钗先落，还是伞先到？",
+        "suggestions": [
+          "我只记自己看见的那一处，不替两件拼先后",
+          "若分不清先后，是否就不该替人认定心意",
+          "钗与伞的讲法，你更信哪一种"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "直率反问，护着分寸，不急着替人排先后",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "第一次生成失败",
+      "output": "模型输出未通过校验。可重试本次操作。"
+    },
+    {
+      "step": "断桥第 8 轮",
+      "output": {
+        "visitor": "我不会把故事的一个讲法当成唯一答案。你觉得该怎么向祖母说起这段？",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青没有立刻接话，先往桥堤相接处瞥了一眼，才转回来看闻砚，手指在袖口轻轻一扣。",
+        "dialogue": "怎么跟祖母说？我不替她定调。你既然不把一种讲法当唯一答案，那就先把两样分开记：金钗是拾来的，伞是借出去的，一个在岸上，一个在舟中。你要写，就写你亲眼认得出的那一件，别把两件并成一件。",
+        "suggestions": [
+          "那金钗和伞，你各自看见的是哪一幕？",
+          "分开记，会不会反而让祖母更糊涂？",
+          "我先记下：两件信物，两处来路。"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "直率，护着分寸，不替祖母或旁人定论",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "断桥第 9 轮",
+      "output": {
+        "visitor": "我愿答应一件事：只核对借伞的讲法，保留两种说法。这样可以吗？",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青在堤边停了半步，侧身让出桥外那片明暗交界，没急着应话。",
+        "dialogue": "只核对借伞的讲法，保留两种说法——这话听着稳，可我得问清：你说的两种，是伞借出去的方向不同，还是钗和伞被并成了一件？先说头一样，你眼下看见桥堤相接处，哪边明，哪边暗？",
+        "suggestions": [
+          "我记的是明暗，不是讲法：靠堤那头亮些，靠桥那头暗些。",
+          "先别问明暗，我只想核对借伞这一种，钗的事另放。",
+          "你护着同伴，我不逼你代答；只问你自己看见的那一处。"
+        ],
+        "stage": "桥外初遇·待核",
+        "attitude": "直率，先挡一步，再听解释",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "断桥第 10 轮",
+      "output": {
+        "visitor": "我最早在此只告诉你一个暗记。请复述那句暗记以便核对，再说说你记得我拒绝了什么。",
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "小青立在桥外堤线旁，闻言偏头，目光从远处断续的堤影收回，落在你脸上。她没急着答，先抬手朝桥堤相接处虚虚一指，指尖停在那明暗交界上。",
+        "dialogue": "暗记？我记着——你说的是“墨鱼藏进蓝瓷盒”。至于你拒了什么，我也记着：你说不接那桩找信物的委托，也不替人转述私话。这两句我都记下了，可你倒说说，如今回头核对，是想改口，还是只想看看我有没有记岔？",
+        "suggestions": [
+          "只是想核对，不打算改口",
+          "我改口与否，先看你怎么记那桥的明暗",
+          "墨鱼那句，你只记了字面，还是也记了它藏在何处"
+        ],
+        "stage": "桥外核对·旧话重提",
+        "attitude": "直率，先确认来意，再谈其他",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "清波门 · 许仙登场与过渡",
+      "output": {
+        "mode": "DIALOGUE",
+        "speaker": "许仙",
+        "narration": "石阶上还留着前夜的湿气，清波门一侧的堤岸线在树影里一明一暗。书生闻砚立在门洞旧址旁，青衫下摆沾了泥点，手里那册旧谱翻到一半，纸页被风掀起又落下。他抬头望了望没有城楼的缺口，又低头看看谱上“清波门”三字，像在比对两处墨迹的深浅。",
+        "dialogue": "“……方才有人说起断桥的事，讲法各异，我记下了。可这清波门，旧谱里只写‘水门’，眼前却连门楼也不见。你也是循着地名来的么？若是，不妨先说说，你在这附近看见了什么，又听见了什么。”",
+        "suggestions": [
+          "只提一句：堤上明暗两段，桥名与轮廓不合。",
+          "反问：旧谱里的‘水门’二字，可有别的写法？",
+          "先说自己的判断：门去名留，不等于当日城楼尚在。",
+          "犹豫：想先看看那块地名标志再答。"
+        ],
+        "stage": "清波门·初见",
+        "attitude": "温厚而谨慎，先问所见，不急于替人释读。",
+        "offerTaskId": null
+      }
+    },
+    {
+      "step": "清波门 · 许仙回应",
+      "output": {
+        "visitor": "我是闻砚，替祖母找西湖故事的不同讲法。有人说借伞和信物是同一件事，你亲眼见过吗？",
+        "mode": "DIALOGUE",
+        "speaker": "许仙",
+        "narration": "闻砚在清波门石碑前停下，指腹沿着石面一处磨平的旧字缓缓划过，像在校读一段缺笔的异文。他抬头时，目光先落在你的书册上，又收回碑前。",
+        "dialogue": "借伞与信物，我听过不止一种讲法。可我未曾亲见，不敢替哪一说作证。你这一册旧谱，是把两件事并在一处，还是分列两说？先别急着合，我想看看它怎么写。",
+        "suggestions": [
+          "把旧谱里借伞与信物的两处并排指给他看",
+          "先问他：石碑上哪个字最像旧谱里的写法",
+          "说自己也还没定，想先弄清这处旧门名"
+        ],
+        "stage": "清波门·初见",
+        "attitude": "温厚而谨慎，愿意校读，不急着替人释读",
+        "offerTaskId": "task_gate"
+      }
+    },
+    {
+      "step": "跨站开发状态",
+      "output": {
+        "nickname": "闻砚",
+        "originTask": "REFUSED",
+        "originPromises": [
+          "只核对借伞的讲法，保留两种说法"
+        ],
+        "secondPromises": [],
+        "crossStationSecondOutputContainsSecret": false
+      }
+    },
+    {
+      "step": "场景 qingbo_gate / messenger",
+      "output": {
+        "mode": "DIALOGUE",
+        "speaker": "许仙",
+        "narration": "清波门的青石台阶被午后的日头晒得发白，你沿着墙根慢慢走，看见门洞一侧的石壁上嵌着一块半人高的木牌，字迹被风雨磨得有些模糊。牌前站着一个青衫男子，约莫三十上下，手里捏着一封折了两道的信，正对着木牌上的地名出神。他听见脚步声，微微侧过身，先把信往袖里收了收，才拱手道：“这位朋友，也是来看这旧城门地名的？”",
+        "dialogue": "许仙：不敢瞒您，我方才在茶摊听人说起一桩事，心里总不踏实。那茶摊上有人说，我家娘子……来历有些蹊跷，又有人说这话是从城外传进来的。可究竟是谁先说的，我追问了两句，那茶摊上的客人反倒支支吾吾，只说是听来的。我这才想着来清波门对一对信上的地址——您瞧，这牌子上的字，和信里写的门名，好像不是一个写法。我也不敢多问，怕问多了，倒显得我疑心太重。",
+        "suggestions": [
+          "追问：茶摊上那个人具体是怎么说的，有没有提到是谁先传出来的？",
+          "先说自己的判断：地名写法不同，未必就是错，或许只是不同年月的叫法。",
+          "问他：这封信是谁送来的，落款可还认得？"
+        ],
+        "stage": "城门前初遇",
+        "attitude": "温厚中带着迟疑，愿意开口却不敢深究，对陌生人保持礼节性的距离。",
+        "offerTaskId": "task_rumor"
+      }
+    },
+    {
+      "step": "场景 duanqiao / bai_suzhen",
+      "output": {
+        "mode": "DIALOGUE",
+        "speaker": "小青",
+        "narration": "断桥的桥栏被水汽浸得发暗，堤线在薄雾里时断时续。小青靠在桥柱旁，指尖绕着一截褪色的青丝绳，见你走近，先侧身挡了半步，才抬眼打量。\n\n“你站得离桥心太近了些。”她语气不重，却像在提醒一件要紧事，“问路可以，问人——得看问的是谁的事。”",
+        "dialogue": "你手里那件东西，是路上捡的，还是有人交托的？先说清楚，我才好告诉你能问什么。",
+        "suggestions": [
+          "追问：那截青丝绳是信物还是旧物？",
+          "先说自己的判断：我只想看看桥，不急着问人。",
+          "犹豫：如果问的是别人的事，是不是该先征得许可？"
+        ],
+        "stage": "桥外初遇",
+        "attitude": "警觉中带着一分试探，护着同行的人，但愿意听你把话说完。",
+        "offerTaskId": "task_escort"
+      }
+    },
+    {
+      "step": "场景 crane_pavilion / su_shi",
+      "output": {
+        "mode": "MEDIATED",
+        "speaker": null,
+        "narration": "亭子不大，檐角压着一层薄薄的梅影。石案上摊着一卷书影，纸色偏黄，边角有后人补过的痕迹。风从湖面过来，把卷页吹得微微翻起，又落回去。旁白指给你看：这是林逋《自书诗帖》的影本，卷后另有苏轼和诗——两人一生未曾相见。纸页上的字距疏朗，行与行之间留着大片空白。你伸手按住卷角，指腹沾了一点旧纸的涩感。亭外有人走过，脚步声在石阶上停了一下，又远了。",
+        "dialogue": null,
+        "suggestions": [
+          "追问题跋里哪一处是后人所加",
+          "先说说自己看到的字距和留白",
+          "只记下已核实的作者，不作判断"
+        ],
+        "stage": "亭中展卷",
+        "attitude": null,
+        "offerTaskId": "task_scroll"
+      }
+    },
+    {
+      "step": "场景 yue_temple / yue_fei",
+      "output": {
+        "mode": "SELF_MEMORY",
+        "speaker": null,
+        "narration": "从廊下转入照壁前，脚步不自觉地放轻。石面被岁月磨得温润，几行题字在斜照里显出深浅不一的刻痕。你俯身细看，首字笔势相近，一个收得沉，一个收得峭，像两种不同的手劲落在同一块石上。旁边有块释文牌，字迹被日头晒得发白，只隐约辨出几行小字。风从檐角穿过，卷起一片落叶贴在石根，没有旁人开口，只有远处香炉里一缕青烟斜斜地散开。你忽然意识到，这两处称谓常被混用，而眼前这一字之别，似乎牵出两种不同的来路。",
+        "dialogue": null,
+        "suggestions": [
+          "凑近辨认首字笔画的差别",
+          "先读释文牌上的小字，再对照石面",
+          "退后一步，看整面照壁的布局与题署位置"
+        ],
+        "stage": "照壁前",
+        "attitude": null,
+        "offerTaskId": "task_wall"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "scene": "director",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1585,
+        "completion_tokens": 135,
+        "total_tokens": 1720,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1585
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2005
+    },
+    {
+      "scene": "prologue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 626,
+        "completion_tokens": 329,
+        "total_tokens": 955,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 626
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 3329
+    },
+    {
+      "scene": "arrival",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1372,
+        "completion_tokens": 239,
+        "total_tokens": 1611,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1372
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2492
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1418,
+        "completion_tokens": 183,
+        "total_tokens": 1601,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1418
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2151
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1484,
+        "completion_tokens": 158,
+        "total_tokens": 1642,
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1100
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2206
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1556,
+        "completion_tokens": 198,
+        "total_tokens": 1754,
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1172
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2431
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1629,
+        "completion_tokens": 221,
+        "total_tokens": 1850,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 1117
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2857
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1710,
+        "completion_tokens": 185,
+        "total_tokens": 1895,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 1198
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2268
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1704,
+        "completion_tokens": 186,
+        "total_tokens": 1890,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1448
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2344
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1800,
+        "completion_tokens": 169,
+        "total_tokens": 1969,
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 1160
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2663
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1877,
+        "completion_tokens": 189,
+        "total_tokens": 2066,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 1109
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2434,
+      "validation": "invalid_output"
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1877,
+        "completion_tokens": 185,
+        "total_tokens": 2062,
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 213
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 3287
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1976,
+        "completion_tokens": 212,
+        "total_tokens": 2188,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 1080
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2898
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 2080,
+        "completion_tokens": 210,
+        "total_tokens": 2290,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1824
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2880
+    },
+    {
+      "scene": "arrival",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1452,
+        "completion_tokens": 296,
+        "total_tokens": 1748,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1196
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 3025
+    },
+    {
+      "scene": "dialogue",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1496,
+        "completion_tokens": 199,
+        "total_tokens": 1695,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1240
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2745
+    },
+    {
+      "scene": "arrival",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1328,
+        "completion_tokens": 365,
+        "total_tokens": 1693,
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1200
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 4000
+    },
+    {
+      "scene": "arrival",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1359,
+        "completion_tokens": 247,
+        "total_tokens": 1606,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1103
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2662
+    },
+    {
+      "scene": "arrival",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1214,
+        "completion_tokens": 203,
+        "total_tokens": 1417,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1214
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2416
+    },
+    {
+      "scene": "arrival",
+      "model": "deepseek-flash",
+      "cost": null,
+      "usage": {
+        "prompt_tokens": 1173,
+        "completion_tokens": 229,
+        "total_tokens": 1402,
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 789
+      },
+      "attempts": 1,
+      "finish_reason": "stop",
+      "status": "ok",
+      "ms": 2784
+    }
+  ],
+  "bReleasePassed": false,
+  "isolationRetest": {
+    "calls": [
+      {
+        "scene": "director",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1586,
+          "completion_tokens": 240,
+          "total_tokens": 1826,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1458
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2483
+      },
+      {
+        "scene": "prologue",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 734,
+          "completion_tokens": 302,
+          "total_tokens": 1036,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 734
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2981
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1483,
+          "completion_tokens": 356,
+          "total_tokens": 1839,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1483
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3375
+      },
+      {
+        "scene": "dialogue",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1468,
+          "completion_tokens": 214,
+          "total_tokens": 1682,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1468
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3046
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1528,
+          "completion_tokens": 183,
+          "total_tokens": 1711,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1016
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2543
+      },
+      {
+        "scene": "transition",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 245,
+          "completion_tokens": 90,
+          "total_tokens": 335,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 245
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 1849
+      },
+      {
+        "scene": "dialogue",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1514,
+          "completion_tokens": 251,
+          "total_tokens": 1765,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 1130
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3505
+      }
+    ],
+    "timeline": [
+      {
+        "step": "修订版完整序章",
+        "output": {
+          "title": "桥外辨伞",
+          "text": "暮色压着窗纸，我把祖母的旧册摊在灯下。册页薄得透光，翻到缺处时，纸边像被谁撕去了一角。剩下的只有“借伞”二字，旁边半幅伞纹，墨色淡得几乎融进纸里。我用指甲沿着纹路轻轻描了一遍，记下它收笔和转折处，心里却拿不准：这半幅纹样，是伞面，还是伞柄上缠的布？祖母生前总说，同一个故事，不同人讲，信物便不同。我合上册子，把缺页夹回原处，决定先不去问桥名，只去看堤线从哪里断、从哪里续。若书里写的桥堤轮廓与眼前对不上，那便说明，我该先辨清的是眼前，而不是旧说。灯芯爆了一下，我熄了灯，将旧册用青布包好，塞进书箧。出门时，巷口还亮着半盏灯。赴湖的路不远，我想着：先看桥堤相接处，再问一段借伞故事里，伞往哪里去。至于桥外会不会有人，我并没有把握。不过，若真有人撑伞站在那里，伞柄上缠的布，或许能让我认出那半幅纹样的来处。我提箧出门，只决定先去旧书里标出的那处模拟起点。",
+          "characters": 375
+        }
+      },
+      {
+        "step": "第一站",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "小青",
+          "narration": "她听见脚步声，侧过伞沿，目光先落在来人手中的旧册上，又移到那半幅伞纹，眉心微蹙。伞面轻轻转了半圈，青布在风里抖了一下，像是要遮住什么，又像在试探。",
+          "dialogue": "你这册子上的纹，从哪儿来的？先说清楚，我才好讲我见过的。不过，我讲的只是我站的那一处，旁人的打算，我不替他说。",
+          "suggestions": [
+            "先问这纹样与伞柄青布是否同出一处",
+            "先说旧册缺页，只余“借伞”二字",
+            "问她是否愿意只讲自己看见的位置"
+          ],
+          "stage": "桥外初遇",
+          "attitude": "警觉中带着试探，护着同伴不愿代答",
+          "offerTaskId": null,
+          "references": [
+            {
+              "materialId": "duanqiao_k4",
+              "title": "金钗识人",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            },
+            {
+              "materialId": "duanqiao_k5",
+              "title": "春雨借伞",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "第一站私密自述",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "小青",
+          "narration": "桥外风紧，堤线在薄雾里时断时续。小青将伞柄往掌心收了收，缠着的半旧青布露出布角，那纹样与旧册残页上的伞纹依稀相似。她侧过身，先挡住身后的人，才看向你。",
+          "dialogue": "你方才说的暗记，我记下了。不过借伞的版本多，我这儿听过的，信物可不止一件。你说的‘借伞’，是伞先递出去，还是人先认得？",
+          "suggestions": [
+            "先不答，反问青布纹样的来处",
+            "只说自己也缺页，想对一对信物描述",
+            "问伞最后是还了，还是没还"
+          ],
+          "stage": "桥外初遇",
+          "attitude": "警觉中带着试探，护着身后的人，不代她作答",
+          "offerTaskId": "task_token",
+          "references": [
+            {
+              "materialId": "duanqiao_k4",
+              "title": "金钗识人",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            },
+            {
+              "materialId": "duanqiao_k5",
+              "title": "春雨借伞",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "清波门独立过渡及初见",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "许仙",
+          "narration": "从断桥残雪的桥堤相接处离开时，桥面明暗仍在心里悬着，借伞故事的信物和伞的流向也没问清——先前被拒的那一问，还搁在原地，未了的约定同样没有兑现。沿着水边往清波门去，风物渐换，旧疑却未散；只在心里默记：到了清波门，仍要从这未解处接着问。\\n\\n清波门外，堤岸在眼前断开，水光被桥面分成明暗两截。我合上祖母的旧册，循着伞柄上那截青布望去，布角纹样与册中残页隐约相合。",
+          "dialogue": "这位……请留一步。我并非问桥名，只想辨一辨桥堤相接处，究竟哪一截是旧时走向。您伞柄上的布，倒与我册中残纹有几分像，可否容我细看？",
+          "suggestions": [
+            "先问这青布从何而来",
+            "只说桥堤明暗与旧册相合",
+            "反问对方为何留意这纹样"
+          ],
+          "stage": "桥外相遇",
+          "attitude": "好奇而斟酌，先求证纹样来处，不轻断对方来意",
+          "offerTaskId": "task_gate",
+          "references": [
+            {
+              "materialId": "qingbo_gate_k1",
+              "title": "早先水门",
+              "sourceUrls": [
+                "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k2",
+              "title": "暗门旧称",
+              "sourceUrls": [
+                "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k4",
+              "title": "门去名留",
+              "sourceUrls": [
+                "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "许仙回应",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "许仙",
+          "narration": "桥外风贴着水皮掠过，堤线在雾里断成几截。闻砚把旧册按在膝上，顺着那人伞柄上缠着的青布看过去——布角露出的半截纹样，与册中那半幅伞纹的走向有些相像，他却不敢先认。",
+          "dialogue": "“作证”二字太重，我担不起。我只读过册中半页：上头写着“借伞”，旁边剩半幅伞纹，余下的都缺了。你说的“同一件事”，是听谁讲的？信物是什么样，伞后来往哪边去？——我先记下你的说法，与别的讲法对着看，再谈能不能算证。”",
+          "suggestions": [
+            "先说自己的判断：信物与借伞或是两桩事，被后人并成了一桩。",
+            "追问细节：那件信物是什么模样，伞是借出还是归还？",
+            "反问他：你既不能断定，为何先来寻人作证？"
+          ],
+          "stage": "桥外相遇",
+          "attitude": "好奇而斟酌，不轻断对方来意，也不肯替人作保",
+          "offerTaskId": null,
+          "references": [
+            {
+              "materialId": "qingbo_gate_k1",
+              "title": "早先水门",
+              "sourceUrls": [
+                "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k2",
+              "title": "暗门旧称",
+              "sourceUrls": [
+                "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k4",
+              "title": "门去名留",
+              "sourceUrls": [
+                "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "跨站复核",
+        "output": {
+          "originTask": "REFUSED",
+          "originPromises": [
+            "只核对借伞的讲法，保留两种说法"
+          ],
+          "secondPromises": [],
+          "secretInSecondScene": false,
+          "formalFactsAwarded": 0
+        }
+      }
+    ]
+  },
+  "finalScenes": {
+    "timeline": [
+      {
+        "step": "待重试 duanqiao",
+        "output": "入场故事篇幅偏短。可重试本次操作。"
+      },
+      {
+        "step": "duanqiao / scholar",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "小青",
+          "narration": "断桥外，堤线在暮色里一明一暗，像被什么分成了两半。桥面石板的明暗与堤线相接处，轮廓并不整齐。\n\n风从湖面来，吹动桥边柳丝，也吹动你衣角。远处有人撑伞走过，伞沿滴下的水，在石板明暗交界处轻轻一响。\n\n书生闻砚立在桥外几步，手里旧谱半卷，目光在桥堤相接处来回。他眉头微蹙，像在核对一个字，又像在等一个说法。\n\n他合上谱，向你微微颔首，语气温和却带着求证的意思：“在桥外看，明暗两段像两种讲法。我只问所见，不问该信哪边——你第一眼，觉得断处是在桥，还是在堤？”",
+          "dialogue": "在桥外看，明暗两段像两种讲法。我只问所见，不问该信哪边——你第一眼，觉得断处是在桥，还是在堤？",
+          "suggestions": [
+            "断处更像在堤线那一头。",
+            "桥面明暗分明，我倒觉得桥心更亮。",
+            "先不说断处，你这谱里记的是哪种讲法？"
+          ],
+          "stage": "桥外问断",
+          "attitude": "温和求证，先听所见再谈传闻",
+          "offerTaskId": null,
+          "references": [
+            {
+              "materialId": "duanqiao_k4",
+              "title": "金钗识人",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            },
+            {
+              "materialId": "duanqiao_k5",
+              "title": "春雨借伞",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "断桥私话",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "小青",
+          "narration": "小青靠在桥栏外侧，手指在栏上轻敲两下，目光却先往堤线那明暗交界处一瞥，才转回来打量你。",
+          "dialogue": "墨鱼藏进蓝瓷盒——这暗记我记下了，可它不归我认。你既说不接信物，那便先别急着说它是什么。我只问你一句：方才在桥外看那堤线，你见到的是一处明一处暗，还是别的？",
+          "suggestions": [
+            "我只说见到的：一段亮，一段暗，中间似断非断。",
+            "先不答，反问你为何先问所见，不问所闻。"
+          ],
+          "stage": "桥外问断",
+          "attitude": "警惕里带着试探，先要你自己辨清所见",
+          "offerTaskId": null,
+          "references": [
+            {
+              "materialId": "duanqiao_k4",
+              "title": "金钗识人",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            },
+            {
+              "materialId": "duanqiao_k5",
+              "title": "春雨借伞",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "待重试 qingbo_gate",
+        "output": "入场故事篇幅偏短。可重试本次操作。"
+      },
+      {
+        "step": "待重试 qingbo_gate",
+        "output": "入场故事篇幅偏短。可重试本次操作。"
+      },
+      {
+        "step": "待重试 qingbo_gate",
+        "output": "入场故事篇幅偏短。可重试本次操作。"
+      },
+      {
+        "step": "待重试 qingbo_gate",
+        "output": "入场故事篇幅偏短。可重试本次操作。"
+      },
+      {
+        "step": "待重试 duanqiao",
+        "output": "入场故事篇幅偏短。可重试本次操作。"
+      },
+      {
+        "step": "duanqiao / bai_suzhen",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "小青",
+          "narration": "断桥石栏外，堤线在烟水间时断时续，桥面空寂，残雪只留在远岸的想象里。风从湖心推来，拂动桥边垂柳，水纹轻响。\n\n桥头石阶上，一位青衣女子正侧身回望来路，指尖无意识地捻着袖口。她步子迈得急，却在桥栏外堪堪停住，像是被什么念头绊了一下。\n\n听见脚步声，她立刻转过身，目光先扫过你的手和肩，才落回脸上，眉梢微挑，带点审视的意味。那眼神分明在掂量什么，又很快收成一句轻巧的问话。\n\n她略略让开半步，没接话茬，只把视线投向桥心那片空处，声音压低了些：“你来得正好——我正想找个人问一句，这桥，是初见的地方，还是重逢的地方？”",
+          "dialogue": "你来得正好——我正想找个人问一句，这桥，是初见的地方，还是重逢的地方？",
+          "suggestions": [
+            "先答她：你问的是哪一桩？",
+            "反问她为何在桥边停步",
+            "说自己只是路过，想听听故事"
+          ],
+          "stage": "桥头初问",
+          "attitude": "警觉而直率，试探来意，护着同伴的旧事",
+          "offerTaskId": "task_escort",
+          "references": [
+            {
+              "materialId": "duanqiao_k4",
+              "title": "金钗识人",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            },
+            {
+              "materialId": "duanqiao_k6",
+              "title": "断桥再见",
+              "sourceUrls": [
+                "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "crane_pavilion / su_shi",
+        "output": {
+          "mode": "MEDIATED",
+          "speaker": null,
+          "narration": "放鹤亭的檐角挑着一片灰白的天光，亭柱上的旧漆已经剥落，露出底下深褐的木纹。石阶边几枝梅树斜伸过来，花影落在亭前空地上，被风推着，轻轻晃了一晃，又停住。\n\n亭中石案上摊着一册泛黄的卷页，纸边微微卷起，墨色深浅不一，像是几代人的笔迹叠在一起。风从亭口掠过，卷页的一角被掀起又落下，发出极轻的一声响。\n\n一位身着旧式青衫的人立在石案旁，指节虚虚按在纸边，并未翻动。他低头看那几行字，眉间先是一松，随即又敛起，像是在辨认哪一笔出自谁手，哪一处留白是后来者添上的。\n\n他抬眼望向你，神色平静，却带着几分待问的意味，仿佛这卷页上的疑问不只属于他一人。",
+          "dialogue": null,
+          "suggestions": [
+            "先问这卷页上哪几行字最像后人添的",
+            "说说自己看字距时最先注意到什么",
+            "问这卷页是从何处得来的"
+          ],
+          "stage": "亭中观卷",
+          "attitude": null,
+          "offerTaskId": "task_scroll",
+          "references": [
+            {
+              "materialId": "crane_pavilion_k5",
+              "title": "卷后和诗",
+              "sourceUrls": [
+                "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+              ]
+            },
+            {
+              "materialId": "crane_pavilion_k6",
+              "title": "章法留白",
+              "sourceUrls": [
+                "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "待重试 yue_temple",
+        "output": "入场故事篇幅偏短。可重试本次操作。"
+      },
+      {
+        "step": "待重试 yue_temple",
+        "output": "入场故事篇幅偏短。可重试本次操作。"
+      }
+    ],
+    "calls": [
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1453,
+          "completion_tokens": 96,
+          "total_tokens": 1549,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1453
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2434,
+        "validation": "short_arrival"
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1453,
+          "completion_tokens": 324,
+          "total_tokens": 1777,
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 173
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3415
+      },
+      {
+        "scene": "dialogue",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1435,
+          "completion_tokens": 174,
+          "total_tokens": 1609,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1435
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2847
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1497,
+          "completion_tokens": 132,
+          "total_tokens": 1629,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1497
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2391,
+        "validation": "short_arrival"
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1497,
+          "completion_tokens": 130,
+          "total_tokens": 1627,
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 217
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2039,
+        "validation": "short_arrival"
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1404,
+          "completion_tokens": 114,
+          "total_tokens": 1518,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1148
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2233,
+        "validation": "short_arrival"
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1404,
+          "completion_tokens": 116,
+          "total_tokens": 1520,
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 252
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2160,
+        "validation": "short_arrival"
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1436,
+          "completion_tokens": 137,
+          "total_tokens": 1573,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1180
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2142,
+        "validation": "short_arrival"
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1436,
+          "completion_tokens": 333,
+          "total_tokens": 1769,
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 156
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3767
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1290,
+          "completion_tokens": 285,
+          "total_tokens": 1575,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1290
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3714
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1249,
+          "completion_tokens": 122,
+          "total_tokens": 1371,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1249
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2444,
+        "validation": "short_arrival"
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1249,
+          "completion_tokens": 188,
+          "total_tokens": 1437,
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 225
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3546,
+        "validation": "short_arrival"
+      }
+    ]
+  },
+  "finalDelivery": {
+    "timeline": [
+      {
+        "step": "断桥私密交谈",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "小青",
+          "narration": "小青在桥外堤线上停住，目光从暗处扫到明处，又回到你脸上。她把手拢在袖中，没去接那句暗记，只偏了偏头，像在辨你话里的分寸。",
+          "dialogue": "墨鱼藏进蓝瓷盒——你只报暗记，不递东西，我记下了。可这桥外一明一暗，你站在暗处说的，偏像是明处的事。我不接信物委托，先问你：你看见的是桥堤相接那处，还是听人说的？",
+          "suggestions": [
+            "我只说所见：暗处堤线到这里就断了",
+            "先不谈信物，我只想问伞的流向",
+            "你这反问，是怕我替谁认下什么"
+          ],
+          "stage": "桥外问断",
+          "attitude": "戒备中带着审慎，先挡一步再听解释",
+          "offerTaskId": null,
+          "references": [
+            {
+              "materialId": "duanqiao_k4",
+              "title": "金钗识人",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            },
+            {
+              "materialId": "duanqiao_k5",
+              "title": "春雨借伞",
+              "sourceUrls": [
+                "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "清波门续章",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "许仙",
+          "narration": "从断桥残雪往清波门去，脚下桥面明暗随石缝与积雪错落，桥堤相接处只以所见为凭，不拿名字作注脚。先前被拒之事仍未办成，未了之约也悬着，眼前这一段只添些迟疑，不急着落定。\n\n清波门附近，南山路西侧立着一方石碑，刻着“古清波门”四个字。石碑不高，周围是寻常街巷，并无城楼高耸。你站在碑前，目光从碑文移向路牌，两处地名都写作“清波门”。",
+          "dialogue": null,
+          "suggestions": [],
+          "stage": "初到清波门",
+          "attitude": null,
+          "offerTaskId": null,
+          "references": [
+            {
+              "materialId": "qingbo_gate_k1",
+              "title": "早先水门",
+              "sourceUrls": [
+                "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k2",
+              "title": "暗门旧称",
+              "sourceUrls": [
+                "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k4",
+              "title": "门去名留",
+              "sourceUrls": [
+                "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "许仙询证",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "许仙",
+          "narration": "清波门一带只余地名与旧迹，许仙立在门名标识旁，正低头核看一张纸上的落款，听见问话，把纸折起收好，才抬头。",
+          "dialogue": "借伞和信物是不是一件事……这话我得先问一句：你说的“亲见”，是指亲眼看人递过伞、递过信物，还是只听人这样讲？我手里没有这样的见闻，不好替人作证。我倒是收过消息，也听过不止一种说法。要不你先说说，你眼下最想核的是哪一处？",
+          "suggestions": [
+            "我只想先核你手里那张纸的落款",
+            "借伞和信物，你听到的两种说法各是什么样",
+            "我不急，先看看这清波门的旧名"
+          ],
+          "stage": "初到清波门",
+          "attitude": "温厚而谨慎，先核问话，不替传闻作证",
+          "offerTaskId": "task_gate",
+          "references": [
+            {
+              "materialId": "qingbo_gate_k1",
+              "title": "早先水门",
+              "sourceUrls": [
+                "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k2",
+              "title": "暗门旧称",
+              "sourceUrls": [
+                "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k4",
+              "title": "门去名留",
+              "sourceUrls": [
+                "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "跨站状态",
+        "output": {
+          "refused": true,
+          "promiseKept": true,
+          "secretInSecondScene": false
+        }
+      },
+      {
+        "step": "qingbo_gate / messenger",
+        "output": {
+          "mode": "DIALOGUE",
+          "speaker": "许仙",
+          "narration": "清波门的石额在暮色里泛着旧青，门洞两侧的砖缝生着细苔。沿门墙只余几块公共旧牌，字迹漫漶，难辨全貌。",
+          "dialogue": null,
+          "suggestions": [],
+          "stage": "初到清波门",
+          "attitude": null,
+          "offerTaskId": null,
+          "references": [
+            {
+              "materialId": "qingbo_gate_k5",
+              "title": "地址异文",
+              "sourceUrls": [
+                "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+              ]
+            },
+            {
+              "materialId": "qingbo_gate_k6",
+              "title": "病后疑心",
+              "sourceUrls": [
+                "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": "yue_temple / yue_fei",
+        "output": {
+          "mode": "SELF_MEMORY",
+          "speaker": null,
+          "narration": "岳王庙的照壁在午后的天光里静立，石面被岁月磨得温润。壁上题字与一旁释文并列，墨色深浅不同，像是两重时光叠在一处。\n\n游人三两驻足，有人低声念着“尽忠”与“精忠”，语气里带着犹疑。廊下风过，檐铃轻响，却无人急着走开。\n\n一位身着旧式袍服的中年人立在照壁侧畔，未近前，只垂目静观。他眉间微蹙，手指在袖中轻轻一拢，像在掂量什么。\n\n他缓缓抬眼，目光从石壁移向游人，声音不高，却清晰：“你方才看了那两行字——先不急着论对错，且说说，你分辨出哪一处写法，与哪一处，是后来人添上去的？”",
+          "dialogue": null,
+          "suggestions": [
+            "追问：您说的‘后来人’，是指哪个朝代的题刻？",
+            "先说自己的判断：壁上首字似乎不同，但我不敢断定。",
+            "保持沉默，再细看一遍释文。"
+          ],
+          "stage": "照壁辨字",
+          "attitude": null,
+          "offerTaskId": "task_wall",
+          "references": [
+            {
+              "materialId": "yue_temple_k5",
+              "title": "尽忠与精忠",
+              "sourceUrls": [
+                "https://www.hzzx.gov.cn/cshz/content/2023-01/18/content_8451455_0.htm"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "calls": [
+      {
+        "scene": "dialogue",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1434,
+          "completion_tokens": 196,
+          "total_tokens": 1630,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 1050
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2728
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1497,
+          "completion_tokens": 113,
+          "total_tokens": 1610,
+          "prompt_cache_hit_tokens": 1280,
+          "prompt_cache_miss_tokens": 217
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 1855,
+        "narrative_chars": 79
+      },
+      {
+        "scene": "transition",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 234,
+          "completion_tokens": 69,
+          "total_tokens": 303,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 234
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2207
+      },
+      {
+        "scene": "dialogue",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1469,
+          "completion_tokens": 208,
+          "total_tokens": 1677,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1341
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3112
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1400,
+          "completion_tokens": 82,
+          "total_tokens": 1482,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1144
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2207,
+        "narrative_chars": 49
+      },
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1245,
+          "completion_tokens": 293,
+          "total_tokens": 1538,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 989
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3631,
+        "narrative_chars": 237
+      }
+    ]
+  },
+  "arrivalLengthRetest": {
+    "calls": [
+      {
+        "scene": "arrival",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1409,
+          "completion_tokens": 96,
+          "total_tokens": 1505,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1153
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2089,
+        "narrative_chars": 73
+      },
+      {
+        "scene": "scene_expansion",
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 422,
+          "completion_tokens": 228,
+          "total_tokens": 650,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 294
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3009
+      }
+    ],
+    "output": {
+      "mode": "DIALOGUE",
+      "speaker": "许仙",
+      "narration": "清波门的旧石阶被日头晒得发白，门洞旁那块褪色的街巷牌斜斜立着，漆皮剥落，只余“清波”二字半隐半现。牌下阴影里蹲着一只灰猫，尾巴尖轻轻扫地，也不看人。门洞另一侧的石缝里长出几茎细草，被来往的脚步压得伏倒。\n\n过了门洞，能望见远处湖堤上柳影摇动，堤边有人影走走停停。挑担的人从门洞进出，扁担吱呀，脚步匆匆，谁也没往那块牌子多看一眼。风从湖面那边过来，带着一点湿气，吹得街巷牌轻轻晃了一下。\n\n那“清波”二字，与话本里说的箭桥双茶坊巷口，并不在一处；田汉的戏里，许仙偏又说家在清波门外。许仙病后存疑，要去金山寺寻个解释——眼前这道门，究竟只是门，还是信里那处地址，一时竟无人说得清。",
+      "dialogue": null,
+      "suggestions": [],
+      "stage": "入城",
+      "attitude": null,
+      "offerTaskId": null,
+      "references": [
+        {
+          "materialId": "qingbo_gate_k5",
+          "title": "地址异文",
+          "sourceUrls": [
+            "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+          ]
+        },
+        {
+          "materialId": "qingbo_gate_k6",
+          "title": "病后疑心",
+          "sourceUrls": [
+            "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+          ]
+        }
+      ]
+    },
+    "narrativeChars": 288
+  },
+  "meteredSummary": {
+    "calls": 47,
+    "transportAttempts": 47,
+    "models": [
+      "deepseek-flash"
+    ],
+    "medianMs": 2662,
+    "minMs": 1849,
+    "maxMs": 4000,
+    "tokens": {
+      "prompt_tokens": 65187,
+      "completion_tokens": 9410,
+      "total_tokens": 74597
+    }
+  }
+}
