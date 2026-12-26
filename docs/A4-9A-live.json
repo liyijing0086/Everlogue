@@ -1,0 +1,413 @@
+{
+  "A": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 选择金钗；个人关注初次、相识",
+        "清波门 · 理解为只剩一点路；意向：暂不转达，未确认送达",
+        "雷峰塔 · 个人互动，内容不展示"
+      ],
+      "summary": {
+        "title": "断桥初雪辨金钗",
+        "tagline": "一字未定，半程犹疑，雪落无声。",
+        "review": "断桥残雪处，书生以辨词之眼初识金钗，却未敢轻下断语。清波门只剩一点路，他选择暂不转达，因一字未安，半程犹疑。雪落无声，答案仍在缺页之外。",
+        "epilogue": "后来雪化了，桥还在。书生把那一页异文夹回原处，留一行小注：此字待证。湖上风过，无人应答，只有水纹把“一点路”拉长又收短。",
+        "short": "断桥初雪，金钗入眼。书生校读一字，未敢转达；清波门外，路只余一点。",
+        "farewell": "许仙 · 我……我且把这话在心里过一遍：清波门那头，只余一点路了。旁的，我暂不转达，也还不知有没有送到。你若真要动身，便自己拿个主意罢。",
+        "theme": "湖上有情",
+        "story": "断桥初遇",
+        "role": "书生",
+        "identity": "逐字比较异文，让一句话经得起追问",
+        "started": "2026-12-26T15:35+08:00",
+        "ended": "2026-12-26T15:35+08:00",
+        "mode": "独立测试尾声",
+        "stations": "断桥残雪、清波门、雷峰塔",
+        "sources": "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm、https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm、https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [],
+        "ms": 7379,
+        "usage": {
+          "prompt_tokens": 435,
+          "completion_tokens": 288,
+          "total_tokens": 723,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 435
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 5464,
+        "usage": {
+          "prompt_tokens": 188,
+          "completion_tokens": 64,
+          "total_tokens": 252,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 188
+        }
+      }
+    ],
+    "hit": true
+  },
+  "B": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 选择伞；关注重逢",
+        "清波门 · 理解为只剩一点路；意向：转达，未确认送达",
+        "雷峰塔 · 个人互动，内容不展示"
+      ],
+      "summary": {
+        "title": "断桥残雪一字笺",
+        "tagline": "伞下重逢，只求证一个字。",
+        "review": "断桥残雪，伞下初遇，重逢的念头如雪落湖心。清波门边，只剩一点路，转达之意未确认送达。书生逐字校读，点出关键词，保留不同释法，让一句话经得起追问。雪融时，字迹仍在，问字的人已远。",
+        "epilogue": "后来，湖上雪又落了几回。那把伞收在书箧里，伞骨间夹着一页残笺，只写了一个字，旁边是不同颜色的批注。清波门的路依旧，只是再没人提起那点未走完的距离。字还在，问字的人已远。",
+        "short": "断桥雪，伞下字。清波门，一点路。转达未确认，问字已无人。",
+        "farewell": "许仙 · 你走前，我……我先把那句话再念一遍给你听——清波门那边，只说是还剩一点路，托我转达，可到底有没有送到，我这边也说不准。",
+        "theme": "湖上有情",
+        "story": "断桥初遇",
+        "role": "书生",
+        "identity": "逐字比较异文，让一句话经得起追问",
+        "started": "2026-12-26T15:35+08:00",
+        "ended": "2026-12-26T15:35+08:00",
+        "mode": "独立测试尾声",
+        "stations": "断桥残雪、清波门、雷峰塔",
+        "sources": "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm、https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm、https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [],
+        "ms": 6655,
+        "usage": {
+          "prompt_tokens": 429,
+          "completion_tokens": 301,
+          "total_tokens": 730,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 429
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 5603,
+        "usage": {
+          "prompt_tokens": 186,
+          "completion_tokens": 60,
+          "total_tokens": 246,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 186
+        }
+      }
+    ],
+    "hit": true
+  },
+  "C": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 选择金钗；个人关注初次、相识",
+        "清波门 · 理解为只剩一点路；意向：暂不转达，未确认送达",
+        "雷峰塔 · 个人互动，内容不展示"
+      ],
+      "summary": {
+        "title": "断桥雪未消",
+        "tagline": "初次相识，只画得见轮廓。",
+        "review": "画师在断桥取景，先定边框再补线，辨形只凭眼前轮廓。雪意未消，金钗的选择留在空白处。清波门方向只剩一点路，意向暂不转达，未确认送达。画中不画遮挡后的事，只留层次与留白。初次相识，恰似未完成的构图，边界之内，意义自现。",
+        "epilogue": "后来纸页泛黄，那处空白始终未补。雪落桥面，覆盖了先前的线。画师收起边框，不再追问遮挡后的轮廓。清波门外的路，在画里只剩一点，像一句未出口的话，停在纸边。",
+        "short": "断桥初遇，雪未消。画师定框补线，只画可见轮廓，留白处不画。清波门方向，路只剩一点，意向未转达。",
+        "farewell": "许仙 · ……清波门，说是只剩一点路了。你慢些走，别急着赶。",
+        "theme": "湖上有情",
+        "story": "断桥初遇",
+        "role": "画师",
+        "identity": "先定边框再补线，找到决定画面意义的细节",
+        "started": "2026-12-26T15:35+08:00",
+        "ended": "2026-12-26T15:35+08:00",
+        "mode": "独立测试尾声",
+        "stations": "断桥残雪、清波门、雷峰塔",
+        "sources": "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm、https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm、https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [],
+        "ms": 5805,
+        "usage": {
+          "prompt_tokens": 452,
+          "completion_tokens": 375,
+          "total_tokens": 827,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 452
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 4739,
+        "usage": {
+          "prompt_tokens": 207,
+          "completion_tokens": 55,
+          "total_tokens": 262,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 207
+        }
+      }
+    ],
+    "hit": true
+  },
+  "D": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 拒绝，未作辨认",
+        "清波门 · 理解为只剩一点路；意向：暂不转达，未确认送达",
+        "雷峰塔 · 个人互动，内容不展示"
+      ],
+      "summary": {
+        "title": "断桥雪未消，路已短",
+        "tagline": "一句未作辨认的拒绝，被读成只剩一点路。",
+        "review": "断桥残雪处，一句拒绝未经辨认，便被读成只剩一点路。清波门的意向是暂不转达，也未确认送达。书生校读异文，只点出关键词，保留不同释法；他逐字比较，让一句话经得起追问。雪未消，路已短，而话仍在途中，未定其意。",
+        "epilogue": "雪落在断桥，像一页被折起的书札。清波门的水纹一圈圈散开，把“只剩一点路”读得很轻。未确认送达的话，仍在纸上等一个字来求证。",
+        "short": "断桥残雪，拒绝未辨；清波门只余一点路，话未送达。",
+        "farewell": "许仙 · 我……这、这清波门，就当是只剩一点路了，可这话我还没转达，也说不准送到了没有——你走时，自己掂量着吧。",
+        "theme": "湖上有情",
+        "story": "断桥初遇",
+        "role": "书生",
+        "identity": "逐字比较异文，让一句话经得起追问",
+        "started": "2026-12-26T15:36+08:00",
+        "ended": "2026-12-26T15:36+08:00",
+        "mode": "独立测试尾声",
+        "stations": "断桥残雪、清波门、雷峰塔",
+        "sources": "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm、https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm、https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [],
+        "ms": 5999,
+        "usage": {
+          "prompt_tokens": 446,
+          "completion_tokens": 380,
+          "total_tokens": 826,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 446
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 4153,
+        "usage": {
+          "prompt_tokens": 203,
+          "completion_tokens": 71,
+          "total_tokens": 274,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 203
+        }
+      }
+    ],
+    "hit": true
+  },
+  "E": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 选择金钗；个人关注初次、相识"
+      ],
+      "summary": {
+        "title": "断桥初雪问一字",
+        "tagline": "金钗一诺，雪落无声，字里藏情待君辨。",
+        "review": "断桥残雪，金钗为记，初次相识的微妙尽在字里行间。书生辨词校读，不轻下断语，只点关键词而存异解。向对方求证一字，让情意经得起追问。湖上有情，情在慎思。",
+        "epilogue": "后来雪又落了几回，桥头石缝里还嵌着半片枯叶。书生翻检旧札，见那日批注旁多了一行小字，墨色已淡，只辨得一个“待”字。他合上书，没有去猜。",
+        "short": "断桥残雪，金钗一词两释。书生只求证一字，初遇未成行迹。",
+        "farewell": "小青 · 你既然选了金钗，就别再回头问初相识的那一眼——那一眼，你当真舍得放下吗？",
+        "theme": "湖上有情",
+        "story": "断桥初遇",
+        "role": "书生",
+        "identity": "逐字比较异文，让一句话经得起追问",
+        "started": "2026-12-26T15:36+08:00",
+        "ended": "2026-12-26T15:36+08:00",
+        "mode": "提前结束 · 测试",
+        "stations": "断桥残雪",
+        "sources": "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [
+          "review",
+          "short"
+        ],
+        "ms": 3995,
+        "usage": {
+          "prompt_tokens": 409,
+          "completion_tokens": 280,
+          "total_tokens": 689,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 409
+        }
+      },
+      {
+        "actor": false,
+        "attempt": 1,
+        "failed": [
+          "review"
+        ],
+        "ms": 3975,
+        "usage": {
+          "prompt_tokens": 364,
+          "completion_tokens": 216,
+          "total_tokens": 580,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 236
+        }
+      },
+      {
+        "actor": false,
+        "attempt": 2,
+        "failed": [],
+        "ms": 3775,
+        "usage": {
+          "prompt_tokens": 343,
+          "completion_tokens": 211,
+          "total_tokens": 554,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 215
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 2432,
+        "usage": {
+          "prompt_tokens": 181,
+          "completion_tokens": 42,
+          "total_tokens": 223,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 181
+        }
+      }
+    ],
+    "hit": true
+  },
+  "友情": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 拒绝，未作辨认"
+      ],
+      "summary": {
+        "title": "断桥残雪，字未辨",
+        "tagline": "一字未辨，雪落无声。",
+        "review": "断桥残雪，书生初遇，因一字未辨而止步。他校读已读段落，保留异文，不妄下断语。雪中桥影，恰似缺页的旧卷，留白处最耐寻味。山水知音，原不必急于相认——未辨之字，反成日后重逢的伏笔。断桥残雪，字未辨，意已远。",
+        "epilogue": "雪霁桥空，书页间那处空白仍未被填上。后来有人问起，他只说：当时若强作解人，便失了那一字的分量。残雪消融处，水痕蜿蜒如未竟的校记，静静等着下一双眼睛。",
+        "short": "断桥残雪，书生遇一字未辨，宁留空白，不妄断。雪落无声，意已远。",
+        "farewell": "小青 · 断桥残雪，你连看都不看？我这一去，你可别后悔。",
+        "theme": "山水知音",
+        "story": "断桥初遇",
+        "role": "书生",
+        "identity": "逐字比较异文，让一句话经得起追问",
+        "started": "2026-12-26T15:36+08:00",
+        "ended": "2026-12-26T15:36+08:00",
+        "mode": "独立测试尾声",
+        "stations": "断桥残雪",
+        "sources": "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [],
+        "ms": 4549,
+        "usage": {
+          "prompt_tokens": 422,
+          "completion_tokens": 393,
+          "total_tokens": 815,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 422
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 1779,
+        "usage": {
+          "prompt_tokens": 194,
+          "completion_tokens": 54,
+          "total_tokens": 248,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 194
+        }
+      }
+    ],
+    "hit": true
+  },
+  "家国": {
+    "result": {
+      "end": true,
+      "recap": [
+        "苏堤春晓 · 拒绝，未作辨认"
+      ],
+      "summary": {
+        "title": "春晓题下，一字待辨",
+        "tagline": "拒绝辨认的，或许正是答案的入口。",
+        "review": "春晓题下，一字悬而未决。书生以辨词之能，点出关键词，却拒绝辨认，留白处反见山河有志。隔代知音，不在同声相应，而在异文并存。追问一字，如叩春堤，未答亦是应答。",
+        "epilogue": "后来，那页书札始终缺着一角。书生校读时，总在“晓”字旁停笔——不补，不辨，只将不同释法并列如堤上桃柳。春水涨落，字迹漫漶，而拒绝本身，成了最清晰的注脚。",
+        "short": "春晓题下，一字未辨。书生校读，留白处山河有志。",
+        "farewell": "旅程寄语 · 未尽之意，容你下次再问。",
+        "theme": "山河有志",
+        "story": "隔代知音",
+        "role": "书生",
+        "identity": "逐字比较异文，让一句话经得起追问",
+        "started": "2026-12-26T15:36+08:00",
+        "ended": "2026-12-26T15:36+08:00",
+        "mode": "独立测试尾声",
+        "stations": "苏堤春晓",
+        "sources": "https://hznews.hangzhou.com.cn/wghz/content/2020-11/16/content_7854443.html、https://z.hangzhou.com.cn/2022/syjy/content/content_8422087.html",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [],
+        "ms": 3868,
+        "usage": {
+          "prompt_tokens": 421,
+          "completion_tokens": 362,
+          "total_tokens": 783,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 421
+        }
+      }
+    ],
+    "hit": true
+  }
+}

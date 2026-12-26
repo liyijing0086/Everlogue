@@ -43,6 +43,11 @@ class Journal:
             # Never propagate unrestricted prose, even from a public input.
             tags = [x for x in ("初次","相识","缘起","重逢","借还","再见") if x in e.explanation]
             text = "选择"+e.option+"；个人关注"+"、".join(tags) if tags else "选择"+e.option
+        if e and e.kind in ("CHOICE","READ","OBSERVE","DIALOGUE","PHOTO","LISTEN"):
+            verb = {"CHOICE":"选择", "READ":"摘记来源", "OBSERVE":"自述观察主题",
+                    "DIALOGUE":"提问方向", "PHOTO":"自选主景，未核验",
+                    "LISTEN":"听景记录主题"}[e.kind]
+            text = verb+"："+e.option
         if e and e.kind == "DIALECT_TEXT":
             text = "理解为"+e.option+"；意向："+e.response+"，未确认送达"
         allow = attempt.consent.ai and not (e and e.kind=="WRITE")

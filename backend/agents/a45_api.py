@@ -1,5 +1,7 @@
 """Local, single-process candidate leases. No TripService writes or client-supplied plans."""
+from .closing import now
 from .continuity import Journal
+from .a47c import Menu, Practice, available, proposal
 from dataclasses import dataclass, field
 from hashlib import sha256
 from secrets import token_hex, compare_digest
@@ -13,7 +15,7 @@ from pydantic import Field
 from backend.agents.narrative_types import Shape
 from backend.agents.t1 import Selection, Skeleton, permitted, solve_selection
 from backend.agents.t3 import Production, StopGeneration, public
-from backend.agents.t3_context import editorial
+from backend.agents.t3_context import editorial, retrieve
 from backend.api.plan import PlanSource, plan_source
 from backend.content.reader import DEFAULT_ROOT
 from backend.planner.checker import RouteChecker
@@ -55,6 +57,7 @@ class Candidate:
     expires: float
     lock: Lock = field(default_factory=Lock)
     result: dict | None = None
+    started: str = field(default_factory=now)
     journal: Journal = field(default_factory=Journal)
     cursor: int = 0
     revision: int = 0
@@ -121,9 +124,29 @@ def test_preview(data: Trial, session: Session):
     return leases.issue(session, source, editorial(data.role), fingerprint(source))
 
 
+@router.post("/a4/practice/menu")
+def practice_menu(data: Menu, session: Session):
+    return {"choices": list(available(data).values())}
+
+
+@router.post("/a4/practice/start")
+def practice_start(data: Practice, session: Session):
+    source = PlanSource(root=DEFAULT_ROOT)
+    pack = fingerprint(source)
+    plan = proposal(data)
+    ctx = retrieve(plan)
+    view = leases.issue(session, source, plan, pack)
+    entry = leases.lookup(session, Ticket(tripId=view["tripId"], candidateRef=view["candidateRef"]), source)
+    with entry.lock:
+        entry.result = dict(context=ctx, practice=True, online=data.online)
+    return dict(**view, practice=True)
+
+
 def recheck(item):
     s = item.proposal
     if isinstance(s, dict):
+        if "practice" in s:
+            return  # Server-created, immutable, pack fingerprint checked at lookup.
         if s != editorial(s["role"]):
             stale()
         return
@@ -144,6 +167,8 @@ def outline(data: Ticket, session: Session, source: Source):
         guard()
         recheck(item)
         if item.result is not None:
+            if item.result.get("practice"):
+                raise HTTPException(409, "练习不生成正式大纲")
             return public(item.result)
         try:
             chat = Chat()

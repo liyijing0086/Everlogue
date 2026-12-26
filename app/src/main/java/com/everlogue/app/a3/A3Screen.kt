@@ -34,7 +34,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-private fun JSONObject.rows(key: String): List<JSONObject> {
+internal fun JSONObject.rows(key: String): List<JSONObject> {
     val data = optJSONArray(key) ?: JSONArray()
     return (0 until data.length()).mapNotNull { data.optJSONObject(it) }
 }
@@ -92,7 +92,9 @@ fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
                         if (!test) Text("含终点接驳共 ${result.getInt("totalMinutes")} 分钟")
                         Text("方案尚未写入旅程。可返回首页调整条件。")
                         val copy = vm.story
-                        if (copy == null) {
+                        if (result.optBoolean("practice")) {
+                            vm.exercise?.let { ExercisePane(vm, it) }
+                        } else if (copy == null) {
                             Button(vm::generate, enabled = !vm.busy) { Text("用 AI 生成开场") }
                         } else {
                             if (test && vm.exercise != null) ExercisePane(vm, vm.exercise!!)
@@ -226,6 +228,9 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
                 OutlinedButton({ vm.storyTest(role) }, enabled = !vm.busy) {
                     Text("独立体验断桥故事（测试，未经 T1）")
                 }
+            }
+            if (com.everlogue.app.BuildConfig.DEBUG && joint && formal) {
+                key(theme,role) { PracticeMenu(vm,theme,role) }
             }
             Head("游玩时长")
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

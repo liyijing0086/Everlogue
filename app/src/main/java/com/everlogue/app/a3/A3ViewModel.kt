@@ -141,16 +141,41 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         request("/a4/v2/preview", body).also { validatePreview(it, body.getInt("minutes")) }
     }
 
+    var cardPhoto by mutableStateOf<android.graphics.Bitmap?>(null)
+    var cardWriting by mutableStateOf("")
     val testDrafts = mutableMapOf<String, String>()
     var exercise by mutableStateOf<JSONObject?>(null)
         private set
-    fun interact(attempt: JSONObject? = null) {
+    fun interact(attempt: JSONObject? = null, picture: android.graphics.Bitmap? = null, writing: String? = null) {
         val candidate = t1 ?: return
         val body = outlineBody(candidate).put("attempt", attempt)
         run({ if (t1 === candidate) {
-            if (attempt?.optString("status") in listOf("NEXT","CANCELLED","REFUSED")) testDrafts.clear()
+            if (attempt?.optString("status") in listOf("NEXT","FINISH","CANCELLED","REFUSED")) testDrafts.clear()
+            if (attempt?.optString("status") in listOf("SUBMITTED","REFUSED","CANCELLED")) {
+                when (attempt?.optJSONObject("binding")?.optString("taskType")) {
+                    "PHOTO" -> cardPhoto=picture
+                    "WRITE" -> cardWriting=writing.orEmpty()
+                }
+            }
             exercise = it
         } }) { request("/a4/test-task", body) }
+    }
+
+    var practiceMenu by mutableStateOf<JSONObject?>(null)
+        private set
+
+    fun listPractice(theme: String, role: String) = run({ practiceMenu = it }) {
+        request("/a4/practice/menu", JSONObject().put("theme",theme).put("role",role))
+            .put("theme",theme).put("role",role)
+    }
+
+    fun startPractice(selection: JSONObject) = run({ result ->
+        showPlan(result)
+        exercise = result.getJSONObject("first")
+    }) {
+        val result = request("/a4/practice/start", selection)
+        require(result.optBoolean("practice") && result.words("source") == "NARRATIVE_TEST")
+        result.put("first", request("/a4/test-task", outlineBody(result)))
     }
 
     fun storyTest(role: String) = run(::showPlan) {
@@ -164,6 +189,8 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         data.getString("tripId")
         previous = null
         story = null
+        cardPhoto=null
+        cardWriting=""
         testDrafts.clear()
         exercise = null
         t1 = data
@@ -200,7 +227,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
     fun home() {
         if (!busy) {
             snapshot = null
-            t1?.let { previous = it to story }
+            t1?.let { if (!it.optBoolean("practice")) previous = it to story else { exercise = null; testDrafts.clear() } }
             story = null
             t1 = null
             error = ""
