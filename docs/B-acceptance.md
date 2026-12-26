@@ -1,5 +1,13 @@
 # B 方开发验收记录
 
+## 2026-12-27 · P4.5 联合入口与故障回退
+
+基线 3b49dfc。使用 [复现输入和调用证据](B-joint-adjustment.md)。真实 LangGraph 与 CP-SAT，合成包，模型传输替身和本地规则。首次构造过期包和冲突修正分别通过，重复失败保留原记录。
+
+- `python -X utf8 -m pytest backend/tests/test_adjustment.py -s -q -W error` 10 通过，在线意图 1 跳过。当前环境无模型凭据。已覆盖非法输入、超时、空输出、错误结构、修正、无回退、版本漂移和缺可信记录。
+- `python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short` 406 项及 10 子测试通过，1 跳过。`.\gradlew.bat :app:testDebugUnitTest --tests "*ConfirmationTest"` 5 项通过。跨端使用共同合成样例分段核验。
+- 未验游客真机到站、GPS、正式数据、真实在线模型与端到端 UI。A 需用真实模型复核反馈重提与确认，AB4 保留待签。
+
 ## 2026-12-27 · P4.4 智能体工具与冲突反馈
 
 B 3b49dfc。输入及预期见 [工具签名和样例](B-agent-tools.md)。在联合环境运行 `python -X utf8 -m pytest backend/tests/test_agent_tools.py -q -W error`，联合回归包含 6 项专项。[专项断言](../backend/tests/test_agent_tools.py)使用 A 适配器和离线调度替身，调用真实求解与路线重放。

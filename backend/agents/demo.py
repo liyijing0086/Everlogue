@@ -64,11 +64,11 @@ def interpret(text, correction=False):
     return intent, {"source": "rule"}
 
 
-def online(text, correction=False):
+def online(text, correction=False, *, client=None):
     prompt = "仅输出 JSON，remainingMinutes 正整数，skipNext、continueStory、replacePlace 布尔。"
     if correction:
         prompt += "上次结构不合规，请按字段类型修正，不要添加字段。"
-    message, log = Chat().call(prompt + text, response_format={"type": "json_object"})
+    message, log = (client or Chat()).call(prompt + text, response_format={"type": "json_object"})
     if not message:
         return None, log
     try:
@@ -79,7 +79,7 @@ def online(text, correction=False):
 
 def run(text: str, snap: Snapshot, tool: Callable[[str], str], parser=interpret, *,
         place="draft_duanqiao", now="2026-12-21T10:30:00+08:00",
-        read_base: Callable[[], Versions] | None = None, permitted=None):
+        read_base: Callable[[], Versions] | None = None, permitted=None, skip_target=None, content_root=None):
     graph = StateGraph(AgentState)
     if permitted is None:
         permitted = tool.permits if isinstance(tool, MockB) else demo_policy
@@ -99,7 +99,7 @@ def run(text: str, snap: Snapshot, tool: Callable[[str], str], parser=interpret,
     def itinerary(s):
         try:
             args = replan(s.snapshot, place=s.place, now=s.now, minutes=s.intent.remainingMinutes,
-                          skip=[s.snapshot.currentStopId], refused=[])
+                          skip=[skip_target or s.snapshot.currentStopId], refused=[])
         except ValidationError:
             return dict(error=failure("INVALID_REFERENCE", "arguments", "请核对活动站与时间").error,
                         advice=ADVICE["INVALID_REFERENCE"], trace=[*s.trace, "Itinerary 拒绝无效上下文"])
@@ -145,11 +145,21 @@ def run(text: str, snap: Snapshot, tool: Callable[[str], str], parser=interpret,
         return dict(proposal=None, error=error, advice=advice, trace=[*s.trace, detail])
 
     def guide(s):
-        rows = json.loads((ROOT / "west-lake-content/places.json").read_text("utf-8-sig"))
+        root = content_root or ROOT / "west-lake-content"
+        if content_root and (root / "stations.json").exists():
+            from backend.services.knowledge.catalogue import Catalogue, load
+            catalogue = Catalogue(load(root))
+            notes = catalogue.knowledge(s.place) if s.place in catalogue.db["stations"] else []
+            return dict(culture=tuple(notes), trace=[*s.trace, "Culture 核验当前包来源"])
+        rows = json.loads((root / "places.json").read_text("utf-8-sig"))
         return dict(culture=culture(s.place, rows), trace=[*s.trace, "Culture 过滤未核验资料"])
 
     def speak(s):
-        return dict(dialogue=character(s.snapshot, s.place),
+        line = character(s.snapshot, s.place)
+        if content_root and line is None:
+            line = NPCDialogue(npcId="guide", knownFacts=(),
+                               text="可以沿新路线继续故事，等你确认再出发。")
+        return dict(dialogue=line,
                     trace=[*s.trace, "Character 仅回应已发生的选择"])
 
     for node in (supervise, itinerary, director, review, guide, speak):

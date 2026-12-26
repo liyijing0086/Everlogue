@@ -3,6 +3,7 @@
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 
+from backend.api.adjustment import router as adjustment_router
 from backend.a3_api import build_app
 from backend.api.health import router as health_router
 from backend.agents.a45_api import router as narrative_router
@@ -12,6 +13,7 @@ from backend.api.replan import router as replan_router
 
 app = build_app(joint=True)
 app.include_router(t1_router)
+app.include_router(adjustment_router)
 app.include_router(narrative_router)
 app.title = "Everlogue A3 + T1"
 app.include_router(health_router)

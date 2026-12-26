@@ -1,5 +1,9 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-27 · P4.5 联合入口与故障回退
+
+A 的调度端在读取确认版本后向联合服务 POST /a4/v2/adjust 发送 text 与 base，绑定可信本地记录。A 在 backend/agents/demo.py 使用可选的 skip_target、content_root 和在线 client。调度端可按 [联调说明](docs/B-joint-adjustment.md) 注入 proposal_editor，冲突仅修正一次。展示 preview、取舍和需确认标志，用户同意后交原候选给本地 TripService，重试复用 commandId。旧两站沿用旧版存档。用 30 分钟跳站和虚构 heard 验证，在线签收需留 intentSource=model 的脱敏证据。
+
 ## 2026-12-27 · P4.4 工具联调
 
 A 在 backend/agents 的调度入口按用户已授权约束调用 adapters.planning.tool_request，再把原始模型 JSON 与可信请求分别传入 backend.api.agent_tools.review。仅转交 public()，本地保存成功候选。失败按 field、relatedIds 和 allowedChanges 纠正，再读取当前版本并复验。修正次数由 A 控制。用户确认时交 TripService 复核，旧两站无迁移。验收以 event12 缺证据、恢复前置后 27 分钟、虚构到访被拒及快照不变为准。详见 [接口与示例](docs/B-agent-tools.md)。
