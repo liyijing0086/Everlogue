@@ -1,5 +1,9 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-27 · P4.4 工具联调
+
+A 在 backend/agents 的调度入口按用户已授权约束调用 adapters.planning.tool_request，再把原始模型 JSON 与可信请求分别传入 backend.api.agent_tools.review。仅转交 public()，本地保存成功候选。失败按 field、relatedIds 和 allowedChanges 纠正，再读取当前版本并复验。修正次数由 A 控制。用户确认时交 TripService 复核，旧两站无迁移。验收以 event12 缺证据、恢复前置后 27 分钟、虚构到访被拒及快照不变为准。详见 [接口与示例](docs/B-agent-tools.md)。
+
 ## 2026-12-26 · P4.3 动态旅程接入
 
 1. A 在动态行程 ViewModel 使用 AppGraph.dynamicTrips(verifier)，传入依赖可信内容的本地 RepairVerifier。默认拒绝新提案。已确认的 DynamicPlan 必须绑定 pack 与 revision。首次调用 startTrip(plan)，成功后记住 tripId 和动态格式标志，订阅 observeTrip(tripId)。

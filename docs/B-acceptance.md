@@ -1,5 +1,12 @@
 # B 方开发验收记录
 
+## 2026-12-27 · P4.4 智能体工具与冲突反馈
+
+B 3b49dfc。输入及预期见 [工具签名和样例](B-agent-tools.md)。在联合环境运行 `python -X utf8 -m pytest backend/tests/test_agent_tools.py -q -W error`，联合回归包含 6 项专项。[专项断言](../backend/tests/test_agent_tools.py)使用 A 适配器和离线调度替身，调用真实求解与路线重放。
+
+- 只留尾站时定位 event12 缺证据，补回后 27 分钟通过。越权、伪造历史、缺授权、错误引用、超预算、旧版本和复核失败均被拦截。30 分钟跳站得到 27 分钟修复，文件字节未变。首次失败暴露新实例 ID 随求解变化，已按历史 ID 与新增实例的完整绑定比较并验证伪造引用。另一条虚构到访输入被请求模型提前拦截，改为同时测试越权字段和可通过结构检查的伪造事实。
+- `python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short` 396 项和 10 子测试通过。未接入在线模型、真实服务、正式 T1/T2、真机 GPS 或到站、备用剧本。A 按交接执行真实调度与有限重提，AB4 待联合验收。
+
 ## 2026-12-26 · P4.3 Room 原子保存与恢复（B4-7）
 
 基线 B e3ad8a5。沿用 Room trip_records 与数据库版本 1，无表变更、清库或迁移。动态行程 startJson 保存 dynamic-trip、saveVersion=1 和完整性校验值，sceneJson 保存首次确认的计划、模板及约束，eventsJson 保存带版本的成功命令及确认后的可信绑定，scriptJson 保存当前快照。历史回放重建去重回执、选择、结果、事实、排斥条件、路线、下一目标及变化记录。重放后校验快照和记录，损坏或未知版本保留原行。校验值仅用于发现数据损坏。读写成本随历史长度增加。

@@ -155,3 +155,7 @@ route 内部将 WGS84/GCJ02 统一为 WGS84 后计算距离，地图展示再转
 ## 2026-12-26 · P4.3 动态存档
 
 动态持久化入口为 PersistedDynamicTrips。绑定 pack 和 revision 的计划通过 startTrip 创建。resumeTrip 按 tripId 读档，观察通过 observeTrip。动态格式 dynamic-trip 的 saveVersion 为 1，独立于数据库和内容版本。旧两站仍走 PersistedTripService。见 [接入说明](../../B-to-A-handoff.md)。
+
+## P4.4 只读规划与反馈
+
+智能体通过 [工具契约](../../docs/B-agent-tools.md) 提交版本、授权操作和可选路线与引用。A 仅展示预览或冲突。B 复核可信内容和快照。游客确认后由 TripService 处理。旧档与公共 HTTP 类型沿用原格式。
