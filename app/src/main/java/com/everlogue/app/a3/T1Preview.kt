@@ -29,3 +29,7 @@ internal fun validatePreview(data: JSONObject, limit: Int) {
         "联合规划响应无效，请重新规划。"
     }
 }
+
+internal fun outlineBody(candidate: JSONObject) = JSONObject()
+    .put("tripId", candidate.getString("tripId"))
+    .put("candidateRef", candidate.getString("candidateRef"))

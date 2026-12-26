@@ -1,0 +1,209 @@
+[
+  {
+    "case": "A",
+    "mode": "ours",
+    "page": {
+      "opening": "你选了金钗，那是你个人对初次与相识的留意。眼下这句“近在一耐耐路”，字面是路近，可“一耐耐”是安慰还是实指距离，两种释法都还在。",
+      "guide": "你更信哪一种？若转达，是照原话，还是把“一耐耐”换成确数？",
+      "line": "“近在一耐耐路”——这个“一耐耐”先留着，不急着定死。它可以是宽慰人的说法，意思是不远；也可以只是估个大概，未必准。你听来，是偏安慰，还是偏报个准数？",
+      "previous": "选择金钗；个人关注初次、相识"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 5949,
+        "usage": {
+          "prompt_tokens": 516,
+          "completion_tokens": 98,
+          "total_tokens": 614,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 516
+        },
+        "raw": "{\n  \"opening\": \"你选了金钗，那是你个人对初次与相识的留意。眼下这句“近在一耐耐路”，字面是路近，可“一耐耐”是安慰还是实指距离，两种释法都还在。\",\n  \"guide\": \"你更信哪一种？若转达，是照原话，还是把“一耐耐”换成确数？\",\n  \"refs\": [\"m1\"]\n}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 5299,
+        "usage": {
+          "prompt_tokens": 541,
+          "completion_tokens": 65,
+          "total_tokens": 606,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 541
+        },
+        "raw": "{\"line\":\"“近在一耐耐路”——这个“一耐耐”先留着，不急着定死。它可以是宽慰人的说法，意思是不远；也可以只是估个大概，未必准。你听来，是偏安慰，还是偏报个准数？\",\"refs\":[]}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "B",
+    "mode": "ours",
+    "page": {
+      "opening": "你选了伞，个人关注重逢与借还。眼前这句“近在一耐耐路”，你校读时把“一耐耐”圈出：是安慰的“不远”，还是实指几步？两种释法都留着，不替它定论。",
+      "guide": "请向对方求证“耐”字在此处的本义，再定是否转达。",
+      "line": "“近在一耐耐路”这句，我读来有两种释法：一说是安慰，把远路说得轻巧；一说是实指，只讲个大概的脚程。你听这话时，心里当它是哪一种？",
+      "previous": "选择伞；个人关注重逢、借还"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 5873,
+        "usage": {
+          "prompt_tokens": 516,
+          "completion_tokens": 99,
+          "total_tokens": 615,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 260
+        },
+        "raw": "{\n  \"opening\": \"你选了伞，个人关注重逢与借还。眼前这句“近在一耐耐路”，你校读时把“一耐耐”圈出：是安慰的“不远”，还是实指几步？两种释法都留着，不替它定论。\",\n  \"guide\": \"请向对方求证“耐”字在此处的本义，再定是否转达。\",\n  \"refs\": [\"m1\"]\n}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 5515,
+        "usage": {
+          "prompt_tokens": 541,
+          "completion_tokens": 59,
+          "total_tokens": 600,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 157
+        },
+        "raw": "{\"line\":\"“近在一耐耐路”这句，我读来有两种释法：一说是安慰，把远路说得轻巧；一说是实指，只讲个大概的脚程。你听这话时，心里当它是哪一种？\",\"refs\":[]}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "H",
+    "mode": "ours",
+    "page": {
+      "opening": "你选了金钗，那是你个人对初次相识的留意。此刻你站在清波门前，视线先落在近处石阶的折线，再退到远处湖岸的空白。你听见一句杭州话“近在一耐耐路”，它像一条短横线，把安慰和距离压在同一层。",
+      "guide": "先定边框，再补线：把“一耐耐”的模糊留白与石阶的实线分开，决定哪处不画，再想是否转达。",
+      "line": "你方才选读的那句“近在一耐耐路”，若按我眼下取景的远近层次来标，先得把“一耐耐”落在哪一段空白里定住——是安慰话里的近，还是能步量出的近。我暂不补线，先留白。你愿不愿先说说，你听这句时，心里把它搁在近处还是远处？",
+      "previous": "选择金钗；个人关注初次、相识"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 4799,
+        "usage": {
+          "prompt_tokens": 518,
+          "completion_tokens": 130,
+          "total_tokens": 648,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 518
+        },
+        "raw": "{\n  \"opening\": \"你选了金钗，那是你个人对初次相识的留意。此刻你站在清波门前，视线先落在近处石阶的折线，再退到远处湖岸的空白。你听见一句杭州话“近在一耐耐路”，它像一条短横线，把安慰和距离压在同一层。\",\n  \"guide\": \"先定边框，再补线：把“一耐耐”的模糊留白与石阶的实线分开，决定哪处不画，再想是否转达。\",\n  \"refs\": [\"m1\"]\n}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 4922,
+        "usage": {
+          "prompt_tokens": 543,
+          "completion_tokens": 98,
+          "total_tokens": 641,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 543
+        },
+        "raw": "{\n  \"line\": \"你方才选读的那句“近在一耐耐路”，若按我眼下取景的远近层次来标，先得把“一耐耐”落在哪一段空白里定住——是安慰话里的近，还是能步量出的近。我暂不补线，先留白。你愿不愿先说说，你听这句时，心里把它搁在近处还是远处？\",\n  \"refs\": []\n}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  }
+]

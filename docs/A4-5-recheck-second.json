@@ -1,0 +1,797 @@
+{
+  "B_scholar": {
+    "calls": [
+      {
+        "node": "planner",
+        "source": "NARRATIVE_TEST",
+        "budget": null,
+        "stops": [
+          "test_duanqiao",
+          "test_qingbo_gate",
+          "test_leifeng_pagoda"
+        ],
+        "tasks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "node": "culture",
+        "materials": [
+          [
+            "duanqiao_k4",
+            "duanqiao_k5"
+          ],
+          [
+            "qingbo_gate_k3"
+          ],
+          [
+            "leifeng_pagoda_k4",
+            "leifeng_pagoda_k5"
+          ]
+        ]
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1419,
+          "completion_tokens": 631,
+          "total_tokens": 2050,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1419
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3999,
+        "proposal": {
+          "type": "Arc",
+          "size": 1117,
+          "bindings": [
+            {
+              "chapter": "test_duanqiao",
+              "place": "duanqiao",
+              "tasks": [
+                [
+                  "sample_token",
+                  "task_token",
+                  "event_token",
+                  "duanqiao_k4"
+                ]
+              ]
+            },
+            {
+              "chapter": "test_qingbo_gate",
+              "place": "qingbo_gate",
+              "tasks": [
+                [
+                  "sample_trust",
+                  "task_trust",
+                  "event_trust",
+                  "qingbo_gate_k3"
+                ]
+              ]
+            },
+            {
+              "chapter": "test_leifeng_pagoda",
+              "place": "leifeng_pagoda",
+              "tasks": [
+                [
+                  "sample_wish",
+                  "task_wish",
+                  "event_wish",
+                  "leifeng_pagoda_k4"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "thread": "一把伞撑开又合拢，伞骨间漏下的光，照见信物与心愿之间那段未说破的距离。",
+          "chapters": [
+            {
+              "chapterId": "test_duanqiao",
+              "placeId": "duanqiao",
+              "minutes": null,
+              "goal": "辨明传说中金钗与伞各自引出的情节，不急于判定哪一件才是定情之物。",
+              "transition": "信物各有来历，而路近路远，有时也藏在方言的轻重里。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_token",
+                  "taskId": "task_token",
+                  "eventId": "event_token",
+                  "materialId": "duanqiao_k4",
+                  "guide": "你手中有一份授权的传说摘记，不妨先点出“金钗”二字。同一段故事里，它引出的究竟是初识，还是另有信物促成再见？对照另一版本再读一遍，保留两种释法。"
+                }
+              ]
+            },
+            {
+              "chapterId": "test_qingbo_gate",
+              "placeId": "qingbo_gate",
+              "minutes": null,
+              "goal": "理解一句方言里安慰与准确距离的微妙差别，并自行决定是否转达。",
+              "transition": "路近路远终有尽头，而人心里的愿望，往往比路更难丈量。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_trust",
+                  "taskId": "task_trust",
+                  "eventId": "event_trust",
+                  "materialId": "qingbo_gate_k3",
+                  "guide": "你读到一句杭州话“一耐耐路”，字面是“只剩一点路”。它可以是安慰，也可以是实指距离。先辨明这层差别，再决定是否把这句话转述给同行的人。"
+                }
+              ]
+            },
+            {
+              "chapterId": "test_leifeng_pagoda",
+              "placeId": "leifeng_pagoda",
+              "minutes": null,
+              "goal": "辨明一个愿望的归属与可见范围，不替他人确认心意。",
+              "transition": "塔影随光线改变，而伞下那句未说破的话，仍悬在信物与心愿之间。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_wish",
+                  "taskId": "task_wish",
+                  "eventId": "event_wish",
+                  "materialId": "leifeng_pagoda_k4",
+                  "guide": "设想塔外夕照里，你写下一件自己愿意承担的事。不必写给别人看，只问自己：这个愿望是仅属于你，还是愿意让同行的人知道？写与不写，都由你。"
+                }
+              ]
+            }
+          ]
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 874,
+          "completion_tokens": 303,
+          "total_tokens": 1177,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 746
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 7061,
+        "proposal": {
+          "type": "Opening",
+          "size": 436
+        },
+        "sample": {
+          "title": "伞骨漏下的光",
+          "motive": "你带着书札与校读的习惯而来，想弄清断桥初遇的传说里，金钗与伞各自牵出怎样的情节。",
+          "goal": "辨明传说中金钗与伞各自引出的情节，不急于判定哪一件才是定情之物。",
+          "introduction": "断桥残雪，湖上有情。你翻开书札，看见两种不同的相遇。",
+          "opening": "你摊开书札，指尖压住“断桥初遇”四字。墨迹未干处，先记着金钗，后添了伞。你逐字比较，像在校读一篇缺页的旧稿。传说里，许仙拾得金钗，引出与白、青二人的相识；另一版本却写同舟遇雨，白娘子借伞，归还成了再见的机会。你合上书，设想画中一把伞撑开又合拢，伞骨间漏下的光，照见信物与心愿之间那段未说破的距离。你点出“拾”与“借”两个字，不急着替谁确认心意，只想先问清：这一处异文，究竟从何而来。",
+          "factIds": [],
+          "choiceIds": [],
+          "completedIds": [],
+          "materialIds": [
+            "duanqiao_k4"
+          ]
+        },
+        "conflicts": [
+          {
+            "conflictType": "NPC_SCOPE",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "text",
+            "expectedValue": "只写本站当前可知内容，不断言结果或行程数字",
+            "actualValue": "受限表达",
+            "repairAdvice": "只改本段。按许可清单修正 text，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "opening",
+        "round": 1,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [
+          "NPC_SCOPE"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 914,
+          "completion_tokens": 377,
+          "total_tokens": 1291,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 146
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 6691,
+        "invalidFields": [
+          {
+            "path": "guide",
+            "reason": "extra_forbidden"
+          }
+        ],
+        "conflicts": [
+          {
+            "conflictType": "INVALID_JSON",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "guide extra_forbidden",
+            "expectedValue": "valid schema",
+            "actualValue": "invalid",
+            "repairAdvice": "只改本段。按许可清单修正 guide extra_forbidden，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "opening",
+        "round": 2,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [
+          "INVALID_JSON"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 922,
+          "completion_tokens": 404,
+          "total_tokens": 1326,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 154
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 7385,
+        "invalidFields": [
+          {
+            "path": "guide",
+            "reason": "extra_forbidden"
+          }
+        ],
+        "conflicts": [
+          {
+            "conflictType": "INVALID_JSON",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "guide extra_forbidden",
+            "expectedValue": "valid schema",
+            "actualValue": "invalid",
+            "repairAdvice": "只改本段。按许可清单修正 guide extra_forbidden，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      }
+    ],
+    "failure": "CONSTRAINT:INVALID_JSON"
+  },
+  "B_other_task": {
+    "calls": [
+      {
+        "node": "planner",
+        "source": "NARRATIVE_TEST",
+        "budget": null,
+        "stops": [
+          "test_duanqiao",
+          "test_qingbo_gate",
+          "test_leifeng_pagoda"
+        ],
+        "tasks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "node": "culture",
+        "materials": [
+          [
+            "duanqiao_k1",
+            "duanqiao_k2",
+            "duanqiao_k3"
+          ],
+          [
+            "qingbo_gate_k3"
+          ],
+          [
+            "leifeng_pagoda_k4",
+            "leifeng_pagoda_k5"
+          ]
+        ]
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1463,
+          "completion_tokens": 836,
+          "total_tokens": 2299,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 951
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 8041,
+        "invalidFields": [
+          {
+            "path": "chapters.0.tasks.0.goal",
+            "reason": "extra_forbidden"
+          },
+          {
+            "path": "chapters.0.tasks.0.transition",
+            "reason": "extra_forbidden"
+          },
+          {
+            "path": "chapters.1.tasks.0.goal",
+            "reason": "extra_forbidden"
+          },
+          {
+            "path": "chapters.1.tasks.0.transition",
+            "reason": "extra_forbidden"
+          }
+        ],
+        "conflicts": [
+          {
+            "conflictType": "MISSING_TASK",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": "sample_span",
+            "violatedConstraint": "tasks",
+            "expectedValue": "sample_span",
+            "actualValue": null,
+            "repairAdvice": "只改本段。按许可清单修正 tasks，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "repair",
+        "round": 1,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [
+          "MISSING_TASK"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 996,
+          "completion_tokens": 181,
+          "total_tokens": 1177,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 868
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 6862,
+        "proposal": {
+          "type": "Beat",
+          "size": 322,
+          "bindings": [
+            {
+              "chapter": "test_duanqiao",
+              "place": "duanqiao",
+              "tasks": [
+                [
+                  "sample_span",
+                  "task_span",
+                  "event_span",
+                  "duanqiao_k1"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "chapterId": "test_duanqiao",
+          "placeId": "duanqiao",
+          "minutes": null,
+          "goal": "辨明桥堤相接处的实际轮廓，并点出一个关键词，保留不同释法。",
+          "transition": "雪线在堤上断续，伞沿的水滴落向哪边，始终没有定论。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_span",
+              "taskId": "task_span",
+              "eventId": "event_span",
+              "materialId": "duanqiao_k1",
+              "guide": "你已读过桥与堤相接的记载。不妨沿宽阔岸路走向桥堤交接处，留意颜色或遮挡造成的断续，再辨明桥堤的实际轮廓。"
+            }
+          ]
+        },
+        "conflicts": [
+          {
+            "conflictType": "MISSING_TASK",
+            "chapterId": "test_qingbo_gate",
+            "taskInstanceId": "sample_trust",
+            "violatedConstraint": "tasks",
+            "expectedValue": "sample_trust",
+            "actualValue": null,
+            "repairAdvice": "只改本段。按许可清单修正 tasks，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "repair",
+        "round": 1,
+        "index": 1,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_qingbo_gate",
+        "feedback": [
+          "MISSING_TASK"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 946,
+          "completion_tokens": 185,
+          "total_tokens": 1131,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 562
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 6605,
+        "proposal": {
+          "type": "Beat",
+          "size": 337,
+          "bindings": [
+            {
+              "chapter": "test_qingbo_gate",
+              "place": "qingbo_gate",
+              "tasks": [
+                [
+                  "sample_trust",
+                  "task_trust",
+                  "event_trust",
+                  "qingbo_gate_k3"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "chapterId": "test_qingbo_gate",
+          "placeId": "qingbo_gate",
+          "minutes": null,
+          "goal": "辨明“一耐耐路”是安慰还是实指距离，再决定是否转达。",
+          "transition": "你反复掂量那个词，湖上伞沿的水滴又落下一滴，你忽然想向对面求证一个字。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_trust",
+              "taskId": "task_trust",
+              "eventId": "event_trust",
+              "materialId": "qingbo_gate_k3",
+              "guide": "你可以在心里默读那句“一耐耐路”，比较它说距离近，还是说安慰；再决定要不要把这份意思转述给对面。"
+            }
+          ]
+        },
+        "conflicts": [
+          {
+            "conflictType": "MISSING_TASK",
+            "chapterId": "test_leifeng_pagoda",
+            "taskInstanceId": "sample_wish",
+            "violatedConstraint": "tasks",
+            "expectedValue": "sample_wish",
+            "actualValue": null,
+            "repairAdvice": "只改本段。按许可清单修正 tasks，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "repair",
+        "round": 1,
+        "index": 2,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_leifeng_pagoda",
+        "feedback": [
+          "MISSING_TASK"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 968,
+          "completion_tokens": 160,
+          "total_tokens": 1128,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 584
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5116,
+        "proposal": {
+          "type": "Beat",
+          "size": 345,
+          "bindings": [
+            {
+              "chapter": "test_leifeng_pagoda",
+              "place": "leifeng_pagoda",
+              "tasks": [
+                [
+                  "sample_wish",
+                  "task_wish",
+                  "event_wish",
+                  "leifeng_pagoda_k4"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "塔外一愿，辨明仅本人愿望及可见范围",
+          "transition": "雪线在堤上断续，伞沿的水滴落向哪边，始终没有定论；你带着这桩未决，转向塔外的一愿。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "若你愿意，可先看画中长桥一带的雷峰夕照：光线会改变塔的剪影。再想一件自己愿意承担的事，决定是否让同伴知道。"
+            }
+          ]
+        },
+        "conflicts": [
+          {
+            "conflictType": "LOCATION",
+            "chapterId": "test_leifeng_pagoda",
+            "taskInstanceId": "sample_wish",
+            "violatedConstraint": "text",
+            "expectedValue": "只写本站当前可知内容，不断言结果或行程数字",
+            "actualValue": "受限表达",
+            "repairAdvice": "只改本段。按许可清单修正 text，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "repair",
+        "round": 2,
+        "index": 2,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_leifeng_pagoda",
+        "feedback": [
+          "LOCATION"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 960,
+          "completion_tokens": 187,
+          "total_tokens": 1147,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 192
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5947,
+        "proposal": {
+          "type": "Beat",
+          "size": 400,
+          "bindings": [
+            {
+              "chapter": "test_leifeng_pagoda",
+              "place": "leifeng_pagoda",
+              "tasks": [
+                [
+                  "sample_wish",
+                  "task_wish",
+                  "event_wish",
+                  "leifeng_pagoda_k4"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "在塔外想一件自己愿意承担的事，并决定是否让同伴知道；辨明愿望只属于本人，以及它可能被谁看见。",
+          "transition": "从塔影与光线的变化里，你或许会想起“愿”字的分量：它既像承诺，也像秘密。下一步，你可以试着把这件事写下来，再决定要不要说出口。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "设想你站在塔外，眼前的光线正慢慢改变塔的剪影。你可以先不急着写，只问自己：这件事若只让一个人知道，你愿意让谁知道？"
+            }
+          ]
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 894,
+          "completion_tokens": 293,
+          "total_tokens": 1187,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 382
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 7432,
+        "proposal": {
+          "type": "Opening",
+          "size": 435
+        },
+        "sample": {
+          "title": "雪堤断处",
+          "motive": "你读过的残卷里，一句“桥堤相接，雪线忽断”被后人批注了三种读法。你带着校读的习惯来到湖边，想亲眼辨一辨那“断”字究竟落在哪里。",
+          "goal": "辨明桥堤相接处的实际轮廓，并点出一个关键词，保留不同释法。",
+          "introduction": "雪线在堤上断续，伞沿的水滴落向哪边，始终没有定论。你翻开随身书札，想从旧注里找出一个可以站住脚的词。",
+          "opening": "你站在堤上，书札摊在掌心，指尖压住那行“桥堤相接，雪线忽断”。旧注里有人说是向阳处先露路面，有人说是白堤在雪中看似中断，还有人说“断”字指桥与堤的接缝。你抬头看桥与堤相接的方向，雪痕果然不连贯，却分不清是路先露出来，还是视线被堤形截断。你合上书札，决定先不急着下结论，只把眼前能看清的轮廓记下来。",
+          "factIds": [],
+          "choiceIds": [],
+          "completedIds": [],
+          "materialIds": [
+            "duanqiao_k1"
+          ]
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 629,
+          "completion_tokens": 65,
+          "total_tokens": 694,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 501
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2163,
+        "proposal": {
+          "type": "Speech",
+          "size": 128
+        },
+        "sample": {
+          "npcId": "xiao_qing",
+          "line": "你从宽阔岸路那头过来，桥和堤相接的那段，你是瞧见了还是没瞧见？别急着答，先说个词——是颜色，还是遮挡？",
+          "factIds": [],
+          "choiceIds": [],
+          "completedIds": []
+        },
+        "conflicts": [],
+        "accepted": true
+      }
+    ],
+    "public": {
+      "source": "NARRATIVE_TEST",
+      "identity": "书生",
+      "title": "雪堤断处",
+      "motive": "你读过的残卷里，一句“桥堤相接，雪线忽断”被后人批注了三种读法。你带着校读的习惯来到湖边，想亲眼辨一辨那“断”字究竟落在哪里。",
+      "goal": "辨明桥堤相接处的实际轮廓，并点出一个关键词，保留不同释法。",
+      "introduction": "雪线在堤上断续，伞沿的水滴落向哪边，始终没有定论。你翻开随身书札，想从旧注里找出一个可以站住脚的词。",
+      "opening": "你站在堤上，书札摊在掌心，指尖压住那行“桥堤相接，雪线忽断”。旧注里有人说是向阳处先露路面，有人说是白堤在雪中看似中断，还有人说“断”字指桥与堤的接缝。你抬头看桥与堤相接的方向，雪痕果然不连贯，却分不清是路先露出来，还是视线被堤形截断。你合上书札，决定先不急着下结论，只把眼前能看清的轮廓记下来。",
+      "speaker": "小青",
+      "line": "你从宽阔岸路那头过来，桥和堤相接的那段，你是瞧见了还是没瞧见？别急着答，先说个词——是颜色，还是遮挡？",
+      "attribution": "故事演绎 · 传说，场景以现场为准",
+      "guides": [
+        "你已读过桥与堤相接的记载。不妨沿宽阔岸路走向桥堤交接处，留意颜色或遮挡造成的断续，再辨明桥堤的实际轮廓。"
+      ]
+    },
+    "privateArc": {
+      "thread": "雪线在堤上断续，伞沿的水滴落向哪边，始终没有定论。",
+      "chapters": [
+        {
+          "chapterId": "test_duanqiao",
+          "placeId": "duanqiao",
+          "minutes": null,
+          "goal": "辨明桥堤相接处的实际轮廓，并点出一个关键词，保留不同释法。",
+          "transition": "雪线在堤上断续，伞沿的水滴落向哪边，始终没有定论。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_span",
+              "taskId": "task_span",
+              "eventId": "event_span",
+              "materialId": "duanqiao_k1",
+              "guide": "你已读过桥与堤相接的记载。不妨沿宽阔岸路走向桥堤交接处，留意颜色或遮挡造成的断续，再辨明桥堤的实际轮廓。"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_qingbo_gate",
+          "placeId": "qingbo_gate",
+          "minutes": null,
+          "goal": "辨明“一耐耐路”是安慰还是实指距离，再决定是否转达。",
+          "transition": "你反复掂量那个词，湖上伞沿的水滴又落下一滴，你忽然想向对面求证一个字。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_trust",
+              "taskId": "task_trust",
+              "eventId": "event_trust",
+              "materialId": "qingbo_gate_k3",
+              "guide": "你可以在心里默读那句“一耐耐路”，比较它说距离近，还是说安慰；再决定要不要把这份意思转述给对面。"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "在塔外想一件自己愿意承担的事，并决定是否让同伴知道；辨明愿望只属于本人，以及它可能被谁看见。",
+          "transition": "从塔影与光线的变化里，你或许会想起“愿”字的分量：它既像承诺，也像秘密。下一步，你可以试着把这件事写下来，再决定要不要说出口。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "设想你站在塔外，眼前的光线正慢慢改变塔的剪影。你可以先不急着写，只问自己：这件事若只让一个人知道，你愿意让谁知道？"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

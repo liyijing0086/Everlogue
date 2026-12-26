@@ -1,0 +1,293 @@
+{
+  "label": "人工故障注入 · 离线测试替身，非真实模型",
+  "steps": [
+    {
+      "node": "planner",
+      "source": "NARRATIVE_TEST",
+      "budget": null,
+      "stops": [
+        "test_duanqiao",
+        "test_qingbo_gate",
+        "test_leifeng_pagoda"
+      ],
+      "tasks": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "node": "culture",
+      "materials": [
+        [
+          "duanqiao_k4",
+          "duanqiao_k5"
+        ],
+        [
+          "qingbo_gate_k3"
+        ],
+        [
+          "leifeng_pagoda_k4",
+          "leifeng_pagoda_k5"
+        ]
+      ]
+    },
+    {
+      "node": "arc",
+      "round": 0,
+      "index": 0,
+      "source": "NARRATIVE_TEST",
+      "chapter": "test_duanqiao",
+      "feedback": [],
+      "status": "ok",
+      "model": "fixture",
+      "proposal": {
+        "type": "Arc",
+        "size": 623,
+        "bindings": [
+          {
+            "chapter": "test_duanqiao",
+            "place": "duanqiao",
+            "tasks": [
+              [
+                "sample_token",
+                "task_token",
+                "event_token",
+                "duanqiao_k4"
+              ]
+            ]
+          },
+          {
+            "chapter": "test_qingbo_gate",
+            "place": "qingbo_gate",
+            "tasks": []
+          },
+          {
+            "chapter": "test_leifeng_pagoda",
+            "place": "leifeng_pagoda",
+            "tasks": [
+              [
+                "sample_wish",
+                "task_wish",
+                "event_wish",
+                "leifeng_pagoda_k4"
+              ]
+            ]
+          }
+        ]
+      },
+      "sample": {
+        "thread": "不含谜底的意象",
+        "chapters": [
+          {
+            "chapterId": "test_duanqiao",
+            "placeId": "duanqiao",
+            "minutes": null,
+            "goal": "目标",
+            "transition": "衔接动机",
+            "tasks": [
+              {
+                "taskInstanceId": "sample_token",
+                "taskId": "task_token",
+                "eventId": "event_token",
+                "materialId": "duanqiao_k4",
+                "guide": "任务引导"
+              }
+            ]
+          },
+          {
+            "chapterId": "test_qingbo_gate",
+            "placeId": "qingbo_gate",
+            "minutes": null,
+            "goal": "目标",
+            "transition": "衔接动机",
+            "tasks": []
+          },
+          {
+            "chapterId": "test_leifeng_pagoda",
+            "placeId": "leifeng_pagoda",
+            "minutes": null,
+            "goal": "目标",
+            "transition": "衔接动机",
+            "tasks": [
+              {
+                "taskInstanceId": "sample_wish",
+                "taskId": "task_wish",
+                "eventId": "event_wish",
+                "materialId": "leifeng_pagoda_k4",
+                "guide": "任务引导"
+              }
+            ]
+          }
+        ]
+      },
+      "conflicts": [
+        {
+          "conflictType": "MISSING_TASK",
+          "chapterId": "test_qingbo_gate",
+          "taskInstanceId": "sample_trust",
+          "violatedConstraint": "tasks",
+          "expectedValue": "sample_trust",
+          "actualValue": null,
+          "repairAdvice": "只改本段。按许可清单修正 tasks，不改既定行程。",
+          "retryable": true,
+          "owner": "director"
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "node": "repair",
+      "round": 1,
+      "index": 1,
+      "source": "NARRATIVE_TEST",
+      "chapter": "test_qingbo_gate",
+      "feedback": [
+        "MISSING_TASK"
+      ],
+      "status": "ok",
+      "model": "fixture",
+      "proposal": {
+        "type": "Beat",
+        "size": 238,
+        "bindings": [
+          {
+            "chapter": "test_qingbo_gate",
+            "place": "qingbo_gate",
+            "tasks": [
+              [
+                "sample_trust",
+                "task_trust",
+                "event_trust",
+                "qingbo_gate_k3"
+              ]
+            ]
+          }
+        ]
+      },
+      "sample": {
+        "chapterId": "test_qingbo_gate",
+        "placeId": "qingbo_gate",
+        "minutes": null,
+        "goal": "目标",
+        "transition": "衔接动机",
+        "tasks": [
+          {
+            "taskInstanceId": "sample_trust",
+            "taskId": "task_trust",
+            "eventId": "event_trust",
+            "materialId": "qingbo_gate_k3",
+            "guide": "任务引导"
+          }
+        ]
+      },
+      "conflicts": [],
+      "accepted": true
+    },
+    {
+      "node": "opening",
+      "round": 0,
+      "index": 0,
+      "source": "NARRATIVE_TEST",
+      "chapter": "test_duanqiao",
+      "feedback": [],
+      "status": "ok",
+      "model": "fixture",
+      "proposal": {
+        "type": "Opening",
+        "size": 154
+      },
+      "sample": {
+        "title": "标题",
+        "motive": "动机",
+        "goal": "目标",
+        "introduction": "无剧透引言",
+        "opening": "开场",
+        "factIds": [],
+        "choiceIds": [],
+        "completedIds": [],
+        "materialIds": [
+          "duanqiao_k4"
+        ]
+      },
+      "conflicts": [],
+      "accepted": true
+    },
+    {
+      "node": "character",
+      "round": 0,
+      "index": 0,
+      "source": "NARRATIVE_TEST",
+      "chapter": "test_duanqiao",
+      "feedback": [],
+      "status": "ok",
+      "model": "fixture",
+      "proposal": {
+        "type": "Speech",
+        "size": 83
+      },
+      "sample": {
+        "npcId": "xiao_qing",
+        "line": "你愿怎么选？",
+        "factIds": [],
+        "choiceIds": [],
+        "completedIds": []
+      },
+      "conflicts": [],
+      "accepted": true
+    }
+  ],
+  "acceptedArc": {
+    "thread": "不含谜底的意象",
+    "chapters": [
+      {
+        "chapterId": "test_duanqiao",
+        "placeId": "duanqiao",
+        "minutes": null,
+        "goal": "目标",
+        "transition": "衔接动机",
+        "tasks": [
+          {
+            "taskInstanceId": "sample_token",
+            "taskId": "task_token",
+            "eventId": "event_token",
+            "materialId": "duanqiao_k4",
+            "guide": "任务引导"
+          }
+        ]
+      },
+      {
+        "chapterId": "test_qingbo_gate",
+        "placeId": "qingbo_gate",
+        "minutes": null,
+        "goal": "目标",
+        "transition": "衔接动机",
+        "tasks": [
+          {
+            "taskInstanceId": "sample_trust",
+            "taskId": "task_trust",
+            "eventId": "event_trust",
+            "materialId": "qingbo_gate_k3",
+            "guide": "任务引导"
+          }
+        ]
+      },
+      {
+        "chapterId": "test_leifeng_pagoda",
+        "placeId": "leifeng_pagoda",
+        "minutes": null,
+        "goal": "目标",
+        "transition": "衔接动机",
+        "tasks": [
+          {
+            "taskInstanceId": "sample_wish",
+            "taskId": "task_wish",
+            "eventId": "event_wish",
+            "materialId": "leifeng_pagoda_k4",
+            "guide": "任务引导"
+          }
+        ]
+      }
+    ]
+  }
+}

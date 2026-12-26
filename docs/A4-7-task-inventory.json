@@ -1,0 +1,1233 @@
+{
+  "task_silhouette": {
+    "taskId": "task_silhouette",
+    "name": "塔影入框",
+    "taskType": "PHOTO",
+    "placeId": "leifeng_pagoda",
+    "station": "雷峰塔",
+    "npc": "白素贞",
+    "events": [
+      "event_silhouette"
+    ],
+    "stories": [
+      "雷峰夕照",
+      "青白相伴"
+    ],
+    "action": "在许可的公共远观处拍摄或导入本趟无人景图，选塔身或天际为主景",
+    "options": [
+      "塔身与檐",
+      "天际线"
+    ],
+    "component": "A3 摄影与视觉分析",
+    "materials": [
+      "旧塔别称",
+      "斜照入景"
+    ],
+    "evidence": "授权照片及主体",
+    "privacy": "照片",
+    "ai": "可选角色反馈",
+    "formal": "只读格式检查",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_reflection": {
+    "taskId": "task_reflection",
+    "name": "倒影的边界",
+    "taskType": "PHOTO",
+    "placeId": "long_bridge",
+    "station": "长桥",
+    "npc": "祝英台",
+    "events": [
+      "event_reflection"
+    ],
+    "stories": [
+      "化蝶之约",
+      "十八相送"
+    ],
+    "action": "从允许拍摄的平地取一张本趟无人水景，选择清晰轮廓或水纹作重点",
+    "options": [
+      "亭塔相对位置",
+      "水面波纹"
+    ],
+    "component": "A3 摄影与视觉分析",
+    "materials": [
+      "桥畔有亭",
+      "影与塔"
+    ],
+    "evidence": "授权照片及主体",
+    "privacy": "照片",
+    "ai": "可选角色反馈",
+    "formal": "只读格式检查",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_lake_frame": {
+    "taskId": "task_lake_frame",
+    "name": "水与堤如何分幅",
+    "taskType": "PHOTO",
+    "placeId": "sudi",
+    "station": "苏堤春晓",
+    "npc": "苏轼",
+    "events": [
+      "event_lake_frame",
+      "event_shore"
+    ],
+    "stories": [
+      "东坡治湖",
+      "东坡湖上会友"
+    ],
+    "action": "在许可退让区拍摄或导入本趟无人湖景，选水面或堤线为主景",
+    "options": [
+      "远岸宽窄"
+    ],
+    "component": "A3 摄影与视觉分析",
+    "materials": [
+      "长堤分水"
+    ],
+    "evidence": "授权照片及主体",
+    "privacy": "照片",
+    "ai": "可选角色反馈",
+    "formal": "只读格式检查",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_span": {
+    "taskId": "task_span",
+    "name": "断处在哪里",
+    "taskType": "OBSERVE",
+    "placeId": "duanqiao",
+    "station": "断桥残雪",
+    "npc": "小青",
+    "events": [
+      "event_span"
+    ],
+    "stories": [
+      "断桥初遇",
+      "青白相伴"
+    ],
+    "action": "从宽阔岸路找桥与堤相接的一段，描述颜色或遮挡造成的断续",
+    "options": [
+      "堤桥相接处",
+      "桥面明暗"
+    ],
+    "component": "观察记录",
+    "materials": [
+      "桥在堤头",
+      "雪残桥断",
+      "南北水面"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_token": {
+    "taskId": "task_token",
+    "name": "两件信物",
+    "taskType": "CLUE",
+    "placeId": "duanqiao",
+    "station": "断桥残雪",
+    "npc": "小青",
+    "events": [
+      "event_token",
+      "event_bridge"
+    ],
+    "stories": [
+      "断桥初遇",
+      "青白相伴"
+    ],
+    "action": "对照授权的同一传说摘记，分清金钗引出相识还是伞促成再见",
+    "options": [
+      "金钗",
+      "伞"
+    ],
+    "component": "线索选择及解释",
+    "materials": [
+      "金钗识人",
+      "春雨借伞"
+    ],
+    "evidence": "选项及解释",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_escort": {
+    "taskId": "task_escort",
+    "name": "同行的分寸",
+    "taskType": "DIALOGUE",
+    "placeId": "duanqiao",
+    "station": "断桥残雪",
+    "npc": "小青",
+    "events": [
+      "event_escort",
+      "event_bridge"
+    ],
+    "stories": [
+      "断桥初遇",
+      "青白相伴"
+    ],
+    "action": "围绕一件同行者愿意公开的小事自由追问，先征询能否提到第三人",
+    "options": [
+      "信物描述",
+      "初遇和重逢的差别"
+    ],
+    "component": "提问",
+    "materials": [
+      "金钗识人",
+      "断桥再见"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_guard": {
+    "taskId": "task_guard",
+    "name": "守口还是开口",
+    "taskType": "CHOICE",
+    "placeId": "duanqiao",
+    "station": "断桥残雪",
+    "npc": "小青",
+    "events": [
+      "event_guard"
+    ],
+    "stories": [
+      "青白相伴"
+    ],
+    "action": "从只说自己所见、询问本人、暂缓三种处理里说明取舍",
+    "options": [
+      "初遇和重逢的差别"
+    ],
+    "component": "对照与理由",
+    "materials": [
+      "断桥再见"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_gate": {
+    "taskId": "task_gate",
+    "name": "没有城楼的城门",
+    "taskType": "CLUE",
+    "placeId": "qingbo_gate",
+    "station": "清波门",
+    "npc": "许仙",
+    "events": [
+      "event_gate"
+    ],
+    "stories": [
+      "人妖殊途",
+      "断桥初遇"
+    ],
+    "action": "在公开标志或注明来源的地名资料中找旧城门线索，注明证据来自哪里",
+    "options": [
+      "地名标志",
+      "位置说明"
+    ],
+    "component": "线索选择及解释",
+    "materials": [
+      "早先水门",
+      "门去名留",
+      "暗门旧称"
+    ],
+    "evidence": "选项及解释",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_address": {
+    "taskId": "task_address",
+    "name": "两封不同的信",
+    "taskType": "READ",
+    "placeId": "qingbo_gate",
+    "station": "清波门",
+    "npc": "许仙",
+    "events": [
+      "event_address",
+      "event_medicine"
+    ],
+    "stories": [
+      "人妖殊途",
+      "断桥初遇"
+    ],
+    "action": "比对话本与京剧的地址，给每个地名标明版本与人物",
+    "options": [
+      "不同版本的称呼"
+    ],
+    "component": "阅读摘记",
+    "materials": [
+      "地址异文"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_rumor": {
+    "taskId": "task_rumor",
+    "name": "问清谁说的",
+    "taskType": "DIALOGUE",
+    "placeId": "qingbo_gate",
+    "station": "清波门",
+    "npc": "许仙",
+    "events": [
+      "event_rumor",
+      "event_medicine"
+    ],
+    "stories": [
+      "人妖殊途"
+    ],
+    "action": "区分本人担忧与旁人说法，围绕出处追问一次，可接受拒答",
+    "options": [
+      "不同版本的称呼",
+      "疑问来自谁"
+    ],
+    "component": "提问",
+    "materials": [
+      "地址异文",
+      "病后疑心"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_trust": {
+    "taskId": "task_trust",
+    "name": "近在一耐耐路",
+    "taskType": "DIALECT_TEXT",
+    "placeId": "qingbo_gate",
+    "station": "清波门",
+    "npc": "许仙",
+    "events": [
+      "event_trust"
+    ],
+    "stories": [
+      "人妖殊途",
+      "断桥初遇"
+    ],
+    "action": "选读杭州话表示路近的短句，辨认安慰与准确距离的差别，再决定是否转达",
+    "options": [
+      "只剩一点路",
+      "还要走很远",
+      "精确的一里路"
+    ],
+    "component": "释义及转述选择",
+    "materials": [
+      "柴担进城"
+    ],
+    "evidence": "释义及回应",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": "一耐耐路"
+  },
+  "task_brick": {
+    "taskId": "task_brick",
+    "name": "旧塔和今天",
+    "taskType": "READ",
+    "placeId": "leifeng_pagoda",
+    "station": "雷峰塔",
+    "npc": "白素贞",
+    "events": [
+      "event_brick"
+    ],
+    "stories": [
+      "人妖殊途",
+      "雷峰夕照"
+    ],
+    "action": "在带年代的资料中排木檐损毁、旧塔倒塌与重建，不触砖石",
+    "options": [
+      "历史图示",
+      "新旧塔对照"
+    ],
+    "component": "阅读摘记",
+    "materials": [
+      "木檐与塔芯",
+      "塔倒之日"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_version": {
+    "taskId": "task_version",
+    "name": "另一种收场",
+    "taskType": "CHOICE",
+    "placeId": "leifeng_pagoda",
+    "station": "雷峰塔",
+    "npc": "白素贞",
+    "events": [
+      "event_version"
+    ],
+    "stories": [
+      "人妖殊途",
+      "雷峰夕照"
+    ],
+    "action": "分辨镇塔与重聚分别属于哪一版，选择保留一个讲法或并列两说",
+    "options": [
+      "叙述来源",
+      "版本结局"
+    ],
+    "component": "对照与理由",
+    "materials": [
+      "塔下故事",
+      "另一种结尾"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_wish": {
+    "taskId": "task_wish",
+    "name": "塔外一愿",
+    "taskType": "WRITE",
+    "placeId": "leifeng_pagoda",
+    "station": "雷峰塔",
+    "npc": "白素贞",
+    "events": [
+      "event_wish"
+    ],
+    "stories": [
+      "断桥初遇",
+      "雷峰夕照",
+      "青白相伴"
+    ],
+    "action": "写一件自己愿意承担的事，决定是否让同伴知道",
+    "options": [
+      "天际线",
+      "叙述来源"
+    ],
+    "component": "私密创作与授权",
+    "materials": [
+      "斜照入景",
+      "塔下故事"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_inscription": {
+    "taskId": "task_inscription",
+    "name": "门堂各有名",
+    "taskType": "OBSERVE",
+    "placeId": "wansong_academy",
+    "station": "万松书院",
+    "npc": "梁山伯",
+    "events": [
+      "event_inscription"
+    ],
+    "stories": [
+      "同窗三载"
+    ],
+    "action": "从开放区读一处建筑标识，描述它怎样提示用途",
+    "options": [
+      "空间用途",
+      "建筑名"
+    ],
+    "component": "观察记录",
+    "materials": [
+      "书院三用",
+      "门堂殿"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_peer": {
+    "taskId": "task_peer",
+    "name": "同读不同意",
+    "taskType": "DIALOGUE",
+    "placeId": "wansong_academy",
+    "station": "万松书院",
+    "npc": "梁山伯",
+    "events": [
+      "event_peer",
+      "event_school"
+    ],
+    "stories": [
+      "十八相送",
+      "同窗三载"
+    ],
+    "action": "就同窗故事中求学与陪伴何者更重要交换看法，追问对方理由",
+    "options": [
+      "传说说明",
+      "讲述者"
+    ],
+    "component": "提问",
+    "materials": [
+      "三载同窗",
+      "口耳相承"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_page": {
+    "taskId": "task_page",
+    "name": "把缺页放回去",
+    "taskType": "CLUE",
+    "placeId": "wansong_academy",
+    "station": "万松书院",
+    "npc": "梁山伯",
+    "events": [
+      "event_page",
+      "event_school"
+    ],
+    "stories": [
+      "化蝶之约",
+      "十八相送",
+      "同窗三载"
+    ],
+    "action": "把书院传说、改编作品两张文字卡分别归类，写明缺少哪一类依据",
+    "options": [
+      "传说说明",
+      "表达媒介"
+    ],
+    "component": "线索选择及解释",
+    "materials": [
+      "三载同窗",
+      "同题异曲"
+    ],
+    "evidence": "选项及解释",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_mark": {
+    "taskId": "task_mark",
+    "name": "只有你认得的符号",
+    "taskType": "WRITE",
+    "placeId": "wansong_academy",
+    "station": "万松书院",
+    "npc": "梁山伯",
+    "events": [
+      "event_mark"
+    ],
+    "stories": [
+      "十八相送",
+      "同窗三载"
+    ],
+    "action": "借一处堂名的字形拟一个虚构记号，决定是否附解释，不在实物书写",
+    "options": [
+      "建筑名"
+    ],
+    "component": "私密创作与授权",
+    "materials": [
+      "门堂殿"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_hint": {
+    "taskId": "task_hint",
+    "name": "短桥与长话",
+    "taskType": "CHOICE",
+    "placeId": "long_bridge",
+    "station": "长桥",
+    "npc": "祝英台",
+    "events": [
+      "event_hint"
+    ],
+    "stories": [
+      "十八相送",
+      "同窗三载"
+    ],
+    "action": "把相送的反复理解为惜别、犹豫或未知，给出所依据的细节",
+    "options": [
+      "岸路延伸",
+      "反复意象"
+    ],
+    "component": "对照与理由",
+    "materials": [
+      "送别场景",
+      "十八的讲法"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_say_it": {
+    "taskId": "task_say_it",
+    "name": "把暗示说直",
+    "taskType": "DIALOGUE",
+    "placeId": "long_bridge",
+    "station": "长桥",
+    "npc": "祝英台",
+    "events": [
+      "event_say_it"
+    ],
+    "stories": [
+      "十八相送"
+    ],
+    "action": "请送行人澄清一个借景说法，也允许保留比喻",
+    "options": [
+      "岸路延伸",
+      "反复意象"
+    ],
+    "component": "提问",
+    "materials": [
+      "送别场景",
+      "十八的讲法"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_butterfly": {
+    "taskId": "task_butterfly",
+    "name": "离别的写法",
+    "taskType": "WRITE",
+    "placeId": "long_bridge",
+    "station": "长桥",
+    "npc": "祝英台",
+    "events": [
+      "event_butterfly"
+    ],
+    "stories": [
+      "化蝶之约",
+      "十八相送"
+    ],
+    "action": "借化蝶意象写一句留别，明确写给自己还是交给对方",
+    "options": [
+      "蝶意象"
+    ],
+    "component": "私密创作与授权",
+    "materials": [
+      "蝶的讲述"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_weather": {
+    "taskId": "task_weather",
+    "name": "雨晴两相宜",
+    "taskType": "READ",
+    "placeId": "sudi",
+    "station": "苏堤春晓",
+    "npc": "苏轼",
+    "events": [
+      "event_weather"
+    ],
+    "stories": [
+      "东坡湖上会友",
+      "隔代知音"
+    ],
+    "action": "对照两首湖上诗的题目，分辨天气与访友线索",
+    "options": [
+      "天色",
+      "诗题"
+    ],
+    "component": "阅读摘记",
+    "materials": [
+      "晴雨皆宜",
+      "雨中会友"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_channel": {
+    "taskId": "task_channel",
+    "name": "堤下的路",
+    "taskType": "OBSERVE",
+    "placeId": "sudi",
+    "station": "苏堤春晓",
+    "npc": "苏轼",
+    "events": [
+      "event_channel"
+    ],
+    "stories": [
+      "东坡治湖",
+      "湖山共鉴"
+    ],
+    "action": "在安全处看堤线、水域与通行关系，分开描述可见现象和工程资料",
+    "options": [
+      "堤岸延伸",
+      "远岸宽窄"
+    ],
+    "component": "观察记录",
+    "materials": [
+      "疏浚成堤",
+      "长堤分水"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_poem": {
+    "taskId": "task_poem",
+    "name": "一行赠答",
+    "taskType": "WRITE",
+    "placeId": "sudi",
+    "station": "苏堤春晓",
+    "npc": "苏轼",
+    "events": [
+      "event_poem",
+      "event_shore"
+    ],
+    "stories": [
+      "东坡治湖",
+      "东坡湖上会友",
+      "隔代知音"
+    ],
+    "action": "写下自己的湖景短句并标明原创，选择给友人还是给未来读者",
+    "options": [
+      "天色",
+      "诗题"
+    ],
+    "component": "私密创作与授权",
+    "materials": [
+      "晴雨皆宜",
+      "雨中会友"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_branch": {
+    "taskId": "task_branch",
+    "name": "枝间看水",
+    "taskType": "OBSERVE",
+    "placeId": "crane_pavilion",
+    "station": "放鹤亭",
+    "npc": "林逋",
+    "events": [
+      "event_branch"
+    ],
+    "stories": [
+      "孤山寻隐",
+      "隔代知音"
+    ],
+    "action": "不靠近树木，从公开步道找一段枝间空隙，无梅也可描述遮挡",
+    "options": [
+      "枝间空隙",
+      "树枝轮廓"
+    ],
+    "component": "观察记录",
+    "materials": [
+      "梅影入诗",
+      "岸边梅树"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_listen": {
+    "taskId": "task_listen",
+    "name": "容一刻安静",
+    "taskType": "LISTEN",
+    "placeId": "crane_pavilion",
+    "station": "放鹤亭",
+    "npc": "林逋",
+    "events": [
+      "event_listen"
+    ],
+    "stories": [
+      "孤山寻隐"
+    ],
+    "action": "在允许停驻处静听片刻，用文字辨环境声与静默，不录人声",
+    "options": [
+      "山居环境",
+      "亭名"
+    ],
+    "component": "听后记录",
+    "materials": [
+      "隐居孤山",
+      "以鹤传讯"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_visit": {
+    "taskId": "task_visit",
+    "name": "有客不必惊鹤",
+    "taskType": "CHOICE",
+    "placeId": "crane_pavilion",
+    "station": "放鹤亭",
+    "npc": "林逋",
+    "events": [
+      "event_visit"
+    ],
+    "stories": [
+      "孤山寻隐",
+      "隔代知音"
+    ],
+    "action": "读放鹤传讯逸闻后选择留字、静候或不打扰",
+    "options": [
+      "亭名"
+    ],
+    "component": "对照与理由",
+    "materials": [
+      "以鹤传讯"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_scroll": {
+    "taskId": "task_scroll",
+    "name": "隔卷和答",
+    "taskType": "WRITE",
+    "placeId": "crane_pavilion",
+    "station": "放鹤亭",
+    "npc": "林逋",
+    "events": [
+      "event_scroll"
+    ],
+    "stories": [
+      "孤山寻隐",
+      "隔代知音"
+    ],
+    "action": "在页面上区分原作者和后来的回应者，再另写自己的读后一句",
+    "options": [
+      "题跋作者",
+      "书影中的字距"
+    ],
+    "component": "私密创作与授权",
+    "materials": [
+      "卷后和诗",
+      "章法留白"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_wall": {
+    "taskId": "task_wall",
+    "name": "一字之别",
+    "taskType": "READ",
+    "placeId": "yue_temple",
+    "station": "岳王庙",
+    "npc": "岳飞",
+    "events": [
+      "event_wall"
+    ],
+    "stories": [
+      "岳飞忠义与后世纪念",
+      "湖山共鉴"
+    ],
+    "action": "静读照壁或公开释文，对比尽与精，分别标出出处",
+    "options": [
+      "首字差别"
+    ],
+    "component": "阅读摘记",
+    "materials": [
+      "尽忠与精忠"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_chronicle": {
+    "taskId": "task_chronicle",
+    "name": "墓与庙谁在先",
+    "taskType": "CLUE",
+    "placeId": "yue_temple",
+    "station": "岳王庙",
+    "npc": "岳飞",
+    "events": [
+      "event_chronicle"
+    ],
+    "stories": [
+      "岳飞忠义与后世纪念"
+    ],
+    "action": "依据资料给改葬与建庙排序，指出两者的时间差异",
+    "options": [
+      "纪年",
+      "建庙年代"
+    ],
+    "component": "线索选择及解释",
+    "materials": [
+      "改葬",
+      "先墓后庙"
+    ],
+    "evidence": "选项及解释",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_attribution": {
+    "taskId": "task_attribution",
+    "name": "谁在讲述",
+    "taskType": "CHOICE",
+    "placeId": "yue_temple",
+    "station": "岳王庙",
+    "npc": "岳飞",
+    "events": [
+      "event_attribution"
+    ],
+    "stories": [
+      "岳飞忠义与后世纪念",
+      "湖山共鉴"
+    ],
+    "action": "从生平、史书转引、后人题写中选出当前文字的性质",
+    "options": [
+      "导览分区",
+      "首字差别"
+    ],
+    "component": "对照与理由",
+    "materials": [
+      "空间分区",
+      "尽忠与精忠"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_resolve": {
+    "taskId": "task_resolve",
+    "name": "守护的对象",
+    "taskType": "WRITE",
+    "placeId": "yue_temple",
+    "station": "岳王庙",
+    "npc": "岳飞",
+    "events": [
+      "event_resolve"
+    ],
+    "stories": [
+      "岳飞忠义与后世纪念",
+      "湖山共鉴"
+    ],
+    "action": "静写自己想守护的人或事，区分个人感想与将军事迹",
+    "options": [
+      "祠墓位置",
+      "保护说明"
+    ],
+    "component": "私密创作与授权",
+    "materials": [
+      "南宋将领",
+      "保护沿革"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_lime": {
+    "taskId": "task_lime",
+    "name": "读石灰的比喻",
+    "taskType": "READ",
+    "placeId": "yu_shrine",
+    "station": "于谦祠",
+    "npc": "于谦",
+    "events": [
+      "event_lime"
+    ],
+    "stories": [
+      "于谦丹心"
+    ],
+    "action": "读作品概要，指出清白和石灰之间的比喻，不补写原句",
+    "options": [
+      "诗与物"
+    ],
+    "component": "阅读摘记",
+    "materials": [
+      "石灰寄志"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_defense": {
+    "taskId": "task_defense",
+    "name": "危局中的决定",
+    "taskType": "CLUE",
+    "placeId": "yu_shrine",
+    "station": "于谦祠",
+    "npc": "于谦",
+    "events": [
+      "event_defense"
+    ],
+    "stories": [
+      "于谦丹心",
+      "湖山共鉴"
+    ],
+    "action": "从事件说明中区分危局、反对南迁和守城行动",
+    "options": [
+      "名与字",
+      "事迹顺序"
+    ],
+    "component": "线索选择及解释",
+    "materials": [
+      "钱塘人",
+      "守城抉择"
+    ],
+    "evidence": "选项及解释",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_hand": {
+    "taskId": "task_hand",
+    "name": "作者与书者",
+    "taskType": "CHOICE",
+    "placeId": "yu_shrine",
+    "station": "于谦祠",
+    "npc": "于谦",
+    "events": [
+      "event_hand"
+    ],
+    "stories": [
+      "于谦丹心",
+      "湖山共鉴"
+    ],
+    "action": "根据可读资料标出诗作者、后世书者或尚难判定",
+    "options": [
+      "诗与物",
+      "题署"
+    ],
+    "component": "对照与理由",
+    "materials": [
+      "石灰寄志",
+      "后人书诗"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_inherit": {
+    "taskId": "task_inherit",
+    "name": "一件清白小事",
+    "taskType": "WRITE",
+    "placeId": "yu_shrine",
+    "station": "于谦祠",
+    "npc": "于谦",
+    "events": [
+      "event_inherit"
+    ],
+    "stories": [
+      "于谦丹心"
+    ],
+    "action": "静写今日能做到的一件公正小事，标为尚未实行",
+    "options": [
+      "事迹顺序",
+      "诗与物"
+    ],
+    "component": "私密创作与授权",
+    "materials": [
+      "守城抉择",
+      "石灰寄志",
+      "旌功旧名"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_byline": {
+    "taskId": "task_byline",
+    "name": "女侠的自号",
+    "taskType": "READ",
+    "placeId": "qiu_jin_tomb",
+    "station": "西泠桥·秋瑾墓",
+    "npc": "秋瑾",
+    "events": [
+      "event_byline"
+    ],
+    "stories": [
+      "鉴湖女侠"
+    ],
+    "action": "静读名号与刊名，分别标人物自称和出版物",
+    "options": [
+      "名号",
+      "刊名"
+    ],
+    "component": "阅读摘记",
+    "materials": [
+      "女侠之号",
+      "报纸与读者"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_years": {
+    "taskId": "task_years",
+    "name": "把年代放回去",
+    "taskType": "CLUE",
+    "placeId": "qiu_jin_tomb",
+    "station": "西泠桥·秋瑾墓",
+    "npc": "秋瑾",
+    "events": [
+      "event_years"
+    ],
+    "stories": [
+      "湖山共鉴",
+      "鉴湖女侠"
+    ],
+    "action": "比对留学和绍兴经历，区分活动地与纪念地",
+    "options": [
+      "年代",
+      "两地分工"
+    ],
+    "component": "线索选择及解释",
+    "materials": [
+      "留学与结社",
+      "绍兴与西泠"
+    ],
+    "evidence": "选项及解释",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_friend": {
+    "taskId": "task_friend",
+    "name": "身后的回声",
+    "taskType": "CHOICE",
+    "placeId": "qiu_jin_tomb",
+    "station": "西泠桥·秋瑾墓",
+    "npc": "秋瑾",
+    "events": [
+      "event_friend",
+      "event_memory"
+    ],
+    "stories": [
+      "湖山共鉴",
+      "鉴湖女侠"
+    ],
+    "action": "在友人营葬和后人纪念中选一种，说明谁在何时回应",
+    "options": [
+      "友人姓名",
+      "后世评价"
+    ],
+    "component": "对照与理由",
+    "materials": [
+      "友人相助",
+      "一九三九年的纪念"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  },
+  "task_reader": {
+    "taskId": "task_reader",
+    "name": "写给下一位读者",
+    "taskType": "WRITE",
+    "placeId": "qiu_jin_tomb",
+    "station": "西泠桥·秋瑾墓",
+    "npc": "秋瑾",
+    "events": [
+      "event_reader",
+      "event_memory"
+    ],
+    "stories": [
+      "湖山共鉴",
+      "鉴湖女侠"
+    ],
+    "action": "以今天读者身份写下愿意传递的事实和自己的感想，分两行",
+    "options": [
+      "刊名",
+      "后世评价"
+    ],
+    "component": "私密创作与授权",
+    "materials": [
+      "报纸与读者",
+      "一九三九年的纪念"
+    ],
+    "evidence": "自主文字",
+    "privacy": "私人文本",
+    "ai": "可选角色反馈",
+    "formal": "无",
+    "gap": "待正式实例与判定规则",
+    "phrase": ""
+  }
+}

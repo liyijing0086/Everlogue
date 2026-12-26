@@ -1,0 +1,98 @@
+{
+  "page": {
+    "opening": "你选了金钗，那只是你个人的选择。此刻塔外一愿，你辨的是“仅本人愿望”与“可见范围”。路近一句，你曾理解为只剩一点路，也曾转达，未确认送达。",
+    "guide": "请向对方求证一个字：你愿承担的事，写的是“愿”还是“愿”，可见范围是否只及你一人？",
+    "line": "“路近”二字，我读作一句安慰，也读作一句托付。你递来的消息我已收到。塔外这一愿，我想写一件自己愿意承担的事，只让同伴知道与否，由我定。你愿意先说说，这“近”字在你那里，是路近，还是心近？",
+    "previous": "测试已送达：路近是一句安慰。理解为只剩一点路；意向：转达，未确认送达"
+  },
+  "trace": [
+    {
+      "index": 2,
+      "actor": false,
+      "reasons": {
+        "m1": "score=7 selected",
+        "m2": "score=8 selected",
+        "m3": "score=11 selected"
+      }
+    },
+    {
+      "node": "opening",
+      "index": 2,
+      "attempt": 0,
+      "errors": [],
+      "basis": [
+        "m3",
+        "m2",
+        "m1"
+      ],
+      "repair": "只重写当前节点",
+      "ms": 5628,
+      "usage": {
+        "prompt_tokens": 582,
+        "completion_tokens": 105,
+        "total_tokens": 687,
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 326
+      },
+      "raw": "{\n  \"opening\": \"你选了金钗，那只是你个人的选择。此刻塔外一愿，你辨的是“仅本人愿望”与“可见范围”。路近一句，你曾理解为只剩一点路，也曾转达，未确认送达。\",\n  \"guide\": \"请向对方求证一个字：你愿承担的事，写的是“愿”还是“愿”，可见范围是否只及你一人？\",\n  \"refs\": [\"m1\", \"m2\"]\n}"
+    },
+    {
+      "index": 2,
+      "actor": true,
+      "reasons": {
+        "m1": "NPC_KNOWLEDGE_LEAK",
+        "m2": "NPC_KNOWLEDGE_LEAK",
+        "m3": "score=11 selected"
+      }
+    },
+    {
+      "node": "line",
+      "index": 2,
+      "attempt": 0,
+      "errors": [
+        "NPC_KNOWLEDGE_LEAK"
+      ],
+      "basis": [
+        "m3"
+      ],
+      "repair": "只重写当前节点",
+      "ms": 5405,
+      "usage": {
+        "prompt_tokens": 592,
+        "completion_tokens": 107,
+        "total_tokens": 699,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 592
+      },
+      "raw": "{\"line\":\"“路近是一句安慰”这话，我收到了，也记下了。眼下塔外这一愿，我只想写一件自己愿意承担的事，至于让不让同伴知道，还没定。地方流传本说白素贞被镇于塔下、许仙守塔，那是传说，不是塔史；我只转述已读段落，不替它作断。你愿意先说说，这一愿里哪一句，是你自己肯认下的？\",\"refs\":[\"m3\"]}"
+    },
+    {
+      "node": "line",
+      "index": 2,
+      "attempt": 1,
+      "errors": [],
+      "basis": [
+        "m3"
+      ],
+      "repair": "只重写当前节点",
+      "ms": 5148,
+      "usage": {
+        "prompt_tokens": 641,
+        "completion_tokens": 84,
+        "total_tokens": 725,
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 257
+      },
+      "raw": "{\"line\": \"“路近”二字，我读作一句安慰，也读作一句托付。你递来的消息我已收到。塔外这一愿，我想写一件自己愿意承担的事，只让同伴知道与否，由我定。你愿意先说说，这“近”字在你那里，是路近，还是心近？\", \"refs\": [\"m3\"]}"
+    },
+    {
+      "index": 2,
+      "actor": false,
+      "reasons": {
+        "m1": "score=7 selected",
+        "m2": "score=8 selected",
+        "m3": "score=11 selected"
+      }
+    }
+  ]
+}

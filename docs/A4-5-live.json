@@ -1,0 +1,852 @@
+{
+  "A_solver": {
+    "calls": [
+      {
+        "node": "planner",
+        "source": "SYNTHETIC",
+        "budget": 32,
+        "stops": [
+          "stop_0",
+          "stop_1"
+        ],
+        "tasks": [
+          2,
+          1
+        ]
+      },
+      {
+        "node": "culture",
+        "materials": [
+          [],
+          []
+        ]
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 683,
+          "completion_tokens": 431,
+          "total_tokens": 1114,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 683
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3093,
+        "proposal": {
+          "type": "Arc",
+          "size": 725
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 486,
+          "completion_tokens": 244,
+          "total_tokens": 730,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 486
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3151,
+        "proposal": {
+          "type": "Opening",
+          "size": 372
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 438,
+          "completion_tokens": 83,
+          "total_tokens": 521,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 438
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2030,
+        "proposal": {
+          "type": "Speech",
+          "size": 148
+        },
+        "conflicts": [],
+        "accepted": true
+      }
+    ],
+    "public": {
+      "source": "SYNTHETIC",
+      "identity": "取景人",
+      "title": "水纹折信",
+      "motive": "朋友的信里夹着一片湖的旧影，你想用取景框回应，却先要看清自己心里那封信的折痕。",
+      "goal": "在湖边选一处取景，让水纹替你决定先读哪一封。",
+      "introduction": "同一片水，有人看见涟漪，有人看见倒影。你带着朋友的信和一台旧相机，想拍下湖的两种记忆——但取景框里，先出现的是你自己的犹豫。",
+      "opening": "你站在湖岸，风把水纹推成细密的折线。朋友的信在口袋里，纸角被体温焐得发软。你举起相机，取景框里，近处的水纹碎成银鳞，远处却平得像一面旧镜。你忽然意识到，镜头对准哪里，信就朝哪边折。风又起，水纹换了方向，你拇指悬在快门上，迟迟没有落下。",
+      "speaker": "取景人",
+      "line": "我习惯把取景框当作心绪的显影液。湖面同一个角落，横构图是等待，竖构图是克制，压低地平线又像在藏起什么。你更想先试哪一种取景，再一起看它替你说出了什么？",
+      "guides": [
+        "先别急着按快门，沿着湖岸走几步，看水面的光斑怎样碎开又聚拢。选一个让你觉得“像信里某句话”的角落，再举起相机。",
+        "把镜头稍微抬高，让远岸的轮廓压进画面边缘。对比刚才那张，问问自己：同一片水，换一个高度，记忆的形状变了吗？"
+      ]
+    },
+    "privateArc": {
+      "thread": "水纹把同一片湖折成两封信",
+      "chapters": [
+        {
+          "chapterId": "stop_0",
+          "placeId": "p1",
+          "minutes": 9,
+          "goal": "从湖水的不同取景中辨认心境",
+          "transition": "两张照片之间，似乎还缺一个能把它们连起来的视角——去下一处水边看看。",
+          "tasks": [
+            {
+              "taskInstanceId": "item_0",
+              "taskId": "task2",
+              "eventId": "event6",
+              "materialId": "",
+              "guide": "先别急着按快门，沿着湖岸走几步，看水面的光斑怎样碎开又聚拢。选一个让你觉得“像信里某句话”的角落，再举起相机。"
+            },
+            {
+              "taskInstanceId": "item_1",
+              "taskId": "task0",
+              "eventId": "event0",
+              "materialId": "",
+              "guide": "把镜头稍微抬高，让远岸的轮廓压进画面边缘。对比刚才那张，问问自己：同一片水，换一个高度，记忆的形状变了吗？"
+            }
+          ]
+        },
+        {
+          "chapterId": "stop_1",
+          "placeId": "p4",
+          "minutes": 7,
+          "goal": "从湖水的不同取景中辨认心境",
+          "transition": "照片还留在相机里，要不要挑一张寄出去，由你决定。",
+          "tasks": [
+            {
+              "taskInstanceId": "item_2",
+              "taskId": "task3",
+              "eventId": "event12",
+              "materialId": "",
+              "guide": "站到水边，让倒影和实景各占一半。如果风来，等水纹把倒影揉皱再拍——那可能是朋友信里没写出来的部分。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "B_scholar": {
+    "calls": [
+      {
+        "node": "planner",
+        "source": "NARRATIVE_TEST",
+        "budget": null,
+        "stops": [
+          "test_duanqiao",
+          "test_qingbo_gate",
+          "test_leifeng_pagoda"
+        ],
+        "tasks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "node": "culture",
+        "materials": [
+          [
+            "duanqiao_k4",
+            "duanqiao_k5"
+          ],
+          [
+            "qingbo_gate_k3"
+          ],
+          [
+            "leifeng_pagoda_k4",
+            "leifeng_pagoda_k5"
+          ]
+        ]
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1274,
+          "completion_tokens": 578,
+          "total_tokens": 1852,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1146
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5611,
+        "proposal": {
+          "type": "Arc",
+          "size": 1023
+        },
+        "conflicts": [
+          {
+            "conflictType": "LOCATION",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "text",
+            "expectedValue": "只写本站当前可知内容，不断言结果或行程数字",
+            "actualValue": "受限表达",
+            "repairAdvice": "只改本段。按许可清单修正 text，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "repair",
+        "round": 1,
+        "index": 0,
+        "feedback": [
+          "LOCATION"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 793,
+          "completion_tokens": 226,
+          "total_tokens": 1019,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 793
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2755,
+        "proposal": {
+          "type": "Beat",
+          "size": 376
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 727,
+          "completion_tokens": 297,
+          "total_tokens": 1024,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 599
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2980,
+        "proposal": {
+          "type": "Opening",
+          "size": 426
+        },
+        "conflicts": [
+          {
+            "conflictType": "NPC_SCOPE",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "text",
+            "expectedValue": "只写本站当前可知内容，不断言结果或行程数字",
+            "actualValue": "受限表达",
+            "repairAdvice": "只改本段。按许可清单修正 text，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "opening",
+        "round": 1,
+        "index": 0,
+        "feedback": [
+          "NPC_SCOPE"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 769,
+          "completion_tokens": 319,
+          "total_tokens": 1088,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 257
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 4184,
+        "conflicts": [
+          {
+            "conflictType": "INVALID_JSON",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "opening",
+            "expectedValue": "valid schema",
+            "actualValue": "invalid",
+            "repairAdvice": "只改本段。按许可清单修正 opening，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "opening",
+        "round": 2,
+        "index": 0,
+        "feedback": [
+          "INVALID_JSON"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 770,
+          "completion_tokens": 294,
+          "total_tokens": 1064,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 258
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3184,
+        "proposal": {
+          "type": "Opening",
+          "size": 407
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 473,
+          "completion_tokens": 57,
+          "total_tokens": 530,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 345
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 1728,
+        "proposal": {
+          "type": "Speech",
+          "size": 117
+        },
+        "conflicts": [],
+        "accepted": true
+      }
+    ],
+    "public": {
+      "source": "NARRATIVE_TEST",
+      "identity": "书生",
+      "title": "断桥残雪：一伞两向",
+      "motive": "你带着两则传说摘记来到断桥，想弄清金钗与伞各自引出了怎样的情节，却不急着替谁确认心意。",
+      "goal": "从两则摘记中辨出金钗与伞各自引出的情节，暂不替谁确认心意。",
+      "introduction": "桥边残雪未消，湖面有风。你翻开摘记，两则传说各执一词：一则以金钗为引，一则以借伞为线。",
+      "opening": "你立在断桥残雪处，指腹压着书页，逐字比对两则摘记。一则说拾得金钗，引出相识；一则说同舟遇雨，借伞成缘。风从湖面来，吹得纸角微颤。你抬眼，桥上有伞影移动，伞面花纹模糊难辨。你低头再看摘记，墨字间似有缺漏。金钗与伞，各引出一段情节，却都未明说心意。你合上书，决定先辨清这两条线，再问来处。",
+      "speaker": "小青",
+      "line": "书生，你手里那两件东西，哪件是传说里的信物？别急着开口，先让我看清你打算怎么用。",
+      "guides": [
+        "书生合上笔记，指尖点着“金钗”二字：“同一座桥，有的本子说拾钗相识，有的说借伞再见。你手边若有摘记，不妨翻到那一页——先看它写的是哪一件信物，再想它把哪一步放在前头。”"
+      ]
+    },
+    "privateArc": {
+      "thread": "一把伞的开合，在湖面留下两种方向的涟漪。",
+      "chapters": [
+        {
+          "chapterId": "test_duanqiao",
+          "placeId": "duanqiao",
+          "minutes": null,
+          "goal": "从两则传说摘记里辨出金钗与伞各自引出的情节，暂不替谁确认心意。",
+          "transition": "湖风翻动书页，伞骨在亭角轻轻一响。书生把两段摘记并排放好，等你指出哪一句先落到纸上。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_token",
+              "taskId": "task_token",
+              "eventId": "event_token",
+              "materialId": "duanqiao_k4",
+              "guide": "书生合上笔记，指尖点着“金钗”二字：“同一座桥，有的本子说拾钗相识，有的说借伞再见。你手边若有摘记，不妨翻到那一页——先看它写的是哪一件信物，再想它把哪一步放在前头。”"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_qingbo_gate",
+          "placeId": "qingbo_gate",
+          "minutes": null,
+          "goal": "理解“一耐耐路”的口语含义，并决定是否转达给同伴。",
+          "transition": "书生望向远处塔影，说有些话像塔外的光，只照见轮廓。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_trust",
+              "taskId": "task_trust",
+              "eventId": "event_trust",
+              "materialId": "qingbo_gate_k3",
+              "guide": "书生轻声念出“一耐耐路”，又解释为“只剩一点路”。他问：若转述给旁人，是安慰还是精确的距离？"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "写下一件自己愿意承担的事，并决定是否让同伴知道。",
+          "transition": "书生将纸页折起，未看内容，只说：塔影会移，愿不必急着说。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "书生取出一页纸，说塔外一愿不必说给塔听。他问：你愿写一件自己承担的事吗？写与不写，都只由你定。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "B_painter": {
+    "calls": [
+      {
+        "node": "planner",
+        "source": "NARRATIVE_TEST",
+        "budget": null,
+        "stops": [
+          "test_duanqiao",
+          "test_qingbo_gate",
+          "test_leifeng_pagoda"
+        ],
+        "tasks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "node": "culture",
+        "materials": [
+          [
+            "duanqiao_k4",
+            "duanqiao_k5"
+          ],
+          [
+            "qingbo_gate_k3"
+          ],
+          [
+            "leifeng_pagoda_k4",
+            "leifeng_pagoda_k5"
+          ]
+        ]
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1282,
+          "completion_tokens": 516,
+          "total_tokens": 1798,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1154
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 4864,
+        "proposal": {
+          "type": "Arc",
+          "size": 944
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 718,
+          "completion_tokens": 400,
+          "total_tokens": 1118,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 590
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3763,
+        "proposal": {
+          "type": "Opening",
+          "size": 573
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 474,
+          "completion_tokens": 82,
+          "total_tokens": 556,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 346
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2240,
+        "proposal": {
+          "type": "Speech",
+          "size": 132
+        },
+        "conflicts": [],
+        "accepted": true
+      }
+    ],
+    "public": {
+      "source": "NARRATIVE_TEST",
+      "identity": "画师",
+      "title": "断桥拾钗",
+      "motive": "你站在桥头，看雨丝把湖面划成无数未闭合的弧。传说里，有人在这里拾起金钗，有人在这里借出伞——你想弄清，两件信物在故事里到底各管什么用。",
+      "goal": "从眼前可见的线索里，分辨金钗与伞在传说中的不同用途。",
+      "introduction": "断桥的雪早化了，只剩湿漉漉的石板。你支起画框，先定下远近——桥洞、湖面、远处模糊的柳线。传说有两个版本，一个说金钗引出相识，一个说借伞换来再见。你决定不替谁确认心意，只把看到的层次画下来。",
+      "opening": "你把画框立在桥栏边，先退两步看大形：桥洞是空的，湖面是平的，雨线斜斜地切过两者之间。有人从你身后走过，伞沿滴下的水在石板上溅开，又顺着坡流进湖里，画出一圈没闭合的弧。你低头调色，余光瞥见桥栏缝隙里卡着一点暗金——像是一截钗头，花纹被雨水泡得发乌。你没有伸手去够，只是把它在画面里的位置标了出来：它离桥洞很近，离水很远。另一边，有人把一把收拢的伞靠在桥柱上，伞柄朝外，像是等人来取。你退后一步，把这两样东西都框进构图里，心里盘算着：钗是拾来的，伞是借出的，它们在传说里，到底谁先谁后？",
+      "speaker": "小青",
+      "line": "画师，你手里那两件东西，先别急着摊开。断桥残雪，桥上人多眼杂。你是想先听我说说这信物的来历，还是自己先辨一辨？",
+      "guides": [
+        "先看桥面轮廓，再读两则摘记，标出金钗与伞在传说中的位置，决定哪处空白不画。"
+      ]
+    },
+    "privateArc": {
+      "thread": "伞沿滴落的雨线，在湖面画出一圈圈未闭合的弧。",
+      "chapters": [
+        {
+          "chapterId": "test_duanqiao",
+          "placeId": "duanqiao",
+          "minutes": null,
+          "goal": "辨明两件信物在传说中的不同用途。",
+          "transition": "桥上的空白处，或许藏着下一段路的线索。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_token",
+              "taskId": "task_token",
+              "eventId": "event_token",
+              "materialId": "duanqiao_k4",
+              "guide": "先看桥面轮廓，再读两则摘记，标出金钗与伞在传说中的位置，决定哪处空白不画。"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_qingbo_gate",
+          "placeId": "qingbo_gate",
+          "minutes": null,
+          "goal": "理解口语中的距离感，并选择是否传递。",
+          "transition": "城门的柴担声远了，塔影在夕照里浮出来。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_trust",
+              "taskId": "task_trust",
+              "eventId": "event_trust",
+              "materialId": "qingbo_gate_k3",
+              "guide": "先听一句杭州话，再对照城门旧事，判断‘一耐耐路’是安慰还是实指，决定是否转述。"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "辨明愿望的归属与可见范围。",
+          "transition": "塔影拉长，未闭合的弧线还留在湖面。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "先看塔的剪影随光线变化，再写一件自己愿承担的事，决定是否让同伴看见。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "B_other_task": {
+    "calls": [
+      {
+        "node": "planner",
+        "source": "NARRATIVE_TEST",
+        "budget": null,
+        "stops": [
+          "test_duanqiao",
+          "test_qingbo_gate",
+          "test_leifeng_pagoda"
+        ],
+        "tasks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "node": "culture",
+        "materials": [
+          [
+            "duanqiao_k1",
+            "duanqiao_k2",
+            "duanqiao_k3"
+          ],
+          [
+            "qingbo_gate_k3"
+          ],
+          [
+            "leifeng_pagoda_k4",
+            "leifeng_pagoda_k5"
+          ]
+        ]
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1318,
+          "completion_tokens": 555,
+          "total_tokens": 1873,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 934
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5054,
+        "conflicts": [
+          {
+            "conflictType": "INVALID_JSON",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "arc",
+            "expectedValue": "valid schema",
+            "actualValue": "invalid",
+            "repairAdvice": "只改本段。按许可清单修正 arc，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "arc",
+        "round": 1,
+        "index": 0,
+        "feedback": [
+          "INVALID_JSON"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1360,
+          "completion_tokens": 589,
+          "total_tokens": 1949,
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 208
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5750,
+        "proposal": {
+          "type": "Arc",
+          "size": 1030
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 766,
+          "completion_tokens": 300,
+          "total_tokens": 1066,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 382
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5916,
+        "proposal": {
+          "type": "Opening",
+          "size": 427
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 472,
+          "completion_tokens": 251,
+          "total_tokens": 723,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 216
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3351,
+        "conflicts": [
+          {
+            "conflictType": "INVALID_JSON",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "character",
+            "expectedValue": "valid schema",
+            "actualValue": "invalid",
+            "repairAdvice": "只改本段。按许可清单修正 character，不改既定行程。",
+            "retryable": true,
+            "owner": "character"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "character",
+        "round": 1,
+        "index": 0,
+        "feedback": [
+          "INVALID_JSON"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 514,
+          "completion_tokens": 133,
+          "total_tokens": 647,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 258
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2345,
+        "conflicts": [
+          {
+            "conflictType": "INVALID_JSON",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "character",
+            "expectedValue": "valid schema",
+            "actualValue": "invalid",
+            "repairAdvice": "只改本段。按许可清单修正 character，不改既定行程。",
+            "retryable": true,
+            "owner": "character"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "character",
+        "round": 2,
+        "index": 0,
+        "feedback": [
+          "INVALID_JSON"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 514,
+          "completion_tokens": 327,
+          "total_tokens": 841,
+          "prompt_cache_hit_tokens": 380,
+          "prompt_cache_miss_tokens": 134
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 3383,
+        "conflicts": [
+          {
+            "conflictType": "INVALID_JSON",
+            "chapterId": "test_duanqiao",
+            "taskInstanceId": null,
+            "violatedConstraint": "character",
+            "expectedValue": "valid schema",
+            "actualValue": "invalid",
+            "repairAdvice": "只改本段。按许可清单修正 character，不改既定行程。",
+            "retryable": true,
+            "owner": "character"
+          }
+        ],
+        "accepted": false
+      }
+    ],
+    "failure": "CONSTRAINT:INVALID_JSON"
+  }
+}

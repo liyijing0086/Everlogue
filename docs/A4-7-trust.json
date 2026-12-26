@@ -1,0 +1,17 @@
+{
+  "line": "“一耐耐路”，我方才听来，先是一怔，随后才敢复述：这像是说“只剩一点路”。可我又犯疑——这究竟是量路的远近，还是宽人的心？您既选了“只剩一点路”，又说“暂不转达”，那我倒想请教一句：在您看来，把这话说成路近，与拿它作安慰，界限该落在哪里？",
+  "usage": [
+    {
+      "usage": {
+        "prompt_tokens": 547,
+        "completion_tokens": 92,
+        "total_tokens": 639,
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 419
+      },
+      "ms": 4911,
+      "model": "deepseek-flash",
+      "status": "ok"
+    }
+  ]
+}
