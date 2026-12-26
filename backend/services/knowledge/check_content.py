@@ -7,6 +7,7 @@ from copy import deepcopy
 from pathlib import Path
 from urllib.parse import urlsplit
 from backend.models.planning import Character, Place, TaskTemplate
+from backend.content.schema import Story
 from backend.services.knowledge.catalogue import ROOT, KEYS, load, obj
 
 KINDS = dict(HISTORY="HISTORY", ART="POETRY", LEGEND="LEGEND", NATURE="LOCAL", LOCAL="LOCAL")
@@ -198,7 +199,8 @@ def check(data, v1=True):
     used_ends, supported = set(), set()
     for key, r in b.items():
         story = s[key]
-        fields(story, "storyId motif conflict emotion goal culture", "turns endings tags", "assetIds")
+        Story.model_validate(story)
+        fields(story, "storyId motif conflict emotion goal culture", "turns endings tags")
         fields(r, "category background intervention freedom", "placeIds")
         seq(r["roleIds"], key, players)
         seq(r["themeIds"], key, t)

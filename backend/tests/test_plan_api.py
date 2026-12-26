@@ -147,4 +147,4 @@ async def test_openapi(client):
     schema = (await client.get("/openapi.json")).json()
     operation = schema["paths"]["/plan"]["post"]
     assert set(operation["responses"]) == {"200", "400", "409", "422", "500", "503", "504"}
-    assert "/replan" not in schema["paths"]
+    assert "post" in schema["paths"]["/replan"]

@@ -6,6 +6,7 @@ from pathlib import Path
 from backend.content.causality import satisfied_group
 from backend.content.geography import GeographicPlace, minute_of_day
 from backend.content.reader import DEFAULT_ROOT
+from backend.content.schema import Substitution
 from backend.models.planning import PlanRequest, Proposal, ReplanRequest, Route
 from .graphs import build_graphs
 
@@ -41,7 +42,34 @@ class RouteChecker:
             return _failure("STALE_VERSION")
         if proposal.operation != ("REPLAN" if self.replan else "PLAN"):
             return _failure("WRONG_OPERATION")
-        report = self.check(proposal.remainingRoute, proposal.endingId)
+        if proposal.repair:
+            detail = proposal.repair
+            rules = {}
+            original = {t.taskInstanceId: (s.stopId, t.taskId, t.eventId)
+                        for s in self.replan.snapshot.route.stops for t in s.tasks}
+            targets = {t.taskInstanceId: (s.stopId, t.taskId, t.eventId)
+                       for s in proposal.remainingRoute.stops for t in s.tasks}
+            for change in detail.changes:
+                old, new = change.source, change.target
+                if (original.get(old.taskInstanceId) != (old.stopId, old.taskId, old.eventId)
+                        or targets.get(new.taskInstanceId) != (new.stopId, new.taskId, new.eventId)):
+                    return _failure("INVALID_BINDING")
+                if change.kind == "SUBSTITUTE":
+                    task = self.graphs.causality.nodes.get(("task", old.taskId))
+                    if not task or isinstance(change.basis, str):
+                        return _failure("INVALID_SUBSTITUTION")
+                    raw = change.basis.model_dump()
+                    if raw not in task["substitutions"]:
+                        return _failure("INVALID_SUBSTITUTION")
+                    rules[new.taskInstanceId] = Substitution.model_validate(raw)
+            route = None if detail.terminalOnly else proposal.remainingRoute
+            report = self.check_remainder(route, proposal.endingId, rules)
+            if report["valid"] and (detail.endPlaceId != report["endPlaceId"]
+                                    or detail.endWalkMinutes != report["endWalkMinutes"]
+                                    or [s.model_dump() for s in detail.stops] != report["stops"]):
+                return _failure("TIMING_MISMATCH")
+        else:
+            report = self.check(proposal.remainingRoute, proposal.endingId)
         if not report["valid"]:
             return report
         if proposal.preview.totalMinutes != report["totalMinutes"]:
@@ -52,6 +80,16 @@ class RouteChecker:
         return report
 
     def check(self, route: Route, ending_id: str) -> dict:
+        return self._replay(route.stops, ending_id, {})
+
+    def check_remainder(self, route: Route | None, ending_id: str,
+                        rules: dict[str, Substitution]) -> dict:
+        """Internal T2 replay. None means only the final connection remains."""
+        if not self.replan:
+            raise ValueError("replan context required")
+        return self._replay(route.stops if route else [], ending_id, rules)
+
+    def _replay(self, stops, ending_id, rules):
         repair = self.replan
         here = repair.currentPlaceId if repair else self.plan.startPlaceId
         end = self.plan.endPlaceId
@@ -91,7 +129,7 @@ class RouteChecker:
         initial = known.copy()
         elapsed = 0
         trace = []
-        for stop in route.stops:
+        for stop in stops:
             place = stop.placeId
             at = dict(stopId=stop.stopId, placeId=place)
             if repair and stop.stopId in repair.skipStopIds:
@@ -123,11 +161,20 @@ class RouteChecker:
                 if satisfied_group(groups, known) is None:
                     return _failure("CAUSAL_GAP", missingByGroup=_missing(groups, known), **where)
                 duration = nodes["task", task.taskId]["estimatedMinutes"]
+                rule = rules.get(task.taskInstanceId)
+                produced = event["producesFactIds"]
+                if rule is not None:
+                    if (task.taskId != rule.substituteTaskId or not set(rule.factIds) <= set(produced)
+                            or satisfied_group(rule.requiresAny, known) is None
+                            or any(nodes["fact", f]["acquisition"] == "CHOICE" for f in rule.factIds)):
+                        return _failure("INVALID_SUBSTITUTION", **where)
+                    produced = rule.factIds
+                    minutes += rule.extraMinutes
                 minutes += duration
                 if (place, task.taskId) in self.included_tasks:
                     included += duration
                 done.add(event_id)
-                known.update(event["producesFactIds"])
+                known.update(produced)
 
             location = self.places[place]
             overlap = min(location.visitMinutes, included)

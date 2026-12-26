@@ -1,5 +1,64 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-26 · P3.5 待办与 P4.2 接入
+
+| 负责人 | 待确认或交付 | 验收依据 |
+|---|---|---|
+| B 负责人 | 确定实际十站入口和主案例，提供已有测量表或获准使用的来源与时限，协调缺失数据采集 | 逐站核对坐标系、坐标、触发半径、开放、驻留、依据日期。按方向记录入口间分钟及证据，明确不可达方向 |
+| A 内容与客户端 | 对照 [候选清单](docs/B-P35-candidate.md)逐 ID 审核 40 项完成证据、拒绝和授权、15 项定向替代及 12 个结局，提供练习到正式接口的差异 | 标出必须亲见、可听闻、实际送达与可披露对象。练习完成不自动转为正式事实 |
+| B 工程 | 录入并验证数据、实现扩展证据判定与可信回执、复跑 AB3 和正式 T1/T2 | 以 bridge_meeting 对照身份、预算、跳站与拒绝，记录缺口与时间 |
+| AB 共同 | 核对修复前后与授权边界，记录日期、内容版本、校验值、参与人及结论 | 主线通过后签收、冻结 |
+
+### 动态行程调用顺序
+
+1. AppGraph 为每个已确认旅程保留一个 DynamicTripService。DynamicPlan.fromRoute 成功后用 copy 绑定 PackIdentity 和已确认 TripRevision，再调 TripService.startDynamic(plan, media, verifier)。旧两站走原 PersistedTripService。P4.1 无 pack 的内存样例仍可单独推进。
+2. TripViewModel 观察 observeTrip。绑定 pack 后每次提交携带 CommandToken(commandId, expected)，定位用 reportArrival(command, expected)。expected 从启动定位、展示对白或开始采集时捕获。重试沿用原编号和原载荷。严禁给旧事件补最新版本。
+3. 从 /replan 取 candidate 对象的 JSON，调用 previewRepair。拒绝即丢弃。显式同意才调用 confirm(commandId, candidateJson)。RepairVerifier 在两次调用中都须依据可信请求、原提案、内容、预算、权限和选择后果重新核对并解析实例，失配返回 null。默认拒绝。页面只展示获准字段。
+4. 以观察流中的 route、currentStopId、currentTaskInstanceId 为准。确认后取消旧定位和对白、清空旧任务草稿，重建目标与订阅。状态变化时按新版本重绑交互。STALE_VERSION 刷新重算，COMMAND_CONFLICT 提示命令编号冲突。重放回执仅供应答，禁止用它覆盖更新的快照。
+
+| 操作 | planVersion | stateVersion |
+|---|---|---|
+| 新建已确认旅程 | 默认 1 | 默认 1，已有版本按可信值传入 |
+| 有效到站、选择、任务、暂停、恢复或提前结束 | 保持 | +1 |
+| 采用不同的余程 | +1 | +1 |
+| 预览、拒绝、重放、业务重复、校验失败 | 保持 | 保持 |
+
+本卡只在内存记录成功命令与变更。旧档无需迁移，动态持久化见 P4.3。
+
+## 2026-12-26 · P4.1 调用迁移表
+
+| 消费方 | 旧两站 | 动态旅程 |
+|---|---|---|
+| AppGraph 与行程入口 | PersistedTripService 读原场景、剧本和事件 | 引入 everlogue.trip.dynamic.startDynamic。已确认的 route 由 DynamicPlan.fromRoute 读取，按 stopId、placeId、taskInstanceId 从可信绑定解析 Instance，匹配 taskId、eventId。传入已确认初始事实、定义和 EndingRule。调用 TripService.startDynamic(plan, media) 并按 tripId 持有返回的会话 |
+| TripViewModel 和到站页 | 观察旧 TripSnapshot | observeTrip() 读取 currentStopId 和 currentTaskInstanceId。调用 reportArrival，必要时 selectChoice，随后 submitTaskResult(InstanceCommand)。同站实例变化时保留到站，跨站等新到站。导航和收藏只读 |
+| TaskPane、练习与媒体 | 模板键读取历史结果 | 实例键读取 taskResults。动态正式输入支持已登记 PHOTO 和播毕 DIALECT。练习票据、文字释义与转达意愿均无正式提交资格。使用 pause、resume 和 endEarly 管理会话 |
+| 回顾和卡片 | 旧档使用 StoryCardDataReader | 仅 arrivals 是已到访，只有非空 endingId 可展示正式结局。ENDED_EARLY 保留已确认经历。回执待接入时不得把预计事实或意愿当作实际证明 |
+
+P4.1 使用进程内会话。旧档直接走原入口，无迁移。联调以 P3.4 交换样例四站六实例及错事件拒绝为准。A4 练习仍使用独立会话，正式接线依赖确认后的可信绑定。
+
+## 2026-12-26 · P1.2～P1.4 规则候选
+
+十站 90 方向待核，45 事件、53 事实、12 结局与 15 条定向替代已录入。替代仅补同源摘记。37 项 CONTENT_ONLY 仅供编审，A 请按 taskLinks 核实组件与判定，再由 B 接入。旧档沿用原契约。requiredConfirmations 仅在内容层使用，回执接入前禁止选取对应结局。先验 /plan，再验 A4 预览及已确认行程 /replan。
+
+联合环境 python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error 通过 381 项及 10 子测试。python -X utf8 -m backend.content.ab3 退出 1，299 项诊断，14 对均 503。逻辑可达 12 项。未验真机、真实模型、正式路线与签收。候选清单旧问题列表以当前预检为准。
+
+
+## 2026-12-26 · PR #21 联合入口
+
+使用两份 requirements 的联合环境，运行 python -X utf8 -m backend.content.ab3。按相同选择先请求 /plan，再以独立 X-A4-Session 请求 /a4/v2/preview，核对站序和时间。503 时保留未就绪提示，禁止使用 /a4/test-preview 替代正式候选。/replan 仍需可信已确认上下文。无页面字段或旧档变更。check_content 现接受 Story 的规则数组，A、B 需按 storyId 共同确认前置和结局条件。
+
+## 2026-12-26 · 十站候选资料
+
+places 已关联十站与 60 条文化资料。A 在目录读取时区分待核与可用，PENDING 的 visitMinutes 允许 null，不能转为零或启用定位。旧整数与已存路线照常读取。tasks 的三项 PHOTO 沿用 taskLinks 角色。先运行 backend.content.ab3，待 /plan 可用后再用 bridge_meeting 演练 /replan。请按 [候选表](docs/B-P35-candidate.md) 复核拒绝语义、选择权限、替代和结局，尤其 task_trust 不证明送达。
+
+## 2026-12-26 · 十站联合预检
+
+A 先核对 stations、taskLinks、endings 和主线授权条件，B 按 ID 补 places、方向成本与执行规则。再运行 python -X utf8 -m backend.content.ab3，核对十站、90 个方向和 14 组 /plan 结果。当前均返回 503 DATA_NOT_READY，页面保留未就绪提示。通过后双方复验主线及 /replan。无新增 HTTP 字段，页面与旧档无需迁移。
+
+## 2026-12-26 · P3.4 只读修复
+
+同步 planning.py 后，A 的 adapters/planning.py 用 replan → tool_request → POST /replan → check。按 [调用说明](docs/B-replan-api.md) 展示预览及待确认标志，丢弃不写入，终点标记不派发任务。旧提案无 repair 可读，旧 Android 存档不迁移。A4 暂不自动切换开发会话，待 TripService 接入可信读取后再联调。执行 pytest backend/tests/test_replan_api.py 可验证 27 分钟预览。
+
 ## 2026-12-22 · A3.5 与 B P2 同服联调
 
 - 安装两份 requirements 后按 [后端说明](backend/README.md) 启动 backend.joint_api:app，端口 8001。原 tools/start-a35.cmd 仍启动独立 A3 服务。两种方式勿同时占用该端口。

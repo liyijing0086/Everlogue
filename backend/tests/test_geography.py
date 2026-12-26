@@ -223,3 +223,13 @@ def test_cli_empty_then_complete(tmp_path):
         assert report["coverage"]["expected"] == size * (size - 1)
         if not size:
             assert report["coverage"]["verifiedRatio"] is None and not report["ready"]
+
+
+def test_unknown_dwell_is_only_valid_while_pending():
+    row = locations(6)[0]
+    row["visitMinutes"] = None
+    with pytest.raises(ValidationError):
+        SurveyLocation.model_validate(row)
+    row.update(coordinateStatus="PENDING", latitude=None, longitude=None,
+               coordinateSystem=None, triggerRadiusMeters=None)
+    assert SurveyLocation.model_validate(row).earliest_visit(600) is None

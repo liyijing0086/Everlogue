@@ -1,1 +1,1505 @@
-[]
+[
+  {
+    "placeId": "duanqiao",
+    "displayName": "断桥残雪",
+    "intro": "在桥外看堤线断续，分辨相遇和重逢。",
+    "meaning": "在桥外看堤线断续，分辨相遇和重逢。",
+    "restrictions": [
+      "勿在桥心停步，不要求积雪"
+    ],
+    "tags": [
+      "duanqiao"
+    ],
+    "observables": [
+      "堤桥相接处",
+      "桥面明暗",
+      "两侧岸线",
+      "信物描述",
+      "伞的流向",
+      "初遇和重逢的差别"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "断桥位于白堤东端，断桥残雪属于南宋西湖十景。",
+        "sourceUrls": [
+          "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "一种名称解释说，雪后向阳面先露出路面，白色长堤看似中断；并非唯一说法。",
+        "sourceUrls": [
+          "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "白堤分隔两侧水面，东端桥区有较开阔的看湖视角。",
+        "sourceUrls": [
+          "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "《韵味杭州》所录版本用许仙拾得金钗引出与白、青二人的相识。",
+        "sourceUrls": [
+          "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "这一版本写白娘子在同舟遇雨时借伞给许仙，归还成为再见的机会。",
+        "sourceUrls": [
+          "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "国家大剧院京剧版另有断桥重聚一幕，小青责许仙多疑，白素贞劝止。",
+        "sourceUrls": [
+          "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html",
+      "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm",
+      "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+    ],
+    "area": "白堤东端",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "qingbo_gate",
+    "displayName": "清波门",
+    "intro": "沿地名读城门旧事，比对信中地址。",
+    "meaning": "沿地名读城门旧事，比对信中地址。",
+    "restrictions": [
+      "只看公共标识，不寻访私人住宅"
+    ],
+    "tags": [
+      "qingbo_gate"
+    ],
+    "observables": [
+      "地名标志",
+      "水与城的方向",
+      "南山方向",
+      "位置说明",
+      "不同版本的称呼",
+      "疑问来自谁"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "清波门在吴越时为水门，南宋增筑杭城时是西侧城门之一。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "旧城用暗沟引湖水入城，清波门曾俗称暗门。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "旧时柴薪多经此门入城，杭州城门民谣也用柴担记清波门。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "地方报道记南山路西侧有古清波门遗址石碑，不能将它当作完整城楼。",
+        "sourceUrls": [
+          "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "冯梦龙话本写箭桥双茶坊巷口，田汉京剧则让许仙说家在清波门外。",
+        "sourceUrls": [
+          "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "国家大剧院京剧版写许仙醒后存疑，去金山寺寻求解释。",
+        "sourceUrls": [
+          "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm",
+      "https://pic.hangzhou.com.cn/hzyx/content/content_9017164.html",
+      "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+    ],
+    "area": "西湖东南岸",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "leifeng_pagoda",
+    "displayName": "雷峰塔",
+    "intro": "分别读塔的年代与塔下的传说。",
+    "meaning": "分别读塔的年代与塔下的传说。",
+    "restrictions": [
+      "不取砖、不越栏，塔内另核"
+    ],
+    "tags": [
+      "leifeng_pagoda"
+    ],
+    "observables": [
+      "塔身与檐",
+      "历史图示",
+      "新旧塔对照",
+      "天际线",
+      "叙述来源",
+      "版本结局"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "雷峰塔又称黄妃塔，旧塔为砖身木檐的楼阁式塔。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5138536.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "资料记载明嘉靖年间火毁木构后留下塔芯。",
+        "sourceUrls": [
+          "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "旧塔于1924年9月25日倒塌，今天的塔是后来重建的。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5138536.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "从长桥一带可取雷峰夕照之景，光线会改变塔的剪影。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "地方流传本叙述白素贞被镇于塔下，许仙守塔，是传说而非塔史。",
+        "sourceUrls": [
+          "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "国家大剧院此版京剧以断桥释疑、重整家园收束，与镇塔流传本有别。",
+        "sourceUrls": [
+          "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5138536.htm",
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115764.html",
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm",
+      "https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm",
+      "https://www.mct.gov.cn/ggfw/zyjzzt/yanchu/yanchuwqhg/202411/t20241107_956108.html"
+    ],
+    "area": "夕照山",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "wansong_academy",
+    "displayName": "万松书院",
+    "intro": "从门堂与讲学记录进入同窗想象。",
+    "meaning": "从门堂与讲学记录进入同窗想象。",
+    "restrictions": [
+      "不打扰教学和礼仪"
+    ],
+    "tags": [
+      "wansong_academy"
+    ],
+    "observables": [
+      "空间用途",
+      "建筑名",
+      "传说说明",
+      "表达媒介",
+      "讲述者",
+      "公开活动介绍"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "明清万松书院有讲学、祭祀及藏书等功能。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "仰圣门、明道堂与大成殿见于地方书院介绍。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "地方传说把梁祝三年同窗寄托在万松书院，不能当作真实学籍。",
+        "sourceUrls": [
+          "https://ori.hangzhou.com.cn/ornews/content/2021-02/09/content_7909636.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "梁祝故事有越剧、电影、小提琴协奏曲等改编。",
+        "sourceUrls": [
+          "https://www.ihchina.cn/Article/Index/detail?id=12188"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "梁祝是民间集体创作的口头传承作品，已列入国家级非遗名录。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/chengshi/content/2022-08/04/content_8322623.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "当地报道也提到书院的相亲文化，现代习俗与古代讲学有别。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2021-12/15/content_8119498.htm",
+      "https://ori.hangzhou.com.cn/ornews/content/2021-02/09/content_7909636.htm",
+      "https://www.ihchina.cn/Article/Index/detail?id=12188",
+      "https://hznews.hangzhou.com.cn/chengshi/content/2022-08/04/content_8322623.htm",
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+    ],
+    "area": "万松岭",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "long_bridge",
+    "displayName": "长桥",
+    "intro": "从短桥与长别的反差理解送行。",
+    "meaning": "从短桥与长别的反差理解送行。",
+    "restrictions": [
+      "岸上观察，不在桥面折返"
+    ],
+    "tags": [
+      "long_bridge"
+    ],
+    "observables": [
+      "地名",
+      "岸路延伸",
+      "反复意象",
+      "亭塔相对位置",
+      "水面波纹",
+      "蝶意象"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "LOCAL",
+        "text": "西湖东南角的长桥又被称作双投桥。",
+        "sourceUrls": [
+          "https://ori.hangzhou.com.cn/ornews/content/2021-02/09/content_7909636.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "杭州把长桥与梁祝十八相送联系起来，属于地方叙事。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "一种杭州讲法把十八解释为依依难舍、往返相送的次数，不能作为步行指令。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/chengshi/content/2022-08/04/content_8322623.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "长桥畔的夕照亭临水，提供隔湖看塔的参照。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "斜照时塔身轮廓和水中映影可同入一景，能见度取决于现场。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "杭州有关爱情文化的报道将化蝶作为梁祝传说意象，不能据此指认化蝶发生地。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://ori.hangzhou.com.cn/ornews/content/2021-02/09/content_7909636.htm",
+      "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm",
+      "https://hznews.hangzhou.com.cn/chengshi/content/2022-08/04/content_8322623.htm"
+    ],
+    "area": "西湖东南岸",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "sudi",
+    "displayName": "苏堤春晓",
+    "intro": "把湖景中的堤、桥看作治水与往来的线索。",
+    "meaning": "把湖景中的堤、桥看作治水与往来的线索。",
+    "restrictions": [
+      "远离车道，不靠近水沿"
+    ],
+    "tags": [
+      "sudi"
+    ],
+    "observables": [
+      "官职先后",
+      "天色",
+      "诗题",
+      "堤岸延伸",
+      "远岸宽窄",
+      "堤身今貌"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "苏轼早年任杭州通判，后来以知州身份再度到杭州。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/wghz/content/2020-11/16/content_7854443.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "《饮湖上初晴后雨》把西湖比作西子，晴与雨各有意味。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/wghz/content/2020-11/16/content_7854443.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "《与莫同年雨中饮湖上》以西湖雨景回应旧友相逢，不限定作于今天的苏堤。",
+        "sourceUrls": [
+          "https://z.hangzhou.com.cn/2022/syjy/content/content_8422087.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "苏轼主持治湖，挖出的淤泥和葑草用于筑堤。",
+        "sourceUrls": [
+          "https://z.hangzhou.com.cn/2021/syjy/content/content_8115752.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "苏堤纵贯湖面，东西两片水域尺度不同。",
+        "sourceUrls": [
+          "https://z.hangzhou.com.cn/2021/syjy/content/content_8115752.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "明代杨孟瑛疏浚时用部分材料加高拓宽苏堤。",
+        "sourceUrls": [
+          "https://hznews.hangzhou.com.cn/chengshi/content/2024-06/15/content_8744604_0.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://hznews.hangzhou.com.cn/wghz/content/2020-11/16/content_7854443.html",
+      "https://z.hangzhou.com.cn/2022/syjy/content/content_8422087.html",
+      "https://z.hangzhou.com.cn/2021/syjy/content/content_8115752.html",
+      "https://hznews.hangzhou.com.cn/chengshi/content/2024-06/15/content_8744604_0.htm"
+    ],
+    "area": "西湖堤线",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "crane_pavilion",
+    "displayName": "放鹤亭",
+    "intro": "用梅影和书迹理解来访与独处。",
+    "meaning": "用梅影和书迹理解来访与独处。",
+    "restrictions": [
+      "不折枝，不入墓园索迹"
+    ],
+    "tags": [
+      "crane_pavilion"
+    ],
+    "observables": [
+      "山居环境",
+      "枝间空隙",
+      "树枝轮廓",
+      "亭名",
+      "题跋作者",
+      "书影中的字距"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "北宋林逋在孤山隐居二十余年，能诗善书。",
+        "sourceUrls": [
+          "https://z.hangzhou.com.cn/2022/syjy/content/content_8420749.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "林逋咏梅以疏枝、水影与暗香传达梅姿。",
+        "sourceUrls": [
+          "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LOCAL",
+        "text": "2025年赏梅资料把放鹤亭附近列为孤山后山沿湖梅树集中处，不保证当日开花。",
+        "sourceUrls": [
+          "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "LEGEND",
+        "text": "逸闻说林逋外出时有客来访，童子便放鹤通知他归来。",
+        "sourceUrls": [
+          "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "林逋《自书诗帖》卷后有苏轼和诗，两人没有见过面。",
+        "sourceUrls": [
+          "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "书法研究者以疏朗的章法解读林逋书作，这是后人评论。",
+        "sourceUrls": [
+          "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://z.hangzhou.com.cn/2022/syjy/content/content_8420749.html",
+      "https://jrsh.hangzhou.com.cn/content/2025-02/17/content_8862030.html",
+      "https://www.zjskw.gov.cn/art/2025/10/29/art_1229536556_65693.html"
+    ],
+    "area": "孤山北麓",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "yue_temple",
+    "displayName": "岳王庙",
+    "intro": "区分将军生平、史书和后人题刻。",
+    "meaning": "区分将军生平、史书和后人题刻。",
+    "restrictions": [
+      "安静肃立，不拍祭扫者，不触碑"
+    ],
+    "tags": [
+      "yue_temple"
+    ],
+    "observables": [
+      "祠墓位置",
+      "纪年",
+      "建庙年代",
+      "导览分区",
+      "首字差别",
+      "保护说明"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "岳飞是南宋将领，杭州墓庙位于栖霞岭南麓。",
+        "sourceUrls": [
+          "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "1162年朝廷追复岳飞生前官职，以礼改葬于今址。",
+        "sourceUrls": [
+          "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "庙始建于1221年，晚于改葬。",
+        "sourceUrls": [
+          "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "墓园、忠烈祠和启忠祠承担不同的纪念功能。",
+        "sourceUrls": [
+          "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "资料引《宋史·何铸传》所记背字为尽忠报国，另述宋高宗手书精忠岳飞，二者应分读。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/cshz/content/2023-01/18/content_8451455_0.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "1961年岳飞墓被列为全国重点文物保护单位。",
+        "sourceUrls": [
+          "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/6b3b0b714b884edca52b04ae047686f1.pdf#page=1",
+      "https://www.hzzx.gov.cn/cshz/content/2023-01/18/content_8451455_0.htm"
+    ],
+    "area": "栖霞岭南麓",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "yu_shrine",
+    "displayName": "于谦祠",
+    "intro": "从诗作、祠名和守城记忆看民生抉择。",
+    "meaning": "从诗作、祠名和守城记忆看民生抉择。",
+    "restrictions": [
+      "静读，不组织表演或拓印"
+    ],
+    "tags": [
+      "yu_shrine"
+    ],
+    "observables": [
+      "名与字",
+      "事迹顺序",
+      "诗与物",
+      "祠名",
+      "沿革说明",
+      "题署"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "于谦字廷益，号节庵，明代钱塘人。",
+        "sourceUrls": [
+          "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785526.shtml"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "土木之变后，于谦反对南迁，组织北京保卫战。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5140517.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "《石灰吟》通过石灰表达清白之志，祠内介绍也以石灰造型呼应。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5140517.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "于谦祠始建于1489年，原名旌功祠。",
+        "sourceUrls": [
+          "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785526.shtml"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "今日所见建筑有清代同治年间重建的沿革，1998年重新开放。",
+        "sourceUrls": [
+          "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785526.shtml"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "POETRY",
+        "text": "杭州政协资料介绍祠内塑像背面配有徐向前书写的《石灰吟》，作者与书者不同。",
+        "sourceUrls": [
+          "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5140517.htm"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785526.shtml",
+      "https://www.hzzx.gov.cn/hzzx/content/2010-10/26/content_5140517.htm"
+    ],
+    "area": "三台山",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "placeId": "qiu_jin_tomb",
+    "displayName": "西泠桥·秋瑾墓",
+    "intro": "从办报、友人和墓地沿革理解行动与纪念。",
+    "meaning": "从办报、友人和墓地沿革理解行动与纪念。",
+    "restrictions": [
+      "静默，不摆拍、不献置物品、不打扰祭扫"
+    ],
+    "tags": [
+      "qiu_jin_tomb"
+    ],
+    "observables": [
+      "名号",
+      "年代",
+      "刊名",
+      "友人姓名",
+      "两地分工",
+      "后世评价"
+    ],
+    "cultureNotes": [
+      {
+        "kind": "HISTORY",
+        "text": "秋瑾自称鉴湖女侠，能诗词，会骑马击剑。",
+        "sourceUrls": [
+          "https://zjdy.zjdafw.gov.cn/art/2012/9/12/art_25_6531.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "秋瑾1904年赴日本留学，投身革命活动，后加入同盟会。",
+        "sourceUrls": [
+          "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "秋瑾在上海创办《中国女报》，倡导女权、宣传革命。",
+        "sourceUrls": [
+          "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "徐自华与秋瑾结为知己，后来参与为她在西湖畔营葬。",
+        "sourceUrls": [
+          "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "秋瑾在绍兴主持大通学堂，1907年在绍兴就义；西泠桥畔是纪念与安葬空间。",
+        "sourceUrls": [
+          "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "kind": "HISTORY",
+        "text": "湖南省文史研究馆所刊回忆记录周恩来1939年在绍兴题词勉励后人学习秋瑾。这是后世纪念，非二人会面。",
+        "sourceUrls": [
+          "https://css.hunan.gov.cn/css/tslm/hxws/wssy/201604/sxrj_18/201703/t20170324_4114557.html"
+        ],
+        "verificationStatus": "VERIFIED"
+      }
+    ],
+    "sourceUrls": [
+      "https://zjdy.zjdafw.gov.cn/art/2012/9/12/art_25_6531.html",
+      "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_8182.html",
+      "https://css.hunan.gov.cn/css/tslm/hxws/wssy/201604/sxrj_18/201703/t20170324_4114557.html"
+    ],
+    "area": "西泠桥畔",
+    "entrance": null,
+    "coordinateStatus": "PENDING",
+    "latitude": null,
+    "longitude": null,
+    "coordinateSystem": null,
+    "triggerRadiusMeters": null,
+    "openingHours": null,
+    "visitMinutes": null,
+    "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
+    "walkEdges": [
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
+  }
+]

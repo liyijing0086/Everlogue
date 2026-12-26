@@ -116,6 +116,8 @@ def preview_replacement(story: StoryDraft, original: Task, target: Task, *,
     for rule in original.substitutions:
         if rule.substituteTaskId != target.taskId:
             continue
+        if target.estimatedMinutes is None or target.taskType not in COMPONENTS:
+            continue
         cost = target.estimatedMinutes + rule.extraMinutes
         if cost > budget_minutes or satisfied_group(rule.requiresAny, known) is None:
             continue

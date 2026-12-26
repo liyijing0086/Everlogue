@@ -121,6 +121,31 @@ class Task(TaskTemplate, SourceRow):
     substitutions: list[Substitution] = Field(default_factory=list)
 
 
+class Interaction(SourceRow):
+    """Authoring contract only. Does not add a runtime submission capability."""
+    taskId: Id
+    displayName: Text
+    taskType: Literal["OBSERVE", "CHOICE", "CLUE", "DIALOGUE", "DIALECT_TEXT", "WRITE", "READ", "LISTEN"]
+    placeIds: Ids = Field(min_length=1)
+    roleIds: Ids = Field(min_length=1)
+    action: Text
+    observe: list[Text]
+    cultureLink: Text
+    meaning: Text
+    plotUses: list[Text]
+    tags: list[Text]
+    restrictions: list[Text]
+    phraseIds: Ids = Field(default_factory=list)
+    integration: Literal["CONTENT_ONLY"]
+    completion: Text
+    estimatedMinutes: Annotated[int, Field(gt=0)] | None
+    substitutions: list[Substitution] = Field(default_factory=list)
+
+    @property
+    def resultType(self):
+        return self.taskType + "_EVIDENCE"
+
+
 class Dialect(SourceRow):
     phraseId: Id
     displayName: Text
@@ -133,6 +158,10 @@ class Dialect(SourceRow):
     verificationStatus: Status
     sourceUrls: list[HttpUrl]
     sourceGap: Text | None = None
+
+
+class ContentEnding(Ending):
+    requiredConfirmations: Ids = Field(default_factory=list)
 
 
 class StoryDraft(SourceRow):
@@ -151,7 +180,7 @@ class StoryDraft(SourceRow):
     facts: list[Fact] = Field(default_factory=list)
     initialFactIds: Ids = Field(default_factory=list)
     events: list[Event] = Field(default_factory=list)
-    endingRules: list[Ending] = Field(default_factory=list)
+    endingRules: list[ContentEnding] = Field(default_factory=list)
 
 
 class Story(StoryDraft):

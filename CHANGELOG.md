@@ -1,5 +1,68 @@
 # 代码修改日志
 
+## 2026-12-26 · B P4.2 动态行程版本与确认
+
+- 动态 TripService 增加双版本、候选复核、命令重放和变更记录。采用 P0.4 确认、P3.4 修复样例，版本规则见 [交接](B-to-A-handoff.md)。
+- Android 59 项单测和 Debug 构建通过。旧版到站脚本首次因 JSON 迭代器类型编译失败，显式转为字符串后复跑通过。未验 Room 重启、正式 T2、真机定位和在线模型。
+
+## 2026-12-26 · B 同步 main #22 与 P4.1 动态任务
+
+- 合入 05e1fb2，保留双方日志，修正候选清单状态。TripService 增加动态旅程入口，按站和实例处理到站、选择、媒体结果、事实、暂停、恢复与结束。旧版存档按原路径回放。
+- [验收记录](docs/B-acceptance.md)含 Android 单测 54 项、Debug 构建、到站与旧档脚本、后端 390 项和 10 子测试通过。AB3 仍有 14 对 503。动态旅程仅在内存验证，正式地理、动态 Room、真机定位及在线模型待验。
+
+## 2026-12-26 · P1.2～P1.4 规则候选
+
+十站 90 方向待核，45 事件、53 事实、12 结局与 15 条定向替代已录入。替代仅补同源摘记。37 项 CONTENT_ONLY 仅供编审，A 请按 taskLinks 核实组件与判定，再由 B 接入。旧档沿用原契约。requiredConfirmations 仅在内容层使用，回执接入前禁止选取对应结局。先验 /plan，再验 A4 预览及已确认行程 /replan。
+
+联合环境 python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error 通过 381 项及 10 子测试。python -X utf8 -m backend.content.ab3 退出 1，299 项诊断，14 对均 503。逻辑可达 12 项。未验真机、真实模型、正式路线与签收。候选清单旧问题列表以当前预检为准。
+
+
+## 2026-12-26 · B 合并 main PR #21 与 A4 联合复验
+
+- 合并 bcadd33 与 084f2b4，保留双方记录和 A4、/plan、/replan 路由。知识库采用共享 Story 模型校验规则，AB3 对照正式规划与 A4 v2 预览。
+- 联合后端通过 381 项和 10 个子测试，Android 单测、Debug 构建和旧版到站回归通过。14 对正式请求一致返回 503，缺地理依据和机器规则。未验证真机、在线模型和正式 T2，未冻结。见 [复验](docs/B-acceptance.md)。
+
+## 2026-12-26 · B 十站候选数据和跨表预检
+
+- 合并 stations 和 culture 到 places，按 taskLinks 补三项摄影角色。Place 仅待核状态允许未知驻留时长。AB3 逐 ID 校验任务、事件和结局。更新候选摘要及交接。
+- [联合回归](docs/B-acceptance.md)通过 344 项和 10 个子测试。正式预检退出 1，14 个请求均 503，正式地理、机器规则与 AB 签收仍缺。未重测 Android、线上或真机。
+
+## 2026-12-26 · B 联合复查 P0.1～P3.5
+
+- backend/content 通用地点上限由 8 调至 10，兼容旧库。新增只读 ab3 预检与十站、单向缺边测试。无存档、页面或 API 变更。
+- [验收证据](docs/B-acceptance.md)记录联合回归 342 项及 10 子测试通过，Android 单测与构建、旧版到站脚本通过。正式库 72 项问题，14 组规划均 503，未验正式 T2、真机及真实模型，未推送。
+
+## 2026-12-26 · B P3.5 数据冻结复核与 T2 验收
+
+- 仅更新 [验收记录](docs/B-acceptance.md)、[候选清单](docs/B-P35-candidate.md)和周清单。记录 17 份 JSON 校验值与逐条限制，保留候选版。
+- A 目录通过，七表及任务检查报 72 项，地理发布失败，故事检查缺三类规则。正式 /plan 14 组均为 503 DATA_NOT_READY。合成 T2 专项 16 项、联合回归 341 项与 10 个子测试通过。
+- 正式可达性、替代与主线、AB 联审、Android 到站与持久化、备用剧本、真机定位及在线服务未验。
+
+
+## 2026-12-26 · B P3.4 重规划预览与可恢复性
+
+- 新增只读 /replan、可信记录读取与候选成对模拟，复用工作区已有 RepairDetails，补充补偿与终点接驳复核。同步样例和 [接口交接](docs/B-replan-api.md)。
+- pytest backend/tests/test_replan_api.py 通过 5 项。联合 pytest backend/tests backend/tests/plan_http_smoke.py 通过 341 项和 10 个子测试。
+- 仅用临时合成内容验证修复，正式库、真实存档和 Android 未联调。
+
+## 2026-12-22 · B P3.3 补偿检索与剩余旅程求解
+
+- 在 backend/repair 增加有向替代检索、剩余路线求解、差异和代价报告。复用 P2 约束与独立检查器，按规则限定预计证据和附加分钟，保留已完成历史、选择后果和原定结局。
+- P3 专项 pytest 通过 35 项，含新增 11 项。联合 pytest backend/tests backend/tests/plan_http_smoke.py 通过 336 项及 10 个子测试。见 [复核说明](docs/B-repair-solver.md)。
+- 仅验证合成修复案例。正式西湖内容、真实存档和手机修复未验，未新增 HTTP 接口。
+
+## 2026-12-22 · B P3.2 剩余剧情事实缺口分析
+
+- 新增 backend/repair/gaps.py 和 backend/tests/test_repair_gaps.py。按原路线对照扰动前后能执行的任务，逐组检查事实，追溯受影响的事件、选择后果及结局。保留同一事实的其他来源。
+- pytest backend/tests/test_repair_gaps.py backend/tests/test_repair_inputs.py 通过 24 项。联合 pytest backend/tests backend/tests/plan_http_smoke.py 通过 325 项及 10 个子测试。详见 [验收记录](docs/B-acceptance.md)。
+- 使用合成故事和显式选择后果规则。未验证正式西湖剧情、真实存档、替代检索或重新求解。未更改公共接口和 Android。
+
+## 2026-12-22 · B P3.1 冻结历史与归一化扰动
+
+- 新增 backend/repair/inputs.py、四类扰动样本和历史隔离测试。复用 Snapshot、Submission、ReplanRequest，按实例过滤任务，保留选择后果，单列已到访站未完成任务。
+- pytest backend/tests/test_repair_inputs.py 通过 16 项，联合 pytest backend/tests backend/tests/plan_http_smoke.py 通过 317 项与 10 个子测试。详见 [验收记录](docs/B-acceptance.md)。
+- 本次仅处理只读输入，未接入真实 TripService 存档、缺口分析、修复求解或 /replan。
+
 ## 2026-12-26 · A4-7C 与 A4-9A 交付复核
 
 更新 [AB 交接说明](docs/A4-AB-handoff.md)。提交前重跑后端 345 项及 10 个子测试、Android 49 项通过，Debug APK 全量构建通过。正式发布缺 6 个地点，设备截图和模型样例沿用此前验收。

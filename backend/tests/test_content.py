@@ -161,7 +161,7 @@ def test_research_invalid_sources_and_duplicate_ids(root):
 
 def test_too_many_formal_places_block_release(root, data):
     data["places"].extend(dict(data["places"][0], placeId=f"p{i}", walkEdges=[])
-                          for i in range(6, 9))
+                          for i in range(6, 11))
     write(root, data)
     report = load_content(root).report("release")
     assert not report["passed"]
@@ -276,3 +276,33 @@ def test_missing_and_malformed_files(root, raw):
     assert {i["file"] for i in report["issues"] if i["severity"] == "error"} == {
         f"{key}.json" for key in TABLES
     }
+
+
+def test_classic_ten_stations_and_directed_gaps(root, data):
+    from backend.content.ab3 import missing_geography
+
+    data["places"].extend(dict(data["places"][0], placeId=f"p{i}", walkEdges=[])
+                          for i in range(6, 10))
+    write(root, data)
+    report = load_content(root).report("release")
+    assert not any(i["field"] == "places" and "\u8d85\u8fc7" in i["reason"]
+                   for i in report["issues"])
+    stations = [{"placeId": f"s{i}"} for i in range(10)]
+    assert len(missing_geography(dict(stations=stations, places=[]))[1]) == 90
+    places = [dict(s, walkEdges=[{"toPlaceId": t["placeId"]} for t in stations if s != t])
+              for s in stations]
+    places[0]["walkEdges"].pop(0)
+    assert missing_geography(dict(stations=stations, places=places)) == ([], [("s0", "s1")])
+
+
+def test_ab3_rejects_wrong_ending_and_unbound_role():
+    from backend.content.ab3 import binding_gaps
+
+    data = dict(tasks=[dict(taskId="photo", roleIds=[])],
+                taskLinks=[dict(taskId="photo", roleIds=["artist"], adjudication="OK")],
+                storyLinks=[dict(storyId="lake", endingIds=["delivery"])],
+                endings=[dict(endingId="delivery")], events=[])
+    reports = {"lake": dict(events={}, endings={"intent": dict(status="REACHABLE")})}
+    gaps = binding_gaps(data, reports)
+    assert gaps["missingEndings"] == ["delivery"]
+    assert gaps["bindingErrors"] == {"photo": "ROLE_MISMATCH", "intent": "INVALID_ENDING_BINDING"}
