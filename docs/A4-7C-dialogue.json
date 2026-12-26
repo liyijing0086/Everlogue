@@ -1,0 +1,38 @@
+[
+  {
+    "question": "传说里的信物有哪几种？",
+    "line": "信物一说是他拾得金钗，另一版本则重聚时她责他多疑。你要问的是哪一版？",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 675,
+          "completion_tokens": 33,
+          "total_tokens": 708,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 291
+        },
+        "ms": 1544,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "question": "你刚才说的第一种和重逢有什么关系？",
+    "line": "“信物”二字，一版是他拾得金钗，一版是她责他多疑。你指的哪一版？",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 723,
+          "completion_tokens": 32,
+          "total_tokens": 755,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 339
+        },
+        "ms": 1644,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  }
+]

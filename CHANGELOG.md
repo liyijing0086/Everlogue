@@ -53,6 +53,20 @@
 - pytest backend/tests/test_repair_inputs.py 通过 16 项，联合 pytest backend/tests backend/tests/plan_http_smoke.py 通过 317 项与 10 个子测试。详见 [验收记录](docs/B-acceptance.md)。
 - 本次仅处理只读输入，未接入真实 TripService 存档、缺口分析、修复求解或 /replan。
 
+## 2026-12-26 · A4-7C 与 A4-9A 交付复核
+
+更新 [AB 交接说明](docs/A4-AB-handoff.md)。提交前重跑后端 345 项及 10 个子测试、Android 49 项通过，Debug APK 全量构建通过。正式发布缺 6 个地点，设备截图和模型样例沿用此前验收。
+
+## 2026-12-26 · A4-7C 补验与 A4-9A 旅程回顾
+
+补图片授权分析、三轮问答、静听计时和测试旅程总结，增加带隐私选项的 PNG 预览、相册保存及系统分享。后端 345 项和 10 个子测试、Android 49 项与 Debug 构建通过。A0 覆盖九类代表任务与白蛇传三站，读回五张 PNG。正式地点、结局、真机与跨设备撤回未验证。[验收](docs/A4-7C-acceptance.md) · [评测](docs/A4-9A-evaluation.md)。
+
+## 2026-12-26 · A4-7C 独立任务练习
+
+- Android Debug 新增按主题、身份和故事筛选的练习入口。A4 后端复用候选会话、任务证据与记忆组件，支持单项及同故事多站。未修改正式 TripService、B 端算法或存档格式。
+- python -m pytest backend/tests -q 通过 339 项及 10 个子测试。40 项模拟证据均通过接口往返，另测三个主题、两种身份的多站拒绝推进。Gradle assembleDebug 和 compileDebugUnitTestKotlin 成功。GradleWorkerMain 加载失败后用 JUnitCore 直接执行，48 项通过。
+- 未验证在线模型、设备交互、媒体识别及正式判定。模拟器无法获取硬件加速。检查入口和素材索引见 [任务练习说明](docs/A4-7C-task-engine.md)。
+
 ## 2026-12-26 · A4 汇总交接
 
 补充[AB 交接](docs/A4-AB-handoff.md)。本次重跑后端 336 项及 10 个子测试、Android 47 项通过，Debug APK 构建成功。正式发布检查仍缺 6 个地点。未重跑在线生成和现场验收。

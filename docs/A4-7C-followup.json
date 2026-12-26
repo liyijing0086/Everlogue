@@ -1,0 +1,17 @@
+{
+  "line": "第一种是拾得金钗，金钗只是引二人相识的由头，与重逢并无直接关系；重聚那版讲的是她责他多疑，两版不能混作一谈。",
+  "usage": [
+    {
+      "usage": {
+        "prompt_tokens": 736,
+        "completion_tokens": 47,
+        "total_tokens": 783,
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 224
+      },
+      "ms": 5139,
+      "model": "deepseek-flash",
+      "status": "ok"
+    }
+  ]
+}
