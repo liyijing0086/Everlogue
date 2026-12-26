@@ -149,6 +149,9 @@ class ConfirmationTest {
         budget = 30
         val after = (trip.confirm("ok", raw) as Outcome.Success).value
         assertEquals(TripRevision(3, 8), after.revision)
+        assertEquals(Outcome.Success(after), trip.confirm("ok", raw))
+        assertEquals(after, trip.observeTrip().first())
+        assertEquals(1, after.changes.size)
         assertEquals(before.taskResults, after.taskResults)
         assertEquals(before.arrivals, after.arrivals)
         assertEquals(before.choices, after.choices)

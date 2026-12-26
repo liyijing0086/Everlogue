@@ -151,3 +151,19 @@ route 内部将 WGS84/GCJ02 统一为 WGS84 后计算距离，地图展示再转
 ## 2026-12-26 · 动态行程 P4.2
 
 动态入口通过 PackIdentity 绑定内容，TripRevision 标识计划与状态。CommandToken 携带命令 ID 和操作依据。confirm 接收 P0.4 的 commandId 和 proposal JSON，P3.4 对应 response.candidate。成功返回含 revision、changes 和 route 的快照。旧两站仍按原契约回放。见 [动态入口交接](../../B-to-A-handoff.md)。
+
+## 2026-12-26 · P4.3 动态存档
+
+动态持久化入口为 PersistedDynamicTrips。绑定 pack 和 revision 的计划通过 startTrip 创建。resumeTrip 按 tripId 读档，观察通过 observeTrip。动态格式 dynamic-trip 的 saveVersion 为 1，独立于数据库和内容版本。旧两站仍走 PersistedTripService。见 [接入说明](../../B-to-A-handoff.md)。
+
+## P4.4 只读规划与反馈
+
+智能体通过 [工具契约](../../docs/B-agent-tools.md) 提交版本、授权操作和可选路线与引用。A 仅展示预览或冲突。B 复核可信内容和快照。游客确认后由 TripService 处理。旧档与公共 HTTP 类型沿用原格式。
+
+## P4.5 联合预览
+
+联合服务接收 text 与 base，按可信行程绑定下一站。候选仅供确认，拒绝与失败保持原状态，采用时由 TripService 核验并去重。旧两站沿用原签名。见 [调用样例](../../docs/B-joint-adjustment.md)。
+
+## P5.1 联合服务请求关联
+
+调试端可携带 X-Request-ID，联合入口对 32 位小写十六进制值原样回传，缺失或无效时分配新值。A 读取回包，B 按关联号定位请求。旧客户端可省略，原存档与业务版本继续适用。详见 [设备协议](../../docs/B-P51-connectivity.md)。

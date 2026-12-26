@@ -1,5 +1,25 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-27 · P5.1 设备连通与协议核对
+
+A 继续使用 A3ViewModel.kt 的 Debug 地址 http://127.0.0.1:8001 和原明文回环策略。网络层每次操作生成 UUID 去连字符的 32 位小写十六进制 X-Request-ID，连续工具调用共用，读取响应同名头。排错只显示阶段、HTTP 状态与关联号。旧存档和错误正文沿用既有契约。待 A 选定 USB 调试机后按 [设备说明](docs/B-P51-connectivity.md) 运行，提供机型、Android API、应用版本、脱敏 trace 及九行服务端记录。练习和正式内容按包 ID 区分。
+
+## 2026-12-27 · P4.5 联合入口与故障回退
+
+A 的调度端在读取确认版本后向联合服务 POST /a4/v2/adjust 发送 text 与 base，绑定可信本地记录。A 在 backend/agents/demo.py 使用可选的 skip_target、content_root 和在线 client。调度端可按 [联调说明](docs/B-joint-adjustment.md) 注入 proposal_editor，冲突仅修正一次。展示 preview、取舍和需确认标志，用户同意后交原候选给本地 TripService，重试复用 commandId。旧两站沿用旧版存档。用 30 分钟跳站和虚构 heard 验证，在线签收需留 intentSource=model 的脱敏证据。
+
+## 2026-12-27 · P4.4 工具联调
+
+A 在 backend/agents 的调度入口按用户已授权约束调用 adapters.planning.tool_request，再把原始模型 JSON 与可信请求分别传入 backend.api.agent_tools.review。仅转交 public()，本地保存成功候选。失败按 field、relatedIds 和 allowedChanges 纠正，再读取当前版本并复验。修正次数由 A 控制。用户确认时交 TripService 复核，旧两站无迁移。验收以 event12 缺证据、恢复前置后 27 分钟、虚构到访被拒及快照不变为准。详见 [接口与示例](docs/B-agent-tools.md)。
+
+## 2026-12-26 · P4.3 动态旅程接入
+
+1. A 在动态行程 ViewModel 使用 AppGraph.dynamicTrips(verifier)，传入依赖可信内容的本地 RepairVerifier。默认拒绝新提案。已确认的 DynamicPlan 必须绑定 pack 与 revision。首次调用 startTrip(plan)，成功后记住 tripId 和动态格式标志，订阅 observeTrip(tripId)。
+2. 重启调 resumeTrip(tripId) 加载快照，按 route、currentStopId、currentTaskInstanceId 和 phase 刷新界面、定位与对白。暂停的旅程由用户操作 resume(tripId, token) 才继续。旧两站通过原 trips 服务读取，Room v1 无需迁移。
+3. reportArrival、selectChoice、submitTaskResult、pause、resume 和 endEarly 沿用 P4.2 的版本要求。预览用 previewRepair(tripId, candidate)，拒绝时丢弃，确认用 confirm(tripId, commandId, candidate)。重复回执仅用于应答，当前状态以观察流为准。
+4. NOT_FOUND、UNSUPPORTED_FORMAT、INVALID_CONTENT、INVALID_HISTORY 或 STORAGE_FAILURE 时保留记录，提示重试或返回。观察异常为 TripReadException。禁止页面自行清库或新建同 ID 旅程覆盖错误。
+5. 联调运行 [Room 验收](docs/B-acceptance.md)，验证退出后恢复、旧档共存及回滚。当前提供 Debug 装配入口，页面接线、正式核验器与实际授权仍需联合验收。
+
 ## 2026-12-26 · P3.5 待办与 P4.2 接入
 
 | 负责人 | 待确认或交付 | 验收依据 |
