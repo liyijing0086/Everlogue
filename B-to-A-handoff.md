@@ -1,5 +1,9 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-26 · PR #21 联合入口
+
+使用两份 requirements 的联合环境，运行 python -X utf8 -m backend.content.ab3。按相同选择先请求 /plan，再以独立 X-A4-Session 请求 /a4/v2/preview，核对站序和时间。503 时保留未就绪提示，禁止使用 /a4/test-preview 替代正式候选。/replan 仍需可信已确认上下文。无页面字段或旧档变更。check_content 现接受 Story 的规则数组，A、B 需按 storyId 共同确认前置和结局条件。
+
 ## 2026-12-26 · 十站候选资料
 
 places 已关联十站与 60 条文化资料。A 在目录读取时区分待核与可用，PENDING 的 visitMinutes 允许 null，不能转为零或启用定位。旧整数与已存路线照常读取。tasks 的三项 PHOTO 沿用 taskLinks 角色。先运行 backend.content.ab3，待 /plan 可用后再用 bridge_meeting 演练 /replan。请按 [候选表](docs/B-P35-candidate.md) 复核拒绝语义、选择权限、替代和结局，尤其 task_trust 不证明送达。

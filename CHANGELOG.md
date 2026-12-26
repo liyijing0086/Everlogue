@@ -1,5 +1,10 @@
 # 代码修改日志
 
+## 2026-12-26 · B 合并 main PR #21 与 A4 联合复验
+
+- 合并 bcadd33 与 084f2b4，保留双方记录和 A4、/plan、/replan 路由。知识库采用共享 Story 模型校验规则，AB3 对照正式规划与 A4 v2 预览。
+- 联合后端通过 381 项和 10 个子测试，Android 单测、Debug 构建和旧版到站回归通过。14 对正式请求一致返回 503，缺地理依据和机器规则。未验证真机、在线模型和正式 T2，未冻结。见 [复验](docs/B-acceptance.md)。
+
 ## 2026-12-26 · B 十站候选数据和跨表预检
 
 - 合并 stations 和 culture 到 places，按 taskLinks 补三项摄影角色。Place 仅待核状态允许未知驻留时长。AB3 逐 ID 校验任务、事件和结局。更新候选摘要及交接。
@@ -40,6 +45,25 @@
 - 新增 backend/repair/inputs.py、四类扰动样本和历史隔离测试。复用 Snapshot、Submission、ReplanRequest，按实例过滤任务，保留选择后果，单列已到访站未完成任务。
 - pytest backend/tests/test_repair_inputs.py 通过 16 项，联合 pytest backend/tests backend/tests/plan_http_smoke.py 通过 317 项与 10 个子测试。详见 [验收记录](docs/B-acceptance.md)。
 - 本次仅处理只读输入，未接入真实 TripService 存档、缺口分析、修复求解或 /replan。
+
+## 2026-12-26 · A4 汇总交接
+
+补充[AB 交接](docs/A4-AB-handoff.md)。本次重跑后端 336 项及 10 个子测试、Android 47 项通过，Debug APK 构建成功。正式发布检查仍缺 6 个地点。未重跑在线生成和现场验收。
+
+## 2026-12-26 · A4-7B 跨景点连续叙事
+
+增加候选内旅程记忆、角色可见性、逐章修正、Android 前情及回顾、三组对照。[验收报告](docs/A4-7B-causal-narrative.md)。pytest 完整后端 336 项和 10 个子测试通过，Android 47 项与 Debug 构建通过，A0 走完三站；最后追加的超前行为检查在后端复验。正式路线、送达与持久化仍待 B。
+
+## 2026-12-24 · A4-7A 独立任务测试
+
+新增三站证据与角色反馈、40 项清单、录音试听。Python 333 项和 10 个子测试、Android 47 项、Debug 构建和 A0 三站通过。正式数据未就绪，其他任务及真机媒体待验证。见[记录](docs/A4-7A.md)。
+
+## 2026-12-24 · A4-5 候选与 AI 叙事预览
+
+- A4 新增带会话和版本检查的只读候选、独立西湖叙事测试入口和开场接口。保留原规划预览与 A3.5，候选不写入正式旅程。
+- LangGraph 调度行程读取、文化检索、导演与角色生成。按章节和任务实例核对结果，限制局部重试，分开大纲与开场字段要求。
+- Android 展示动机、目标、开场、角色及任务引导，可返回查看同一预览。启动器支持单独运行后端。
+- 增加回归、显式计费测试、[实测记录](docs/A4-5-narrative.md)及[三类任务证据建议](docs/A4-5-task-evidence.md)。合成 T1 和西湖叙事独立验证，正式西湖仍为 DATA_NOT_READY。
 
 ## 2026-12-22 · A4-1～4 联合只读规划和内容审查
 

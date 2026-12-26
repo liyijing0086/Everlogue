@@ -40,6 +40,7 @@ private class A3HttpError(val status: Int, message: String) : IllegalStateExcept
 
 class A3ViewModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("everlogue-a3", Application.MODE_PRIVATE)
+    private val session = java.util.UUID.randomUUID().toString().replace("-", "")
     private val host = "http://127.0.0.1:8001/a3"
     var catalog by mutableStateOf<JSONObject?>(null)
         private set
@@ -57,6 +58,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun request(path: String, body: JSONObject? = null): JSONObject {
         val con = URL(if (path.startsWith("/a4/")) host.removeSuffix("/a3") + path else host + path).openConnection() as HttpURLConnection
+        if (path.startsWith("/a4/")) con.setRequestProperty("X-A4-Session", session)
         con.connectTimeout = 5000
         con.readTimeout = 150_000
         con.instanceFollowRedirects = false
@@ -103,6 +105,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
                     canRetry = true
                 }
             } finally {
+                generating = false
                 busy = false
             }
         }
@@ -128,8 +131,58 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
     var t1 by mutableStateOf<JSONObject?>(null)
         private set
 
-    fun plan(body: JSONObject) = run({ t1 = it }) {
-        request("/a4/preview", body).also { validatePreview(it, body.getInt("minutes")) }
+    var story by mutableStateOf<JSONObject?>(null)
+        private set
+    var generating by mutableStateOf(false)
+        private set
+    private var previous: Pair<JSONObject, JSONObject?>? = null
+
+    fun plan(body: JSONObject) = run(::showPlan) {
+        request("/a4/v2/preview", body).also { validatePreview(it, body.getInt("minutes")) }
+    }
+
+    val testDrafts = mutableMapOf<String, String>()
+    var exercise by mutableStateOf<JSONObject?>(null)
+        private set
+    fun interact(attempt: JSONObject? = null) {
+        val candidate = t1 ?: return
+        val body = outlineBody(candidate).put("attempt", attempt)
+        run({ if (t1 === candidate) {
+            if (attempt?.optString("status") in listOf("NEXT","CANCELLED","REFUSED")) testDrafts.clear()
+            exercise = it
+        } }) { request("/a4/test-task", body) }
+    }
+
+    fun storyTest(role: String) = run(::showPlan) {
+        request("/a4/test-preview", JSONObject().put("role", role)).also {
+            require(it.getString("source") == "NARRATIVE_TEST")
+        }
+    }
+
+    private fun showPlan(data: JSONObject) {
+        data.getString("candidateRef")
+        data.getString("tripId")
+        previous = null
+        story = null
+        testDrafts.clear()
+        exercise = null
+        t1 = data
+    }
+
+    fun generate() {
+        val candidate = t1 ?: return
+        if (busy || story != null) return
+        generating = true
+        run({ story = it }) { request("/a4/outline", outlineBody(candidate)) }
+    }
+
+    val hasPrevious get() = previous != null
+    fun reopen() {
+        if (!busy) previous?.let { (plan, copy) ->
+            home()
+            t1 = plan
+            story = copy
+        }
     }
 
     fun restore() {
@@ -147,6 +200,8 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
     fun home() {
         if (!busy) {
             snapshot = null
+            t1?.let { previous = it to story }
+            story = null
             t1 = null
             error = ""
             retryAction = null

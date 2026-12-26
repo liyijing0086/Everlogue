@@ -10,7 +10,6 @@ from backend.api.plan import plan_source
 from backend.content.matrix import build_matrix
 from backend.content.story_check import check_stories
 from backend.content.task_check import check_tasks
-from backend.main import app
 from backend.services.knowledge.catalogue import load
 from backend.services.knowledge.check_content import check
 
@@ -59,7 +58,33 @@ def binding_gaps(data, story_reports):
                 missingEndings=sorted({e["endingId"] for e in data["endings"]} - reachable))
 
 
+async def probe_pair(client, request):
+    from uuid import uuid4
+
+    selection = dict(theme=request["themeId"], role=request["roleId"],
+                     start=request["startPlaceId"], end=request["endPlaceId"],
+                     startTime=request["startTime"], minutes=request["budgetMinutes"],
+                     preferences=request.get("preferences", []))
+    plan = await client.post("/plan", json=request)
+    preview = await client.post("/a4/v2/preview", json=selection,
+                                headers={"X-A4-Session": uuid4().hex})
+    body, view = plan.json(), preview.json()
+    status = body.get("status") or body.get("error", {}).get("code")
+    consistent = plan.status_code == preview.status_code
+    if plan.status_code == 200:
+        route = body["candidate"]["preview"]
+        consistent = consistent and bool(view.get("candidateRef")) and all(
+            view.get(key) == route[key] for key in ("totalMinutes", "placeIdsInOrder"))
+    else:
+        consistent = consistent and status is not None and status == view.get("code")
+    return dict(theme=selection["theme"], role=selection["role"], http=plan.status_code,
+                status=status, previewHttp=preview.status_code, previewCode=view.get("code"),
+                consistent=consistent)
+
+
 async def audit():
+    from backend.joint_api import app
+
     source = plan_source()
     data = load(source.root)
     inventory = check(data)
@@ -78,14 +103,12 @@ async def audit():
         for theme in data["themes"]:
             for role in theme["playableCharacterIds"]:
                 request.update(themeId=theme["themeId"], roleId=role)
-                response = await client.post("/plan", json=request)
-                probes.append(dict(theme=theme["themeId"], role=role,
-                                   http=response.status_code, status=response.json().get("status")))
+                probes.append(await probe_pair(client, request))
     ready = (tasks["passed"] and matrix["ready"] and matrix["passed"] and story["passed"]
              and not any(links.values())
              and len(data["stations"]) == 10 and not mismatch and not missing
              and any(p["http"] == 200 for p in probes)
-             and all(p["http"] < 500 for p in probes))
+             and all(p["consistent"] and p["http"] in (200, 409) for p in probes))
     return dict(preflightPassed=ready, inventory=inventory, placeIdMismatch=mismatch,
                 missingDirections=missing, matrixReady=matrix["ready"],
                 releaseIssues=len(tasks["issues"]), endingStatus=story["endingStatus"],

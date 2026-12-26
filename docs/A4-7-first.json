@@ -1,0 +1,109 @@
+[
+  {
+    "role": "scholar",
+    "index": 0,
+    "line": "伞？你先别急着问下去——那日同舟遇雨，借伞还伞，是《韵味杭州》所录的一种说法，可也有版本说是拾得金钗才结的缘。你要核的，究竟是哪一桩信物？",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 726,
+          "completion_tokens": 58,
+          "total_tokens": 784,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 726
+        },
+        "ms": 5534,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "role": "painter",
+    "index": 0,
+    "line": "伞？你先说清楚，你问的是哪一版——是拾金钗那版，还是同舟借伞那版？别拿一个说法当准数。",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 725,
+          "completion_tokens": 40,
+          "total_tokens": 765,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 725
+        },
+        "ms": 5291,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "role": "scholar",
+    "index": 0,
+    "line": "你提“金钗”——我读过的《韵味杭州》所录版本，确实以拾得金钗引出相识；另一版本却写同舟遇雨借伞。你手头那份，写的是哪一件？",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 727,
+          "completion_tokens": 32,
+          "total_tokens": 759,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 215
+        },
+        "ms": 4857,
+        "model": "deepseek-flash",
+        "status": "ok"
+      },
+      {
+        "usage": {
+          "prompt_tokens": 750,
+          "completion_tokens": 51,
+          "total_tokens": 801,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 238
+        },
+        "ms": 5655,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "role": "scholar",
+    "index": 1,
+    "line": "“只剩一点路”——我听着，倒像“只剩一点露”。先别急着转达，我想请问你：说这话的人，落款处可曾留下姓氏或记号？",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 692,
+          "completion_tokens": 43,
+          "total_tokens": 735,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 564
+        },
+        "ms": 5301,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "role": "scholar",
+    "index": 2,
+    "line": "“愿故人平安”——我听见了。只是这五字里，最要紧的是“故人”二字：你写它时，心里指的是谁？我不替你定，只问一句，好让这句话经得起追问。",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 747,
+          "completion_tokens": 53,
+          "total_tokens": 800,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 619
+        },
+        "ms": 5643,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  }
+]

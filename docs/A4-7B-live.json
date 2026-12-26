@@ -1,0 +1,843 @@
+[
+  {
+    "case": "A",
+    "mode": "A",
+    "page": {
+      "opening": "你立在清波门下，想起那句“近在一耐耐路”。书生校读时，把“一耐耐”圈了出来：是安慰的“不远”，还是量出来的“一担柴的路”？柴担入城的旧例，让这词有了两种读法。",
+      "guide": "你愿意先辨“耐”字，还是先问那担柴从哪来？",
+      "line": "“近在一耐耐路”——“耐”字，一作“奈”，一作“能”，各本不同。我读作“一歇歇”的“歇”，是路近，不是情近。许仙方才迟疑着复述来话，说“她讲近在一耐耐路”，我未敢替他定夺：这“耐”是安慰的“耐”，还是量路的“耐”？若只转述，便说“她说路近”，不添“不远”。清波门旧时柴担入城，民谣也以柴担记此门，路近与否，柴担最知。",
+      "previous": "从这里继续"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "no history"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 7865,
+        "usage": {
+          "prompt_tokens": 439,
+          "completion_tokens": 99,
+          "total_tokens": 538,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 439
+        },
+        "raw": "{\n  \"opening\": \"你立在清波门下，想起那句“近在一耐耐路”。书生校读时，把“一耐耐”圈了出来：是安慰的“不远”，还是量出来的“一担柴的路”？柴担入城的旧例，让这词有了两种读法。\",\n  \"guide\": \"你愿意先辨“耐”字，还是先问那担柴从哪来？\",\n  \"refs\": []\n}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 8017,
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 146,
+          "total_tokens": 624,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 478
+        },
+        "raw": "{\"line\": \"“近在一耐耐路”——“耐”字，一作“奈”，一作“能”，各本不同。我读作“一歇歇”的“歇”，是路近，不是情近。许仙方才迟疑着复述来话，说“她讲近在一耐耐路”，我未敢替他定夺：这“耐”是安慰的“耐”，还是量路的“耐”？若只转述，便说“她说路近”，不添“不远”。清波门旧时柴担入城，民谣也以柴担记此门，路近与否，柴担最知。\", \"refs\": []}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "no history"
+        }
+      }
+    ]
+  },
+  {
+    "case": "A",
+    "mode": "B",
+    "page": {
+      "opening": "你立在清波门下，旧时柴担入城的影子仿佛还在门洞间晃动。那句“一耐耐路”，你反复咀嚼：是安慰人“不远”的宽心话，还是实打实量出的几步路？书生校读字义，画师看构图，信使却只问这话从谁口出。",
+      "guide": "请先向对方求证“耐”字在此处的本义，再决定是否转达。",
+      "line": "“近在一耐耐路”这句，我读来“一耐耐”是杭州话里极近的意思，可“耐”字也有“忍耐”的释法，若作此解，便成了“近得只差一点耐性”，是安慰还是实指，我拿不准。许仙方才迟疑着复述来话，说“她讲近在一耐耐路”，落款却未细看，我也不敢替他断定是传闻还是亲历。清波门旧时柴薪多经此门入城，民谣也以柴担记此门，路近路远，倒可借柴担的脚程来校一校。",
+      "previous": "选择金钗；个人关注初次、相识"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 8406,
+        "usage": {
+          "prompt_tokens": 453,
+          "completion_tokens": 114,
+          "total_tokens": 567,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 197
+        },
+        "raw": "{\n  \"opening\": \"你立在清波门下，旧时柴担入城的影子仿佛还在门洞间晃动。那句“一耐耐路”，你反复咀嚼：是安慰人“不远”的宽心话，还是实打实量出的几步路？书生校读字义，画师看构图，信使却只问这话从谁口出。\",\n  \"guide\": \"请先向对方求证“耐”字在此处的本义，再决定是否转达。\",\n  \"refs\": []\n}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 7117,
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 154,
+          "total_tokens": 632,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 222
+        },
+        "raw": "{\"line\": \"“近在一耐耐路”这句，我读来“一耐耐”是杭州话里极近的意思，可“耐”字也有“忍耐”的释法，若作此解，便成了“近得只差一点耐性”，是安慰还是实指，我拿不准。许仙方才迟疑着复述来话，说“她讲近在一耐耐路”，落款却未细看，我也不敢替他断定是传闻还是亲历。清波门旧时柴薪多经此门入城，民谣也以柴担记此门，路近路远，倒可借柴担的脚程来校一校。\", \"refs\": []}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "A",
+    "mode": "ours",
+    "page": {
+      "opening": "你站在清波门下，湖风里混着柴担的气味。那句“近在一耐耐路”在耳边绕了又绕，像一句安慰，也像一句实指。你想起那枚金钗，想起初次相识时，谁也没把距离说死。",
+      "guide": "“一耐耐”究竟是多远？你若愿意，不妨向人求证这一个字。",
+      "line": "“一耐耐路”四字，我读作“路近”，可这“近”是安慰还是实指，尚须校读——许仙方才迟疑着复述来话，说湖上人惯以此语宽人心，我却未见原句出处。许仙，你转述时，可曾核过这话是谁说的、落款在何处？",
+      "previous": "选择金钗；个人关注初次、相识"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 9496,
+        "usage": {
+          "prompt_tokens": 453,
+          "completion_tokens": 99,
+          "total_tokens": 552,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 197
+        },
+        "raw": "{\"opening\": \"你站在清波门下，湖风里混着柴担的气味。那句“近在一耐耐路”在耳边绕了又绕，像一句安慰，也像一句实指。你想起那枚金钗，想起初次相识时，谁也没把距离说死。\", \"guide\": \"“一耐耐”究竟是多远？你若愿意，不妨向人求证这一个字。\", \"refs\": [\"m1\"]}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 7374,
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 88,
+          "total_tokens": 566,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 222
+        },
+        "raw": "{\"line\":\"“一耐耐路”四字，我读作“路近”，可这“近”是安慰还是实指，尚须校读——许仙方才迟疑着复述来话，说湖上人惯以此语宽人心，我却未见原句出处。许仙，你转述时，可曾核过这话是谁说的、落款在何处？\",\"refs\":[]}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "B",
+    "mode": "A",
+    "page": {
+      "opening": "你站在清波门下，耳边那句“一耐耐路”还悬着。它可以是宽慰，也可以是量过柴担的实指；你未开口，它便没有落定。",
+      "guide": "若愿，请向书生求证“耐”字在此处的写法与异文，再定是否转达。",
+      "line": "“近在一耐耐路”，这“耐耐”二字，我读来有两解：一说是“一点点”，是宽慰人的话；一说是“一程程”，是量路的实语。许仙方才迟疑着复述来话，先看落款，再核来意，倒像把这话当成了信札。我且问一句：您听这“耐耐”，是当安慰听，还是当路程听？",
+      "previous": "从这里继续"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "no history"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 7148,
+        "usage": {
+          "prompt_tokens": 439,
+          "completion_tokens": 79,
+          "total_tokens": 518,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 183
+        },
+        "raw": "{\"opening\":\"你站在清波门下，耳边那句“一耐耐路”还悬着。它可以是宽慰，也可以是量过柴担的实指；你未开口，它便没有落定。\",\"guide\":\"若愿，请向书生求证“耐”字在此处的写法与异文，再定是否转达。\",\"refs\":[]}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 7961,
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 106,
+          "total_tokens": 584,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 222
+        },
+        "raw": "{\"line\": \"“近在一耐耐路”，这“耐耐”二字，我读来有两解：一说是“一点点”，是宽慰人的话；一说是“一程程”，是量路的实语。许仙方才迟疑着复述来话，先看落款，再核来意，倒像把这话当成了信札。我且问一句：您听这“耐耐”，是当安慰听，还是当路程听？\", \"refs\": []}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "no history"
+        }
+      }
+    ]
+  },
+  {
+    "case": "B",
+    "mode": "B",
+    "page": {
+      "opening": "你站在清波门下，耳畔是“近在一耐耐路”的杭州话。书生翻开笔记，指着“一耐耐”三字：“耐，或作‘那’，或作‘乃’，皆言其近，然近到几分，各本不一。”他抬眼望你，等你定夺。",
+      "guide": "这“一耐耐”是安慰，还是确数？你打算如何转达？",
+      "line": "“近在一耐耐路”一句，我读作“近在咫尺”，可“一耐耐”是杭州话里极短的一段路，未必是安慰。许仙方才迟疑着复述：“她说，近在一耐耐路。”——这“耐”字，是“耐”还是“奈”，我尚要校一校。您听来，这“一耐耐”是宽心的话，还是量出来的路？",
+      "previous": "选择伞；个人关注重逢、借还"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 10299,
+        "usage": {
+          "prompt_tokens": 453,
+          "completion_tokens": 111,
+          "total_tokens": 564,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 197
+        },
+        "raw": "{\n  \"opening\": \"你站在清波门下，耳畔是“近在一耐耐路”的杭州话。书生翻开笔记，指着“一耐耐”三字：“耐，或作‘那’，或作‘乃’，皆言其近，然近到几分，各本不一。”他抬眼望你，等你定夺。\",\n  \"guide\": \"这“一耐耐”是安慰，还是确数？你打算如何转达？\",\n  \"refs\": [\"m1\"]\n}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 8925,
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 105,
+          "total_tokens": 583,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 222
+        },
+        "raw": "{\"line\": \"“近在一耐耐路”一句，我读作“近在咫尺”，可“一耐耐”是杭州话里极短的一段路，未必是安慰。许仙方才迟疑着复述：“她说，近在一耐耐路。”——这“耐”字，是“耐”还是“奈”，我尚要校一校。您听来，这“一耐耐”是宽心的话，还是量出来的路？\", \"refs\": []}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "B",
+    "mode": "ours",
+    "page": {
+      "opening": "你站在清波门下，湖风卷着柴担的旧尘。书生翻开一页笔记，指着“一耐耐路”四字，说“耐”可作“片刻”，也可作“一程”；安慰与实距，全看听者如何落笔。",
+      "guide": "你愿先校哪个字？",
+      "line": "“近在一耐耐路”的“耐”字，我手头两种抄本一作“耐”，一作“奈”，都读作杭州话的“一歇歇、一点点”。可这“一点点”是宽慰人的近，还是量出来的近，字面上分不清。许仙方才迟疑着复述来话，说清波门到湖边不过一耐耐路——这话若由我转达，怕把宽慰说成了确数。您读这句时，觉得该按宽慰听，还是按脚程听？",
+      "previous": "选择伞；个人关注重逢、借还"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 7547,
+        "usage": {
+          "prompt_tokens": 453,
+          "completion_tokens": 88,
+          "total_tokens": 541,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 197
+        },
+        "raw": "{\n  \"opening\": \"你站在清波门下，湖风卷着柴担的旧尘。书生翻开一页笔记，指着“一耐耐路”四字，说“耐”可作“片刻”，也可作“一程”；安慰与实距，全看听者如何落笔。\",\n  \"guide\": \"你愿先校哪个字？\",\n  \"refs\": []\n}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 7461,
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 128,
+          "total_tokens": 606,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 222
+        },
+        "raw": "{\"line\":\"“近在一耐耐路”的“耐”字，我手头两种抄本一作“耐”，一作“奈”，都读作杭州话的“一歇歇、一点点”。可这“一点点”是宽慰人的近，还是量出来的近，字面上分不清。许仙方才迟疑着复述来话，说清波门到湖边不过一耐耐路——这话若由我转达，怕把宽慰说成了确数。您读这句时，觉得该按宽慰听，还是按脚程听？\",\"refs\":[]}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "H",
+    "mode": "ours",
+    "page": {
+      "opening": "前一段经历暂且记下，新的疑问留待你判断。",
+      "guide": "选读杭州话表示路近的短句，辨认安慰与准确距离的差别，再决定是否转达。角色切入：标出可见线和空白，决定哪处不画",
+      "fallback": true,
+      "line": "先看近处：湖岸石阶到门洞，中间只隔一耐耐路；再往远，水色淡成空白。我若落笔，这一小段不画满，留白处才见路近。许仙方才迟疑着复述来话，我只记下话头，不替人传。您看这空白，是留作路近，还是留作未说？",
+      "previous": "选择金钗；个人关注初次、相识"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [
+          "ROLE_INCONSISTENCY"
+        ],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 5653,
+        "usage": {
+          "prompt_tokens": 455,
+          "completion_tokens": 118,
+          "total_tokens": 573,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 455
+        },
+        "raw": "{\n  \"opening\": \"你站在清波门前，视线先落在门洞的暗处，再移到石阶上被柴担磨出的浅痕。画师说，近处要留白，远处才见层次。那句“一耐耐路”的短句，像一道未干的墨线，悬在纸边。\",\n  \"guide\": \"先定边框：近处是柴担的影，远处是门洞的暗。哪一处不画，由你决定。\",\n  \"refs\": [\"m1\"]\n}"
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 1,
+        "errors": [
+          "ROLE_INCONSISTENCY"
+        ],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 8494,
+        "usage": {
+          "prompt_tokens": 486,
+          "completion_tokens": 111,
+          "total_tokens": 597,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 230
+        },
+        "raw": "{\n  \"opening\": \"你站在清波门下，看湖面被门洞裁成窄幅。近处柴担的影子斜斜拖过来，远处水光只剩一条亮线。画师说，先定边框，再补线——哪处留白，哪处不画，得由你定。\",\n  \"guide\": \"若你选读那句杭州话，先辨“一耐耐”是安慰还是距离；转达与否，由你决定。\",\n  \"refs\": []\n}"
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 2,
+        "errors": [
+          "ROLE_INCONSISTENCY"
+        ],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 7740,
+        "usage": {
+          "prompt_tokens": 486,
+          "completion_tokens": 110,
+          "total_tokens": 596,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 230
+        },
+        "raw": "{\n  \"opening\": \"你站在清波门下，先定边框：近处是门洞的暗，远处是湖面的亮。柴担的旧影已不在，只余门额上模糊的刻痕。画师说，空白处不画，那“一耐耐”的距离便悬在纸外。\",\n  \"guide\": \"不妨先问清“一耐耐”是几步路，再决定要不要把这句话转达给等信的人。\",\n  \"refs\": []\n}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 5178,
+        "usage": {
+          "prompt_tokens": 480,
+          "completion_tokens": 98,
+          "total_tokens": 578,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 480
+        },
+        "raw": "{\"line\":\"先看近处：湖岸石阶到门洞，中间只隔一耐耐路；再往远，水色淡成空白。我若落笔，这一小段不画满，留白处才见路近。许仙方才迟疑着复述来话，我只记下话头，不替人传。您看这空白，是留作路近，还是留作未说？\",\"refs\":[]}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "C",
+    "mode": "ours",
+    "page": {
+      "opening": "塔影斜落湖面，你提笔写下“愿”字，又觉此字可作私心，也可作公诺。金钗在袖中微凉，那点初识之意，你尚未说与同伴。",
+      "guide": "先辨“愿”字：是只许自己，还是愿人共见？",
+      "line": "「愿」字，我读作私心所系，非可示人之物。塔外一愿，我愿担下，却不知这字在旁人眼中，是独守还是共担。",
+      "previous": "理解为只剩一点路；意向：暂不转达，未确认送达。选择金钗；个人关注初次、相识"
+    },
+    "trace": [
+      {
+        "index": 2,
+        "actor": false,
+        "reasons": {
+          "m1": "score=7 selected",
+          "m2": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 2,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m2",
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 7188,
+        "usage": {
+          "prompt_tokens": 506,
+          "completion_tokens": 87,
+          "total_tokens": 593,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 378
+        },
+        "raw": "{\"opening\":\"塔影斜落湖面，你提笔写下“愿”字，又觉此字可作私心，也可作公诺。金钗在袖中微凉，那点初识之意，你尚未说与同伴。\",\"guide\":\"先辨“愿”字：是只许自己，还是愿人共见？\",\"refs\":[\"m1\",\"m2\"]}"
+      },
+      {
+        "index": 2,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK",
+          "m2": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 2,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 4857,
+        "usage": {
+          "prompt_tokens": 505,
+          "completion_tokens": 58,
+          "total_tokens": 563,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 377
+        },
+        "raw": "{\n  \"line\": \"「愿」字，我读作私心所系，非可示人之物。塔外一愿，我愿担下，却不知这字在旁人眼中，是独守还是共担。\",\n  \"refs\": []\n}"
+      },
+      {
+        "index": 2,
+        "actor": false,
+        "reasons": {
+          "m1": "score=7 selected",
+          "m2": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "D",
+    "mode": "ours",
+    "page": {
+      "opening": "你立在塔影里，夕照把砖缝染成旧纸色。那“愿”字在石上，有人读作私心，有人读作共担。你提笔时，风正翻动未干的墨。",
+      "guide": "请先辨一字：你写下的“愿”，是只给自己看，还是也肯让同伴读见？",
+      "line": "“愿”字，我读作只关己身、不假外求；可也有人解作一诺既出、便与同伴共担。我此刻在塔外落笔，想写一件自己愿意承担的事，却拿不准该不该让同伴知道——这一笔，是只写给自己，还是该让她看见？",
+      "previous": "理解为只剩一点路；意向：转达，未确认送达。选择金钗；个人关注初次、相识"
+    },
+    "trace": [
+      {
+        "index": 2,
+        "actor": false,
+        "reasons": {
+          "m1": "score=7 selected",
+          "m2": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 2,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m2",
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 6920,
+        "usage": {
+          "prompt_tokens": 504,
+          "completion_tokens": 103,
+          "total_tokens": 607,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 248
+        },
+        "raw": "{\n  \"opening\": \"你立在塔影里，夕照把砖缝染成旧纸色。那“愿”字在石上，有人读作私心，有人读作共担。你提笔时，风正翻动未干的墨。\",\n  \"guide\": \"请先辨一字：你写下的“愿”，是只给自己看，还是也肯让同伴读见？\",\n  \"refs\": [\"m1\", \"m2\"]\n}"
+      },
+      {
+        "index": 2,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK",
+          "m2": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 2,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 5592,
+        "usage": {
+          "prompt_tokens": 505,
+          "completion_tokens": 80,
+          "total_tokens": 585,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 249
+        },
+        "raw": "{\"line\":\"“愿”字，我读作只关己身、不假外求；可也有人解作一诺既出、便与同伴共担。我此刻在塔外落笔，想写一件自己愿意承担的事，却拿不准该不该让同伴知道——这一笔，是只写给自己，还是该让她看见？\",\"refs\":[]}"
+      },
+      {
+        "index": 2,
+        "actor": false,
+        "reasons": {
+          "m1": "score=7 selected",
+          "m2": "score=8 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "E",
+    "mode": "ours",
+    "page": {
+      "opening": "你站在塔外，风把湖面吹成碎金。你提笔写下一件愿意承担的事，却先停在一个字上：是“愿”，还是“缘”？两种释法都还留着。",
+      "guide": "请向对方求证这个字，并说明这一愿只由你本人承担、可见范围由你定。",
+      "line": "“塔外一愿”四字，我读来有两层：一为许愿者身在塔外，二为所愿只及塔外之人。然“外”字古本或作“上”，或作“前”，一字之差，愿之远近便不同。我手中这页是残抄，缺了题下小注，不敢定。诸位若见过别本，可肯告诉我，此处究竟作“外”还是作“上”？",
+      "previous": "测试已送达：路近是一句安慰。理解为只剩一点路；意向：转达，未确认送达"
+    },
+    "trace": [
+      {
+        "index": 2,
+        "actor": false,
+        "reasons": {
+          "m1": "score=7 selected",
+          "m2": "score=8 selected",
+          "m3": "score=11 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 2,
+        "attempt": 0,
+        "errors": [
+          "FUTURE_DISCLOSURE"
+        ],
+        "basis": [
+          "m3",
+          "m2",
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 5542,
+        "usage": {
+          "prompt_tokens": 519,
+          "completion_tokens": 106,
+          "total_tokens": 625,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 135
+        },
+        "raw": "{\n  \"opening\": \"你站在塔外，把“愿”字写进纸里，却先辨它的分量：是仅存于己心，还是已落在旁人可见的纸面。长桥方向的光正斜过来，塔影随夕照拉长，像一句未定稿的话。\",\n  \"guide\": \"请先确认：这纸上的“愿”字，你打算让同伴看见，还是只留在自己袖中？\",\n  \"refs\": []\n}"
+      },
+      {
+        "node": "opening",
+        "index": 2,
+        "attempt": 1,
+        "errors": [],
+        "basis": [
+          "m3",
+          "m2",
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 4235,
+        "usage": {
+          "prompt_tokens": 551,
+          "completion_tokens": 82,
+          "total_tokens": 633,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 167
+        },
+        "raw": "{\"opening\":\"你站在塔外，风把湖面吹成碎金。你提笔写下一件愿意承担的事，却先停在一个字上：是“愿”，还是“缘”？两种释法都还留着。\",\"guide\":\"请向对方求证这个字，并说明这一愿只由你本人承担、可见范围由你定。\",\"refs\":[]}"
+      },
+      {
+        "index": 2,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK",
+          "m2": "NPC_KNOWLEDGE_LEAK",
+          "m3": "score=11 selected"
+        }
+      },
+      {
+        "node": "line",
+        "index": 2,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m3"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 4233,
+        "usage": {
+          "prompt_tokens": 519,
+          "completion_tokens": 110,
+          "total_tokens": 629,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 135
+        },
+        "raw": "{\"line\": \"“塔外一愿”四字，我读来有两层：一为许愿者身在塔外，二为所愿只及塔外之人。然“外”字古本或作“上”，或作“前”，一字之差，愿之远近便不同。我手中这页是残抄，缺了题下小注，不敢定。诸位若见过别本，可肯告诉我，此处究竟作“外”还是作“上”？\", \"refs\": []}"
+      },
+      {
+        "index": 2,
+        "actor": false,
+        "reasons": {
+          "m1": "score=7 selected",
+          "m2": "score=8 selected",
+          "m3": "score=11 selected"
+        }
+      }
+    ]
+  },
+  {
+    "case": "F",
+    "mode": "ours",
+    "page": {
+      "opening": "你停在清波门下，柴担的影子斜过门槛。那句杭州话里的“一耐耐”，是安慰还是量过的路？你先前拒绝辨认，如今字义仍悬着，像湖面未散的雾。",
+      "guide": "若愿校读，请指出“一耐耐”该作何解，再定是否转达。",
+      "line": "“近在一耐耐路”——“耐”字一读为“近”，一读为“忍”，我暂不替它定音。许仙方才迟疑着复述来话，先看落款，再辨来意；我愿把这一句原样转给湖边人，但转达意愿不等于送达。您读这“耐”字，是当作路程，还是当作宽慰？",
+      "previous": "拒绝，未作辨认"
+    },
+    "trace": [
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      },
+      {
+        "node": "opening",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [
+          "m1"
+        ],
+        "repair": "只重写当前节点",
+        "ms": 3987,
+        "usage": {
+          "prompt_tokens": 449,
+          "completion_tokens": 87,
+          "total_tokens": 536,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 193
+        },
+        "raw": "{\"opening\":\"你停在清波门下，柴担的影子斜过门槛。那句杭州话里的“一耐耐”，是安慰还是量过的路？你先前拒绝辨认，如今字义仍悬着，像湖面未散的雾。\",\"guide\":\"若愿校读，请指出“一耐耐”该作何解，再定是否转达。\",\"refs\":[\"m1\"]}"
+      },
+      {
+        "index": 1,
+        "actor": true,
+        "reasons": {
+          "m1": "NPC_KNOWLEDGE_LEAK"
+        }
+      },
+      {
+        "node": "line",
+        "index": 1,
+        "attempt": 0,
+        "errors": [],
+        "basis": [],
+        "repair": "只重写当前节点",
+        "ms": 4429,
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 98,
+          "total_tokens": 576,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 222
+        },
+        "raw": "{\"line\": \"“近在一耐耐路”——“耐”字一读为“近”，一读为“忍”，我暂不替它定音。许仙方才迟疑着复述来话，先看落款，再辨来意；我愿把这一句原样转给湖边人，但转达意愿不等于送达。您读这“耐”字，是当作路程，还是当作宽慰？\", \"refs\": []}"
+      },
+      {
+        "index": 1,
+        "actor": false,
+        "reasons": {
+          "m1": "score=8 selected"
+        }
+      }
+    ]
+  }
+]

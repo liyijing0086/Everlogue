@@ -1,5 +1,14 @@
 # B 方开发验收记录
 
+## 2026-12-26 · PR #21 合入 B 后复验
+
+基线 B 084f2b4 与 origin/main bcadd33。保留 A 测试互动隔离，未以测试候选执行正式规划。以下从仓库根运行，Python 使用 A/B 联合环境。
+
+- `python -X utf8 -m pytest backend/tests/agents/test_joint_api.py -q -W error --tb=short` 3 项通过。合成输入真实求解，A4 与 /plan 同站序、同耗时，错误请求分路处理，校验器接受共享规则并拒绝残缺事件。
+- `python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short` 381 项及 10 个子测试通过。
+- `python -X utf8 -m backend.content.ab3` 以断桥到清波门 120 分钟、14 组主题身份对照 /plan 和 /a4/v2/preview。14 对均为 503 DATA_NOT_READY，consistent=true 仅表示结果一致，预检退出 1。新主线未提供核验入口、方向成本及正式任务、事件和结局规则。正式 T1、T2 与 AB 签收待补。
+- `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` 显示 BUILD SUCCESSFUL。`powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` 退出 0，旧流程模拟到站、备用剧本和归档恢复通过。未调用计费模型或验证真机定位、Room。
+
 ## 2026-12-26 · P1～P3.5 十站候选整合复验
 
 B 4e33d26 工作区。origin/feat/a4-5-narrative 在 c022d37 的 docs/A4-AB-handoff.md 指定 bridge_meeting 作为首个联调故事，task_token、task_trust、task_wish 仅开放测试。未并入后续阶段代码，未将意愿当作送达，未获正式 AB 签收。以下结果取代早前空 places 的快照。
