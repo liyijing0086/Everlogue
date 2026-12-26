@@ -9,15 +9,15 @@ B 4e33d26 工作区。未冻结，未获 AB 签收。仅核对 JSON 原始字节
 | [culture.json](../west-lake-content/culture.json) | 60 | `cc27024dac5c129eed0f4a3f98a0ac0812a7a6aa406ed7fff209085f0ce48732` |
 | [dialects.json](../west-lake-content/dialects.json) | 8 | `1a3f7c06b5184a7686192b32b86151851df8fe452297a5da179edeb8267c0c29` |
 | [endings.json](../west-lake-content/endings.json) | 12 | `86885f5ecbbcfede46eb74c3f24c6af566af3b8b91275fb632f13b1daba3e03f` |
-| [events.json](../west-lake-content/events.json) | 45 | `580bba318ebb8af4b1d97d5f466a0a76687c3620dea8f330851ec01b7e3e6139` |
-| [interactions.json](../west-lake-content/interactions.json) | 37 | `9377137c169196002419677e69db40b3eb7ff186daa9ec4d415d1ed2385b19d7` |
-| [places.json](../west-lake-content/places.json) | 10 | `2f34ee9b041ab32c9ffed42c42117751701243a0605bd594f6cc53ec1c9aef80` |
+| [events.json](../west-lake-content/events.json) | 45 | `872c7106f0bfa8d836e00207999ffdc284bab75cdf013f4e9cf8bd4d2bf336e6` |
+| [interactions.json](../west-lake-content/interactions.json) | 37 | `cdbb9aff7026ef33bf9b739d62ee8ab6011d233fea741d506a17fc07a94ef11e` |
+| [places.json](../west-lake-content/places.json) | 10 | `3996f016ae13e38807fae909b5d728b0f31b7b29fd5fd62917b6369e44db6d79` |
 | [profiles.json](../west-lake-content/profiles.json) | 13 | `ace838f65788384f1015bdfb2be615ff5cc94b00b9eba484d6e5400c38fb73f6` |
 | [sources.json](../west-lake-content/sources.json) | 25 | `d9f8ed8bbc4102af23d46fc2eae346fdb12651215e5c9137d766a18067ea744a` |
 | [stations.json](../west-lake-content/stations.json) | 10 | `2cd12954299973d317c970da5650e06b7ed2332948b6f66a2132fe1c0b219da2` |
-| [stories.json](../west-lake-content/stories.json) | 15 | `5f65f7ee27d425e362ca33e1b85086517165aa164aa16812c329f1f6cdbe8ecc` |
+| [stories.json](../west-lake-content/stories.json) | 15 | `206bffe4707a8cf8bd7a6fa2b5935f70bd5a0e4cf4f96c3583244987a048cf4f` |
 | [storyLinks.json](../west-lake-content/storyLinks.json) | 15 | `081fe71fef0e3538496a3b1d4b347de23e855a33953f37468cdb06cc8e04bba7` |
-| [taskLinks.json](../west-lake-content/taskLinks.json) | 40 | `f39304cefbeb94fde894c9c12681825c802f5ba798e27407bf10a516e04e34c0` |
+| [taskLinks.json](../west-lake-content/taskLinks.json) | 40 | `cc3e141222ef5f2bb00c1787d1744d11ed162706af4e5cbb87feaae9153952a3` |
 | [tasks.json](../west-lake-content/tasks.json) | 3 | `f3dd25ca2befb41e2fc423a11e6b1d7cb9c30104b01c6604932370581a4d70d4` |
 | [themes.json](../west-lake-content/themes.json) | 3 | `8716690be37f33d0f75a09b640b4fbe0ae4d338494d8852912a64b9092fa4071` |
 
@@ -472,50 +472,9 @@ B 4e33d26 工作区。未冻结，未获 AB 签收。仅核对 JSON 原始字节
 - `romance` 已收录
 - `patriotism` 已收录
 
-## 七表非素材问题
+## 当前诊断
 
-素材核权见 assets.json 分组。下列问题为十站合并后的重新检查结果。
-
-- places.json · duanqiao · [0].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · duanqiao · [0].entrance · 入口未知。核实实际步行起止入口
-- places.json · duanqiao · [0].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · qingbo_gate · [1].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · qingbo_gate · [1].entrance · 入口未知。核实实际步行起止入口
-- places.json · qingbo_gate · [1].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · leifeng_pagoda · [2].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · leifeng_pagoda · [2].entrance · 入口未知。核实实际步行起止入口
-- places.json · leifeng_pagoda · [2].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · wansong_academy · [3].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · wansong_academy · [3].entrance · 入口未知。核实实际步行起止入口
-- places.json · wansong_academy · [3].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · long_bridge · [4].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · long_bridge · [4].entrance · 入口未知。核实实际步行起止入口
-- places.json · long_bridge · [4].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · sudi · [5].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · sudi · [5].entrance · 入口未知。核实实际步行起止入口
-- places.json · sudi · [5].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · crane_pavilion · [6].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · crane_pavilion · [6].entrance · 入口未知。核实实际步行起止入口
-- places.json · crane_pavilion · [6].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · yue_temple · [7].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · yue_temple · [7].entrance · 入口未知。核实实际步行起止入口
-- places.json · yue_temple · [7].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · yu_shrine · [8].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · yu_shrine · [8].entrance · 入口未知。核实实际步行起止入口
-- places.json · yu_shrine · [8].openingHours · 没有可计算的时段。核实后补充开放窗口
-- places.json · qiu_jin_tomb · [9].coordinateStatus · 坐标待核。核验入口、坐标及半径
-- places.json · qiu_jin_tomb · [9].entrance · 入口未知。核实实际步行起止入口
-- places.json · qiu_jin_tomb · [9].openingHours · 没有可计算的时段。核实后补充开放窗口
-- tasks.json · task_silhouette · [0].placeIds · 依赖 leifeng_pagoda 待核。先核验目标记录
-- tasks.json · task_reflection · [1].placeIds · 依赖 long_bridge 待核。先核验目标记录
-- tasks.json · task_lake_frame · [2].placeIds · 依赖 sudi 待核。先核验目标记录
-- places.json · - · places · 目标 6，可用 0。补齐或核验 6 项
-- tasks.json · - · tasks · 目标 40，可用 0。补齐或核验 40 项
-- stories.json · - · facts · 目标 30，可用 0。补齐或核验 30 项
-- stories.json · - · events · 目标 40，可用 0。补齐或核验 40 项
-- tasks.json · - · substitutions · 目标 15，可用 0。补齐或核验 15 项
-- stories.json · - · endingRules · 目标 12，可用 0。补齐或核验 12 项
-- places.json · - · walkEdges · 目标 90，可用 0。补齐或核验 90 项
+见 B-acceptance.md 的规则候选复验。
 
 ## 结局联审表
 

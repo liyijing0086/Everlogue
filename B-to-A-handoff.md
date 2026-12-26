@@ -1,5 +1,12 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-26 · P1.2～P1.4 规则候选
+
+十站 90 方向待核，45 事件、53 事实、12 结局与 15 条定向替代已录入。替代仅补同源摘记。37 项 CONTENT_ONLY 仅供编审，A 请按 taskLinks 核实组件与判定，再由 B 接入。旧档沿用原契约。requiredConfirmations 仅在内容层使用，回执接入前禁止选取对应结局。先验 /plan，再验 A4 预览及已确认行程 /replan。
+
+联合环境 python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error 通过 381 项及 10 子测试。python -X utf8 -m backend.content.ab3 退出 1，299 项诊断，14 对均 503。逻辑可达 12 项。未验真机、真实模型、正式路线与签收。候选清单旧问题列表以当前预检为准。
+
+
 ## 2026-12-26 · PR #21 联合入口
 
 使用两份 requirements 的联合环境，运行 python -X utf8 -m backend.content.ab3。按相同选择先请求 /plan，再以独立 X-A4-Session 请求 /a4/v2/preview，核对站序和时间。503 时保留未就绪提示，禁止使用 /a4/test-preview 替代正式候选。/replan 仍需可信已确认上下文。无页面字段或旧档变更。check_content 现接受 Story 的规则数组，A、B 需按 storyId 共同确认前置和结局条件。

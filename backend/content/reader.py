@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from .causality import analyze
 from .task_rules import COMPONENTS, common_roles, replacement_pairs
-from .schema import TABLES, CandidatePlace
+from .schema import TABLES, CandidatePlace, Interaction
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2] / "west-lake-content"
 RESEARCH_MINIMUM = 20
@@ -193,6 +193,12 @@ class Content:
             for j, link in enumerate(obj.relationships):
                 self.ref(row, f"relationships[{j}].characterId", "characters", link.characterId,
                          required=False)
+        if isinstance(obj, Interaction):
+            self.issue(row, "integration", "扩展组件尚未开放正式提交", "核定成本并接入实例判定", "pending")
+            for phrase in obj.phraseIds:
+                self.ref(row, "phraseIds", "dialects", phrase)
+            if (obj.taskType == "DIALECT_TEXT") != bool(obj.phraseIds):
+                self.issue(row, "phraseIds", "文字方言需绑定短句", "核对任务类型与短句")
         if table == "walkEdges":
             self.ref(row, "toPlaceId", "places", obj.toPlaceId)
         if table == "substitutions":
@@ -250,6 +256,9 @@ class Content:
                 self.issue(row, "openingHours", "没有可计算的时段", "核实后补充开放窗口", "pending")
             elif obj.coordinateStatus == "VERIFIED" and obj.earliest_visit(0) is None:
                 self.issue(row, "visitMinutes", "驻留时间超过每个开放窗口", "核对时段和驻留时间")
+        if table == "endingRules" and obj.requiredConfirmations:
+            self.issue(row, "requiredConfirmations", "待核对可信回执：" + ", ".join(obj.requiredConfirmations),
+                       "接入对应历史校验前不得授予结局", "pending")
         if table == "walkEdges" and obj.source in ("ESTIMATED", "PENDING"):
             self.issue(row, "source", "方向时间待核", "补充实测或获准的步行成本及依据", "pending")
 
@@ -398,6 +407,9 @@ def load_content(root: Path = DEFAULT_ROOT) -> Content:
     content = Content(root)
     for table, (key, model) in TABLES.items():
         content.load_table(table, key, model)
+    extensions = root / "interactions.json"
+    if extensions.exists() and (root / "taskLinks.json").exists():
+        content.load_table("tasks", "taskId", Interaction, extensions)
     content.check_assets()
     for table in (*TABLES, "walkEdges", "cultureNotes", "facts", "events", "endingRules", "substitutions"):
         for row in content.rows[table]:

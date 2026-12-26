@@ -1,17 +1,1805 @@
 [
-  {"storyId":"bridge_meeting","motif":"断桥初遇","conflict":"认出信物是否就能替人确认心意","emotion":"好奇到信任","goal":"辨认相助的本意","turns":["湖上偶遇，版本里的金钗或伞引出交谈","辨线索或问来处"],"endings":["resonance","blank_invite","umbrella","lake_message","brief_love"],"culture":"借伞方向随版本，不作史实","tags":["friendship","romance","传说"]},
-  {"storyId":"green_white","motif":"青白相伴","conflict":"保护是否越过对方意愿","emotion":"担心到尊重","goal":"给护友划界","turns":["同行者在危急时刻彼此相护","说明授权或暂时守密"],"endings":["resonance","part_friends","blank_invite","lake_message","brief_love","held_letter"],"culture":"小青与白素贞是不同主体","tags":["friendship","romance","传说"]},
-  {"storyId":"between_worlds","motif":"人妖殊途","conflict":"陌生消息是否胜过日常相处","emotion":"疑虑到愿意倾听","goal":"决定追问还是保留判断","turns":["药铺相处与身份传闻交织","比对书信或还原当面说法"],"endings":["lake_message","brief_love","held_letter"],"culture":"不得混写不同版本的显形缘由","tags":["romance","传说"]},
-  {"storyId":"sunset_vow","motif":"雷峰夕照","conflict":"相守是否只能用等待表达","emotion":"思念到自决","goal":"给约定一种可承担的形式","turns":["镇塔叙述与今日塔影重叠","留愿或改约"],"endings":["lake_message","brief_love","held_letter"],"culture":"塔史不能证明镇塔真实","tags":["romance","传说"]},
-  {"storyId":"classmates","motif":"同窗三载","conflict":"彼此记得的是否同一处细节","emotion":"生疏到相知","goal":"找出共读的记号","turns":["传说把同窗求学寄托于书院","校页或询问"],"endings":["resonance","meet_again","part_friends","blank_invite","lake_message","brief_love"],"culture":"书院建造年代不证明人物到过","tags":["friendship","romance","传说"]},
-  {"storyId":"farewell","motif":"十八相送","conflict":"委婉的比喻能否传达本意","emotion":"不舍到坦诚","goal":"决定要不要说破","turns":["桥边景物成了临别试探","解暗示或交还解释权"],"endings":["resonance","part_friends","blank_invite","lake_message","brief_love","held_letter"],"culture":"十八相送不是实测距离","tags":["friendship","romance","传说"]},
-  {"storyId":"butterfly","motif":"化蝶之约","conflict":"如何讲遗憾而不强求圆满","emotion":"惋惜到接纳","goal":"改写一段寄语","turns":["后世用化蝶寄托相守愿望","署名或不寄"],"endings":["lake_message","brief_love","held_letter"],"culture":"不把悲剧当现实倡议","tags":["romance","传说"]},
-  {"storyId":"lake_friends","motif":"东坡湖上会友","conflict":"记忆里的晴雨各不相同","emotion":"惊喜到会心","goal":"留下一次可回应的赠答","turns":["西湖雨景和诗中相逢引出旧友之问","题景或回赠"],"endings":["resonance","meet_again","part_friends","blank_invite"],"culture":"不把诗的写作地点锁在今堤","tags":["friendship","文学"]},
-  {"storyId":"seek_hermit","motif":"孤山寻隐","conflict":"好意造访是否打破安静","emotion":"期待到体谅","goal":"选择如何拜访","turns":["友人到访，梅鹤逸闻与山居交错","候访或留字离开"],"endings":["resonance","part_friends","blank_invite"],"culture":"不以今天的亭指认宋代原居","tags":["friendship","文学"]},
-  {"storyId":"across_scroll","motif":"隔代知音","conflict":"未曾相见如何回应","emotion":"仰慕到共鸣","goal":"借作品回答前人","turns":["林逋诗卷与苏轼和诗相接","辨作者或另写读后札"],"endings":["resonance","blank_invite","public_good","carry_forward","evidence"],"culture":"二人未谋面，只作文本往还","tags":["friendship","patriotism","原创串联"]},
-  {"storyId":"dredge_lake","motif":"东坡治湖","conflict":"风景和民生如何同时被看见","emotion":"好奇到担当","goal":"说清一处工程的用途","turns":["浚湖筑堤也改变了人们的往来","找水路或写给同行者"],"endings":["resonance","part_friends","public_good","pure_heart","evidence"],"culture":"工程史不随游客改写","tags":["friendship","patriotism","史实"]},
-  {"storyId":"loyalty","motif":"岳飞忠义与后世纪念","conflict":"后人书写能否替代亲历","emotion":"敬仰到辨证","goal":"区分题刻与生平","turns":["将领生平与祠墓纪念层叠","核题署或静思"],"endings":["public_good","pure_heart","carry_forward","evidence"],"culture":"岳飞不能预知身后庙墓","tags":["patriotism","史实"]},
-  {"storyId":"clear_conscience","motif":"于谦丹心","conflict":"如何把品格落实为民生行动","emotion":"肃敬到自省","goal":"说明一项值得守住的原则","turns":["诗中清白与守城责任相照","读诗或比对经历"],"endings":["public_good","pure_heart","carry_forward","evidence"],"culture":"不改变保卫战结局","tags":["patriotism","史实"]},
-  {"storyId":"mirror_lake","motif":"鉴湖女侠","conflict":"纪念如何超越一个称号","emotion":"敬意到行动","goal":"把名字与具体行动相连","turns":["同道交往与报刊留下不同痕迹","辨办报经历或写寄语"],"endings":["resonance","part_friends","blank_invite","pure_heart","carry_forward","evidence"],"culture":"不杜撰遗言与身后见闻","tags":["friendship","patriotism","史实"]},
-  {"storyId":"witness_hills","motif":"湖山共鉴","conflict":"同一赞语会抹去哪些差异","emotion":"追寻到传承","goal":"让每一代人保留自己的时代","turns":["堤、祠、墓保存不同时代守护与担当的记忆","比较记录或只收一条有据的材料"],"endings":["public_good","pure_heart","carry_forward","evidence"],"culture":"不得让异代人物见面或互授任务","tags":["patriotism","原创串联"]}
+  {
+    "storyId": "bridge_meeting",
+    "motif": "断桥初遇",
+    "conflict": "认出信物是否就能替人确认心意",
+    "emotion": "好奇到信任",
+    "goal": "辨认相助的本意",
+    "turns": [
+      "湖上偶遇，版本里的金钗或伞引出交谈",
+      "辨线索或问来处"
+    ],
+    "endings": [
+      "resonance",
+      "blank_invite",
+      "umbrella",
+      "lake_message",
+      "brief_love"
+    ],
+    "culture": "借伞方向随版本，不作史实",
+    "tags": [
+      "friendship",
+      "romance",
+      "传说"
+    ],
+    "facts": [
+      {
+        "factId": "fact_span",
+        "acquisition": "WITNESSED",
+        "description": "核对记录：桥堤的实际轮廓"
+      },
+      {
+        "factId": "fact_token",
+        "acquisition": "HEARD",
+        "description": "核对记录：传说中的信物用途"
+      },
+      {
+        "factId": "fact_escort",
+        "acquisition": "HEARD",
+        "description": "核对记录：本次实际获准的转述范围"
+      },
+      {
+        "factId": "fact_trust",
+        "acquisition": "CHOICE",
+        "description": "核对记录：对口语的理解与传递选择"
+      },
+      {
+        "factId": "fact_wish",
+        "acquisition": "CHOICE",
+        "description": "核对记录：仅本人愿望及可见范围"
+      },
+      {
+        "factId": "fact_bridge",
+        "acquisition": "CHOICE",
+        "description": "对照记录：区分物件来源和转述许可"
+      },
+      {
+        "factId": "read_duanqiao_k4",
+        "acquisition": "HEARD",
+        "description": "已核读材料：金钗识人"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_span",
+        "placeIds": [
+          "duanqiao"
+        ],
+        "taskIds": [
+          "task_span"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_span"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_token",
+        "placeIds": [
+          "duanqiao"
+        ],
+        "taskIds": [
+          "task_token"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_token",
+          "read_duanqiao_k4"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_escort",
+        "placeIds": [
+          "duanqiao"
+        ],
+        "taskIds": [
+          "task_escort"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_escort",
+          "read_duanqiao_k4"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_trust",
+        "placeIds": [
+          "qingbo_gate"
+        ],
+        "taskIds": [
+          "task_trust"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [
+          [
+            "read_duanqiao_k4"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_trust"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_wish",
+        "placeIds": [
+          "leifeng_pagoda"
+        ],
+        "taskIds": [
+          "task_wish"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [
+          [
+            "fact_trust"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_wish"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_bridge",
+        "placeIds": [
+          "duanqiao"
+        ],
+        "taskIds": [
+          "task_token",
+          "task_escort"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [
+          [
+            "fact_token",
+            "fact_escort"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_bridge"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "umbrella",
+        "storyId": "bridge_meeting",
+        "requiresAny": [
+          [
+            "fact_span",
+            "fact_bridge"
+          ]
+        ],
+        "requiredConfirmations": [
+          "umbrella_present",
+          "helped_in_person",
+          "both_stay"
+        ]
+      },
+      {
+        "endingId": "lake_message",
+        "storyId": "bridge_meeting",
+        "requiresAny": [
+          [
+            "fact_trust",
+            "fact_escort",
+            "fact_wish"
+          ]
+        ],
+        "requiredConfirmations": [
+          "relay_authorized",
+          "delivery_receipt"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "green_white",
+    "motif": "青白相伴",
+    "conflict": "保护是否越过对方意愿",
+    "emotion": "担心到尊重",
+    "goal": "给护友划界",
+    "turns": [
+      "同行者在危急时刻彼此相护",
+      "说明授权或暂时守密"
+    ],
+    "endings": [
+      "resonance",
+      "part_friends",
+      "blank_invite",
+      "lake_message",
+      "brief_love",
+      "held_letter"
+    ],
+    "culture": "小青与白素贞是不同主体",
+    "tags": [
+      "friendship",
+      "romance",
+      "传说"
+    ],
+    "facts": [
+      {
+        "factId": "fact_guard",
+        "acquisition": "CHOICE",
+        "description": "核对记录：游客选择的披露范围"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_guard",
+        "placeIds": [
+          "duanqiao"
+        ],
+        "taskIds": [
+          "task_guard"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_guard"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "held_letter",
+        "storyId": "green_white",
+        "requiresAny": [
+          [
+            "fact_guard"
+          ]
+        ],
+        "requiredConfirmations": [
+          "private_expression",
+          "defer_chosen",
+          "unsent"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "between_worlds",
+    "motif": "人妖殊途",
+    "conflict": "陌生消息是否胜过日常相处",
+    "emotion": "疑虑到愿意倾听",
+    "goal": "决定追问还是保留判断",
+    "turns": [
+      "药铺相处与身份传闻交织",
+      "比对书信或还原当面说法"
+    ],
+    "endings": [
+      "lake_message",
+      "brief_love",
+      "held_letter"
+    ],
+    "culture": "不得混写不同版本的显形缘由",
+    "tags": [
+      "romance",
+      "传说"
+    ],
+    "facts": [
+      {
+        "factId": "fact_gate",
+        "acquisition": "HEARD",
+        "description": "核对记录：旧门与现址的区别"
+      },
+      {
+        "factId": "fact_address",
+        "acquisition": "HEARD",
+        "description": "核对记录：版本与收信人的对应"
+      },
+      {
+        "factId": "fact_rumor",
+        "acquisition": "HEARD",
+        "description": "核对记录：对话中实际给出的来源或拒答"
+      },
+      {
+        "factId": "fact_medicine",
+        "acquisition": "CHOICE",
+        "description": "对照记录：圈出可以询问的一句"
+      },
+      {
+        "factId": "fact_version",
+        "acquisition": "CHOICE",
+        "description": "核对记录：采用的版本标记"
+      },
+      {
+        "factId": "read_qingbo_gate_k5",
+        "acquisition": "HEARD",
+        "description": "已核读材料：地址异文"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_gate",
+        "placeIds": [
+          "qingbo_gate"
+        ],
+        "taskIds": [
+          "task_gate"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_gate"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_address",
+        "placeIds": [
+          "qingbo_gate"
+        ],
+        "taskIds": [
+          "task_address"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_address",
+          "read_qingbo_gate_k5"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_rumor",
+        "placeIds": [
+          "qingbo_gate"
+        ],
+        "taskIds": [
+          "task_rumor"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_rumor",
+          "read_qingbo_gate_k5"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_medicine",
+        "placeIds": [
+          "qingbo_gate"
+        ],
+        "taskIds": [
+          "task_address",
+          "task_rumor"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [
+          [
+            "fact_address",
+            "fact_rumor"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_medicine"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_version",
+        "placeIds": [
+          "leifeng_pagoda"
+        ],
+        "taskIds": [
+          "task_version"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [
+          [
+            "fact_gate",
+            "read_qingbo_gate_k5"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_version"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": []
+  },
+  {
+    "storyId": "sunset_vow",
+    "motif": "雷峰夕照",
+    "conflict": "相守是否只能用等待表达",
+    "emotion": "思念到自决",
+    "goal": "给约定一种可承担的形式",
+    "turns": [
+      "镇塔叙述与今日塔影重叠",
+      "留愿或改约"
+    ],
+    "endings": [
+      "lake_message",
+      "brief_love",
+      "held_letter"
+    ],
+    "culture": "塔史不能证明镇塔真实",
+    "tags": [
+      "romance",
+      "传说"
+    ],
+    "facts": [
+      {
+        "factId": "fact_silhouette",
+        "acquisition": "WITNESSED",
+        "description": "核对记录：本趟所选画面主体"
+      },
+      {
+        "factId": "fact_brick",
+        "acquisition": "HEARD",
+        "description": "核对记录：塔史先后"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_silhouette",
+        "placeIds": [
+          "leifeng_pagoda"
+        ],
+        "taskIds": [
+          "task_silhouette"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_silhouette"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_brick",
+        "placeIds": [
+          "leifeng_pagoda"
+        ],
+        "taskIds": [
+          "task_brick"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "bai_suzhen"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_brick"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": []
+  },
+  {
+    "storyId": "classmates",
+    "motif": "同窗三载",
+    "conflict": "彼此记得的是否同一处细节",
+    "emotion": "生疏到相知",
+    "goal": "找出共读的记号",
+    "turns": [
+      "传说把同窗求学寄托于书院",
+      "校页或询问"
+    ],
+    "endings": [
+      "resonance",
+      "meet_again",
+      "part_friends",
+      "blank_invite",
+      "lake_message",
+      "brief_love"
+    ],
+    "culture": "书院建造年代不证明人物到过",
+    "tags": [
+      "friendship",
+      "romance",
+      "传说"
+    ],
+    "facts": [
+      {
+        "factId": "fact_inscription",
+        "acquisition": "WITNESSED",
+        "description": "核对记录：实际读到的名称"
+      },
+      {
+        "factId": "fact_peer",
+        "acquisition": "HEARD",
+        "description": "核对记录：双方明确表达的理解"
+      },
+      {
+        "factId": "fact_page",
+        "acquisition": "HEARD",
+        "description": "核对记录：证据类别和缺口"
+      },
+      {
+        "factId": "fact_mark",
+        "acquisition": "CHOICE",
+        "description": "核对记录：创作记号及分享意愿"
+      },
+      {
+        "factId": "fact_school",
+        "acquisition": "CHOICE",
+        "description": "对照记录：寻找双方共同认可的一处"
+      },
+      {
+        "factId": "read_wansong_academy_k3",
+        "acquisition": "HEARD",
+        "description": "已核读材料：三载同窗"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_inscription",
+        "placeIds": [
+          "wansong_academy"
+        ],
+        "taskIds": [
+          "task_inscription"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_inscription"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_peer",
+        "placeIds": [
+          "wansong_academy"
+        ],
+        "taskIds": [
+          "task_peer"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_peer",
+          "read_wansong_academy_k3"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_page",
+        "placeIds": [
+          "wansong_academy"
+        ],
+        "taskIds": [
+          "task_page"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_page",
+          "read_wansong_academy_k3"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_mark",
+        "placeIds": [
+          "wansong_academy"
+        ],
+        "taskIds": [
+          "task_mark"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [
+          [
+            "read_wansong_academy_k3"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_mark"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_school",
+        "placeIds": [
+          "wansong_academy"
+        ],
+        "taskIds": [
+          "task_page",
+          "task_peer"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [
+          [
+            "fact_peer",
+            "fact_page"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_school"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "resonance",
+        "storyId": "classmates",
+        "requiresAny": [
+          [
+            "fact_school"
+          ]
+        ],
+        "requiredConfirmations": [
+          "mutual_reply",
+          "shared_understanding"
+        ]
+      },
+      {
+        "endingId": "meet_again",
+        "storyId": "classmates",
+        "requiresAny": [
+          [
+            "fact_mark",
+            "fact_peer"
+          ]
+        ],
+        "requiredConfirmations": [
+          "prior_contact",
+          "recognition"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "farewell",
+    "motif": "十八相送",
+    "conflict": "委婉的比喻能否传达本意",
+    "emotion": "不舍到坦诚",
+    "goal": "决定要不要说破",
+    "turns": [
+      "桥边景物成了临别试探",
+      "解暗示或交还解释权"
+    ],
+    "endings": [
+      "resonance",
+      "part_friends",
+      "blank_invite",
+      "lake_message",
+      "brief_love",
+      "held_letter"
+    ],
+    "culture": "十八相送不是实测距离",
+    "tags": [
+      "friendship",
+      "romance",
+      "传说"
+    ],
+    "facts": [
+      {
+        "factId": "fact_hint",
+        "acquisition": "CHOICE",
+        "description": "核对记录：对比喻的个人解释"
+      },
+      {
+        "factId": "fact_say_it",
+        "acquisition": "HEARD",
+        "description": "核对记录：被明确解释的部分"
+      },
+      {
+        "factId": "fact_reflection",
+        "acquisition": "WITNESSED",
+        "description": "核对记录：图像中的自选细节"
+      },
+      {
+        "factId": "read_long_bridge_k2",
+        "acquisition": "HEARD",
+        "description": "已核读材料：送别场景"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_hint",
+        "placeIds": [
+          "long_bridge"
+        ],
+        "taskIds": [
+          "task_hint"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_hint",
+          "read_long_bridge_k2"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_say_it",
+        "placeIds": [
+          "long_bridge"
+        ],
+        "taskIds": [
+          "task_say_it"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_say_it",
+          "read_long_bridge_k2"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_reflection",
+        "placeIds": [
+          "long_bridge"
+        ],
+        "taskIds": [
+          "task_reflection"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_reflection"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "part_friends",
+        "storyId": "farewell",
+        "requiresAny": [
+          [
+            "fact_say_it"
+          ]
+        ],
+        "requiredConfirmations": [
+          "farewell_confirmed",
+          "separate_paths"
+        ]
+      },
+      {
+        "endingId": "brief_love",
+        "storyId": "farewell",
+        "requiresAny": [
+          [
+            "fact_hint",
+            "fact_say_it"
+          ]
+        ],
+        "requiredConfirmations": [
+          "feelings_expressed",
+          "parting_chosen"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "butterfly",
+    "motif": "化蝶之约",
+    "conflict": "如何讲遗憾而不强求圆满",
+    "emotion": "惋惜到接纳",
+    "goal": "改写一段寄语",
+    "turns": [
+      "后世用化蝶寄托相守愿望",
+      "署名或不寄"
+    ],
+    "endings": [
+      "lake_message",
+      "brief_love",
+      "held_letter"
+    ],
+    "culture": "不把悲剧当现实倡议",
+    "tags": [
+      "romance",
+      "传说"
+    ],
+    "facts": [
+      {
+        "factId": "fact_butterfly",
+        "acquisition": "CHOICE",
+        "description": "核对记录：寄语和寄送意愿"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_butterfly",
+        "placeIds": [
+          "long_bridge"
+        ],
+        "taskIds": [
+          "task_butterfly"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_butterfly"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": []
+  },
+  {
+    "storyId": "lake_friends",
+    "motif": "东坡湖上会友",
+    "conflict": "记忆里的晴雨各不相同",
+    "emotion": "惊喜到会心",
+    "goal": "留下一次可回应的赠答",
+    "turns": [
+      "西湖雨景和诗中相逢引出旧友之问",
+      "题景或回赠"
+    ],
+    "endings": [
+      "resonance",
+      "meet_again",
+      "part_friends",
+      "blank_invite"
+    ],
+    "culture": "不把诗的写作地点锁在今堤",
+    "tags": [
+      "friendship",
+      "文学"
+    ],
+    "facts": [
+      {
+        "factId": "fact_weather",
+        "acquisition": "HEARD",
+        "description": "核对记录：一项有出处的诗意"
+      },
+      {
+        "factId": "fact_poem",
+        "acquisition": "CHOICE",
+        "description": "核对记录：原创文字和目标读者"
+      },
+      {
+        "factId": "read_sudi_k2",
+        "acquisition": "HEARD",
+        "description": "已核读材料：晴雨皆宜"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_weather",
+        "placeIds": [
+          "sudi"
+        ],
+        "taskIds": [
+          "task_weather"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "su_shi"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_weather",
+          "read_sudi_k2"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_poem",
+        "placeIds": [
+          "sudi"
+        ],
+        "taskIds": [
+          "task_poem"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "su_shi"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_poem",
+          "read_sudi_k2"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "blank_invite",
+        "storyId": "lake_friends",
+        "requiresAny": [
+          [
+            "fact_poem"
+          ]
+        ],
+        "requiredConfirmations": [
+          "await_reply"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "seek_hermit",
+    "motif": "孤山寻隐",
+    "conflict": "好意造访是否打破安静",
+    "emotion": "期待到体谅",
+    "goal": "选择如何拜访",
+    "turns": [
+      "友人到访，梅鹤逸闻与山居交错",
+      "候访或留字离开"
+    ],
+    "endings": [
+      "resonance",
+      "part_friends",
+      "blank_invite"
+    ],
+    "culture": "不以今天的亭指认宋代原居",
+    "tags": [
+      "friendship",
+      "文学"
+    ],
+    "facts": [
+      {
+        "factId": "fact_listen",
+        "acquisition": "WITNESSED",
+        "description": "核对记录：听感或不可分辨"
+      },
+      {
+        "factId": "fact_visit",
+        "acquisition": "CHOICE",
+        "description": "核对记录：访客的处置"
+      },
+      {
+        "factId": "fact_branch",
+        "acquisition": "WITNESSED",
+        "description": "核对记录：视野内的疏密"
+      },
+      {
+        "factId": "read_crane_pavilion_k4",
+        "acquisition": "HEARD",
+        "description": "已核读材料：以鹤传讯"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_listen",
+        "placeIds": [
+          "crane_pavilion"
+        ],
+        "taskIds": [
+          "task_listen"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_listen",
+          "read_crane_pavilion_k4"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_visit",
+        "placeIds": [
+          "crane_pavilion"
+        ],
+        "taskIds": [
+          "task_visit"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_visit",
+          "read_crane_pavilion_k4"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_branch",
+        "placeIds": [
+          "crane_pavilion"
+        ],
+        "taskIds": [
+          "task_branch"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_branch"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": []
+  },
+  {
+    "storyId": "across_scroll",
+    "motif": "隔代知音",
+    "conflict": "未曾相见如何回应",
+    "emotion": "仰慕到共鸣",
+    "goal": "借作品回答前人",
+    "turns": [
+      "林逋诗卷与苏轼和诗相接",
+      "辨作者或另写读后札"
+    ],
+    "endings": [
+      "resonance",
+      "blank_invite",
+      "public_good",
+      "carry_forward",
+      "evidence"
+    ],
+    "culture": "二人未谋面，只作文本往还",
+    "tags": [
+      "friendship",
+      "patriotism",
+      "原创串联"
+    ],
+    "facts": [
+      {
+        "factId": "fact_scroll",
+        "acquisition": "CHOICE",
+        "description": "核对记录：作者归属与新题记"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_scroll",
+        "placeIds": [
+          "crane_pavilion"
+        ],
+        "taskIds": [
+          "task_scroll"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "su_shi"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_scroll"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": []
+  },
+  {
+    "storyId": "dredge_lake",
+    "motif": "东坡治湖",
+    "conflict": "风景和民生如何同时被看见",
+    "emotion": "好奇到担当",
+    "goal": "说清一处工程的用途",
+    "turns": [
+      "浚湖筑堤也改变了人们的往来",
+      "找水路或写给同行者"
+    ],
+    "endings": [
+      "resonance",
+      "part_friends",
+      "public_good",
+      "pure_heart",
+      "evidence"
+    ],
+    "culture": "工程史不随游客改写",
+    "tags": [
+      "friendship",
+      "patriotism",
+      "史实"
+    ],
+    "facts": [
+      {
+        "factId": "fact_channel",
+        "acquisition": "WITNESSED",
+        "description": "核对记录：观察记录及不能确定的水路"
+      },
+      {
+        "factId": "fact_lake_frame",
+        "acquisition": "WITNESSED",
+        "description": "核对记录：选定的画面重点"
+      },
+      {
+        "factId": "fact_shore",
+        "acquisition": "CHOICE",
+        "description": "对照记录：选择赠答或公共说明"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_channel",
+        "placeIds": [
+          "sudi"
+        ],
+        "taskIds": [
+          "task_channel"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "su_shi"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_channel"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_lake_frame",
+        "placeIds": [
+          "sudi"
+        ],
+        "taskIds": [
+          "task_lake_frame"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "su_shi"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_lake_frame"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_shore",
+        "placeIds": [
+          "sudi"
+        ],
+        "taskIds": [
+          "task_lake_frame",
+          "task_poem"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "su_shi"
+        ],
+        "requiresAny": [
+          [
+            "fact_channel"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_shore"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "public_good",
+        "storyId": "dredge_lake",
+        "requiresAny": [
+          [
+            "fact_channel",
+            "fact_shore"
+          ]
+        ],
+        "requiredConfirmations": [
+          "practice_verified",
+          "public_action_selected"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "loyalty",
+    "motif": "岳飞忠义与后世纪念",
+    "conflict": "后人书写能否替代亲历",
+    "emotion": "敬仰到辨证",
+    "goal": "区分题刻与生平",
+    "turns": [
+      "将领生平与祠墓纪念层叠",
+      "核题署或静思"
+    ],
+    "endings": [
+      "public_good",
+      "pure_heart",
+      "carry_forward",
+      "evidence"
+    ],
+    "culture": "岳飞不能预知身后庙墓",
+    "tags": [
+      "patriotism",
+      "史实"
+    ],
+    "facts": [
+      {
+        "factId": "fact_wall",
+        "acquisition": "HEARD",
+        "description": "核对记录：字样对应的证据层"
+      },
+      {
+        "factId": "fact_attribution",
+        "acquisition": "CHOICE",
+        "description": "核对记录：已核来源类型"
+      },
+      {
+        "factId": "fact_chronicle",
+        "acquisition": "HEARD",
+        "description": "核对记录：两个有据的时间节点"
+      },
+      {
+        "factId": "fact_resolve",
+        "acquisition": "CHOICE",
+        "description": "核对记录：个人志愿"
+      },
+      {
+        "factId": "read_yue_temple_k5",
+        "acquisition": "HEARD",
+        "description": "已核读材料：尽忠与精忠"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_wall",
+        "placeIds": [
+          "yue_temple"
+        ],
+        "taskIds": [
+          "task_wall"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "yue_fei"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_wall",
+          "read_yue_temple_k5"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_attribution",
+        "placeIds": [
+          "yue_temple"
+        ],
+        "taskIds": [
+          "task_attribution"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "yue_fei"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_attribution",
+          "read_yue_temple_k5"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_chronicle",
+        "placeIds": [
+          "yue_temple"
+        ],
+        "taskIds": [
+          "task_chronicle"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "yue_fei"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_chronicle"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_resolve",
+        "placeIds": [
+          "yue_temple"
+        ],
+        "taskIds": [
+          "task_resolve"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger",
+          "yue_fei"
+        ],
+        "requiresAny": [
+          [
+            "fact_chronicle",
+            "read_yue_temple_k5"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_resolve"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "pure_heart",
+        "storyId": "loyalty",
+        "requiresAny": [
+          [
+            "fact_chronicle",
+            "fact_attribution"
+          ]
+        ],
+        "requiredConfirmations": [
+          "action_verified",
+          "praise_distinguished"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "clear_conscience",
+    "motif": "于谦丹心",
+    "conflict": "如何把品格落实为民生行动",
+    "emotion": "肃敬到自省",
+    "goal": "说明一项值得守住的原则",
+    "turns": [
+      "诗中清白与守城责任相照",
+      "读诗或比对经历"
+    ],
+    "endings": [
+      "public_good",
+      "pure_heart",
+      "carry_forward",
+      "evidence"
+    ],
+    "culture": "不改变保卫战结局",
+    "tags": [
+      "patriotism",
+      "史实"
+    ],
+    "facts": [
+      {
+        "factId": "fact_lime",
+        "acquisition": "HEARD",
+        "description": "核对记录：自述的比喻理解"
+      },
+      {
+        "factId": "fact_hand",
+        "acquisition": "CHOICE",
+        "description": "核对记录：确认的题署层次"
+      },
+      {
+        "factId": "fact_defense",
+        "acquisition": "HEARD",
+        "description": "核对记录：经材料支持的行动"
+      },
+      {
+        "factId": "fact_inherit",
+        "acquisition": "CHOICE",
+        "description": "核对记录：一条未来计划"
+      },
+      {
+        "factId": "read_yu_shrine_k3",
+        "acquisition": "HEARD",
+        "description": "已核读材料：石灰寄志"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_lime",
+        "placeIds": [
+          "yu_shrine"
+        ],
+        "taskIds": [
+          "task_lime"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_lime",
+          "read_yu_shrine_k3"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_hand",
+        "placeIds": [
+          "yu_shrine"
+        ],
+        "taskIds": [
+          "task_hand"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_hand",
+          "read_yu_shrine_k3"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_defense",
+        "placeIds": [
+          "yu_shrine"
+        ],
+        "taskIds": [
+          "task_defense"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_defense"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_inherit",
+        "placeIds": [
+          "yu_shrine"
+        ],
+        "taskIds": [
+          "task_inherit"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [
+          [
+            "fact_defense",
+            "read_yu_shrine_k3"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_inherit"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "carry_forward",
+        "storyId": "clear_conscience",
+        "requiresAny": [
+          [
+            "fact_defense",
+            "fact_inherit"
+          ]
+        ],
+        "requiredConfirmations": [
+          "voluntary_plan"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "mirror_lake",
+    "motif": "鉴湖女侠",
+    "conflict": "纪念如何超越一个称号",
+    "emotion": "敬意到行动",
+    "goal": "把名字与具体行动相连",
+    "turns": [
+      "同道交往与报刊留下不同痕迹",
+      "辨办报经历或写寄语"
+    ],
+    "endings": [
+      "resonance",
+      "part_friends",
+      "blank_invite",
+      "pure_heart",
+      "carry_forward",
+      "evidence"
+    ],
+    "culture": "不杜撰遗言与身后见闻",
+    "tags": [
+      "friendship",
+      "patriotism",
+      "史实"
+    ],
+    "facts": [
+      {
+        "factId": "fact_byline",
+        "acquisition": "HEARD",
+        "description": "核对记录：可核的名字与刊物"
+      },
+      {
+        "factId": "fact_years",
+        "acquisition": "HEARD",
+        "description": "核对记录：地点与行动对应"
+      },
+      {
+        "factId": "fact_friend",
+        "acquisition": "CHOICE",
+        "description": "核对记录：所选见证及主体"
+      },
+      {
+        "factId": "fact_reader",
+        "acquisition": "CHOICE",
+        "description": "核对记录：带出处的个人寄语"
+      },
+      {
+        "factId": "fact_memory",
+        "acquisition": "CHOICE",
+        "description": "对照记录：明确谁在回应谁"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "event_byline",
+        "placeIds": [
+          "qiu_jin_tomb"
+        ],
+        "taskIds": [
+          "task_byline"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_byline"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_years",
+        "placeIds": [
+          "qiu_jin_tomb"
+        ],
+        "taskIds": [
+          "task_years"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_years"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_friend",
+        "placeIds": [
+          "qiu_jin_tomb"
+        ],
+        "taskIds": [
+          "task_friend"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_friend"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_reader",
+        "placeIds": [
+          "qiu_jin_tomb"
+        ],
+        "taskIds": [
+          "task_reader"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [],
+        "producesFactIds": [
+          "fact_reader"
+        ],
+        "excludesEventIds": []
+      },
+      {
+        "eventId": "event_memory",
+        "placeIds": [
+          "qiu_jin_tomb"
+        ],
+        "taskIds": [
+          "task_friend",
+          "task_reader"
+        ],
+        "roleIds": [
+          "scholar",
+          "painter",
+          "messenger"
+        ],
+        "requiresAny": [
+          [
+            "fact_friend",
+            "fact_reader"
+          ]
+        ],
+        "producesFactIds": [
+          "fact_memory"
+        ],
+        "excludesEventIds": []
+      }
+    ],
+    "endingRules": [
+      {
+        "endingId": "evidence",
+        "storyId": "mirror_lake",
+        "requiresAny": [
+          [
+            "fact_years",
+            "fact_memory"
+          ]
+        ],
+        "requiredConfirmations": [
+          "source_periods_compared"
+        ]
+      }
+    ]
+  },
+  {
+    "storyId": "witness_hills",
+    "motif": "湖山共鉴",
+    "conflict": "同一赞语会抹去哪些差异",
+    "emotion": "追寻到传承",
+    "goal": "让每一代人保留自己的时代",
+    "turns": [
+      "堤、祠、墓保存不同时代守护与担当的记忆",
+      "比较记录或只收一条有据的材料"
+    ],
+    "endings": [
+      "public_good",
+      "pure_heart",
+      "carry_forward",
+      "evidence"
+    ],
+    "culture": "不得让异代人物见面或互授任务",
+    "tags": [
+      "patriotism",
+      "原创串联"
+    ]
+  }
 ]

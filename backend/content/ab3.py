@@ -18,13 +18,13 @@ def missing_geography(data):
     stations = {s["placeId"] for s in data["stations"]}
     places = {p["placeId"] for p in data["places"]}
     edges = {(p["placeId"], e["toPlaceId"]) for p in data["places"]
-             for e in p.get("walkEdges", [])}
+             for e in p.get("walkEdges", []) if e.get("source") not in ("PENDING", "ESTIMATED")}
     return sorted(stations ^ places), sorted(set(permutations(stations, 2)) - edges)
 
 
 def binding_gaps(data, story_reports):
     """Require shared IDs and authorized bindings, not just matching totals."""
-    tasks = {t["taskId"]: t for t in data["tasks"]}
+    tasks = {t["taskId"]: t for t in data["tasks"] + data.get("interactions", [])}
     linked = {t["taskId"]: t for t in data["taskLinks"]}
     gaps = {}
     for key, link in linked.items():
@@ -33,7 +33,9 @@ def binding_gaps(data, story_reports):
             gaps[key] = "NO_TEMPLATE"
         elif set(task.get("roleIds", [])) != set(link["roleIds"]):
             gaps[key] = "ROLE_MISMATCH"
-        elif link["adjudication"] == "AWAITING_B":
+        elif task.get("integration") == "CONTENT_ONLY":
+            gaps[key] = "COMPONENT_PENDING"
+        elif link["adjudication"] == "AWAITING_B" or link["adjudication"] != task.get("completion"):
             gaps[key] = "NO_ADJUDICATION"
 
     authored = {e["eventId"]: e for e in data["events"]}
@@ -110,7 +112,10 @@ async def audit():
              and any(p["http"] == 200 for p in probes)
              and all(p["consistent"] and p["http"] in (200, 409) for p in probes))
     return dict(preflightPassed=ready, inventory=inventory, placeIdMismatch=mismatch,
-                missingDirections=missing, matrixReady=matrix["ready"],
+                missingDirections=missing, matrixReady=matrix["ready"], coverage=matrix["coverage"],
+                confirmations={rule["endingId"]: rule["requiredConfirmations"]
+                               for s in data["stories"] for rule in s.get("endingRules", [])
+                               if rule.get("requiredConfirmations")},
                 releaseIssues=len(tasks["issues"]), endingStatus=story["endingStatus"],
                 probes=probes, **links)
 

@@ -83,7 +83,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "duanqiao",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "qingbo_gate",
@@ -169,7 +233,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qingbo_gate",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "leifeng_pagoda",
@@ -257,7 +385,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "leifeng_pagoda",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "wansong_academy",
@@ -345,7 +537,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "wansong_academy",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "long_bridge",
@@ -431,7 +687,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "long_bridge",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "sudi",
@@ -518,7 +838,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "sudi",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "crane_pavilion",
@@ -604,7 +988,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "crane_pavilion",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "yue_temple",
@@ -689,7 +1137,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yue_temple",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "yu_shrine",
@@ -774,7 +1286,71 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "yu_shrine",
+        "toPlaceId": "qiu_jin_tomb",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   },
   {
     "placeId": "qiu_jin_tomb",
@@ -860,6 +1436,70 @@
     "openingHours": null,
     "visitMinutes": null,
     "sourceGap": "来源链接仅支持文化资料。待核入口、坐标与半径、开放窗口、驻留和各方向成本。",
-    "walkEdges": []
+    "walkEdges": [
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "duanqiao",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "qingbo_gate",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "leifeng_pagoda",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "wansong_academy",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "long_bridge",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "sudi",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "crane_pavilion",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "yue_temple",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      },
+      {
+        "fromPlaceId": "qiu_jin_tomb",
+        "toPlaceId": "yu_shrine",
+        "minutes": null,
+        "source": "PENDING",
+        "evidence": null
+      }
+    ]
   }
 ]

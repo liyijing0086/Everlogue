@@ -68,7 +68,7 @@ def _story(graph, story, eligible_events):
         node = ("ending", ending.endingId)
         if ending.storyId != story.storyId:
             raise ValueError(f"Wrong story: {ending.endingId}")
-        graph.add_node(node, **ending.model_dump())
+        graph.add_node(node, eligible=not getattr(ending, "requiredConfirmations", []), **ending.model_dump())
         targets.append((node, ending))
     for node, target in targets:
         for i, group in enumerate(target.requiresAny):
@@ -172,7 +172,7 @@ def build_graphs(root: Path = DEFAULT_ROOT, *, theme: str | None = None,
         allowed = {(s["storyId"], k) for s in catalogue.stories(theme, role)
                    for k in s["endingIds"]} if roles else set()
         for key, row in idx["endingRules"].items():
-            graph.nodes["ending", key]["eligible"] = (row.data.storyId, key) in allowed
+            graph.nodes["ending", key]["eligible"] &= (row.data.storyId, key) in allowed
     diagnostics = {
         "readerErrors": [{"file": i.file, "id": i.recordId, "field": i.field} for i in errors],
         "excludedPlaces": sorted(set(geo) - places),

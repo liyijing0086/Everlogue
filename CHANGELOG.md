@@ -1,5 +1,12 @@
 # 代码修改日志
 
+## 2026-12-26 · P1.2～P1.4 规则候选
+
+十站 90 方向待核，45 事件、53 事实、12 结局与 15 条定向替代已录入。替代仅补同源摘记。37 项 CONTENT_ONLY 仅供编审，A 请按 taskLinks 核实组件与判定，再由 B 接入。旧档沿用原契约。requiredConfirmations 仅在内容层使用，回执接入前禁止选取对应结局。先验 /plan，再验 A4 预览及已确认行程 /replan。
+
+联合环境 python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error 通过 381 项及 10 子测试。python -X utf8 -m backend.content.ab3 退出 1，299 项诊断，14 对均 503。逻辑可达 12 项。未验真机、真实模型、正式路线与签收。候选清单旧问题列表以当前预检为准。
+
+
 ## 2026-12-26 · B 合并 main PR #21 与 A4 联合复验
 
 - 合并 bcadd33 与 084f2b4，保留双方记录和 A4、/plan、/replan 路由。知识库采用共享 Story 模型校验规则，AB3 对照正式规划与 A4 v2 预览。
