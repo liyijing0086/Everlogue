@@ -1,0 +1,33 @@
+[
+  {
+    "kind": "PHOTO",
+    "question": "",
+    "line": "先看这幅图：上方是一片浅蓝，下方偏青，中间横着一条浅灰的长条，下面垂着两道短竖，左右各有一块深绿。题眼我落在“影”字上——它可以是夕照里塔身的剪影，也可以只是几块色面拼出的轮廓，两种释法都还留着。旧志里说，旧塔是砖身木檐的楼阁式塔，可这张图里看不出檐角，也看不出砖纹，所以我不敢替它认作哪一座。你选的是“塔身”这一路，我想问一句：你心里那条横着的浅灰，是把它当作塔的哪一层来读的？",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 1037,
+          "completion_tokens": 142,
+          "total_tokens": 1179,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 909
+        },
+        "ms": 2767,
+        "model": "deepseek-flash",
+        "status": "ok"
+      },
+      {
+        "usage": {
+          "prompt_tokens": 1061,
+          "completion_tokens": 151,
+          "total_tokens": 1212,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 549
+        },
+        "ms": 2355,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  }
+]

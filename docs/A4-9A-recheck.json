@@ -1,0 +1,204 @@
+{
+  "A": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 选择金钗；个人关注初次、相识",
+        "清波门 · 理解为只剩一点路；意向：暂不转达，未确认送达",
+        "雷峰塔 · 个人互动，内容不展示"
+      ],
+      "summary": {
+        "title": "断桥残雪·金钗初问",
+        "tagline": "断桥残雪只是传说意象，清波门前的路仍待一字求证。",
+        "review": "断桥残雪处，金钗之选只记初识；清波门旁，一点路意未敢转达。书生辨词校读，点出关键词，保留不同释法，逐字比较异文，让一句话经得起追问。残雪非真雪，情意亦未定，唯求证一字，方知湖上有情。",
+        "epilogue": "雪意只留在纸上，桥名不过引子。金钗的光与清波门的影，都收进一页待校的异文。书生合卷，留一字未定，等风来问。",
+        "short": "断桥残雪，金钗初识；清波门路，一字待问。",
+        "farewell": "许仙 · 这……我方才听来的，是说到清波门便只剩一点路了。我这话只搁在心里，没替你转达，也说不准有没有送到。若你还要往前，便自己拿个主意吧。",
+        "theme": "湖上有情",
+        "story": "断桥初遇",
+        "role": "书生",
+        "identity": "逐字比较异文，让一句话经得起追问",
+        "started": "2026-12-26T19:21+08:00",
+        "ended": "2026-12-26T19:21+08:00",
+        "mode": "独立测试尾声",
+        "stations": "断桥残雪、清波门、雷峰塔",
+        "sources": "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm、https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm、https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [
+          "title",
+          "review"
+        ],
+        "ms": 6138,
+        "usage": {
+          "prompt_tokens": 446,
+          "completion_tokens": 293,
+          "total_tokens": 739,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 446
+        }
+      },
+      {
+        "actor": false,
+        "attempt": 1,
+        "failed": [
+          "title"
+        ],
+        "ms": 12890414,
+        "usage": {
+          "prompt_tokens": 401,
+          "completion_tokens": 266,
+          "total_tokens": 667,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 273
+        }
+      },
+      {
+        "actor": false,
+        "attempt": 2,
+        "failed": [],
+        "ms": 9033,
+        "usage": {
+          "prompt_tokens": 380,
+          "completion_tokens": 274,
+          "total_tokens": 654,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 252
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 4300,
+        "usage": {
+          "prompt_tokens": 199,
+          "completion_tokens": 75,
+          "total_tokens": 274,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 199
+        }
+      }
+    ],
+    "hit": true
+  },
+  "B": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 选择伞；关注重逢",
+        "清波门 · 理解为只剩一点路；意向：转达，未确认送达",
+        "雷峰塔 · 个人互动，内容不展示"
+      ],
+      "summary": {
+        "title": "断桥残雪问一字",
+        "tagline": "伞下重逢路，清波未达言。",
+        "review": "断桥残雪处，书生选择伞，关注重逢。清波门边，他理解为只剩一点路，意向转达却未确认送达。逐字校读间，他点出关键词，保留不同释法，向对方求证一字。残雪非真雪，路短非已至，意愿不等于发生。首尾呼应：问一字，路仍待证。",
+        "epilogue": "残雪在纸上，伞在字间。清波门的路只剩一点，转达的意向悬而未落。书生合上笔记，那一个字仍待对方求证。湖上有情，情在未定之辞。",
+        "short": "断桥残雪，伞下问字。清波路短，意向未达。",
+        "farewell": "许仙 · 我……我替人转一句：前头清波门，只剩一点路了。这话我只管转达，没个准信儿；你走不走、怎么走，自己拿主意。",
+        "theme": "湖上有情",
+        "story": "断桥初遇",
+        "role": "书生",
+        "identity": "逐字比较异文，让一句话经得起追问",
+        "started": "2026-12-26T19:21+08:00",
+        "ended": "2026-12-26T19:21+08:00",
+        "mode": "独立测试尾声",
+        "stations": "断桥残雪、清波门、雷峰塔",
+        "sources": "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm、https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm、https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [],
+        "ms": 9997,
+        "usage": {
+          "prompt_tokens": 440,
+          "completion_tokens": 295,
+          "total_tokens": 735,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 440
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 7708,
+        "usage": {
+          "prompt_tokens": 197,
+          "completion_tokens": 59,
+          "total_tokens": 256,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 197
+        }
+      }
+    ],
+    "hit": true
+  },
+  "C": {
+    "result": {
+      "end": true,
+      "recap": [
+        "断桥残雪 · 选择金钗；个人关注初次、相识",
+        "清波门 · 理解为只剩一点路；意向：暂不转达，未确认送达",
+        "雷峰塔 · 个人互动，内容不展示"
+      ],
+      "summary": {
+        "title": "断桥初遇留白处",
+        "tagline": "传说只作意象，画师先定边框，再决定哪处不画。",
+        "review": "断桥残雪只是传说，画师不将它当作真实落雪。初遇的轮廓在眼前，金钗的选择只作个人关注。清波门被理解为只剩一点路，意向暂不转达，未确认送达。先远近再明暗，标出可见线与空白，决定哪处不画。遮挡后的事不猜，仅描述视野内层次。",
+        "epilogue": "画师收起边框，湖上情意留在未画之处。断桥残雪仍是意象，清波门的路只剩一点，意向悬而未达。遮挡后的层次不追问，只把眼前远近与明暗记在纸上。",
+        "short": "断桥初遇，金钗是选择；清波门只剩一点路。意向暂不转达，未确认送达。画师先定边框，留白处不画。",
+        "farewell": "许仙 · ……清波门那边，我这边只当还剩一点路，先不转达，也还没确认送到；你临别前，心里若还惦记着，就自己掂量着走。",
+        "theme": "湖上有情",
+        "story": "断桥初遇",
+        "role": "画师",
+        "identity": "先定边框再补线，找到决定画面意义的细节",
+        "started": "2026-12-26T19:21+08:00",
+        "ended": "2026-12-26T19:21+08:00",
+        "mode": "独立测试尾声",
+        "stations": "断桥残雪、清波门、雷峰塔",
+        "sources": "https://www.hzzx.gov.cn/cshz/content/2026-06/04/content_9234096.htm、https://ywhz.hangzhou.com.cn/hzgs/content/content_6219848.htm、https://hznews.hangzhou.com.cn/wghz/content/2022-06/14/content_8277483_7.htm",
+        "fallback": false
+      }
+    },
+    "trace": [
+      {
+        "actor": false,
+        "attempt": 0,
+        "failed": [],
+        "ms": 6954,
+        "usage": {
+          "prompt_tokens": 459,
+          "completion_tokens": 380,
+          "total_tokens": 839,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 459
+        }
+      },
+      {
+        "actor": true,
+        "attempt": 0,
+        "failed": [],
+        "ms": 5245,
+        "usage": {
+          "prompt_tokens": 214,
+          "completion_tokens": 77,
+          "total_tokens": 291,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 214
+        }
+      }
+    ],
+    "hit": true
+  }
+}

@@ -28,7 +28,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
 
-private fun copyPicture(context: Context, source: Uri): File {
+internal fun copyPicture(context: Context, source: Uri): File {
     val resolver = context.contentResolver
     val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     resolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it, null, options) }
