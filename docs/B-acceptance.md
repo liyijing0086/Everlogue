@@ -1,5 +1,147 @@
 # B 方开发验收记录
 
+## 2026-12-26 · P1～P3.5 十站候选整合复验
+
+B 4e33d26 工作区。origin/feat/a4-5-narrative 在 c022d37 的 docs/A4-AB-handoff.md 指定 bridge_meeting 作为首个联调故事，task_token、task_trust、task_wish 仅开放测试。未并入后续阶段代码，未将意愿当作送达，未获正式 AB 签收。以下结果取代早前空 places 的快照。
+
+- 按 A 的 patches(data) 和 placeId 合并 10 站、60 条文化资料，按 taskId 对齐 3 条 PHOTO 角色。A 目录校验通过。七表无 error，101 条诊断含 61 条素材待核、30 条地点待核、3 条依赖待核、7 条数量缺口。较此前新增逐站诊断，已消除三条悬空引用。[370 条记录及结局与任务联审表](B-P35-candidate.md)。
+- 联合环境运行 `python -X utf8 -m backend.content.ab3`。预期正式库退出 0，实际退出 1。10 站均未核验，90 个方向无成本，37 个玩法缺模板，3 个缺正式判定，45 个事件与 12 个结局缺可执行绑定。14 组 /plan 全部 503。A 核实判定与披露权限，AB 确认地点依据、替代条件和选择后果后才能复验正式 T1/T2。
+- `python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short` 344 项及 10 个子测试通过。未重跑 Android，未验真实 GPS、模型、正式主线或冻结。
+
+## 2026-12-26 · P0.1～P3.5 联合复查
+
+git fetch origin 后 B、origin/B 和 origin/main 均为 4e33d26，已含 origin/dev-a-android 的 b1ad8fc。以下包含工作区改动。未达到双分支推送条件。
+
+| 卡片 | 可复查结果 | 剩余条件 |
+|---|---|---|
+| P0.1～P0.3 | 旧链路、服务及求解器回归通过 | 环境重建沿用原卡证据 |
+| P0.4 | 契约回归通过 | AB 复签、主线与跳站选择待定 |
+| P1.1 | 读取器可定位正式库缺口 | 发布检查失败 |
+| P1.2～P1.4 | 通用工具、十站上限与方向检查通过 | 缺正式地理、事实、判定和替代规则 |
+| P2.1～P2.4 | 合成建图、重放、求解和接口通过 | 正式规划未就绪，预算与身份对照待跑 |
+| P3.1～P3.4 | 合成历史、缺口、修复与预览通过 | 无正式已确认主线用于重放 |
+| P3.5 | 候选清单见下节 | 正式 T2 与 AB 联审未完成 |
+
+仓库根执行，Python 使用 AB 联合环境。
+
+- `python -X utf8 -m backend.content.ab3` 复用 A 目录和 B 发布规则，按下节参数探测。实测 preflightPassed=false，72 项问题、十站缺 90 个方向、14 个 503。预期补齐后退出 0，仍须按 ID 联审结局、替代与实际主线。
+- `python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short` 通过 342 项及 10 个子测试。
+- `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` 显示 BUILD SUCCESSFUL。`powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` 退出 0，旧版模拟到站、归档恢复、在线替身与备用剧本回归通过。未验真机 GPS、真实模型、正式路线与真机 Room。
+
+## 2026-12-26 · P3.5 数据冻结复核与 T2 验收（AB3）
+
+B `4e33d26` 加工作区 P3.1～3.4。**保留 V1.0 候选，正式主线阻塞，未获双方签收。** [逐条状态、限制、17 份文件校验值与缺口](B-P35-candidate.md)覆盖 west-lake-content 顶层 360 行数据，含关联表。服务默认 demo_west_lake 版本 1 只用于请求匹配。未修改内容、接口、页面或存档。
+
+### 复验
+
+在仓库根使用已安装 backend 两份 requirements 的联合环境。实测解释器为 `$env:TEMP\everlogue-p11-31846\Scripts\python.exe`。首次用 B 的 .venv 收集联合测试因缺 langgraph 及 Starlette 弃用警告失败，改用联合环境通过。story_check 不接受 --mode，按其独立入口复验。
+
+```powershell
+python -X utf8 -m backend.services.knowledge.check_content
+foreach ($mode in 'dev','release') {
+  python -X utf8 -m backend.content --mode $mode --json
+  python -X utf8 -m backend.content.matrix --mode $mode
+  python -X utf8 -m backend.content.task_check --mode $mode
+}
+python -X utf8 -m backend.content.story_check
+python -X utf8 -m pytest backend/tests/test_repair_solver.py backend/tests/test_replan_api.py -q -W error --tb=short
+python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short
+git diff --check
+```
+
+### AB3-1、2 正式数据
+
+- 预期引用有效、地理可用、每个结局有可执行路径。A 目录检查通过，3 主题、6 身份、10 NPC（3 人兼任）、15 原型、60 条文化和 8 条方言文字，均按来源标记核对。方言无授权音频。七表和任务检查两种模式均退出 1，同一批 72 项含 61 项素材待核、3 条摄影任务缺地点、8 项数量缺口。37 条扩展玩法仅有内容，40 条判定待补。七表文化投影为空。
+- 按周清单十站需 90 个非自环方向，当前 10 个站点均 PENDING，正式地点和步行边均 0。旧检查器最低 6 站、30 边不能充当十站目标。矩阵开发检查退出 0 但 ready=false，发布退出 1。禁用未核坐标和成本，摄影 3 分钟为估计。
+- 45 条叙事事件均 AWAITING_B。可执行事实 0/30、事件 0/40、替代 0/15、结局规则 0/12。故事检查退出 0 附 3 条数量缺口，时间 NOT_CHECKED。67 条结局文案无法证明 12 个结局可达。正式替代合法性与可达性均未知。
+- P2 通过 HTTPX ASGI 调 backend.main:app 的 POST /plan。取 backend/tests/fixtures/p04/plan.json 的 success.request，仅替换 base.scenePackId 为 demo_west_lake，遍历 themes.json 全部 themeId 与 playableCharacterIds 配对赋给 themeId、roleId，起终点 startPlaceId、endPlaceId 取 duanqiao、qingbo_gate，budgetMinutes=120。此为就绪探测。14/14 返回 503 DATA_NOT_READY，缺核验地点、机器事件或结局规则。未进入求解，无法建立已确认的正式 T2 输入。
+
+### AB3-3～5 合成主案例
+
+专项 16 项、联合回归 341 项及 10 个子测试通过。使用临时七表、可信文件和真实 CP-SAT，预期及实测如下。
+
+- [求解断言](../backend/tests/test_repair_solver.py)与[交换样例](../backend/tests/fixtures/p34/exchange.json)中跳过 s2，余程仅 p1、p3 两个任务点，补 testimony 后 32 → 27 分钟，含终点步行 3 分钟。heard 仅为预计事实。亲见限制排除听闻，授权移址可用 24 分钟。保留 believe 的 trusted 和 link，强制不可满足的后果时无解。
+- 绕行预算 30 分钟恰好可行，29 分钟无解，返回重考虑跳站等建议。[接口测试](../backend/tests/test_replan_api.py)中 19 分钟返回 409 CAUSAL_GAP。重复预览、丢弃及失败后可信文件逐字节不变，未增加跳站到访。未验证真实拒绝按钮、确认落库、模拟到站、备用剧本、GPS、在线模型或 Android。
+
+### 解除阻塞
+
+B 按 station ID 核实入口、开放、驻留和方向成本，补齐机器条件、事实来源、实例、替代和结局规则。A 对照 [交接](west-lake-v1/03-ab-handoff.md)复核文化出处、可展示范围、互动完成证据和拒绝语义。双方逐条确认 taskLinks 判定和 endings 的 preserve、forbid，选定主线与关键跳站，再复跑正式 T1、T2 并签收。例行联审需确认 event_gate 不把现址当已见城楼，event_guard 不突破选择的披露范围。未代 A 确认。
+
+
+## 2026-12-26 · P3.4 重规划接口与可恢复性
+
+基线 B 4e33d26 加工作区 P3.1～3.3 和已有修复响应草案。输入、预期、实测、A 端读取与限制见 [P3.4 记录](B-replan-api.md)。
+
+- `python -X utf8 -m pytest backend/tests/test_replan_api.py -q -s -W error` 通过 5 项。合成库预览从 32 分钟降到 27 分钟，A 适配器读取并要求确认。重复预览、丢弃、超时、伪造事实和无解均未改写可信文件。四类扰动对照结果为 4/4 和 1/4，超时单列。
+- 联合环境 `python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short` 通过 341 项及 10 个子测试。/replan 使用进程内 ASGI，未验线上、Android、真实 TripService、GPS 或模型。下一卡 P3.5 由 AB 核对正式数据。
+
+## 2026-12-22 · P3.3 检索补偿并只重算后半程（B3-5～7）
+
+基线 B `4e33d26` 加工作区 P3.1、P3.2。使用 P3.1 已到访和未完成实例、P3.2 临时故事及显式替代规则。[实测断言](../backend/tests/test_repair_solver.py) 和 [手算与排序](B-repair-solver.md)。
+
+```powershell
+python -X utf8 -m pytest backend/tests/test_repair_solver.py backend/tests/test_repair_inputs.py backend/tests/test_repair_gaps.py -q -W error --tb=short
+python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short
+```
+
+专项 35 项通过，含 11 项新测试。联合环境通过 336 项与 10 个子测试。允许证词时用时 27 分钟，要求亲见时拒绝冒用听闻，增设授权现场后用时 24 分钟。单向断路可绕行时 30 分钟恰好可行，29 分钟无解。拒绝实例、选择后果、证据权限、闭馆时间、历史不变和极短限时均已核对。无解提供调整方向，超时不推断无解。
+
+未验证正式故事和实际步行、TripService 写入、真机或在线模型。A/B 后续需核定替代权限、选择后果及剩余驻留时间。下一卡 P3.4 再接 /replan 和可恢复性模拟。
+
+## 2026-12-22 · P3.2 找出真正缺失的事实（B3-3、B3-4）
+
+基线 B `4e33d26` 加本地 P3.1。输入为 [P3.1 冻结样本](../backend/tests/fixtures/p31/disturbances.json) 和 [测试中临时生成的七表故事](../backend/tests/test_repair_gaps.py)。测试沿用真实读取器、双图、任务绑定与前置组判断。仓库根运行以下命令，第二条使用 A/B 联合环境。
+
+```powershell
+python -X utf8 -m pytest backend/tests/test_repair_gaps.py backend/tests/test_repair_inputs.py -q -W error --tb=short
+python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short
+```
+
+专项 24 项通过，其中 P3.2 新增 8 项。联合回归 325 项和 10 个子测试通过。
+
+| 输入 | 预期与实测一致 |
+|---|---|
+| 跳过 s2，已持有 witness | 不产生冲突，也不重复授予 witness |
+| 跳过 s2，另有完整前置组 | item_4 改用 trusted 和 item_2 提供的 heard。witness 的预计产出消失，后续仍成立 |
+| 跳过 s2，要求亲见 | item_4、item_5、believe 对应的 preserve_trust 和 end 均新增阻断。heard 不能自动替代 witness |
+| 跳过 s2 并拒绝 item_2 | 两个前置组分别缺 witness 和 heard，来源分别为 item_3 和 item_2，保留两条路径 |
+
+### 如何读报告
+
+调用 [analyze_gaps](../backend/repair/gaps.py) 时传入 normalize 的结果、已选结局 ID、对应版本的可信内容目录 root 和 consequence_rules。后者将选择后果 ID 映射为组内全满足、组间任选的事实条件，如 `{"preserve_trust": [["trusted", "link"]]}`。后果 ID 本身不会授予事实。缺少规则或事实跨故事时拒绝推演。
+
+1. original 和 remaining 分别从同一份历史重放。已完成任务不重演，只承认已得事实及故事初始事实。按原站序和任务顺序计算，保留已到访站未完成任务。satisfiedBy 和 sources 记录成立的一组及其所有可用先前实例。
+2. conflicts 中 target 指向任务实例、选择后果或结局。newlyBlocked 区分新增和既有阻断。missingByGroup 保持原组序，不能把不同备选组的缺口合并为必须全部补齐的清单。originalProviders 记录此前原计划能提供该事实的实例，completedWithoutAward 单列已完成但快照未授予事实的实例。instances 可查回站点、任务与事件。
+3. paths 从每个根因各取一条最短依赖路径。例如 `item_3 → fact:witness → item_4 → fact:link → item_5 → fact:answer → ending:end`。lostFactIds 仅比较两次重放结束时的事实集合。后续实例即使能再产生 witness，也不能补足更早的 item_4。
+
+当前仅分析固定顺序下的因果影响。冲突不证明所有改路都无解。A/B 后续需核对正式故事的后果规则和确认记录，A4 预览不充当已得事实。未联调真实存档、在线模型、模拟到站或真机 GPS。下一卡 P3.3 检索补偿并只重算后半程。
+
+## 2026-12-22 · P3.1 冻结历史与归一化扰动（B3-1、B3-2）
+
+基线 B `4e33d26`。见 [内部模型](../backend/repair/inputs.py)、[合成样本](../backend/tests/fixtures/p31/disturbances.json) 和 [专项测试](../backend/tests/test_repair_inputs.py)。
+
+```powershell
+python -X utf8 -m pytest backend/tests/test_repair_inputs.py -q -W error --tb=short
+python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short
+```
+
+专项 16 项通过，联合环境 317 项与 10 个子测试通过。实现复用 A 的 replan 参数适配器做输入测试，未调用修复服务。
+
+### 输入和运行边界
+
+受信任的进度读取方在同一版本下组装 CommittedState。snapshot 保存确认路线和实际进度，results 仅含已验收的任务实例结果，consequencesByChoice 逐项列出选择对应的后果 ID，无后果时显式给空列表。结果按 tripId、站、实例和模板核对。未提供完整记录时拒绝输入，不从提案或模型文案推断。
+
+调用 `normalize(state, change)`，change 为 ReplanRequest。核对全套版本、快照、地点和观测时刻，使用扰动前的当前剩余分钟作为缩时基准。history.read() 每次返回独立副本，history.matches(state) 对比完整字段。remaining.request 继承终点、角色、偏好和版本，起点与出发时刻改用当前观测。已到访站的未完成任务在 pendingAtVisited 中单列，futureStops 保持原顺序。拒绝后无剩余任务的任务站退出候选，允许空余程。后果 ID 与已得事实分开保存。
+
+| 样本 | 预期与实测一致 |
+|---|---|
+| 跳过 s2 | 余程保留 s3，不增加到访，剩余 55 分钟 |
+| 拒绝 item_3 | s2 不再有任务。同模板 item_2 仍在已到访的 s1 待办，item_4 在 s3 保留 |
+| 缩时 | 09:35 从 p1 出发，55 分钟缩至 30，保留 s2、s3，不重复扣除已用 35 分钟 |
+| 跳站加缩时 | 只保留未来 s3，剩余 30 分钟，原选择及其后果不变 |
+
+另测跨旅程、旧版本、伪造事实、错绑结果、回改历史副本和 P2.4 实测提案中预计事实隔离。需 A/B 后续联调真实进度读取，A4 预览不可当作已完成记录。公共契约、页面及存档未改。未测真机、在线模型或真实进度写入。下一卡 P3.2 分析事实缺口。
+
 ## 2026-12-22 · P2.4 发布 /plan（B2-8、AB2 部分）
 
 基线为 B `a49bc54` 加本地 P2.1～P2.3。完整输入、命令、预期、限制及 A 下一步见 [P2.4 复现说明](B-plan-api.md)，[请求与实测响应](../backend/tests/fixtures/p24/exchange.json) 可由严格模型再次读取。

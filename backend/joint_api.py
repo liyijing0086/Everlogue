@@ -7,12 +7,14 @@ from backend.a3_api import build_app
 from backend.api.health import router as health_router
 from backend.agents.t1 import router as t1_router
 from backend.api.plan import invalid_request, router as plan_router
+from backend.api.replan import router as replan_router
 
 app = build_app(joint=True)
 app.include_router(t1_router)
 app.title = "Everlogue A3 + T1"
 app.include_router(health_router)
 app.include_router(plan_router)
+app.include_router(replan_router)
 _a3_invalid = app.exception_handlers[RequestValidationError]
 
 
@@ -21,6 +23,6 @@ async def invalid(request, exc):
     if request.url.path == "/a4/preview":
         return JSONResponse({"code": "INVALID_REFERENCE", "detail": "请检查地点、时间和输入格式。"},
                             status_code=422)
-    if request.url.path == "/plan":
+    if request.url.path in ("/plan", "/replan"):
         return await invalid_request(request, exc)
     return await _a3_invalid(request, exc)

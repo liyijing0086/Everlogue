@@ -36,7 +36,7 @@ class Place(Contract):
     coordinateSystem: Literal["GCJ02", "WGS84"] | None
     triggerRadiusMeters: PositiveInt | None
     openingHours: Text | None
-    visitMinutes: PositiveInt
+    visitMinutes: PositiveInt | None
     sourceUrls: list[Text]
 
     @model_validator(mode="after")
@@ -45,7 +45,7 @@ class Place(Contract):
         if self.coordinateStatus == "PENDING":
             if any(value is not None for value in fields):
                 raise ValueError("pending coordinates must be null")
-        elif None in fields or not self.entrance or not self.sourceUrls:
+        elif self.visitMinutes is None or None in fields or not self.entrance or not self.sourceUrls:
             raise ValueError("verified coordinates require entrance, values and sources")
         return self
 
@@ -225,7 +225,7 @@ class ReplanRequest(Contract):
 
 class Preview(Contract):
     summary: Text
-    totalMinutes: PositiveInt
+    totalMinutes: NonNegativeInt
     placeIdsInOrder: list[Id] = Field(min_length=1)
 
 
@@ -259,6 +259,41 @@ class PlanDetails(Contract):
     points: dict[Id, int]
 
 
+class Binding(TaskInstance):
+    stopId: Id
+    placeId: Id
+
+
+class Compensation(Contract):
+    substituteTaskId: Id
+    factIds: RequiredIds
+    condition: Text
+    requiresAny: list[RequiredIds]
+    extraMinutes: NonNegativeInt
+
+
+class RepairChange(Contract):
+    kind: Literal["REBIND", "RELOCATE", "SUBSTITUTE"]
+    source: Binding
+    target: Binding
+    basis: Compensation | Text
+
+
+class RepairDetails(Contract):
+    status: Literal["OPTIMAL", "FEASIBLE"]
+    before: list[Stop]
+    originalMinutes: NonNegativeInt | None
+    deltaMinutes: int | None
+    changes: list[RepairChange]
+    droppedTaskInstanceIds: Ids
+    preservedConsequences: dict[str, Ids]
+    costs: dict[Id | Text, NonNegativeInt]
+    stops: list[StopTiming]
+    endPlaceId: Id
+    endWalkMinutes: NonNegativeInt
+    terminalOnly: bool
+
+
 class Proposal(Contract):
     proposalId: Id
     base: Versions
@@ -269,9 +304,27 @@ class Proposal(Contract):
     projectedFactIds: Ids
     endingId: Id
     details: PlanDetails | None = Field(default=None, exclude_if=lambda value: value is None)
+    repair: RepairDetails | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def check_preview(self) -> Self:
+        if not self.preview.totalMinutes and not (self.repair and self.repair.terminalOnly):
+            raise ValueError("zero minutes only for completed travel")
+        if self.repair:
+            r = self.repair
+            if self.operation != "REPLAN" or self.details:
+                raise ValueError("invalid repair operation")
+            if r.terminalOnly:
+                if (len(self.remainingRoute.stops) != 1 or self.remainingRoute.stops[0].tasks
+                        or self.remainingRoute.stops[0].placeId != r.endPlaceId or r.stops):
+                    raise ValueError("invalid terminal connection")
+            elif [s.stopId for s in r.stops] != [s.stopId for s in self.remainingRoute.stops]:
+                raise ValueError("invalid repair stop timing")
+            elapsed = r.stops[-1].elapsedMinutes if r.stops else 0
+            delta = None if r.originalMinutes is None else self.preview.totalMinutes - r.originalMinutes
+            if (elapsed + r.endWalkMinutes != self.preview.totalMinutes or r.deltaMinutes != delta
+                    or r.costs.get("totalMinutes") != self.preview.totalMinutes):
+                raise ValueError("invalid repair time")
         if self.preview.placeIdsInOrder != [s.placeId for s in self.remainingRoute.stops]:
             raise ValueError("preview does not match route")
         if self.details:

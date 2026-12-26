@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "name": "skip",
+      "remainingMinutes": 55,
+      "skipStopIds": [
+        "s2"
+      ],
+      "refusedTaskInstanceIds": []
+    },
+    {
+      "name": "refuse",
+      "remainingMinutes": 55,
+      "skipStopIds": [],
+      "refusedTaskInstanceIds": [
+        "item_3"
+      ]
+    },
+    {
+      "name": "shorten",
+      "remainingMinutes": 30,
+      "skipStopIds": [],
+      "refusedTaskInstanceIds": []
+    },
+    {
+      "name": "combined",
+      "remainingMinutes": 30,
+      "skipStopIds": [
+        "s2"
+      ],
+      "refusedTaskInstanceIds": []
+    }
+  ],
+  "candidates": {
+    "photo": {
+      "total": 4,
+      "recovered": 4,
+      "rate": 1,
+      "timeouts": 0,
+      "runs": [
+        {
+          "case": "skip",
+          "status": "OPTIMAL",
+          "recovered": true,
+          "minutes": 27
+        },
+        {
+          "case": "refuse",
+          "status": "OPTIMAL",
+          "recovered": true,
+          "minutes": 27
+        },
+        {
+          "case": "shorten",
+          "status": "OPTIMAL",
+          "recovered": true,
+          "minutes": 25
+        },
+        {
+          "case": "combined",
+          "status": "OPTIMAL",
+          "recovered": true,
+          "minutes": 27
+        }
+      ]
+    },
+    "inspect": {
+      "total": 4,
+      "recovered": 1,
+      "rate": 0.25,
+      "timeouts": 0,
+      "runs": [
+        {
+          "case": "skip",
+          "status": "INFEASIBLE",
+          "recovered": false,
+          "minutes": null
+        },
+        {
+          "case": "refuse",
+          "status": "INFEASIBLE",
+          "recovered": false,
+          "minutes": null
+        },
+        {
+          "case": "shorten",
+          "status": "OPTIMAL",
+          "recovered": true,
+          "minutes": 25
+        },
+        {
+          "case": "combined",
+          "status": "INFEASIBLE",
+          "recovered": false,
+          "minutes": null
+        }
+      ]
+    }
+  },
+  "endingId": "end",
+  "seconds": 5,
+  "seed": 42,
+  "workers": 1
+}

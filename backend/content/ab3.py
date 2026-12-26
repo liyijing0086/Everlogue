@@ -1,0 +1,98 @@
+"""Read-only AB3 preflight. Success still requires human review and formal T2."""
+import asyncio
+import json
+from itertools import permutations
+from pathlib import Path
+
+import httpx
+
+from backend.api.plan import plan_source
+from backend.content.matrix import build_matrix
+from backend.content.story_check import check_stories
+from backend.content.task_check import check_tasks
+from backend.main import app
+from backend.services.knowledge.catalogue import load
+from backend.services.knowledge.check_content import check
+
+
+def missing_geography(data):
+    stations = {s["placeId"] for s in data["stations"]}
+    places = {p["placeId"] for p in data["places"]}
+    edges = {(p["placeId"], e["toPlaceId"]) for p in data["places"]
+             for e in p.get("walkEdges", [])}
+    return sorted(stations ^ places), sorted(set(permutations(stations, 2)) - edges)
+
+
+def binding_gaps(data, story_reports):
+    """Require shared IDs and authorized bindings, not just matching totals."""
+    tasks = {t["taskId"]: t for t in data["tasks"]}
+    linked = {t["taskId"]: t for t in data["taskLinks"]}
+    gaps = {}
+    for key, link in linked.items():
+        task = tasks.get(key)
+        if not task:
+            gaps[key] = "NO_TEMPLATE"
+        elif set(task.get("roleIds", [])) != set(link["roleIds"]):
+            gaps[key] = "ROLE_MISMATCH"
+        elif link["adjudication"] == "AWAITING_B":
+            gaps[key] = "NO_ADJUDICATION"
+
+    authored = {e["eventId"]: e for e in data["events"]}
+    allowed = {s["storyId"]: s["endingIds"] for s in data["storyLinks"]}
+    bound, reachable = set(), set()
+    for sid, story in story_reports.items():
+        for key, event in story["events"].items():
+            original = authored.get(key)
+            if (original and sid in original["storyIds"]
+                    and set(event["taskIds"]) <= set(original["taskIds"])
+                    and set(event["placeIds"]) <= set(original["placeIds"])
+                    and event["status"] == "REACHABLE"):
+                bound.add(key)
+            else:
+                gaps[key] = "INVALID_EVENT_BINDING"
+        for key, rule in story["endings"].items():
+            if key in allowed.get(sid, []) and rule["status"] == "REACHABLE":
+                reachable.add(key)
+            else:
+                gaps[key] = "INVALID_ENDING_BINDING"
+    return dict(bindingErrors=gaps, missingEvents=sorted(authored.keys() - bound),
+                missingEndings=sorted({e["endingId"] for e in data["endings"]} - reachable))
+
+
+async def audit():
+    source = plan_source()
+    data = load(source.root)
+    inventory = check(data)
+    mismatch, missing = missing_geography(data)
+    tasks = check_tasks(source.root, "release")
+    matrix = build_matrix(source.root, "release")
+    story = check_stories(source.root)
+    links = binding_gaps(data, story["stories"])
+    fixture = Path(__file__).resolve().parents[1] / "tests/fixtures/p04/plan.json"
+    request = json.loads(fixture.read_bytes())["success"]["request"]
+    request["base"].update(scenePackId=source.pack_id, scenePackVersion=source.version)
+    request.update(startPlaceId="duanqiao", endPlaceId="qingbo_gate", budgetMinutes=120)
+    probes = []
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
+                                 base_url="http://local") as client:
+        for theme in data["themes"]:
+            for role in theme["playableCharacterIds"]:
+                request.update(themeId=theme["themeId"], roleId=role)
+                response = await client.post("/plan", json=request)
+                probes.append(dict(theme=theme["themeId"], role=role,
+                                   http=response.status_code, status=response.json().get("status")))
+    ready = (tasks["passed"] and matrix["ready"] and matrix["passed"] and story["passed"]
+             and not any(links.values())
+             and len(data["stations"]) == 10 and not mismatch and not missing
+             and any(p["http"] == 200 for p in probes)
+             and all(p["http"] < 500 for p in probes))
+    return dict(preflightPassed=ready, inventory=inventory, placeIdMismatch=mismatch,
+                missingDirections=missing, matrixReady=matrix["ready"],
+                releaseIssues=len(tasks["issues"]), endingStatus=story["endingStatus"],
+                probes=probes, **links)
+
+
+if __name__ == "__main__":
+    report = asyncio.run(audit())
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if report["preflightPassed"] else 1)

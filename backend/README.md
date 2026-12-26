@@ -62,7 +62,7 @@ GET /health 返回 HTTP 200 和 `{"status":"ok","model_available":false}`。stat
 
 只检查地点并生成有向步行矩阵、覆盖率和复核清单时运行 `.\.venv\Scripts\python.exe -X utf8 -m backend.content.matrix`。发布检查追加 `--mode release`。参见 [P1.2 地理字段和使用说明](../docs/B-geography.md)。
 
-[P0.4 规划契约与试读命令](../docs/B-planning-contract.md) 使用本地 JSON 样例。已注册 /plan，尚未注册 /replan。
+[P0.4 规划契约与试读命令](../docs/B-planning-contract.md) 使用本地 JSON 样例。已注册 /plan 和只读 [/replan](../docs/B-replan-api.md)，修复预览需要服务端可信旅程记录。
 
 已有 P0.2 环境请重跑上方 pip install 和 pip check。单独查看路径、状态和耗时可运行 `.\.venv\Scripts\python.exe -m pytest backend/tests/test_solver_smoke.py -q -s -W error`。见[选型与手算对照](../docs/B-solver-selection.md)。
 

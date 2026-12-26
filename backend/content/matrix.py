@@ -39,7 +39,7 @@ def build_matrix(root: Path = DEFAULT_ROOT, mode: str = "dev") -> dict:
     total = n * (n - 1)
     if not TARGETS["places"] <= n <= FORMAL_MAXIMUM:
         issues.append(Issue("gap", "places.json", "-", "places", f"已索引 {n} 个地点",
-                            "待双方筛选后录入 6～8 个正式地点，候选清单单独检查"))
+                            "通用库支持 6～10 个地点，经典西湖版另核十站 ID"))
 
     # Reject malformed inputs as a whole. Never shrink the matrix silently after
     # dropping a bad row, or resolve a duplicate direction by choosing one cost.

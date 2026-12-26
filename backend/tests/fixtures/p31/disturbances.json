@@ -1,0 +1,169 @@
+{
+  "state": {
+    "snapshot": {
+      "request": {
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "fixture_lake",
+          "scenePackVersion": 1,
+          "tripId": "repair-demo",
+          "planVersion": 2,
+          "stateVersion": 7
+        },
+        "roleId": "role0",
+        "themeId": "theme0",
+        "startPlaceId": "p0",
+        "endPlaceId": "p4",
+        "startTime": "2026-12-22T09:00:00+08:00",
+        "budgetMinutes": 90,
+        "preferences": [
+          "PHOTO"
+        ]
+      },
+      "route": {
+        "stops": [
+          {
+            "stopId": "s0",
+            "placeId": "p0",
+            "tasks": [
+              {
+                "taskInstanceId": "item_0",
+                "taskId": "photo",
+                "eventId": "event_0"
+              }
+            ]
+          },
+          {
+            "stopId": "s1",
+            "placeId": "p1",
+            "tasks": [
+              {
+                "taskInstanceId": "item_1",
+                "taskId": "photo",
+                "eventId": "event_1"
+              },
+              {
+                "taskInstanceId": "item_2",
+                "taskId": "photo",
+                "eventId": "event_2"
+              }
+            ]
+          },
+          {
+            "stopId": "s2",
+            "placeId": "p2",
+            "tasks": [
+              {
+                "taskInstanceId": "item_3",
+                "taskId": "photo",
+                "eventId": "event_3"
+              }
+            ]
+          },
+          {
+            "stopId": "s3",
+            "placeId": "p3",
+            "tasks": [
+              {
+                "taskInstanceId": "item_4",
+                "taskId": "photo",
+                "eventId": "event_4"
+              }
+            ]
+          }
+        ]
+      },
+      "currentStopId": "s1",
+      "acquiredFactIds": [
+        "seen",
+        "trusted"
+      ],
+      "selectedChoiceIds": [
+        "believe"
+      ],
+      "completedTaskInstanceIds": [
+        "item_0",
+        "item_1"
+      ],
+      "visitedStopIds": [
+        "s0",
+        "s1"
+      ]
+    },
+    "results": [
+      {
+        "tripId": "repair-demo",
+        "stopId": "s0",
+        "taskInstanceId": "item_0",
+        "taskId": "photo",
+        "result": {
+          "assetId": "fixture_0",
+          "sceneryTagId": "water"
+        }
+      },
+      {
+        "tripId": "repair-demo",
+        "stopId": "s1",
+        "taskInstanceId": "item_1",
+        "taskId": "photo",
+        "result": {
+          "assetId": "fixture_1",
+          "sceneryTagId": "water"
+        }
+      }
+    ],
+    "consequencesByChoice": {
+      "believe": [
+        "preserve_trust"
+      ]
+    },
+    "currentPlaceId": "p1",
+    "currentTime": "2026-12-22T09:35:00+08:00",
+    "remainingMinutes": 55
+  },
+  "cases": [
+    {
+      "name": "skip",
+      "remainingMinutes": 55,
+      "skipStopIds": [
+        "s2"
+      ],
+      "refusedTaskInstanceIds": [],
+      "expectedStops": [
+        "s3"
+      ]
+    },
+    {
+      "name": "refuse",
+      "remainingMinutes": 55,
+      "skipStopIds": [],
+      "refusedTaskInstanceIds": [
+        "item_3"
+      ],
+      "expectedStops": [
+        "s3"
+      ]
+    },
+    {
+      "name": "shorten",
+      "remainingMinutes": 30,
+      "skipStopIds": [],
+      "refusedTaskInstanceIds": [],
+      "expectedStops": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "name": "combined",
+      "remainingMinutes": 30,
+      "skipStopIds": [
+        "s2"
+      ],
+      "refusedTaskInstanceIds": [],
+      "expectedStops": [
+        "s3"
+      ]
+    }
+  ]
+}

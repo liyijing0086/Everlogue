@@ -13,7 +13,7 @@ from .schema import TABLES, CandidatePlace
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2] / "west-lake-content"
 RESEARCH_MINIMUM = 20
-FORMAL_MAXIMUM = 8
+FORMAL_MAXIMUM = 10
 TARGETS = {
     "themes": 3, "playable": 6, "npcs": 6, "places": 6, "cultureNotes": 60,
     "stories": 6, "endingTexts": 12, "dialects": 8, "tasks": 40,

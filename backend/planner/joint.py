@@ -19,6 +19,8 @@ class Action:
     duration: int
     included: bool
     features: frozenset[tuple[str, str]]
+    grants: tuple[str, ...] | None = None
+    extra_minutes: int = 0
 
 
 def actions_for(checker):
@@ -68,17 +70,13 @@ def _require(model, selected, groups, first, before):
     model.add(sum(witnesses) == selected)
 
 
-def _causality(model, nodes, positions, selected, endings, absent):
-    producers = defaultdict(list)
-    for key, pos in positions.items():
-        for fact in nodes["event", key]["producesFactIds"]:
-            producers[fact].append(pos)
+def _causality(model, nodes, positions, selected, endings, absent, producers, acquired):
     first = {}
     for node, row in nodes(data=True):
         if node[0] != "fact":
             continue
         key = node[1]
-        if row["initial"]:
+        if row["initial"] or key in acquired:
             first[key] = 0
         elif producers[key]:
             first[key] = model.new_int_var(1, absent, "first_" + key)
@@ -96,6 +94,7 @@ def _causality(model, nodes, positions, selected, endings, absent):
                               if nodes["ending", end]["storyId"] == event["storyId"]))
     for key, flag in endings.items():
         _require(model, flag, nodes["ending", key]["requiresAny"], first, absent)
+    return first
 
 
 def _travel(checker, places):
@@ -146,7 +145,7 @@ def _schedule(model, checker, actions, slots, active):
         same = model.new_bool_var("continuation")
         model.add(new + same == active[i])
         if i == 0:
-            model.add(new == 1)
+            model.add(new == active[i])
         else:
             model.add(site == previous).only_enforce_if(same)
             model.add(close == closing).only_enforce_if(same)
@@ -157,7 +156,7 @@ def _schedule(model, checker, actions, slots, active):
 
         begin = model.new_int_var(origin, deadline, "begin")
         model.add_max_equality(begin, [finish + 2 * walk, opening])
-        duration = sum(a.duration * x for a, x in zip(actions, choices))
+        duration = sum((a.duration + a.extra_minutes) * x for a, x in zip(actions, choices))
         included = sum(a.duration * x for a, x in zip(actions, choices) if a.included)
         credit = model.new_int_var(0, 1440, "credit")
         model.add(credit == remaining).only_enforce_if(same)
@@ -173,7 +172,7 @@ def _schedule(model, checker, actions, slots, active):
     last = model.new_int_var(0, 1440, "end_walk")
     model.add_allowed_assignments([previous, last], [(a, c) for a, b, c in travel if b == 0])
     model.add(finish + 2 * last <= deadline)
-    elapsed = model.new_int_var(1, 1440, "elapsed")
+    elapsed = model.new_int_var(0, 1440, "elapsed")
     model.add_division_equality(elapsed, finish + 2 * last - origin + 1, 2)
     return starts, sum(walks) + last, elapsed
 
@@ -183,10 +182,10 @@ SCALE = 1441
 
 
 class JointModel:
-    def __init__(self, checker: RouteChecker, weights):
+    def __init__(self, checker: RouteChecker, weights, *, actions=None, acquired=(), allow_empty=False):
         self.model = m = cp_model.CpModel()
         nodes = checker.graphs.causality.nodes
-        self.actions = actions = list(actions_for(checker))
+        self.actions = actions = list(actions_for(checker) if actions is None else actions)
         self.endings = {k[1]: m.new_bool_var(k[1]) for k, row in nodes(data=True)
                         if k[0] == "ending" and row.get("eligible", True)}
         m.add_exactly_one(self.endings.values())
@@ -197,7 +196,8 @@ class JointModel:
         self.slots = [[m.new_bool_var(f"x_{i}_{j}") for j in range(len(actions))]
                       for i in range(n)]
         active = [m.new_bool_var("active") for _ in range(n)]
-        m.add(active[0] == 1)
+        if not allow_empty:
+            m.add(active[0] == 1)
         self.signature = []
         for i, row in enumerate(self.slots):
             m.add(sum(row) == active[i])
@@ -208,10 +208,14 @@ class JointModel:
             self.signature.append(code)
 
         occurrences = defaultdict(list)
+        outputs = defaultdict(list)
         features = defaultdict(list)
         for i, row in enumerate(self.slots, 1):
             for a, x in zip(actions, row):
                 occurrences[a.event].append((i, x))
+                grants = a.grants if a.grants is not None else nodes["event", a.event]["producesFactIds"]
+                for fact in grants:
+                    outputs[a.event, fact].append((i, x))
                 for feature in sorted(a.features):
                     features[feature].append(x)
         selected, positions = {}, {}
@@ -220,7 +224,16 @@ class JointModel:
             m.add(sum(x for _, x in terms) == selected[event])
             positions[event] = m.new_int_var(1, n + 1, "pos_" + event)
             m.add(positions[event] == sum(i*x for i, x in terms) + (n+1)*(1-selected[event]))
-        _causality(m, nodes, positions, selected, self.endings, n + 1)
+        # A substitute can be authorized for only a subset of an event's outputs.
+        producers = defaultdict(list)
+        for (event, fact), terms in outputs.items():
+            position = positions[event]
+            if len(terms) != len(occurrences[event]):
+                position = m.new_int_var(1, n + 1, "grant_" + fact)
+                m.add(position == n + 1 + sum((i - n - 1) * x for i, x in terms))
+            producers[fact].append(position)
+        self.positions = positions
+        self.first = _causality(m, nodes, positions, selected, self.endings, n + 1, producers, acquired)
         self.starts, self.walk, self.elapsed = _schedule(m, checker, actions, self.slots, active)
         # Different partitions of consecutive tasks at the same place are
         # scheduling alternatives, not distinct recommendations.

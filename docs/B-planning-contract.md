@@ -1,5 +1,9 @@
 # P0.4 共享规划契约草案
 
+2026-12-26 十站候选整合。Place.visitMinutes 字段仍必填，coordinateStatus=PENDING 时允许 null 表示未知，禁止按零分钟规划。VERIFIED 仍要求正整数。旧正整数有效。StopTiming.visitMinutes 不变，旧快照不迁移。
+
+2026-12-26 更新。已注册只读 POST /replan。Proposal 增加可选 repair，终点接驳允许零分钟。旧草案中的接口状态以 [P3.4 说明和样例](B-replan-api.md) 为准。
+
 2026-12-22 更新。P2.4 已注册只读 POST /plan。[接口约定与样例](B-plan-api.md) 补充 Proposal.details、HTTP 状态及服务故障处理。以下未注册接口的说明仅对应历史基线。旧 Proposal 缺省 details 时保持原格式。游客 Preview、TripService、状态机及存档不变。
 
 P1.4 增加[任务规则草案](B-task-rules.md)。roleIds、substitutions 属于源表扩展，未更改现有线上 TaskTemplate、Route 或 Android 签名。Submission 用于本地规则测试，结果通过不等于已提交。

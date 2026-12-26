@@ -1,5 +1,17 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-26 · 十站候选资料
+
+places 已关联十站与 60 条文化资料。A 在目录读取时区分待核与可用，PENDING 的 visitMinutes 允许 null，不能转为零或启用定位。旧整数与已存路线照常读取。tasks 的三项 PHOTO 沿用 taskLinks 角色。先运行 backend.content.ab3，待 /plan 可用后再用 bridge_meeting 演练 /replan。请按 [候选表](docs/B-P35-candidate.md) 复核拒绝语义、选择权限、替代和结局，尤其 task_trust 不证明送达。
+
+## 2026-12-26 · 十站联合预检
+
+A 先核对 stations、taskLinks、endings 和主线授权条件，B 按 ID 补 places、方向成本与执行规则。再运行 python -X utf8 -m backend.content.ab3，核对十站、90 个方向和 14 组 /plan 结果。当前均返回 503 DATA_NOT_READY，页面保留未就绪提示。通过后双方复验主线及 /replan。无新增 HTTP 字段，页面与旧档无需迁移。
+
+## 2026-12-26 · P3.4 只读修复
+
+同步 planning.py 后，A 的 adapters/planning.py 用 replan → tool_request → POST /replan → check。按 [调用说明](docs/B-replan-api.md) 展示预览及待确认标志，丢弃不写入，终点标记不派发任务。旧提案无 repair 可读，旧 Android 存档不迁移。A4 暂不自动切换开发会话，待 TripService 接入可信读取后再联调。执行 pytest backend/tests/test_replan_api.py 可验证 27 分钟预览。
+
 ## 2026-12-22 · A3.5 与 B P2 同服联调
 
 - 安装两份 requirements 后按 [后端说明](backend/README.md) 启动 backend.joint_api:app，端口 8001。原 tools/start-a35.cmd 仍启动独立 A3 服务。两种方式勿同时占用该端口。

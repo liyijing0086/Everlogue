@@ -1,0 +1,304 @@
+{
+  "request": {
+    "snapshot": {
+      "request": {
+        "base": {
+          "schemaVersion": "p0.4-draft",
+          "scenePackId": "fixture_lake",
+          "scenePackVersion": 1,
+          "tripId": "repair-demo",
+          "planVersion": 2,
+          "stateVersion": 7
+        },
+        "roleId": "role0",
+        "themeId": "theme0",
+        "startPlaceId": "p0",
+        "endPlaceId": "p4",
+        "startTime": "2026-12-22T09:00:00+08:00",
+        "budgetMinutes": 90,
+        "preferences": [
+          "PHOTO"
+        ]
+      },
+      "route": {
+        "stops": [
+          {
+            "stopId": "s0",
+            "placeId": "p0",
+            "tasks": [
+              {
+                "taskInstanceId": "item_0",
+                "taskId": "photo",
+                "eventId": "event_0"
+              }
+            ]
+          },
+          {
+            "stopId": "s1",
+            "placeId": "p1",
+            "tasks": [
+              {
+                "taskInstanceId": "item_1",
+                "taskId": "photo",
+                "eventId": "event_1"
+              },
+              {
+                "taskInstanceId": "item_2",
+                "taskId": "photo",
+                "eventId": "event_2"
+              }
+            ]
+          },
+          {
+            "stopId": "s2",
+            "placeId": "p2",
+            "tasks": [
+              {
+                "taskInstanceId": "item_3",
+                "taskId": "photo",
+                "eventId": "event_3"
+              }
+            ]
+          },
+          {
+            "stopId": "s3",
+            "placeId": "p3",
+            "tasks": [
+              {
+                "taskInstanceId": "item_4",
+                "taskId": "photo",
+                "eventId": "event_4"
+              },
+              {
+                "taskInstanceId": "item_5",
+                "taskId": "photo",
+                "eventId": "event_5"
+              }
+            ]
+          }
+        ]
+      },
+      "currentStopId": "s1",
+      "acquiredFactIds": [
+        "seen",
+        "trusted"
+      ],
+      "selectedChoiceIds": [
+        "believe"
+      ],
+      "completedTaskInstanceIds": [
+        "item_0",
+        "item_1"
+      ],
+      "visitedStopIds": [
+        "s0",
+        "s1"
+      ]
+    },
+    "currentPlaceId": "p1",
+    "currentTime": "2026-12-22T09:35:00+08:00",
+    "remainingMinutes": 30,
+    "skipStopIds": [
+      "s2"
+    ],
+    "refusedTaskInstanceIds": []
+  },
+  "response": {
+    "candidate": {
+      "proposalId": "repair_ac5896e6d28f48bc80d5585615aa41a8",
+      "base": {
+        "schemaVersion": "p0.4-draft",
+        "scenePackId": "fixture_lake",
+        "scenePackVersion": 1,
+        "tripId": "repair-demo",
+        "planVersion": 2,
+        "stateVersion": 7
+      },
+      "operation": "REPLAN",
+      "preview": {
+        "summary": "剩余 2 站，跳过 1 站，另调整 1 项任务，预计 27 分钟，比原余程减少 5 分钟。确认后生效。",
+        "totalMinutes": 27,
+        "placeIdsInOrder": [
+          "p1",
+          "p3"
+        ]
+      },
+      "remainingRoute": {
+        "stops": [
+          {
+            "stopId": "stop_3014c38031cd45909dfaeb777335fc9c",
+            "placeId": "p1",
+            "tasks": [
+              {
+                "taskInstanceId": "item_a41b4514d5e84d60986e011a7e351c17",
+                "taskId": "photo",
+                "eventId": "event_2"
+              }
+            ]
+          },
+          {
+            "stopId": "s3",
+            "placeId": "p3",
+            "tasks": [
+              {
+                "taskInstanceId": "item_75c20017da074a42bfb06073dacbe1d5",
+                "taskId": "interview",
+                "eventId": "testimony"
+              },
+              {
+                "taskInstanceId": "item_4",
+                "taskId": "photo",
+                "eventId": "event_4"
+              },
+              {
+                "taskInstanceId": "item_5",
+                "taskId": "photo",
+                "eventId": "event_5"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "保留原结局和必要选择后果，依次减少站次变化、任务改动、顺序变化与用时。",
+      "projectedFactIds": [
+        "answer",
+        "heard",
+        "link"
+      ],
+      "endingId": "end",
+      "repair": {
+        "status": "OPTIMAL",
+        "before": [
+          {
+            "stopId": "s1",
+            "placeId": "p1",
+            "tasks": [
+              {
+                "taskInstanceId": "item_2",
+                "taskId": "photo",
+                "eventId": "event_2"
+              }
+            ]
+          },
+          {
+            "stopId": "s2",
+            "placeId": "p2",
+            "tasks": [
+              {
+                "taskInstanceId": "item_3",
+                "taskId": "photo",
+                "eventId": "event_3"
+              }
+            ]
+          },
+          {
+            "stopId": "s3",
+            "placeId": "p3",
+            "tasks": [
+              {
+                "taskInstanceId": "item_4",
+                "taskId": "photo",
+                "eventId": "event_4"
+              },
+              {
+                "taskInstanceId": "item_5",
+                "taskId": "photo",
+                "eventId": "event_5"
+              }
+            ]
+          }
+        ],
+        "originalMinutes": 32,
+        "deltaMinutes": -5,
+        "changes": [
+          {
+            "kind": "REBIND",
+            "source": {
+              "taskInstanceId": "item_2",
+              "taskId": "photo",
+              "eventId": "event_2",
+              "stopId": "s1",
+              "placeId": "p1"
+            },
+            "target": {
+              "taskInstanceId": "item_a41b4514d5e84d60986e011a7e351c17",
+              "taskId": "photo",
+              "eventId": "event_2",
+              "stopId": "stop_3014c38031cd45909dfaeb777335fc9c",
+              "placeId": "p1"
+            },
+            "basis": "event/task place binding"
+          },
+          {
+            "kind": "SUBSTITUTE",
+            "source": {
+              "taskInstanceId": "item_3",
+              "taskId": "photo",
+              "eventId": "event_3",
+              "stopId": "s2",
+              "placeId": "p2"
+            },
+            "target": {
+              "taskInstanceId": "item_75c20017da074a42bfb06073dacbe1d5",
+              "taskId": "interview",
+              "eventId": "testimony",
+              "stopId": "s3",
+              "placeId": "p3"
+            },
+            "basis": {
+              "substituteTaskId": "interview",
+              "factIds": [
+                "heard"
+              ],
+              "condition": "trusted witness",
+              "requiresAny": [
+                [
+                  "trusted"
+                ]
+              ],
+              "extraMinutes": 2
+            }
+          }
+        ],
+        "droppedTaskInstanceIds": [],
+        "preservedConsequences": {
+          "choice:believe:preserve_trust": [
+            "trusted",
+            "link"
+          ]
+        },
+        "costs": {
+          "changedVisits": 0,
+          "taskEdits": 1,
+          "inversions": 0,
+          "totalMinutes": 27
+        },
+        "stops": [
+          {
+            "stopId": "stop_3014c38031cd45909dfaeb777335fc9c",
+            "placeId": "p1",
+            "walkMinutes": 0,
+            "waitMinutes": 0,
+            "visitMinutes": 5,
+            "taskMinutes": 2,
+            "overlapMinutes": 0,
+            "elapsedMinutes": 7
+          },
+          {
+            "stopId": "s3",
+            "placeId": "p3",
+            "walkMinutes": 3,
+            "waitMinutes": 0,
+            "visitMinutes": 5,
+            "taskMinutes": 9,
+            "overlapMinutes": 0,
+            "elapsedMinutes": 24
+          }
+        ],
+        "endPlaceId": "p4",
+        "endWalkMinutes": 3,
+        "terminalOnly": false
+      }
+    }
+  }
+}
