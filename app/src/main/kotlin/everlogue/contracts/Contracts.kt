@@ -105,6 +105,7 @@ interface StoryService {
 }
 interface TaskRules { suspend fun validateTaskResult(definition: TaskDefinition, result: TaskResult): Outcome<Unit> }
 interface TripService {
+    companion object {}
     suspend fun startTrip(command: StartTripCommand): Outcome<TripSnapshot>
     fun observeTrip(tripId: String): Flow<TripSnapshot>
     suspend fun reportArrival(command: ArrivalCommand): Outcome<TripSnapshot>

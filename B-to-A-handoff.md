@@ -1,5 +1,16 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-26 · P4.1 调用迁移表
+
+| 消费方 | 旧两站 | 动态旅程 |
+|---|---|---|
+| AppGraph 与行程入口 | PersistedTripService 读原场景、剧本和事件 | 引入 everlogue.trip.dynamic.startDynamic。已确认的 route 由 DynamicPlan.fromRoute 读取，按 stopId、placeId、taskInstanceId 从可信绑定解析 Instance，匹配 taskId、eventId。传入已确认初始事实、定义和 EndingRule。调用 TripService.startDynamic(plan, media) 并按 tripId 持有返回的会话 |
+| TripViewModel 和到站页 | 观察旧 TripSnapshot | observeTrip() 读取 currentStopId 和 currentTaskInstanceId。调用 reportArrival，必要时 selectChoice，随后 submitTaskResult(InstanceCommand)。同站实例变化时保留到站，跨站等新到站。导航和收藏只读 |
+| TaskPane、练习与媒体 | 模板键读取历史结果 | 实例键读取 taskResults。动态正式输入支持已登记 PHOTO 和播毕 DIALECT。练习票据、文字释义与转达意愿均无正式提交资格。使用 pause、resume 和 endEarly 管理会话 |
+| 回顾和卡片 | 旧档使用 StoryCardDataReader | 仅 arrivals 是已到访，只有非空 endingId 可展示正式结局。ENDED_EARLY 保留已确认经历。回执待接入时不得把预计事实或意愿当作实际证明 |
+
+P4.1 使用进程内会话。旧档直接走原入口，无迁移。联调以 P3.4 交换样例四站六实例及错事件拒绝为准。A4 练习仍使用独立会话，正式接线依赖确认后的可信绑定。
+
 ## 2026-12-26 · P1.2～P1.4 规则候选
 
 十站 90 方向待核，45 事件、53 事实、12 结局与 15 条定向替代已录入。替代仅补同源摘记。37 项 CONTENT_ONLY 仅供编审，A 请按 taskLinks 核实组件与判定，再由 B 接入。旧档沿用原契约。requiredConfirmations 仅在内容层使用，回执接入前禁止选取对应结局。先验 /plan，再验 A4 预览及已确认行程 /replan。

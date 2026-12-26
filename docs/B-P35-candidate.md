@@ -1,6 +1,6 @@
 # P3.5 西湖 V1.0 候选清单 · 2026-12-26
 
-B 4e33d26 工作区。未冻结，未获 AB 签收。仅核对 JSON 原始字节和目录状态，换行变化也会改变 SHA-256。核验标记沿用来源文件。详见 [验收记录](B-acceptance.md)。
+B ce9082e 合入 main #22 后复核。未冻结，未获 AB 签收。仅核对 JSON 原始字节和目录状态，换行变化也会改变 SHA-256。核验标记沿用来源文件。详见 [验收记录](B-acceptance.md)。
 
 | 文件 | 条数 | SHA-256 |
 |---|---:|---|
@@ -9,15 +9,15 @@ B 4e33d26 工作区。未冻结，未获 AB 签收。仅核对 JSON 原始字节
 | [culture.json](../west-lake-content/culture.json) | 60 | `cc27024dac5c129eed0f4a3f98a0ac0812a7a6aa406ed7fff209085f0ce48732` |
 | [dialects.json](../west-lake-content/dialects.json) | 8 | `1a3f7c06b5184a7686192b32b86151851df8fe452297a5da179edeb8267c0c29` |
 | [endings.json](../west-lake-content/endings.json) | 12 | `86885f5ecbbcfede46eb74c3f24c6af566af3b8b91275fb632f13b1daba3e03f` |
-| [events.json](../west-lake-content/events.json) | 45 | `872c7106f0bfa8d836e00207999ffdc284bab75cdf013f4e9cf8bd4d2bf336e6` |
-| [interactions.json](../west-lake-content/interactions.json) | 37 | `cdbb9aff7026ef33bf9b739d62ee8ab6011d233fea741d506a17fc07a94ef11e` |
-| [places.json](../west-lake-content/places.json) | 10 | `3996f016ae13e38807fae909b5d728b0f31b7b29fd5fd62917b6369e44db6d79` |
+| [events.json](../west-lake-content/events.json) | 45 | `cf1fc162dd378cef72773d7664f0c3785d2e0b65b7d0c2cfcfb58acd202aa26e` |
+| [interactions.json](../west-lake-content/interactions.json) | 37 | `60364bf4db8684bcc6e659557a1e6075633b42dbd8f096d99d32f2b68a211394` |
+| [places.json](../west-lake-content/places.json) | 10 | `ee3f85a8a47184400a05f52e5479242da442a028318f43880c8846e892eedd9d` |
 | [profiles.json](../west-lake-content/profiles.json) | 13 | `ace838f65788384f1015bdfb2be615ff5cc94b00b9eba484d6e5400c38fb73f6` |
 | [sources.json](../west-lake-content/sources.json) | 25 | `d9f8ed8bbc4102af23d46fc2eae346fdb12651215e5c9137d766a18067ea744a` |
 | [stations.json](../west-lake-content/stations.json) | 10 | `2cd12954299973d317c970da5650e06b7ed2332948b6f66a2132fe1c0b219da2` |
-| [stories.json](../west-lake-content/stories.json) | 15 | `206bffe4707a8cf8bd7a6fa2b5935f70bd5a0e4cf4f96c3583244987a048cf4f` |
+| [stories.json](../west-lake-content/stories.json) | 15 | `55f6958fd4e0de92af2369be5df62d2498b27f5be66661ee8bf0afd68207549f` |
 | [storyLinks.json](../west-lake-content/storyLinks.json) | 15 | `081fe71fef0e3538496a3b1d4b347de23e855a33953f37468cdb06cc8e04bba7` |
-| [taskLinks.json](../west-lake-content/taskLinks.json) | 40 | `cc3e141222ef5f2bb00c1787d1744d11ed162706af4e5cbb87feaae9153952a3` |
+| [taskLinks.json](../west-lake-content/taskLinks.json) | 40 | `575cb455627cb46c7a2d6078eca82604d66686b5c1d417ceefc2a6e5fee9f377` |
 | [tasks.json](../west-lake-content/tasks.json) | 3 | `f3dd25ca2befb41e2fc423a11e6b1d7cb9c30104b01c6604932370581a4d70d4` |
 | [themes.json](../west-lake-content/themes.json) | 3 | `8716690be37f33d0f75a09b640b4fbe0ae4d338494d8852912a64b9092fa4071` |
 
@@ -185,7 +185,7 @@ B 4e33d26 工作区。未冻结，未获 AB 签收。仅核对 JSON 原始字节
 
 ## endings.json
 
-状态与限制为本次快照。无机器触发规则，可达性未知。
+状态与限制为本次快照。12 条静态路径可达，正式回执与时间可行性待验。
 
 - `resonance` 已收录
 - `meet_again` 已收录
@@ -202,57 +202,57 @@ B 4e33d26 工作区。未冻结，未获 AB 签收。仅核对 JSON 原始字节
 
 ## events.json
 
-状态与限制为本次快照。无机器前置与产出。
+状态与限制为本次快照。45 条事件已绑定候选规则，待联审。
 
-- `event_span` AWAITING_B
-- `event_token` AWAITING_B
-- `event_escort` AWAITING_B
-- `event_guard` AWAITING_B
-- `event_gate` AWAITING_B
-- `event_address` AWAITING_B
-- `event_rumor` AWAITING_B
-- `event_trust` AWAITING_B
-- `event_silhouette` AWAITING_B
-- `event_brick` AWAITING_B
-- `event_version` AWAITING_B
-- `event_wish` AWAITING_B
-- `event_inscription` AWAITING_B
-- `event_peer` AWAITING_B
-- `event_page` AWAITING_B
-- `event_mark` AWAITING_B
-- `event_hint` AWAITING_B
-- `event_reflection` AWAITING_B
-- `event_say_it` AWAITING_B
-- `event_butterfly` AWAITING_B
-- `event_weather` AWAITING_B
-- `event_lake_frame` AWAITING_B
-- `event_channel` AWAITING_B
-- `event_poem` AWAITING_B
-- `event_branch` AWAITING_B
-- `event_listen` AWAITING_B
-- `event_visit` AWAITING_B
-- `event_scroll` AWAITING_B
-- `event_wall` AWAITING_B
-- `event_chronicle` AWAITING_B
-- `event_attribution` AWAITING_B
-- `event_resolve` AWAITING_B
-- `event_lime` AWAITING_B
-- `event_defense` AWAITING_B
-- `event_hand` AWAITING_B
-- `event_inherit` AWAITING_B
-- `event_byline` AWAITING_B
-- `event_years` AWAITING_B
-- `event_friend` AWAITING_B
-- `event_reader` AWAITING_B
-- `event_bridge` AWAITING_B
-- `event_medicine` AWAITING_B
-- `event_school` AWAITING_B
-- `event_shore` AWAITING_B
-- `event_memory` AWAITING_B
+- `event_span` DRAFT_REVIEW
+- `event_token` DRAFT_REVIEW
+- `event_escort` DRAFT_REVIEW
+- `event_guard` DRAFT_REVIEW
+- `event_gate` DRAFT_REVIEW
+- `event_address` DRAFT_REVIEW
+- `event_rumor` DRAFT_REVIEW
+- `event_trust` DRAFT_REVIEW
+- `event_silhouette` DRAFT_REVIEW
+- `event_brick` DRAFT_REVIEW
+- `event_version` DRAFT_REVIEW
+- `event_wish` DRAFT_REVIEW
+- `event_inscription` DRAFT_REVIEW
+- `event_peer` DRAFT_REVIEW
+- `event_page` DRAFT_REVIEW
+- `event_mark` DRAFT_REVIEW
+- `event_hint` DRAFT_REVIEW
+- `event_reflection` DRAFT_REVIEW
+- `event_say_it` DRAFT_REVIEW
+- `event_butterfly` DRAFT_REVIEW
+- `event_weather` DRAFT_REVIEW
+- `event_lake_frame` DRAFT_REVIEW
+- `event_channel` DRAFT_REVIEW
+- `event_poem` DRAFT_REVIEW
+- `event_branch` DRAFT_REVIEW
+- `event_listen` DRAFT_REVIEW
+- `event_visit` DRAFT_REVIEW
+- `event_scroll` DRAFT_REVIEW
+- `event_wall` DRAFT_REVIEW
+- `event_chronicle` DRAFT_REVIEW
+- `event_attribution` DRAFT_REVIEW
+- `event_resolve` DRAFT_REVIEW
+- `event_lime` DRAFT_REVIEW
+- `event_defense` DRAFT_REVIEW
+- `event_hand` DRAFT_REVIEW
+- `event_inherit` DRAFT_REVIEW
+- `event_byline` DRAFT_REVIEW
+- `event_years` DRAFT_REVIEW
+- `event_friend` DRAFT_REVIEW
+- `event_reader` DRAFT_REVIEW
+- `event_bridge` DRAFT_REVIEW
+- `event_medicine` DRAFT_REVIEW
+- `event_school` DRAFT_REVIEW
+- `event_shore` DRAFT_REVIEW
+- `event_memory` DRAFT_REVIEW
 
 ## interactions.json
 
-状态与限制为本次快照。无执行接入。
+状态与限制为本次快照。A4 练习可用，正式判定待接入。
 
 - `task_span` CONTENT_ONLY · OBSERVE
 - `task_token` CONTENT_ONLY · CLUE
@@ -373,23 +373,23 @@ B 4e33d26 工作区。未冻结，未获 AB 签收。仅核对 JSON 原始字节
 
 ## stories.json
 
-状态与限制为本次快照。故事原型，未绑定机器规则。
+状态与限制为本次快照。以下按各故事内嵌的候选规则计数。
 
-- `bridge_meeting` 已收录
-- `green_white` 已收录
-- `between_worlds` 已收录
-- `sunset_vow` 已收录
-- `classmates` 已收录
-- `farewell` 已收录
-- `butterfly` 已收录
-- `lake_friends` 已收录
-- `seek_hermit` 已收录
-- `across_scroll` 已收录
-- `dredge_lake` 已收录
-- `loyalty` 已收录
-- `clear_conscience` 已收录
-- `mirror_lake` 已收录
-- `witness_hills` 已收录
+- `bridge_meeting` 已收录，事件 6，结局 2
+- `green_white` 已收录，事件 1，结局 1
+- `between_worlds` 已收录，事件 5，结局 0
+- `sunset_vow` 已收录，事件 2，结局 0
+- `classmates` 已收录，事件 5，结局 2
+- `farewell` 已收录，事件 3，结局 2
+- `butterfly` 已收录，事件 1，结局 0
+- `lake_friends` 已收录，事件 2，结局 1
+- `seek_hermit` 已收录，事件 3，结局 0
+- `across_scroll` 已收录，事件 1，结局 0
+- `dredge_lake` 已收录，事件 3，结局 1
+- `loyalty` 已收录，事件 4，结局 1
+- `clear_conscience` 已收录，事件 4，结局 1
+- `mirror_lake` 已收录，事件 5，结局 1
+- `witness_hills` 已收录，事件 0，结局 0
 
 ## storyLinks.json
 
@@ -413,48 +413,48 @@ B 4e33d26 工作区。未冻结，未获 AB 签收。仅核对 JSON 原始字节
 
 ## taskLinks.json
 
-状态与限制为本次快照。判定与替代未确认。
+状态与限制为本次快照。已录入判定说明，替代范围待联审。
 
-- `task_span` AWAITING_B
-- `task_token` AWAITING_B
-- `task_escort` AWAITING_B
-- `task_guard` AWAITING_B
-- `task_gate` AWAITING_B
-- `task_address` AWAITING_B
-- `task_rumor` AWAITING_B
-- `task_trust` AWAITING_B
-- `task_silhouette` AWAITING_B
-- `task_brick` AWAITING_B
-- `task_version` AWAITING_B
-- `task_wish` AWAITING_B
-- `task_inscription` AWAITING_B
-- `task_peer` AWAITING_B
-- `task_page` AWAITING_B
-- `task_mark` AWAITING_B
-- `task_hint` AWAITING_B
-- `task_reflection` AWAITING_B
-- `task_say_it` AWAITING_B
-- `task_butterfly` AWAITING_B
-- `task_weather` AWAITING_B
-- `task_lake_frame` AWAITING_B
-- `task_channel` AWAITING_B
-- `task_poem` AWAITING_B
-- `task_branch` AWAITING_B
-- `task_listen` AWAITING_B
-- `task_visit` AWAITING_B
-- `task_scroll` AWAITING_B
-- `task_wall` AWAITING_B
-- `task_chronicle` AWAITING_B
-- `task_attribution` AWAITING_B
-- `task_resolve` AWAITING_B
-- `task_lime` AWAITING_B
-- `task_defense` AWAITING_B
-- `task_hand` AWAITING_B
-- `task_inherit` AWAITING_B
-- `task_byline` AWAITING_B
-- `task_years` AWAITING_B
-- `task_friend` AWAITING_B
-- `task_reader` AWAITING_B
+- `task_span` 判定草案待复核
+- `task_token` 判定草案待复核
+- `task_escort` 判定草案待复核
+- `task_guard` 判定草案待复核
+- `task_gate` 判定草案待复核
+- `task_address` 判定草案待复核
+- `task_rumor` 判定草案待复核
+- `task_trust` 判定草案待复核
+- `task_silhouette` 判定草案待复核
+- `task_brick` 判定草案待复核
+- `task_version` 判定草案待复核
+- `task_wish` 判定草案待复核
+- `task_inscription` 判定草案待复核
+- `task_peer` 判定草案待复核
+- `task_page` 判定草案待复核
+- `task_mark` 判定草案待复核
+- `task_hint` 判定草案待复核
+- `task_reflection` 判定草案待复核
+- `task_say_it` 判定草案待复核
+- `task_butterfly` 判定草案待复核
+- `task_weather` 判定草案待复核
+- `task_lake_frame` 判定草案待复核
+- `task_channel` 判定草案待复核
+- `task_poem` 判定草案待复核
+- `task_branch` 判定草案待复核
+- `task_listen` 判定草案待复核
+- `task_visit` 判定草案待复核
+- `task_scroll` 判定草案待复核
+- `task_wall` 判定草案待复核
+- `task_chronicle` 判定草案待复核
+- `task_attribution` 判定草案待复核
+- `task_resolve` 判定草案待复核
+- `task_lime` 判定草案待复核
+- `task_defense` 判定草案待复核
+- `task_hand` 判定草案待复核
+- `task_inherit` 判定草案待复核
+- `task_byline` 判定草案待复核
+- `task_years` 判定草案待复核
+- `task_friend` 判定草案待复核
+- `task_reader` 判定草案待复核
 
 ## tasks.json
 

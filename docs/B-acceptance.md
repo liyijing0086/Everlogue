@@ -1,5 +1,14 @@
 # B 方开发验收记录
 
+## 2026-12-26 · P4.1 动态任务与旧版隔离
+
+基线 B f058f5c 与 main 05e1fb2 合为 ce9082e。实现见 [DynamicTripService.kt](../app/src/main/kotlin/everlogue/trip/DynamicTripService.kt)，样例与断言见 [DynamicTripServiceTest.kt](../app/src/test/java/com/everlogue/app/trip/DynamicTripServiceTest.kt)。A 接入顺序见 [交接表](../B-to-A-handoff.md)。
+
+- 仓库根在实现前后执行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` 均退出 0。旧两站使用 west-lake-team-specs-v0.1.1/fixtures/west_lake 和归档样例，覆盖模拟到站、照片、无录音方言、旧档恢复、备用剧本和在线替身。
+- `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` 显示 BUILD SUCCESSFUL。54 项通过，含 5 项动态测试。单站成功，双站同站两任务按序完成，模板跨站复用。P3.4 exchange.request.snapshot.route 四站按 1、2、1、2 顺序推进，6 条结果分别保存。此次取路线作为新行程样例，绑定由测试提供。错站、未到站、错事件、缺选择、串旅程照片、未完整播放、互斥、暂停及冲突重提均被拦截。相同结果重放，提前结束、缺事实或欠回执时 endingId 为空。观察快照无写入，导航与收藏不具备任务提交入口。
+- 联合 Python 环境 `python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short` 通过 390 项与 10 个子测试。运行 `python -X utf8 -m backend.content.ab3` 预期正式就绪时退出 0，实测退出 1，两端 14 对均 503 DATA_NOT_READY。十站实测、90 方向成本、扩展任务正式判定、可信回执和 AB 签收待补。
+- 仅验证本地内存动态推进和测试媒体登记。未验真机 Room、定位、在线模型和正式 T1/T2。P4.2 的版本确认与 P4.3 的动态持久化另卡处理。
+
 ## 2026-12-26 · P1.2～P1.4 规则候选
 
 十站 90 方向待核，45 事件、53 事实、12 结局与 15 条定向替代已录入。替代仅补同源摘记。37 项 CONTENT_ONLY 仅供编审，A 请按 taskLinks 核实组件与判定，再由 B 接入。旧档沿用原契约。requiredConfirmations 仅在内容层使用，回执接入前禁止选取对应结局。先验 /plan，再验 A4 预览及已确认行程 /replan。
