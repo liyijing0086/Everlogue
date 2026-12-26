@@ -153,8 +153,7 @@ def resolve(request, source, mode):
         return Skeleton(request, result.result.candidate, mode)
 
 
-@router.post("/a4/preview")
-def preview(selection: Selection, source: Annotated[PlanSource, Depends(plan_source)]):
+def solve_selection(selection: Selection, source: PlanSource):
     mode = "T1" if source.root.resolve() == DEFAULT_ROOT.resolve() else "SYNTHETIC"
     try:
         request = convert(selection, source)
@@ -168,7 +167,7 @@ def preview(selection: Selection, source: Annotated[PlanSource, Depends(plan_sou
                 raise Reject("INVALID_REFERENCE")
         result = resolve(request, source, mode)
         log.info("A4 %s %s", mode, result.proposal.details.status)
-        return result.public()
+        return result
     except Reject as exc:
         error = exc
     except (KeyError, ValueError, OSError, TypeError, IndexError):
@@ -176,3 +175,9 @@ def preview(selection: Selection, source: Annotated[PlanSource, Depends(plan_sou
     log.info("A4 %s %s", mode, error.code)
     return JSONResponse(dict(source=mode, code=error.code, detail=error.detail),
                         status_code=ERRORS[error.code][0])
+
+
+@router.post("/a4/preview")
+def preview(selection: Selection, source: Annotated[PlanSource, Depends(plan_source)]):
+    result = solve_selection(selection, source)
+    return result.public() if isinstance(result, Skeleton) else result

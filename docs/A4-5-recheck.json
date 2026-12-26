@@ -1,0 +1,747 @@
+{
+  "B_scholar": {
+    "calls": [
+      {
+        "node": "planner",
+        "source": "NARRATIVE_TEST",
+        "budget": null,
+        "stops": [
+          "test_duanqiao",
+          "test_qingbo_gate",
+          "test_leifeng_pagoda"
+        ],
+        "tasks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "node": "culture",
+        "materials": [
+          [
+            "duanqiao_k4",
+            "duanqiao_k5"
+          ],
+          [
+            "qingbo_gate_k3"
+          ],
+          [
+            "leifeng_pagoda_k4",
+            "leifeng_pagoda_k5"
+          ]
+        ]
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1459,
+          "completion_tokens": 631,
+          "total_tokens": 2090,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1459
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 7180,
+        "proposal": {
+          "type": "Arc",
+          "size": 1131,
+          "bindings": [
+            {
+              "chapter": "test_duanqiao",
+              "place": "duanqiao",
+              "tasks": [
+                [
+                  "sample_token",
+                  "task_token",
+                  "event_token",
+                  "duanqiao_k4"
+                ]
+              ]
+            },
+            {
+              "chapter": "test_qingbo_gate",
+              "place": "qingbo_gate",
+              "tasks": [
+                [
+                  "sample_trust",
+                  "task_trust",
+                  "event_trust",
+                  "qingbo_gate_k3"
+                ]
+              ]
+            },
+            {
+              "chapter": "test_leifeng_pagoda",
+              "place": "leifeng_pagoda",
+              "tasks": [
+                [
+                  "sample_wish",
+                  "task_wish",
+                  "event_wish",
+                  "leifeng_pagoda_k4"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "thread": "一件信物在传说里被递出，又被递回；方向可以不同，心意始终悬在字缝间。",
+          "chapters": [
+            {
+              "chapterId": "test_duanqiao",
+              "placeId": "duanqiao",
+              "minutes": null,
+              "goal": "两件信物，辨明传说中的信物用途",
+              "transition": "你已把金钗与伞的用法分开看过。下一步，不妨留意一句方言里“近”的分寸，看它是在安慰，还是在说距离。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_token",
+                  "taskId": "task_token",
+                  "eventId": "event_token",
+                  "materialId": "duanqiao_k4",
+                  "guide": "你面前有两段授权的传说摘记。先看第一段，它写拾得金钗引出相识；再看第二段，它写借伞与归还促成再见。试着点出一个关键词，让两种释法都保留在字面上。"
+                }
+              ]
+            },
+            {
+              "chapterId": "test_qingbo_gate",
+              "placeId": "qingbo_gate",
+              "minutes": null,
+              "goal": "近在一耐耐路，辨明对口语的理解与传递选择",
+              "transition": "一句“一耐耐路”可以轻，也可以重。若你愿意，下一步可以想一件自己愿意承担的事，看它是否只属于你。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_trust",
+                  "taskId": "task_trust",
+                  "eventId": "event_trust",
+                  "materialId": "qingbo_gate_k3",
+                  "guide": "你读到一句杭州话“一耐耐路”，意思是只剩一点路。先别急着转述，试着分辨它是在安慰人，还是在说准确距离，再决定要不要把这句话递出去。"
+                }
+              ]
+            },
+            {
+              "chapterId": "test_leifeng_pagoda",
+              "placeId": "leifeng_pagoda",
+              "minutes": null,
+              "goal": "塔外一愿，辨明仅本人愿望及可见范围",
+              "transition": "你已把愿望与传说分开。传说里的信物可以递出又递回，而你的那件事，是否要让人看见，仍由你决定。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_wish",
+                  "taskId": "task_wish",
+                  "eventId": "event_wish",
+                  "materialId": "leifeng_pagoda_k4",
+                  "guide": "你面前有一段关于塔外景色的记述，也有一段流传本里的守塔故事。试着写一件自己愿意承担的事，再决定是否让同伴知道。"
+                }
+              ]
+            }
+          ]
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 828,
+          "completion_tokens": 266,
+          "total_tokens": 1094,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 700
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 7118,
+        "proposal": {
+          "type": "Opening",
+          "size": 388
+        },
+        "sample": {
+          "title": "字缝里的信物",
+          "motive": "你带着一页残抄来到断桥，想弄清传说里两件信物的用途。",
+          "goal": "辨明金钗与伞在传说中的不同用法，并求证一个字的释读。",
+          "introduction": "传说把相遇写成信物，又把信物写成悬案。你逐字校读，发现方向不止一种。",
+          "opening": "你摊开那页残抄，指尖停在“钗”字旁的小注上。传说里，金钗是拾得的，伞是借出的；一个从地上来，一个从手中去。你逐字比较异文，发现“借”与“还”之间，隔着不止一个版本。你点出“拾”字，又圈住“借”字，想向人求证：这页纸上的“钗”，是否就是传说里那支？可残页缺角，字迹漫漶，你只能把疑问折进书札，等一个能对得上的人。",
+          "factIds": [],
+          "choiceIds": [],
+          "completedIds": [],
+          "materialIds": [
+            "duanqiao_k4"
+          ]
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 597,
+          "completion_tokens": 72,
+          "total_tokens": 669,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 469
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5184,
+        "proposal": {
+          "type": "Speech",
+          "size": 139
+        },
+        "sample": {
+          "npcId": "xiao_qing",
+          "line": "先别急着往下走。传说里的两件信物，金钗和伞，到底哪件引出相识、哪件促成再见？你手里的摘记，先点出一个关键词，我听听你怎么解。",
+          "factIds": [],
+          "choiceIds": [],
+          "completedIds": []
+        },
+        "conflicts": [],
+        "accepted": true
+      }
+    ],
+    "public": {
+      "source": "NARRATIVE_TEST",
+      "identity": "书生",
+      "title": "字缝里的信物",
+      "motive": "你带着一页残抄来到断桥，想弄清传说里两件信物的用途。",
+      "goal": "辨明金钗与伞在传说中的不同用法，并求证一个字的释读。",
+      "introduction": "传说把相遇写成信物，又把信物写成悬案。你逐字校读，发现方向不止一种。",
+      "opening": "你摊开那页残抄，指尖停在“钗”字旁的小注上。传说里，金钗是拾得的，伞是借出的；一个从地上来，一个从手中去。你逐字比较异文，发现“借”与“还”之间，隔着不止一个版本。你点出“拾”字，又圈住“借”字，想向人求证：这页纸上的“钗”，是否就是传说里那支？可残页缺角，字迹漫漶，你只能把疑问折进书札，等一个能对得上的人。",
+      "speaker": "小青",
+      "line": "先别急着往下走。传说里的两件信物，金钗和伞，到底哪件引出相识、哪件促成再见？你手里的摘记，先点出一个关键词，我听听你怎么解。",
+      "attribution": "故事演绎 · 传说，场景以现场为准",
+      "guides": [
+        "你面前有两段授权的传说摘记。先看第一段，它写拾得金钗引出相识；再看第二段，它写借伞与归还促成再见。试着点出一个关键词，让两种释法都保留在字面上。"
+      ]
+    },
+    "privateArc": {
+      "thread": "一件信物在传说里被递出，又被递回；方向可以不同，心意始终悬在字缝间。",
+      "chapters": [
+        {
+          "chapterId": "test_duanqiao",
+          "placeId": "duanqiao",
+          "minutes": null,
+          "goal": "两件信物，辨明传说中的信物用途",
+          "transition": "你已把金钗与伞的用法分开看过。下一步，不妨留意一句方言里“近”的分寸，看它是在安慰，还是在说距离。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_token",
+              "taskId": "task_token",
+              "eventId": "event_token",
+              "materialId": "duanqiao_k4",
+              "guide": "你面前有两段授权的传说摘记。先看第一段，它写拾得金钗引出相识；再看第二段，它写借伞与归还促成再见。试着点出一个关键词，让两种释法都保留在字面上。"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_qingbo_gate",
+          "placeId": "qingbo_gate",
+          "minutes": null,
+          "goal": "近在一耐耐路，辨明对口语的理解与传递选择",
+          "transition": "一句“一耐耐路”可以轻，也可以重。若你愿意，下一步可以想一件自己愿意承担的事，看它是否只属于你。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_trust",
+              "taskId": "task_trust",
+              "eventId": "event_trust",
+              "materialId": "qingbo_gate_k3",
+              "guide": "你读到一句杭州话“一耐耐路”，意思是只剩一点路。先别急着转述，试着分辨它是在安慰人，还是在说准确距离，再决定要不要把这句话递出去。"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "塔外一愿，辨明仅本人愿望及可见范围",
+          "transition": "你已把愿望与传说分开。传说里的信物可以递出又递回，而你的那件事，是否要让人看见，仍由你决定。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "你面前有一段关于塔外景色的记述，也有一段流传本里的守塔故事。试着写一件自己愿意承担的事，再决定是否让同伴知道。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "B_other_task": {
+    "calls": [
+      {
+        "node": "planner",
+        "source": "NARRATIVE_TEST",
+        "budget": null,
+        "stops": [
+          "test_duanqiao",
+          "test_qingbo_gate",
+          "test_leifeng_pagoda"
+        ],
+        "tasks": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "node": "culture",
+        "materials": [
+          [
+            "duanqiao_k1",
+            "duanqiao_k2",
+            "duanqiao_k3"
+          ],
+          [
+            "qingbo_gate_k3"
+          ],
+          [
+            "leifeng_pagoda_k4",
+            "leifeng_pagoda_k5"
+          ]
+        ]
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1503,
+          "completion_tokens": 658,
+          "total_tokens": 2161,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 991
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 6562,
+        "proposal": {
+          "type": "Arc",
+          "size": 1135,
+          "bindings": [
+            {
+              "chapter": "test_duanqiao",
+              "place": "duanqiao",
+              "tasks": [
+                [
+                  "sample_span",
+                  "task_span",
+                  "event_span",
+                  "duanqiao_k1"
+                ]
+              ]
+            },
+            {
+              "chapter": "test_qingbo_gate",
+              "place": "qingbo_gate",
+              "tasks": [
+                [
+                  "sample_trust",
+                  "task_trust",
+                  "event_trust",
+                  "qingbo_gate_k3"
+                ]
+              ]
+            },
+            {
+              "chapter": "test_leifeng_pagoda",
+              "place": "leifeng_pagoda",
+              "tasks": [
+                [
+                  "sample_wish",
+                  "task_wish",
+                  "event_wish",
+                  "leifeng_pagoda_k4"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "thread": "伞骨与雪痕：一个方向，两种心意",
+          "chapters": [
+            {
+              "chapterId": "test_duanqiao",
+              "placeId": "duanqiao",
+              "minutes": null,
+              "goal": "断处在哪里，辨明桥堤的实际轮廓",
+              "transition": "你辨明桥堤轮廓后，对方提起一句杭州话，说路近得很——近在一耐耐路。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_span",
+                  "taskId": "task_span",
+                  "eventId": "event_span",
+                  "materialId": "duanqiao_k1",
+                  "guide": "沿宽阔岸路走，留意桥与堤相接的那一段。设想雪后向阳面先露出路面，白色长堤看似中断——这只是传说里的一种解释。你或许可以点出“断”字，保留不同释法，再与对方逐字比较。"
+                }
+              ]
+            },
+            {
+              "chapterId": "test_qingbo_gate",
+              "placeId": "qingbo_gate",
+              "minutes": null,
+              "goal": "近在一耐耐路，辨明对口语的理解与传递选择",
+              "transition": "你决定如何转达这句话后，对方说起塔外一愿——许仙守塔是传说，不是塔史。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_trust",
+                  "taskId": "task_trust",
+                  "eventId": "event_trust",
+                  "materialId": "qingbo_gate_k3",
+                  "guide": "对方说“一耐耐路”，像是安慰，也像在说准确距离。你或许可以点出“耐”字，保留不同释法，再决定是否把这句转达给同伴。旧时柴薪多经此门入城，民谣也用柴担记清波门，这或许能帮你分辨话语里的分寸。"
+                }
+              ]
+            },
+            {
+              "chapterId": "test_leifeng_pagoda",
+              "placeId": "leifeng_pagoda",
+              "minutes": null,
+              "goal": "塔外一愿，辨明仅本人愿望及可见范围",
+              "transition": "你写下愿望，决定是否让同伴知道。塔影在夕照里拉长，像一句尚未落款的注脚。",
+              "tasks": [
+                {
+                  "taskInstanceId": "sample_wish",
+                  "taskId": "task_wish",
+                  "eventId": "event_wish",
+                  "materialId": "leifeng_pagoda_k4",
+                  "guide": "从长桥一带可取雷峰夕照之景，光线会改变塔的剪影。你或许可以写一件自己愿意承担的事，再决定是否让同伴知道。传说里白素贞被镇于塔下，许仙守塔——这只是传说，不是塔史。"
+                }
+              ]
+            }
+          ]
+        },
+        "conflicts": [
+          {
+            "conflictType": "LOCATION",
+            "chapterId": "test_leifeng_pagoda",
+            "taskInstanceId": "sample_wish",
+            "violatedConstraint": "text",
+            "expectedValue": "只写本站当前可知内容，不断言结果或行程数字",
+            "actualValue": "受限表达",
+            "repairAdvice": "只改本段。按许可清单修正 text，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          },
+          {
+            "conflictType": "NPC_SCOPE",
+            "chapterId": "test_leifeng_pagoda",
+            "taskInstanceId": "sample_wish",
+            "violatedConstraint": "text",
+            "expectedValue": "只写本站当前可知内容，不断言结果或行程数字",
+            "actualValue": "受限表达",
+            "repairAdvice": "只改本段。按许可清单修正 text，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "repair",
+        "round": 1,
+        "index": 2,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_leifeng_pagoda",
+        "feedback": [
+          "LOCATION",
+          "NPC_SCOPE"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 1034,
+          "completion_tokens": 165,
+          "total_tokens": 1199,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 778
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5193,
+        "proposal": {
+          "type": "Beat",
+          "size": 362,
+          "bindings": [
+            {
+              "chapter": "test_leifeng_pagoda",
+              "place": "leifeng_pagoda",
+              "tasks": [
+                [
+                  "sample_wish",
+                  "task_wish",
+                  "event_wish",
+                  "leifeng_pagoda_k4"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "在塔外辨明仅属于你本人的愿望，以及它是否可见于同伴。",
+          "transition": "你已看清塔影与愿念的边界，下一步可把伞骨与雪痕的线索放回传说里，追问一个方向为何有两种心意。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "你站在塔外，不妨先看画中长桥一带的雷峰夕照，光线如何改变塔的剪影；再想一件自己愿意承担的事，决定是否让同伴知道。"
+            }
+          ]
+        },
+        "conflicts": [
+          {
+            "conflictType": "LOCATION",
+            "chapterId": "test_leifeng_pagoda",
+            "taskInstanceId": "sample_wish",
+            "violatedConstraint": "text",
+            "expectedValue": "只写本站当前可知内容，不断言结果或行程数字",
+            "actualValue": "受限表达",
+            "repairAdvice": "只改本段。按许可清单修正 text，不改既定行程。",
+            "retryable": true,
+            "owner": "director"
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "node": "repair",
+        "round": 2,
+        "index": 2,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_leifeng_pagoda",
+        "feedback": [
+          "LOCATION"
+        ],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 990,
+          "completion_tokens": 157,
+          "total_tokens": 1147,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 222
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 5559,
+        "proposal": {
+          "type": "Beat",
+          "size": 349,
+          "bindings": [
+            {
+              "chapter": "test_leifeng_pagoda",
+              "place": "leifeng_pagoda",
+              "tasks": [
+                [
+                  "sample_wish",
+                  "task_wish",
+                  "event_wish",
+                  "leifeng_pagoda_k4"
+                ]
+              ]
+            }
+          ]
+        },
+        "sample": {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "在塔外一愿里，辨明仅属于本人的愿望与可见范围。",
+          "transition": "若你愿意，就把那个关键词收好，再去看伞骨与雪痕的方向。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "不妨先看画中塔影：光一变，剪影就不同。若你愿意，可以写下一件自己愿意承担的事，再决定是否让同伴知道；写之前，先辨一辨哪个词最要紧。"
+            }
+          ]
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 843,
+          "completion_tokens": 340,
+          "total_tokens": 1183,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 459
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 6042,
+        "proposal": {
+          "type": "Opening",
+          "size": 476
+        },
+        "sample": {
+          "title": "伞骨与雪痕：一个方向，两种心意",
+          "motive": "你惯于逐字校读，见传说里“借伞”方向不一，便想弄清断处到底在桥还是堤。",
+          "goal": "辨明桥堤的实际轮廓，并保留不同版本对“断”与“借伞方向”的释法。",
+          "introduction": "你翻开一页残札，墨迹在“断”字旁洇开。传说里，雪后初晴，桥面先露，长堤似断；可借伞的方向，各本互异。你决定先不急着替谁定心意，只把这一处轮廓问个明白。",
+          "opening": "你摊开书札，指尖停在“断桥残雪”四字上。南宋西湖十景的记载说，断桥在白堤东端；另一种名称解释则说，雪后向阳面先露出路面，白色长堤看似中断——这并非唯一说法。你取笔在旁注里画了个简略的桥堤轮廓，又圈出“借伞”二字。传说版本里，伞从哪边递来，各本不同；你不想替人确认心意，只想先辨清：断处究竟在桥，还是在堤？你合上札，决定从眼前这页残文里，找出第一个可校的字。",
+          "factIds": [],
+          "choiceIds": [],
+          "completedIds": [],
+          "materialIds": [
+            "duanqiao_k1"
+          ]
+        },
+        "conflicts": [],
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "source": "NARRATIVE_TEST",
+        "chapter": "test_duanqiao",
+        "feedback": [],
+        "model": "deepseek-flash",
+        "cost": null,
+        "usage": {
+          "prompt_tokens": 597,
+          "completion_tokens": 79,
+          "total_tokens": 676,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 213
+        },
+        "attempts": 1,
+        "finish_reason": "stop",
+        "status": "ok",
+        "ms": 2911,
+        "proposal": {
+          "type": "Speech",
+          "size": 128
+        },
+        "sample": {
+          "npcId": "xiao_qing",
+          "line": "书生，你站那桥头做什么？先别急着迈步——这桥与堤相接处，你瞧见的是真断，还是雪色遮了眼？说个词给我听。",
+          "factIds": [],
+          "choiceIds": [],
+          "completedIds": []
+        },
+        "conflicts": [],
+        "accepted": true
+      }
+    ],
+    "public": {
+      "source": "NARRATIVE_TEST",
+      "identity": "书生",
+      "title": "伞骨与雪痕：一个方向，两种心意",
+      "motive": "你惯于逐字校读，见传说里“借伞”方向不一，便想弄清断处到底在桥还是堤。",
+      "goal": "辨明桥堤的实际轮廓，并保留不同版本对“断”与“借伞方向”的释法。",
+      "introduction": "你翻开一页残札，墨迹在“断”字旁洇开。传说里，雪后初晴，桥面先露，长堤似断；可借伞的方向，各本互异。你决定先不急着替谁定心意，只把这一处轮廓问个明白。",
+      "opening": "你摊开书札，指尖停在“断桥残雪”四字上。南宋西湖十景的记载说，断桥在白堤东端；另一种名称解释则说，雪后向阳面先露出路面，白色长堤看似中断——这并非唯一说法。你取笔在旁注里画了个简略的桥堤轮廓，又圈出“借伞”二字。传说版本里，伞从哪边递来，各本不同；你不想替人确认心意，只想先辨清：断处究竟在桥，还是在堤？你合上札，决定从眼前这页残文里，找出第一个可校的字。",
+      "speaker": "小青",
+      "line": "书生，你站那桥头做什么？先别急着迈步——这桥与堤相接处，你瞧见的是真断，还是雪色遮了眼？说个词给我听。",
+      "attribution": "故事演绎 · 传说，场景以现场为准",
+      "guides": [
+        "沿宽阔岸路走，留意桥与堤相接的那一段。设想雪后向阳面先露出路面，白色长堤看似中断——这只是传说里的一种解释。你或许可以点出“断”字，保留不同释法，再与对方逐字比较。"
+      ]
+    },
+    "privateArc": {
+      "thread": "伞骨与雪痕：一个方向，两种心意",
+      "chapters": [
+        {
+          "chapterId": "test_duanqiao",
+          "placeId": "duanqiao",
+          "minutes": null,
+          "goal": "断处在哪里，辨明桥堤的实际轮廓",
+          "transition": "你辨明桥堤轮廓后，对方提起一句杭州话，说路近得很——近在一耐耐路。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_span",
+              "taskId": "task_span",
+              "eventId": "event_span",
+              "materialId": "duanqiao_k1",
+              "guide": "沿宽阔岸路走，留意桥与堤相接的那一段。设想雪后向阳面先露出路面，白色长堤看似中断——这只是传说里的一种解释。你或许可以点出“断”字，保留不同释法，再与对方逐字比较。"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_qingbo_gate",
+          "placeId": "qingbo_gate",
+          "minutes": null,
+          "goal": "近在一耐耐路，辨明对口语的理解与传递选择",
+          "transition": "你决定如何转达这句话后，对方说起塔外一愿——许仙守塔是传说，不是塔史。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_trust",
+              "taskId": "task_trust",
+              "eventId": "event_trust",
+              "materialId": "qingbo_gate_k3",
+              "guide": "对方说“一耐耐路”，像是安慰，也像在说准确距离。你或许可以点出“耐”字，保留不同释法，再决定是否把这句转达给同伴。旧时柴薪多经此门入城，民谣也用柴担记清波门，这或许能帮你分辨话语里的分寸。"
+            }
+          ]
+        },
+        {
+          "chapterId": "test_leifeng_pagoda",
+          "placeId": "leifeng_pagoda",
+          "minutes": null,
+          "goal": "在塔外一愿里，辨明仅属于本人的愿望与可见范围。",
+          "transition": "若你愿意，就把那个关键词收好，再去看伞骨与雪痕的方向。",
+          "tasks": [
+            {
+              "taskInstanceId": "sample_wish",
+              "taskId": "task_wish",
+              "eventId": "event_wish",
+              "materialId": "leifeng_pagoda_k4",
+              "guide": "不妨先看画中塔影：光一变，剪影就不同。若你愿意，可以写下一件自己愿意承担的事，再决定是否让同伴知道；写之前，先辨一辨哪个词最要紧。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

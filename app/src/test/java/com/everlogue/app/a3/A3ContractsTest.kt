@@ -4,6 +4,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class A3ContractsTest {
+    @Test fun outlineCarriesOnlyOpaqueReferences() {
+        val input = org.json.JSONObject().put("candidateRef", "a").put("tripId", "b").put("facts", "fake")
+        val request = outlineBody(input)
+        assertEquals("a", request.getString("candidateRef"))
+        assertEquals("b", request.getString("tripId"))
+        assertEquals(2, request.length())
+    }
     @Test fun jointInputUsesHangzhouClockAndNoVersions() {
         val time = departureTime("2026-12-23 09:00")
         assertEquals("2026-12-23T09:00:00+08:00", time)

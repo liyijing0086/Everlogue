@@ -236,6 +236,18 @@ private fun copyPicture(context: Context, source: Uri): File {
                 if (bitmap != null) Image(bitmap.asImageBitmap(), "待上传照片", Modifier.fillMaxWidth().height(146.dp),
                     contentScale = ContentScale.Fit)
             }
+            if (!photo) {
+                val player = remember(asset) { android.media.MediaPlayer() }
+                androidx.compose.runtime.DisposableEffect(player) { onDispose { player.release() } }
+                OutlinedButton({
+                    try {
+                        player.reset()
+                        player.setDataSource(requireNotNull(asset))
+                        player.prepare()
+                        player.start()
+                    } catch (_: Exception) { notice = "无法试听，请检查音频格式。" }
+                }, enabled = !vm.busy) { Text("本机试听") }
+            }
             Button({ consent = true }, enabled = !vm.busy) { Text(if (photo) "确认提交照片" else "确认提交录音") }
             TextButton(::clearMedia, enabled = !vm.busy) { Text("丢弃这次媒体") }
         }

@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([switch]$Stop, [switch]$Build, [switch]$SkipInstall, [string]$Serial, [switch]$Joint)
+param([switch]$Stop, [switch]$Build, [switch]$SkipInstall, [switch]$BackendOnly, [string]$Serial, [switch]$Joint)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $kit = Join-Path $env:LOCALAPPDATA 'EverlogueA0'
@@ -34,7 +34,7 @@ if ($Stop) {
 $adb = Join-Path $sdk 'platform-tools\adb.exe'
 $apk = Join-Path $repo 'app\build\outputs\apk\debug\app-debug.apk'
 if (!(Test-Path -LiteralPath $python)) { throw "找不到后端 Python 环境 $python" }
-if (!(Test-Path -LiteralPath $adb)) { throw "找不到 ADB $adb" }
+if (!$BackendOnly -and !(Test-Path -LiteralPath $adb)) { throw "找不到 ADB $adb" }
 $env:PYTHONUTF8 = '1'
 $env:ANDROID_HOME = $sdk
 
@@ -43,7 +43,7 @@ function Test-EverlogueA3Service {
         $data = Invoke-RestMethod -Uri $url -TimeoutSec 2
         if ($Joint) {
             $health = Invoke-RestMethod -Uri "http://127.0.0.1:$servicePort/health" -TimeoutSec 3
-            if ($health.status -ne 'ok' -or !$data.t1Available) { return $false }
+            if ($health.status -ne 'ok' -or !$data.t1Available -or !$data.outlineAvailable) { return $false }
         } elseif ($data.t1Available) { return $false }
         return ($data.themes.Count -eq 3 -and $data.roles.Count -eq 6 -and $null -ne $data.availability)
     } catch { return $false }
@@ -70,6 +70,12 @@ try {
         & $python -c 'import uvicorn; from backend.services.llm.chat import Chat; Chat()'
     }
     if ($LASTEXITCODE -ne 0) { throw '后端依赖或模型配置检查失败。请检查已有 Python 环境和 DeepSeek 配置。' }
+    if ($BackendOnly) {
+        if (Test-EverlogueA3Service) { Write-Host "$mode 后端已就绪。"; return }
+        & $python -B -m uvicorn $entry --host 127.0.0.1 --port $servicePort --no-access-log
+        if ($LASTEXITCODE -ne 0) { throw "$mode 后端已退出，请检查端口 $servicePort。" }
+        return
+    }
     if ($Build -or (!$SkipInstall -and !(Test-Path -LiteralPath $apk))) {
         $env:JAVA_HOME = Join-Path $kit 'jdk'
         $env:GRADLE_USER_HOME = Join-Path $kit 'gradle'

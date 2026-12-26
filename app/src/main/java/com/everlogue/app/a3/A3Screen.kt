@@ -38,11 +38,11 @@ private fun JSONObject.rows(key: String): List<JSONObject> {
     val data = optJSONArray(key) ?: JSONArray()
     return (0 until data.length()).mapNotNull { data.optJSONObject(it) }
 }
-private fun JSONObject.strings(key: String): List<String> {
+internal fun JSONObject.strings(key: String): List<String> {
     val data = optJSONArray(key) ?: JSONArray()
     return (0 until data.length()).map { data.optString(it) }
 }
-private fun JSONObject.words(key: String) = if (isNull(key)) "" else optString(key)
+internal fun JSONObject.words(key: String) = if (isNull(key)) "" else optString(key)
 
 private val Paper = Color(0xFFF6F1E5)
 private val Ink = Color(0xFF222E2B)
@@ -65,7 +65,7 @@ fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
             }
             if (vm.busy) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
-                Text("正在处理，请稍候", Modifier.padding(horizontal = 16.dp))
+                Text(if (vm.generating) "正在创作并核对剧情，请稍候" else "正在处理，请稍候", Modifier.padding(horizontal = 16.dp))
             }
             if (vm.error.isNotBlank()) {
                 Text(vm.error, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error)
@@ -79,13 +79,37 @@ fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     val result = vm.t1
                     if (result != null) {
-                        Head(if (result.getString("source") == "T1") "T1 联合规划 · 只读预览" else "合成测试 · 仅供验证")
+                        val test = result.getString("source") == "NARRATIVE_TEST"
+                        Head(when (result.getString("source")) {
+                            "T1" -> "T1 联合规划 · 只读预览"
+                            "NARRATIVE_TEST" -> "西湖叙事测试 · 未经 T1 求解"
+                            else -> "合成规划测试"
+                        })
                         val names = vm.catalog?.rows("places").orEmpty().associate { it.words("id") to it.words("name") }
                         result.strings("placeIdsInOrder").forEachIndexed { i, id ->
                             Text("第${i + 1}站 · ${names[id] ?: id}")
                         }
-                        Text("含终点接驳共 ${result.getInt("totalMinutes")} 分钟")
+                        if (!test) Text("含终点接驳共 ${result.getInt("totalMinutes")} 分钟")
                         Text("方案尚未写入旅程。可返回首页调整条件。")
+                        val copy = vm.story
+                        if (copy == null) {
+                            Button(vm::generate, enabled = !vm.busy) { Text("用 AI 生成开场") }
+                        } else {
+                            if (test && vm.exercise != null) ExercisePane(vm, vm.exercise!!)
+                            else {
+                            Head(copy.getString("title"))
+                            Text(copy.optString("attribution", "故事演绎，场景以现场为准"))
+                            Text("你的身份 · " + copy.getString("identity"))
+                            Text(copy.getString("motive"))
+                            Text("旅程目标 · " + copy.getString("goal"))
+                            Text(copy.getString("introduction"))
+                            Head("开场")
+                            Text(copy.getString("opening"))
+                            Text(copy.getString("speaker") + " · " + copy.getString("line"))
+                            copy.strings("guides").forEach { Text(it) }
+                            if (test) Button({ vm.interact() }, enabled = !vm.busy) { Text("进入互动测试") }
+                            }
+                        }
                         Button(vm::home) { Text("返回首页") }
                     } else if (model == null) SetupPane(vm, legacy)
                     else {
@@ -174,6 +198,9 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
             if (it) locate() else locationNote = "已拒绝定位，可以继续使用模拟起点。"
         }
         val joint = catalog.optBoolean("t1Available")
+        if (joint && vm.hasPrevious) {
+            OutlinedButton(vm::reopen, enabled = !vm.busy) { Text("查看上次预览（不重新生成）") }
+        }
         var formal by rememberSaveable(joint) { mutableStateOf(joint) }
         if (joint) {
             Row {
@@ -195,6 +222,11 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
             }
         }
         if (role.isNotEmpty()) {
+            if (formal && catalog.optBoolean("outlineAvailable") && theme == "romance" && role in listOf("scholar", "painter", "messenger")) {
+                OutlinedButton({ vm.storyTest(role) }, enabled = !vm.busy) {
+                    Text("独立体验断桥故事（测试，未经 T1）")
+                }
+            }
             Head("游玩时长")
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("30", "60", "90", "120").forEach { n ->

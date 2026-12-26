@@ -1,0 +1,59 @@
+[
+  {
+    "role": "scholar",
+    "index": 0,
+    "line": "你说“伞”是相遇时的信物——可这断桥上的版本不止一种：有的说拾得金钗才引出相识，有的说同舟遇雨借伞、归还才成再见。你手头这条，是哪一个说法？",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 748,
+          "completion_tokens": 56,
+          "total_tokens": 804,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 236
+        },
+        "ms": 5994,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "role": "painter",
+    "index": 0,
+    "line": "先别急着问伞——你站得离桥栏近还是远？我只说我看得见的那一层，遮挡后的事我不替人编。",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 747,
+          "completion_tokens": 36,
+          "total_tokens": 783,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 235
+        },
+        "ms": 5700,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "role": "scholar",
+    "index": 0,
+    "line": "小青：金钗？我先把话搁这儿——你是听来的，还是自己读到的？那一版里，钗子落在谁手里、又是怎么递出去的，你记得清吗？说不清也无妨，别急着替谁认下。",
+    "usage": [
+      {
+        "usage": {
+          "prompt_tokens": 749,
+          "completion_tokens": 56,
+          "total_tokens": 805,
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 237
+        },
+        "ms": 5761,
+        "model": "deepseek-flash",
+        "status": "ok"
+      }
+    ]
+  }
+]

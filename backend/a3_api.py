@@ -79,7 +79,7 @@ def build_app(chat_factory=Chat, session_root=None, *, joint=False):
     @app.get("/a3/catalog")
     def catalog():
         return {
-            **({"t1Available": True} if joint else {}),
+            **({"t1Available": True, "outlineAvailable": True} if joint else {}),
             "themes": [{k: t[k] for k in ("themeId", "displayName", "playableCharacterIds")}
                        for t in catalogue.themes()],
             "roles": [{"id": r["characterId"], "name": r["displayName"], "description": r["personality"]}
