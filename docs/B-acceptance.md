@@ -1,5 +1,14 @@
 # B 方开发验收记录
 
+## 2026-12-26 · P4.2 版本、确认与并发幂等
+
+B 69368ba。输入为 [P0.4 本地确认](../backend/tests/fixtures/p04/confirm.json)、[P3.4 修复交换](../backend/tests/fixtures/p34/exchange.json)。[五项专项测试](../app/src/test/java/com/everlogue/app/trip/ConfirmationTest.kt)通过，使用真实内存服务与测试提供的可信绑定、预算复核、媒体登记。版本和职责见 [交接表](../B-to-A-handoff.md)。
+
+- `.\gradlew.bat :app:testDebugUnitTest --tests "*ConfirmationTest" --tests "*DynamicTripServiceTest"` 通过。12 次同命令并发仅一次变更，8 个不同命令竞争仅一个成功。重试返回首次快照，观察流维持最新状态。异载荷复用 ID、伪造地点、前置不满足、单独计划过期、任务提交导致状态过期、旧定位和旧选择均拦截。
+- 丢弃预览时快照不变。修复样例以四站旅程完成两项任务及一次选择，预算由 30 降至 26 时 27 分钟候选确认失败，恢复预算后从 (2,7) 到 (3,8)。旧到访、结果、选择和事实保留，预计事实未获授，跳过 s2 无到访。
+- `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` 显示 BUILD SUCCESSFUL，59 项通过且无跳过。`powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` 首次因旧版 JSON 键类型编译失败，修正后退出 0。旧档、模拟到站、备用剧本和在线替身回归通过。
+- 当前覆盖单进程、单行程会话、有任务的剩余路线。仅终点接驳标记不具备任务，动态入口拒绝。未验证生产核验器、页面刷新、真实 Room 重启与 GPS、付费模型、正式 P3.5 数据。
+
 ## 2026-12-26 · P4.1 动态任务与旧版隔离
 
 基线 B f058f5c 与 main 05e1fb2 合为 ce9082e。实现见 [DynamicTripService.kt](../app/src/main/kotlin/everlogue/trip/DynamicTripService.kt)，样例与断言见 [DynamicTripServiceTest.kt](../app/src/test/java/com/everlogue/app/trip/DynamicTripServiceTest.kt)。A 接入顺序见 [交接表](../B-to-A-handoff.md)。

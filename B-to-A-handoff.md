@@ -1,5 +1,30 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-26 · P3.5 待办与 P4.2 接入
+
+| 负责人 | 待确认或交付 | 验收依据 |
+|---|---|---|
+| B 负责人 | 确定实际十站入口和主案例，提供已有测量表或获准使用的来源与时限，协调缺失数据采集 | 逐站核对坐标系、坐标、触发半径、开放、驻留、依据日期。按方向记录入口间分钟及证据，明确不可达方向 |
+| A 内容与客户端 | 对照 [候选清单](docs/B-P35-candidate.md)逐 ID 审核 40 项完成证据、拒绝和授权、15 项定向替代及 12 个结局，提供练习到正式接口的差异 | 标出必须亲见、可听闻、实际送达与可披露对象。练习完成不自动转为正式事实 |
+| B 工程 | 录入并验证数据、实现扩展证据判定与可信回执、复跑 AB3 和正式 T1/T2 | 以 bridge_meeting 对照身份、预算、跳站与拒绝，记录缺口与时间 |
+| AB 共同 | 核对修复前后与授权边界，记录日期、内容版本、校验值、参与人及结论 | 主线通过后签收、冻结 |
+
+### 动态行程调用顺序
+
+1. AppGraph 为每个已确认旅程保留一个 DynamicTripService。DynamicPlan.fromRoute 成功后用 copy 绑定 PackIdentity 和已确认 TripRevision，再调 TripService.startDynamic(plan, media, verifier)。旧两站走原 PersistedTripService。P4.1 无 pack 的内存样例仍可单独推进。
+2. TripViewModel 观察 observeTrip。绑定 pack 后每次提交携带 CommandToken(commandId, expected)，定位用 reportArrival(command, expected)。expected 从启动定位、展示对白或开始采集时捕获。重试沿用原编号和原载荷。严禁给旧事件补最新版本。
+3. 从 /replan 取 candidate 对象的 JSON，调用 previewRepair。拒绝即丢弃。显式同意才调用 confirm(commandId, candidateJson)。RepairVerifier 在两次调用中都须依据可信请求、原提案、内容、预算、权限和选择后果重新核对并解析实例，失配返回 null。默认拒绝。页面只展示获准字段。
+4. 以观察流中的 route、currentStopId、currentTaskInstanceId 为准。确认后取消旧定位和对白、清空旧任务草稿，重建目标与订阅。状态变化时按新版本重绑交互。STALE_VERSION 刷新重算，COMMAND_CONFLICT 提示命令编号冲突。重放回执仅供应答，禁止用它覆盖更新的快照。
+
+| 操作 | planVersion | stateVersion |
+|---|---|---|
+| 新建已确认旅程 | 默认 1 | 默认 1，已有版本按可信值传入 |
+| 有效到站、选择、任务、暂停、恢复或提前结束 | 保持 | +1 |
+| 采用不同的余程 | +1 | +1 |
+| 预览、拒绝、重放、业务重复、校验失败 | 保持 | 保持 |
+
+本卡只在内存记录成功命令与变更。旧档无需迁移，动态持久化见 P4.3。
+
 ## 2026-12-26 · P4.1 调用迁移表
 
 | 消费方 | 旧两站 | 动态旅程 |

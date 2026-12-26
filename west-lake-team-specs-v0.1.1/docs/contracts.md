@@ -147,3 +147,7 @@ route 内部将 WGS84/GCJ02 统一为 WGS84 后计算距离，地图展示再转
 删除录音只移除 A 的选中索引、该素材登记和私有文件；不改 B 已保存的任务事件。历史结果可保留已删除的 recordingAssetId，恢复不重新校验历史媒体。暂存录音尚未登记时，离页或切短句取消；进程重启清理未完成草稿，已保存录音/逐项授权/所选短句继续恢复。相机待返回的 tripId 与输出 URI 单独持久化，恢复后仅在成功回调时导入，可显式放弃未完成拍照。
 
 新行程绑定西湖 v2，AppGraph 为页面同时提供 v1/v2 ScenePackRepository；旧游览仍由 B 读取绑定资料和事件。v2 phrase_01/phrase_02 分别映射 A 的本地 mandarin_greeting.wav / mandarin_farewell.wav，经 A 同意使用离线普通话开发试音，页面/新 PNG 标注非正式方言，内容资料 PENDING 保持不变。旧 PNG 文案映射保持原开发提示音说明。音频来源见 app/src/debug/assets/AUDIO-SOURCES.md；不接真实 AI。
+
+## 2026-12-26 · 动态行程 P4.2
+
+动态入口通过 PackIdentity 绑定内容，TripRevision 标识计划与状态。CommandToken 携带命令 ID 和操作依据。confirm 接收 P0.4 的 commandId 和 proposal JSON，P3.4 对应 response.candidate。成功返回含 revision、changes 和 route 的快照。旧两站仍按原契约回放。见 [动态入口交接](../../B-to-A-handoff.md)。
