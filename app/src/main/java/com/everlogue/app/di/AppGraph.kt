@@ -10,6 +10,8 @@ import com.everlogue.app.media.TripPhotoStore
 import everlogue.contracts.*
 import everlogue.trip.FixtureScenePackRepository
 import everlogue.trip.PersistedTripService
+import everlogue.trip.dynamic.PersistedDynamicTrips
+import everlogue.trip.dynamic.RepairVerifier
 import everlogue.trip.ScriptModelClient
 import everlogue.trip.ValidatingStoryService
 
@@ -19,7 +21,10 @@ class AppGraph private constructor(val trips: TripService, val scenes: ScenePack
     val routes: com.everlogue.app.route.DefaultRouteService,
     val recorder: com.everlogue.app.media.LocalRecordingController,
     val fallbackTrips: TripService, val cards: StoryCardDataReader, val hasOnlineModel: Boolean,
-    val latestSceneVersion: Int) {
+    val latestSceneVersion: Int, private val store: RoomTripStore) {
+
+    fun dynamicTrips(verifier: RepairVerifier = RepairVerifier { _, _ -> null }) =
+        PersistedDynamicTrips(store, photos, verifier)
 
     companion object {
         private var instance: AppGraph? = null
@@ -47,7 +52,7 @@ class AppGraph private constructor(val trips: TripService, val scenes: ScenePack
                 android.os.SystemClock::elapsedRealtime)
             return AppGraph(trips, scenes,
                 app.getSharedPreferences("debug-session", Context.MODE_PRIVATE), location,
-                photos, routes, com.everlogue.app.media.LocalRecordingController(app, photos), service(null), trips, model != null, latestVersion)
+                photos, routes, com.everlogue.app.media.LocalRecordingController(app, photos), service(null), trips, model != null, latestVersion, store)
                 .also { instance = it }
         }
     }

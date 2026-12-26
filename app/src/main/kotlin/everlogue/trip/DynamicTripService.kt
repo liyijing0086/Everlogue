@@ -96,7 +96,7 @@ private fun List<Set<String>>.checkedGroups() = map { group ->
     group.toSet()
 }
 
-private fun DynamicPlan.checkedCopy(): DynamicPlan {
+internal fun DynamicPlan.checkedCopy(): DynamicPlan {
     require(tripId.isNotBlank() && stops.isNotEmpty() && ending.endingId.isNotBlank())
     require(initialFacts.none(String::isBlank) && ending.requiredConfirmations.none(String::isBlank))
     val templates = definitions.associateBy { it.taskId }

@@ -151,3 +151,7 @@ route 内部将 WGS84/GCJ02 统一为 WGS84 后计算距离，地图展示再转
 ## 2026-12-26 · 动态行程 P4.2
 
 动态入口通过 PackIdentity 绑定内容，TripRevision 标识计划与状态。CommandToken 携带命令 ID 和操作依据。confirm 接收 P0.4 的 commandId 和 proposal JSON，P3.4 对应 response.candidate。成功返回含 revision、changes 和 route 的快照。旧两站仍按原契约回放。见 [动态入口交接](../../B-to-A-handoff.md)。
+
+## 2026-12-26 · P4.3 动态存档
+
+动态持久化入口为 PersistedDynamicTrips。绑定 pack 和 revision 的计划通过 startTrip 创建。resumeTrip 按 tripId 读档，观察通过 observeTrip。动态格式 dynamic-trip 的 saveVersion 为 1，独立于数据库和内容版本。旧两站仍走 PersistedTripService。见 [接入说明](../../B-to-A-handoff.md)。

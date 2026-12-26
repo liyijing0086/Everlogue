@@ -1,5 +1,32 @@
 # B 方开发验收记录
 
+## 2026-12-26 · P4.3 Room 原子保存与恢复（B4-7）
+
+基线 B e3ad8a5。沿用 Room trip_records 与数据库版本 1，无表变更、清库或迁移。动态行程 startJson 保存 dynamic-trip、saveVersion=1 和完整性校验值，sceneJson 保存首次确认的计划、模板及约束，eventsJson 保存带版本的成功命令及确认后的可信绑定，scriptJson 保存当前快照。历史回放重建去重回执、选择、结果、事实、排斥条件、路线、下一目标及变化记录。重放后校验快照和记录，损坏或未知版本保留原行。校验值仅用于发现数据损坏。读写成本随历史长度增加。
+
+### JVM 与旧档
+
+- `.\gradlew.bat :app:testDebugUnitTest --tests "*DynamicArchiveTest"` 通过 4 项。[测试](../app/src/test/java/com/everlogue/app/trip/DynamicArchiveTest.kt)采用 P0.4 confirm 成功样例，按实际到站、选择和提交调整状态版本。六个服务实例竞争仅一次成功。模拟事务中断、损坏、未来格式、提前结束、停止媒体读取和关闭提案核验器后重放均通过。离线测试使用不可用依赖。
+- `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` 通过 63 项，零跳过。运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1` 退出 0，模拟到站、旧两站恢复、备用剧本与在线替身通过。旧档样例来自 west-lake-team-specs-v0.1.1/fixtures/west_lake/v1。
+
+### Android 模拟器上的 Room
+
+Medium_Phone_API_37.0，emulator-5554，独立 p43-room-acceptance.db。首次默认 Runner 未注册自定义入口，改为仅通过 Gradle 参数选择后通过。[设备用例](../app/src/androidTest/java/com/everlogue/app/trip/DynamicRoomAcceptance.kt)使用构造的计划和本地测试核验器。以下命令从仓库根执行，指定 SDK 中的 adb。请仅在测试模拟器运行，prepare 会重建专用验收库，每个阶段都会启动应用进程。
+
+```powershell
+.\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest -PdynamicRoomAcceptance=true
+adb -s emulator-5554 install -r -t app/build/outputs/apk/debug/app-debug.apk
+adb -s emulator-5554 install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+$runner = 'com.everlogue.app.test/com.everlogue.app.trip.DynamicRoomAcceptance'
+adb -s emulator-5554 shell am instrument -w -e stage prepare $runner
+adb -s emulator-5554 shell am force-stop com.everlogue.app
+adb -s emulator-5554 shell am instrument -w -e stage write $runner
+adb -s emulator-5554 shell am force-stop com.everlogue.app
+adb -s emulator-5554 shell am instrument -w -e stage read $runner
+```
+
+实测 PASS prepare（5158）、PASS write（5201）、PASS read（5238）。确认前重启仍指向 i，版本 (1,1)。在实际 Room 写入之后、事务返回之前注入异常，原行逐字节保留。再次确认并重启后目标 j，版本 (2,2)，变更一条。重放同命令未写新记录，可继续到站。旧行程恢复 accept 选择。未验物理真机、系统断电、真实 GPS、在线服务、正式路线及页面端到端。
+
 ## 2026-12-26 · P4.2 版本、确认与并发幂等
 
 B 69368ba。输入为 [P0.4 本地确认](../backend/tests/fixtures/p04/confirm.json)、[P3.4 修复交换](../backend/tests/fixtures/p34/exchange.json)。[五项专项测试](../app/src/test/java/com/everlogue/app/trip/ConfirmationTest.kt)通过，使用真实内存服务与测试提供的可信绑定、预算复核、媒体登记。版本和职责见 [交接表](../B-to-A-handoff.md)。

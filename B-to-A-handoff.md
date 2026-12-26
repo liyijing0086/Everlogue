@@ -1,5 +1,13 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-26 · P4.3 动态旅程接入
+
+1. A 在动态行程 ViewModel 使用 AppGraph.dynamicTrips(verifier)，传入依赖可信内容的本地 RepairVerifier。默认拒绝新提案。已确认的 DynamicPlan 必须绑定 pack 与 revision。首次调用 startTrip(plan)，成功后记住 tripId 和动态格式标志，订阅 observeTrip(tripId)。
+2. 重启调 resumeTrip(tripId) 加载快照，按 route、currentStopId、currentTaskInstanceId 和 phase 刷新界面、定位与对白。暂停的旅程由用户操作 resume(tripId, token) 才继续。旧两站通过原 trips 服务读取，Room v1 无需迁移。
+3. reportArrival、selectChoice、submitTaskResult、pause、resume 和 endEarly 沿用 P4.2 的版本要求。预览用 previewRepair(tripId, candidate)，拒绝时丢弃，确认用 confirm(tripId, commandId, candidate)。重复回执仅用于应答，当前状态以观察流为准。
+4. NOT_FOUND、UNSUPPORTED_FORMAT、INVALID_CONTENT、INVALID_HISTORY 或 STORAGE_FAILURE 时保留记录，提示重试或返回。观察异常为 TripReadException。禁止页面自行清库或新建同 ID 旅程覆盖错误。
+5. 联调运行 [Room 验收](docs/B-acceptance.md)，验证退出后恢复、旧档共存及回滚。当前提供 Debug 装配入口，页面接线、正式核验器与实际授权仍需联合验收。
+
 ## 2026-12-26 · P3.5 待办与 P4.2 接入
 
 | 负责人 | 待确认或交付 | 验收依据 |

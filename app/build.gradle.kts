@@ -26,7 +26,8 @@ android {
         buildConfigField("String", "AMAP_JS_SECURITY_CODE", mapString("amap.js.securityCode"))
         versionCode = 1
         versionName = "0.1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = if (providers.gradleProperty("dynamicRoomAcceptance").orNull == "true")
+            "com.everlogue.app.trip.DynamicRoomAcceptance" else "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
         release { isMinifyEnabled = false }
