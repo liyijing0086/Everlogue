@@ -1,5 +1,11 @@
 # B 方开发验收记录
 
+## 2026-12-27 · P5.1 设备连通与协议核对
+
+基线 2c1efd7。输入、连接命令和关联 ID 见 [实测表](B-P51-connectivity.md)。预期一个 ID 关联六次成功与三次协议错误。首次 /fixture 未带回关联头，给测试宿主补齐。首次错端口检测未触发网络读取，修正后实际读取连接结果。最终 API 37 模拟器安装 Debug 和 androidTest 成功，`python -X utf8 -m pytest backend/tests/test_p51.py -q -s --tb=short -W error` 指定设备时 3 项通过，错误地址、版本、空值和缺字段均定位。模拟器反向转发已清理。
+
+联合环境 `python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short` 409 项和 10 子测试通过，1 跳过。离线意图与备用对白。未验实体机、在线模型、GPS、模拟到站和正式数据。B5-1 保留真机验收，B5-2 仅签模拟器协议。
+
 ## 2026-12-27 · P4.5 联合入口与故障回退
 
 基线 3b49dfc。使用 [复现输入和调用证据](B-joint-adjustment.md)。真实 LangGraph 与 CP-SAT，合成包，模型传输替身和本地规则。首次构造过期包和冲突修正分别通过，重复失败保留原记录。

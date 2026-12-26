@@ -16,14 +16,22 @@ import kotlinx.coroutines.runBlocking
 /** Run with adb shell am instrument -w -e stage prepare, write, read, in separate processes. */
 class DynamicRoomAcceptance : Instrumentation() {
     private lateinit var stage: String
+    private var badPort = 0
     override fun onCreate(arguments: Bundle) {
         super.onCreate(arguments)
+        badPort = arguments.getString("badPort")?.toIntOrNull() ?: 0
         stage = arguments.getString("stage").orEmpty()
         start()
     }
 
     override fun onStart() {
         try {
+            if (stage == "protocol") {
+                val probe = ProtocolProbe()
+                probe.run(badPort)
+                finish(Activity.RESULT_OK, Bundle().apply { putString("result", "PASS protocol trace=" + probe.trace) })
+                return
+            }
             runBlocking { verify() }
             finish(Activity.RESULT_OK, Bundle().apply { putString("result", "PASS $stage pid=" + android.os.Process.myPid()) })
         } catch (error: Throwable) {

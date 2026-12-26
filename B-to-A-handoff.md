@@ -1,5 +1,9 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-27 · P5.1 设备连通与协议核对
+
+A 继续使用 A3ViewModel.kt 的 Debug 地址 http://127.0.0.1:8001 和原明文回环策略。网络层每次操作生成 UUID 去连字符的 32 位小写十六进制 X-Request-ID，连续工具调用共用，读取响应同名头。排错只显示阶段、HTTP 状态与关联号。旧存档和错误正文沿用既有契约。待 A 选定 USB 调试机后按 [设备说明](docs/B-P51-connectivity.md) 运行，提供机型、Android API、应用版本、脱敏 trace 及九行服务端记录。练习和正式内容按包 ID 区分。
+
 ## 2026-12-27 · P4.5 联合入口与故障回退
 
 A 的调度端在读取确认版本后向联合服务 POST /a4/v2/adjust 发送 text 与 base，绑定可信本地记录。A 在 backend/agents/demo.py 使用可选的 skip_target、content_root 和在线 client。调度端可按 [联调说明](docs/B-joint-adjustment.md) 注入 proposal_editor，冲突仅修正一次。展示 preview、取舍和需确认标志，用户同意后交原候选给本地 TripService，重试复用 commandId。旧两站沿用旧版存档。用 30 分钟跳站和虚构 heard 验证，在线签收需留 intentSource=model 的脱敏证据。
