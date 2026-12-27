@@ -1,5 +1,127 @@
 # B 方开发验收记录
 
+## 2026-12-27 · P6.3 统计与失败复盘
+
+基线 B ae9ca14，沿用同工作区 P6.2 合成数据 p62_synthetic@1。预期原始 90 条全部可复核、按方法及扰动分组、零分母显示不适用。执行 [P6.3 复现命令](p63/README.md) 后生成 12 行汇总和 90 行明细。固定、贪心、联合分别修复 0、13、19 条。手算联合拒绝组与脚本一致，失败案例 trip_01_refuse 缺 witness。未改写原始输入和输出。
+
+专项 9 项通过。全量 419 项及 10 子测试通过，2 跳过。无在线模型、设备网络、实体机或正式数据验收。A 无接口改动，下一卡按复现说明交叉检查环境与样例。
+
+## 2026-12-27 · P6.2 批量对照实验
+
+基线 B ae9ca14，含本地未提交的 P5.2 至 P6.2。环境文件记录 HEAD 及工作区 backend 下 Python 文件、p53.json 和 p62-pack.json 的联合摘要。Windows 11、Python 3.12.7、OR-Tools 9.15.6755，种子 42、单工作线程。使用 [冻结合成包](../backend/tests/fixtures/p62-pack.json) p62_synthetic@1，基于 P6.1 的普通替代样例增加地点和身份绑定。未采用正式景点或游客数据。
+
+[批量入口](../backend/evaluation/batch.py) 从 p53 模板构造 10 种不同的站序，含两次回访案例。role0 可用访谈替代，role3 不可用。believe 保留 trusted 与 link，verify 在已有信任基础上要求 witness 与 link。总预算 70 至 88 分钟，观察时距出发 35 分钟。先检查整条路线和未扰动余程，再分别跳过 s2、拒绝 item_3、缩时至 18 至 27 分钟。三个输入共享同一行程快照，每种方法重新解析独立副本。三组统一 5 秒，包含校验的总用时超限后标记 TIME_LIMIT，外层按返回时间判定，不强制终止进程。求解器另有 5 秒内限。
+
+- [场景清单及初始校验](p62/run-001/scenarios.json)、[环境](p62/run-001/environment.json)、[逐次结果](p62/run-001/results.jsonl)。每行含运行号、场景、方法、输入、输出、耗时与校验或失败原因。无候选时 validation 为 null。随机新实例 ID 和用时可能变化。
+- 预期 10 × 3 × 3。实测 run-001 磁盘复读通过，30 个唯一场景，固定、贪心、联合各 30 条，共 90 个唯一组合。原始输出保留 11 条联合无解，无超时或服务错误。最长调用含校验 78.71 ms。固定组保留跳站、拒绝和超预算失败。贪心组保留缺结局、缺选择后果和超预算失败。专项抽查及 P5.3 试跑未计入。
+- 联合 Python 环境从仓库根执行下列命令。第一条预期 7 passed，第二条检查现有证据应输出 90。第三条仅用于重跑，预期 run-002 30 90 service errors 0。每次选新目录，已有目录拒绝覆盖。本次实际运行号为 run-001。
+
+```powershell
+python -X utf8 -m pytest backend/tests/test_p62.py backend/tests/test_p61.py -q --tb=short -W error
+python -X utf8 -c "from pathlib import Path; from backend.evaluation.batch import audit; print(len(audit(Path('docs/p62/run-001'))))"
+python -X utf8 -m backend.evaluation.batch docs/p62/run-002
+python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short -rs
+```
+
+全量 417 通过，10 子测试通过，在线模型和 P5.1 指定设备测试跳过。A3 随机用例本次通过，P6.1 交接的波动风险仍在。A 无需调整接口，可按上述命令独立复核。未验真机、在线模型、正式地理数据。指标汇总与失败复盘留给 P6.3。
+
+## 2026-12-27 · P6.1 固定路线与贪心对照
+
+基线 B ae9ca14，沿用工作区未提交的 P5.2、P5.3。输入为 [p53.json](../backend/tests/fixtures/p53.json) 和 P3.4 合成内容 fixture_lake@1。手算用例额外设置 event_2 与 testimony 互斥。仅离线核验算法，未计入正式 90 次。见 [运行入口](../backend/evaluation/compare.py) 和 [验收用例](../backend/tests/test_p61.py)。
+
+### 三组规则与公平性
+
+- 三组各自从同一份序列化输入还原原计划、已提交结果、已有事实、选择、当前位置、时间与扰动。逐组 normalize 并核对不可变历史。未来事实只作顺序推演。每条返回路线均由新 RouteChecker 从原观察点完整重放，复核时窗、预算、终点步行、结局和必要选择后果，并核对任务来源、拒绝和替代绑定。未返回路线保留求解状态。候选和失败前缀均不写旅程。
+- fixed 只剔除已经完成的工作。保留原站序、未完成实例和空的未来站。跳站或拒绝与原安排冲突时如实失败。
+- greedy 和 joint 共用合法动作目录，支持保留、移站及内容包明确允许的替代。每个来源和事件最多使用一次。贪心逐次重放前缀，以新增的步行、等待、驻足、任务及替代附加分钟排序。相邻同地点共用驻足。并列依次按地点、事件、任务、来源实例、替代规则 JSON 升序。无回溯。每步先检查能否带齐后果并抵达终点，成功即停。无合法动作记 DEAD_END，超时记 UNKNOWN。前缀耗时不含尚未发生的终点步行，不能单独判成功。
+- joint 调用 repair_plan，使用 T1 JointModel 与 T2 RepairModel 共同求解余程，保留原结局。默认单线程、种子 42、top_k=1、求解上限 5 秒。贪心用 5 秒循环截止，固定组直接回放。elapsedMs 是方法调用时间，不含最终共用检查，不用于本卡性能排名。随机生成的新实例 ID 不作路线比较依据。
+
+### 手算与实测
+
+已在 p1，持有 seen、trusted，跳 s2，余 30 分钟，终点 p4。后续产生 link 必须有 trusted 加 witness 或 heard。原 witness 来源在被跳站，唯一可用补偿是 testimony。
+
+| 方法 | 手算预期 | 实测 |
+|---|---|---|
+| 固定 | 原安排仍有 s2 | UNCHANGED，SKIPPED_STOP |
+| 贪心 | p1 驻足 5 加任务 2，比赴 p3 的 13 便宜。选择 event_2 后互斥阻断 testimony | 7 分钟后 DEAD_END，NO_LEGAL_ENDING |
+| 联合 | 直接到 p3 步行 3、驻足 5、补证 3 加附加 2、后续两任务各 2、终点步行 3 | OPTIMAL，20 分钟，依次 testimony、event_4、event_5 |
+
+去除互斥时贪心与联合均为 27 分钟。两动作同为 13 分钟时贪心先取 p1。断开所有通往 p4 的边后三组均未通过。无扰动且预算 32 分钟时三组均通过。
+
+### 复查
+
+在联合 Python 3.12 环境从根目录执行。首条命令自动生成合成内容并运行 CLI，预期 P61 行与上表一致。单独复用时将 CLI 第二个参数指向此次 pytest 临时目录下 test_clue_before_commitment0/content。
+
+```powershell
+python -X utf8 -m pytest backend/tests/test_p61.py backend/tests/test_p53.py backend/tests/test_route_checker.py backend/tests/test_repair_solver.py -q -s --tb=short -W error
+python -X utf8 -m backend.evaluation.compare backend/tests/fixtures/p53.json <合成内容目录>
+python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short -rs
+```
+
+专项 29 通过。全量两次均 414 通过、10 子测试通过、1 失败、2 跳过。test_android_confirm_resume_and_review 单跑通过，A3 首站 PHOTO 与 EXPLORE 随种子变化，复现和待办见 [A 交接](../B-to-A-handoff.md)。跳过在线模型与指定 Android 设备联网。未测真机、定位或正式内容。后续 P6.2 再生成 30 场景。
+
+## 2026-12-27 · P5.3 故障恢复与实验准备
+
+B 基线 ae9ca14，保留同工作区 P5.2。Android 17 API 37 模拟器，Debug，sample@1，独立 Room 文件，DEMO 到站，测试素材读取器。预期失败不写入、重试回放首次回执、旧版本不覆盖现态。实测 [DynamicRoomAcceptance](../app/src/androidTest/java/com/everlogue/app/trip/DynamicRoomAcceptance.kt) 四次独立启动全部 PASS。各阶段对比故障前后完整存档和恢复快照。
+
+| 断点 | 断开和延迟 | 重复与异常输入 | 新进程恢复 |
+|---|---|---|---|
+| 提案返回前 faultStart，PID 3779 | 回环断开、150 ms 超时，无进度 | 重启同计划无变化，坏 JSON 预览及确认被拒 | 3817 读到 (1,1)，目标 s，无改路 |
+| 确认后 faultConfirm，3817 | 同上，迟到预览与新命令确认均 STALE_VERSION | 原确认返回 (2,2)，坏载荷不写入 | 3849 恢复目标 n，任务未完成 |
+| 任务后 faultSubmit，3849 | 同上，旧版本失效 | 同命令同结果重放，改素材报 COMMAND_CONFLICT | 3885 恢复 (2,4)，一次变更、一个结果、seen 和 done |
+| faultRestore，3885 | 重测断开、超时和旧版本 | 旧确认回执 (2,2) 不覆盖 (2,4)，离线重试不重查素材 | 终态与存档保持不变 |
+
+断网用本机 socket 对端关闭和挂起模拟，单独核对无回调时的存档。进程退出采用正常结束后重新启动 instrumentation。模型异常在各阶段注入无效提案，另以 [联合入口测试](../backend/tests/test_adjustment.py) 验证传输替身超时、空值、非法结构、有限重试、规则回退和无解不写。未测真实模型、强杀事务、真机切网、GPS 与页面。A 待验项见[交接](../B-to-A-handoff.md)。
+
+按下方 P5.2 命令构建并安装两个 APK，在 PowerShell 运行以下命令。检查五次 PASS 和不同 PID。Android 单测 64 项零失败零跳过，journeys 和到站脚本退出成功。
+
+```powershell
+foreach ($stage in 'faultStart','faultConfirm','faultSubmit','faultRestore','journeys') {
+    & $adb -s emulator-5554 shell am instrument -w -e stage $stage com.everlogue.app.test/com.everlogue.app.trip.DynamicRoomAcceptance
+}
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1
+```
+
+### P5.3 单场景试跑
+
+Python 3.12 联合环境安装 backend/requirements.txt 和 backend/requirements-a.txt。在仓库根运行。专项调用 P3.4 同一合成内容构造器，在 pytest 临时目录生成 test_pilot0/content，输出路径须未占用。
+
+```powershell
+python -X utf8 -m pytest backend/tests/test_p53.py backend/tests/test_adjustment.py -q -s -W error --tb=short
+python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short
+python -X utf8 -m backend.evaluation.pilot backend/tests/fixtures/p53.json <本次生成的content目录> <新输出文件.json>
+```
+
+专项 12 通过，在线测试跳过。全量 410 通过、10 子测试通过，在线模型及需指定设备的 P5.1 网络测试跳过。首次直接沿用 P3.1 快照缺 event_5 的 item_5，返回 INFEASIBLE。对齐 P3.4 后以 [输入](../backend/tests/fixtures/p53.json) 固定原路线、快照、已提交结果、选择后果与扰动。缺末任务保留为失败用例，篡改总分钟由独立 RouteChecker 拒绝。
+
+[试跑入口](../backend/evaluation/pilot.py) 只调用真实 T2，fixture_lake@1，跳 s2，剩余 30 分钟。预期 OPTIMAL 且独立重放通过。[落盘结果](B-P53-pilot.json) 实测求解调用 57.603 ms，27 分钟到 p4，必要选择后果保留 1/1，历史不变。输出含输入、设置、状态、原因、候选、重放、返回数、恢复数和超时数。pilot=true、formal=false，不计入正式 90 次。未执行 P6 对照及统计。
+
+## 2026-12-27 · P5.2 动态旅程与故事卡
+
+基线 B ae9ca14。Medium_Phone_API_37.0，Android 17，Debug，Room 内存数据库，DEMO 到站。输入见 [JourneyProbe.kt](../app/src/androidTest/java/com/everlogue/app/trip/JourneyProbe.kt)。合成 p52-sample@1，寻信、信使、渡口到小楼、30 分钟。初始路线与修复核验器用固定样例，NPC 用本地短句，方言播放证明由测试提供。主题、角色为测试输入，未走实际选角和后端求解。原快照 route 在确认后只含余程，直接用于故事卡会遗漏起点。现从已验证的到站事件恢复当时绑定。
+
+| 操作 | 期望 | 实测 |
+|---|---|---|
+| 两路预览、确认、到站、选择相信、提交照片、行囊看图再返回、提交听信 | 预览无记录，首站两实例依次完成，行囊不推进 | (1,1) → (1,5)，返回前后存档相等，下一站石桥 |
+| 正常到石桥寻迹，再到小楼交信 | 同一 voice 模板按实例分开，结局保留信任 | (1,9)，渡口 → 石桥 → 小楼，四结果，信已送达 |
+| 放弃首次预览，再预览并确认 12 分钟余程，发送旧预览和旧到站 | 拒绝不写，接受切目标，拒绝旧版本 | 原记录相等，(2,6) 指向 d/relay，二次旧请求均 STALE_VERSION |
+| 直接到小楼交信 | 保留相信，无石桥及寻迹 | (2,8)，渡口 → 小楼，三结果，信已送达 |
+| 每路授权、撤权、恢复授权但移除测试图后重导 | 仅首次含洋红标记，后两份文字卡一致 | 1080×1440 PNG 临时文件解码通过，正常 50054/50016/50016 字节，跳站 46087/46038/46038 字节，文字卡逐字节一致 |
+
+在仓库根运行，使用专用模拟器。预期 BUILD SUCCESSFUL、PASS journeys 和两行 P52。实测 64 项单测零失败零跳过，设备两路通过，到站脚本退出 0，旧档和在线替身回归通过。
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest -PdynamicRoomAcceptance=true
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+& $adb -s emulator-5554 install -r -t app/build/outputs/apk/debug/app-debug.apk
+& $adb -s emulator-5554 install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+& $adb -s emulator-5554 shell am instrument -w -e stage journeys com.everlogue.app.test/com.everlogue.app.trip.DynamicRoomAcceptance
+& $adb -s emulator-5554 logcat -d -s P52:I
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1
+```
+
+B5-3、4、7 仅签模拟器服务层。行囊以读取已选图模拟，使用实际 TripPhotoStore、cardLines 和 drawJourney。待 A 按 [交接](../B-to-A-handoff.md) 接入动态页面后复测全程点击、真实内容、定位、模型、播放、相册和分享。AB5 保持未签。
+
 ## 2026-12-27 · P5.1 设备连通与协议核对
 
 基线 2c1efd7。输入、连接命令和关联 ID 见 [实测表](B-P51-connectivity.md)。预期一个 ID 关联六次成功与三次协议错误。首次 /fixture 未带回关联头，给测试宿主补齐。首次错端口检测未触发网络读取，修正后实际读取连接结果。最终 API 37 模拟器安装 Debug 和 androidTest 成功，`python -X utf8 -m pytest backend/tests/test_p51.py -q -s --tb=short -W error` 指定设备时 3 项通过，错误地址、版本、空值和缺字段均定位。模拟器反向转发已清理。

@@ -1,0 +1,1 @@
+{"commit": "ae9ca1416a2123a466b8106e7dfe239bb9c62171", "packages": {"networkx": "3.7", "ortools": "9.15.6755", "pydantic": "2.14.4"}, "platform": "Windows-11-10.0.26100-SP0", "python": "3.12.7", "run": "run-001", "seconds": 5.0, "seed": 42, "sourceDigest": "fea4321848cf5a0a4f214463bb1c41dad740dd1f9d41ad21d35a291eba3dae8e", "workers": 1}

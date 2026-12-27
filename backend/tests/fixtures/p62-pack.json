@@ -1,0 +1,1271 @@
+{
+  "assets": [],
+  "characters": [
+    {
+      "characterId": "role0",
+      "displayName": "甲",
+      "characterType": "ORIGINAL",
+      "isPlayable": true,
+      "canBeNpc": true,
+      "era": "当代",
+      "background": "背景",
+      "personality": "外向",
+      "abilities": [],
+      "behavior": "观察",
+      "speechStyle": "简洁",
+      "visual": "人物",
+      "tags": []
+    },
+    {
+      "characterId": "role1",
+      "displayName": "甲",
+      "characterType": "ORIGINAL",
+      "isPlayable": true,
+      "canBeNpc": true,
+      "era": "当代",
+      "background": "背景",
+      "personality": "外向",
+      "abilities": [],
+      "behavior": "观察",
+      "speechStyle": "简洁",
+      "visual": "人物",
+      "tags": []
+    },
+    {
+      "characterId": "role2",
+      "displayName": "甲",
+      "characterType": "ORIGINAL",
+      "isPlayable": true,
+      "canBeNpc": true,
+      "era": "当代",
+      "background": "背景",
+      "personality": "外向",
+      "abilities": [],
+      "behavior": "观察",
+      "speechStyle": "简洁",
+      "visual": "人物",
+      "tags": []
+    },
+    {
+      "characterId": "role3",
+      "displayName": "甲",
+      "characterType": "ORIGINAL",
+      "isPlayable": true,
+      "canBeNpc": true,
+      "era": "当代",
+      "background": "背景",
+      "personality": "外向",
+      "abilities": [],
+      "behavior": "观察",
+      "speechStyle": "简洁",
+      "visual": "人物",
+      "tags": []
+    },
+    {
+      "characterId": "role4",
+      "displayName": "甲",
+      "characterType": "ORIGINAL",
+      "isPlayable": true,
+      "canBeNpc": true,
+      "era": "当代",
+      "background": "背景",
+      "personality": "外向",
+      "abilities": [],
+      "behavior": "观察",
+      "speechStyle": "简洁",
+      "visual": "人物",
+      "tags": []
+    },
+    {
+      "characterId": "role5",
+      "displayName": "甲",
+      "characterType": "ORIGINAL",
+      "isPlayable": true,
+      "canBeNpc": true,
+      "era": "当代",
+      "background": "背景",
+      "personality": "外向",
+      "abilities": [],
+      "behavior": "观察",
+      "speechStyle": "简洁",
+      "visual": "人物",
+      "tags": []
+    }
+  ],
+  "dialects": [],
+  "places": [
+    {
+      "placeId": "p0",
+      "displayName": "景点",
+      "entrance": "南门",
+      "area": "湖畔",
+      "intro": "简介",
+      "coordinateStatus": "VERIFIED",
+      "latitude": 30.0,
+      "longitude": 120.0,
+      "coordinateSystem": "WGS84",
+      "triggerRadiusMeters": 20,
+      "openingHours": "全天",
+      "visitMinutes": 5,
+      "observables": [],
+      "meaning": "含义",
+      "restrictions": [],
+      "tags": [],
+      "sourceUrls": [
+        "https://example.org/test"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "LOCAL",
+          "text": "资料0_0",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_1",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_2",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_3",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_4",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_5",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_6",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_7",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_8",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料0_9",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        }
+      ],
+      "walkEdges": [
+        {
+          "fromPlaceId": "p0",
+          "toPlaceId": "p1",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p0",
+          "toPlaceId": "p2",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p0",
+          "toPlaceId": "p3",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p0",
+          "toPlaceId": "p4",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p0",
+          "toPlaceId": "p5",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        }
+      ]
+    },
+    {
+      "placeId": "p1",
+      "displayName": "景点",
+      "entrance": "南门",
+      "area": "湖畔",
+      "intro": "简介",
+      "coordinateStatus": "VERIFIED",
+      "latitude": 30.0,
+      "longitude": 120.0,
+      "coordinateSystem": "WGS84",
+      "triggerRadiusMeters": 20,
+      "openingHours": "全天",
+      "visitMinutes": 5,
+      "observables": [],
+      "meaning": "含义",
+      "restrictions": [],
+      "tags": [],
+      "sourceUrls": [
+        "https://example.org/test"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "LOCAL",
+          "text": "资料1_0",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_1",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_2",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_3",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_4",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_5",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_6",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_7",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_8",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料1_9",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        }
+      ],
+      "walkEdges": [
+        {
+          "fromPlaceId": "p1",
+          "toPlaceId": "p0",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p1",
+          "toPlaceId": "p2",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p1",
+          "toPlaceId": "p3",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p1",
+          "toPlaceId": "p4",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p1",
+          "toPlaceId": "p5",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        }
+      ]
+    },
+    {
+      "placeId": "p2",
+      "displayName": "景点",
+      "entrance": "南门",
+      "area": "湖畔",
+      "intro": "简介",
+      "coordinateStatus": "VERIFIED",
+      "latitude": 30.0,
+      "longitude": 120.0,
+      "coordinateSystem": "WGS84",
+      "triggerRadiusMeters": 20,
+      "openingHours": "全天",
+      "visitMinutes": 5,
+      "observables": [],
+      "meaning": "含义",
+      "restrictions": [],
+      "tags": [],
+      "sourceUrls": [
+        "https://example.org/test"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "LOCAL",
+          "text": "资料2_0",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_1",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_2",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_3",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_4",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_5",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_6",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_7",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_8",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料2_9",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        }
+      ],
+      "walkEdges": [
+        {
+          "fromPlaceId": "p2",
+          "toPlaceId": "p0",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p2",
+          "toPlaceId": "p1",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p2",
+          "toPlaceId": "p3",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p2",
+          "toPlaceId": "p4",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p2",
+          "toPlaceId": "p5",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        }
+      ]
+    },
+    {
+      "placeId": "p3",
+      "displayName": "景点",
+      "entrance": "南门",
+      "area": "湖畔",
+      "intro": "简介",
+      "coordinateStatus": "VERIFIED",
+      "latitude": 30.0,
+      "longitude": 120.0,
+      "coordinateSystem": "WGS84",
+      "triggerRadiusMeters": 20,
+      "openingHours": "全天",
+      "visitMinutes": 5,
+      "observables": [],
+      "meaning": "含义",
+      "restrictions": [],
+      "tags": [],
+      "sourceUrls": [
+        "https://example.org/test"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "LOCAL",
+          "text": "资料3_0",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_1",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_2",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_3",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_4",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_5",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_6",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_7",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_8",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料3_9",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        }
+      ],
+      "walkEdges": [
+        {
+          "fromPlaceId": "p3",
+          "toPlaceId": "p0",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p3",
+          "toPlaceId": "p1",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p3",
+          "toPlaceId": "p2",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p3",
+          "toPlaceId": "p4",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p3",
+          "toPlaceId": "p5",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        }
+      ]
+    },
+    {
+      "placeId": "p4",
+      "displayName": "景点",
+      "entrance": "南门",
+      "area": "湖畔",
+      "intro": "简介",
+      "coordinateStatus": "VERIFIED",
+      "latitude": 30.0,
+      "longitude": 120.0,
+      "coordinateSystem": "WGS84",
+      "triggerRadiusMeters": 20,
+      "openingHours": "全天",
+      "visitMinutes": 5,
+      "observables": [],
+      "meaning": "含义",
+      "restrictions": [],
+      "tags": [],
+      "sourceUrls": [
+        "https://example.org/test"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "LOCAL",
+          "text": "资料4_0",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_1",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_2",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_3",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_4",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_5",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_6",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_7",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_8",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料4_9",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        }
+      ],
+      "walkEdges": [
+        {
+          "fromPlaceId": "p4",
+          "toPlaceId": "p0",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p4",
+          "toPlaceId": "p1",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p4",
+          "toPlaceId": "p2",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p4",
+          "toPlaceId": "p3",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p4",
+          "toPlaceId": "p5",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        }
+      ]
+    },
+    {
+      "placeId": "p5",
+      "displayName": "景点",
+      "entrance": "南门",
+      "area": "湖畔",
+      "intro": "简介",
+      "coordinateStatus": "VERIFIED",
+      "latitude": 30.0,
+      "longitude": 120.0,
+      "coordinateSystem": "WGS84",
+      "triggerRadiusMeters": 20,
+      "openingHours": "全天",
+      "visitMinutes": 5,
+      "observables": [],
+      "meaning": "含义",
+      "restrictions": [],
+      "tags": [],
+      "sourceUrls": [
+        "https://example.org/test"
+      ],
+      "cultureNotes": [
+        {
+          "kind": "LOCAL",
+          "text": "资料5_0",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_1",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_2",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_3",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_4",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_5",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_6",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_7",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_8",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        },
+        {
+          "kind": "LOCAL",
+          "text": "资料5_9",
+          "verificationStatus": "VERIFIED",
+          "sourceUrls": [
+            "https://example.org/test"
+          ]
+        }
+      ],
+      "walkEdges": [
+        {
+          "fromPlaceId": "p5",
+          "toPlaceId": "p0",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p5",
+          "toPlaceId": "p1",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p5",
+          "toPlaceId": "p2",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p5",
+          "toPlaceId": "p3",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        },
+        {
+          "fromPlaceId": "p5",
+          "toPlaceId": "p4",
+          "minutes": 3,
+          "source": "MEASURED",
+          "evidence": "测试"
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "storyId": "story0",
+      "motif": "母题",
+      "conflict": "矛盾",
+      "emotion": "情感",
+      "goal": "目标",
+      "turns": [
+        "转折"
+      ],
+      "endings": [
+        "甲",
+        "乙"
+      ],
+      "culture": "文化",
+      "tags": [],
+      "facts": [
+        {
+          "factId": "seen",
+          "acquisition": "WITNESSED",
+          "description": "seen"
+        },
+        {
+          "factId": "trusted",
+          "acquisition": "CHOICE",
+          "description": "trusted"
+        },
+        {
+          "factId": "heard",
+          "acquisition": "HEARD",
+          "description": "heard"
+        },
+        {
+          "factId": "witness",
+          "acquisition": "WITNESSED",
+          "description": "witness"
+        },
+        {
+          "factId": "link",
+          "acquisition": "WITNESSED",
+          "description": "link"
+        },
+        {
+          "factId": "answer",
+          "acquisition": "WITNESSED",
+          "description": "answer"
+        }
+      ],
+      "events": [
+        {
+          "eventId": "event_0",
+          "taskIds": [
+            "photo"
+          ],
+          "placeIds": [
+            "p0",
+            "p5"
+          ],
+          "roleIds": [
+            "role0",
+            "role3"
+          ],
+          "requiresAny": [],
+          "producesFactIds": [
+            "seen"
+          ],
+          "excludesEventIds": []
+        },
+        {
+          "eventId": "event_1",
+          "taskIds": [
+            "photo"
+          ],
+          "placeIds": [
+            "p1"
+          ],
+          "roleIds": [
+            "role0",
+            "role3"
+          ],
+          "requiresAny": [],
+          "producesFactIds": [
+            "trusted"
+          ],
+          "excludesEventIds": []
+        },
+        {
+          "eventId": "event_2",
+          "taskIds": [
+            "photo"
+          ],
+          "placeIds": [
+            "p1"
+          ],
+          "roleIds": [
+            "role0",
+            "role3"
+          ],
+          "requiresAny": [],
+          "producesFactIds": [],
+          "excludesEventIds": []
+        },
+        {
+          "eventId": "event_3",
+          "taskIds": [
+            "photo"
+          ],
+          "placeIds": [
+            "p2",
+            "p5",
+            "p0"
+          ],
+          "roleIds": [
+            "role0",
+            "role3"
+          ],
+          "requiresAny": [],
+          "producesFactIds": [
+            "witness"
+          ],
+          "excludesEventIds": []
+        },
+        {
+          "eventId": "event_4",
+          "taskIds": [
+            "photo"
+          ],
+          "placeIds": [
+            "p3",
+            "p4"
+          ],
+          "roleIds": [
+            "role0",
+            "role3"
+          ],
+          "requiresAny": [
+            [
+              "trusted",
+              "witness"
+            ],
+            [
+              "trusted",
+              "heard"
+            ]
+          ],
+          "producesFactIds": [
+            "link"
+          ],
+          "excludesEventIds": []
+        },
+        {
+          "eventId": "event_5",
+          "taskIds": [
+            "photo"
+          ],
+          "placeIds": [
+            "p3",
+            "p4"
+          ],
+          "roleIds": [
+            "role0",
+            "role3"
+          ],
+          "requiresAny": [
+            [
+              "link"
+            ]
+          ],
+          "producesFactIds": [
+            "answer"
+          ],
+          "excludesEventIds": []
+        },
+        {
+          "eventId": "testimony",
+          "taskIds": [
+            "interview"
+          ],
+          "placeIds": [
+            "p3"
+          ],
+          "roleIds": [
+            "role0"
+          ],
+          "requiresAny": [],
+          "producesFactIds": [
+            "heard"
+          ],
+          "excludesEventIds": []
+        }
+      ],
+      "endingRules": [
+        {
+          "endingId": "end",
+          "storyId": "story0",
+          "requiresAny": [
+            [
+              "answer"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "photo",
+      "displayName": "拍照",
+      "placeIds": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "taskType": "PHOTO",
+      "action": "拍照",
+      "observe": [],
+      "cultureLink": "文化",
+      "meaning": "含义",
+      "plotUses": [],
+      "tags": [],
+      "restrictions": [],
+      "completion": "选标签",
+      "estimatedMinutes": 2,
+      "resultType": "PhotoResult",
+      "allowedTagIds": [
+        "water"
+      ],
+      "tagLabels": {
+        "water": "湖水"
+      },
+      "allowedPhraseIds": [],
+      "substitutions": [
+        {
+          "substituteTaskId": "interview",
+          "factIds": [
+            "heard"
+          ],
+          "requiresAny": [
+            [
+              "trusted"
+            ]
+          ],
+          "condition": "trusted witness",
+          "extraMinutes": 2
+        }
+      ]
+    },
+    {
+      "taskId": "interview",
+      "displayName": "拍照",
+      "placeIds": [
+        "p3"
+      ],
+      "taskType": "PHOTO",
+      "action": "拍照",
+      "observe": [],
+      "cultureLink": "文化",
+      "meaning": "含义",
+      "plotUses": [],
+      "tags": [],
+      "restrictions": [],
+      "completion": "选标签",
+      "estimatedMinutes": 3,
+      "resultType": "PhotoResult",
+      "allowedTagIds": [
+        "water"
+      ],
+      "tagLabels": {
+        "water": "湖水"
+      },
+      "allowedPhraseIds": [],
+      "substitutions": []
+    }
+  ],
+  "themes": [
+    {
+      "themeId": "theme0",
+      "displayName": "主题",
+      "intro": "简介",
+      "experience": "体验",
+      "emotion": "情感",
+      "styles": [
+        "写意"
+      ],
+      "playableCharacterIds": [
+        "role0",
+        "role3"
+      ],
+      "culture": "文化",
+      "directions": [],
+      "limits": [],
+      "tags": []
+    },
+    {
+      "themeId": "theme1",
+      "displayName": "主题",
+      "intro": "简介",
+      "experience": "体验",
+      "emotion": "情感",
+      "styles": [
+        "写意"
+      ],
+      "playableCharacterIds": [
+        "role1",
+        "role4"
+      ],
+      "culture": "文化",
+      "directions": [],
+      "limits": [],
+      "tags": []
+    },
+    {
+      "themeId": "theme2",
+      "displayName": "主题",
+      "intro": "简介",
+      "experience": "体验",
+      "emotion": "情感",
+      "styles": [
+        "写意"
+      ],
+      "playableCharacterIds": [
+        "role2",
+        "role5"
+      ],
+      "culture": "文化",
+      "directions": [],
+      "limits": [],
+      "tags": []
+    }
+  ]
+}

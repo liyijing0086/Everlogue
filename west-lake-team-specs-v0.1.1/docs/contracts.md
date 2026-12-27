@@ -167,3 +167,7 @@ route 内部将 WGS84/GCJ02 统一为 WGS84 后计算距离，地图展示再转
 ## P5.1 联合服务请求关联
 
 调试端可携带 X-Request-ID，联合入口对 32 位小写十六进制值原样回传，缺失或无效时分配新值。A 读取回包，B 按关联号定位请求。旧客户端可省略，原存档与业务版本继续适用。详见 [设备协议](../../docs/B-P51-connectivity.md)。
+
+## P5.2 动态故事卡
+
+PersistedDynamicTrips.readStoryCardData(tripId) 返回 Outcome<DynamicStoryCardData>。包含 tripId、pack、按实际到站排序的 visits 和 endingId。CardVisit 含 stopId、placeId、按 taskInstanceId 索引的 results 与 choices。素材引用不代表授权。无记录为 NOT_FOUND，未完成或无结局为 INVALID_STATE。动态旧档重放，无需迁移。原两站入口不变。见 [共享验收样例](../../app/src/androidTest/java/com/everlogue/app/trip/JourneyProbe.kt)。
