@@ -1,5 +1,9 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-27 · P6.4 主线整合与交叉复测
+
+请 A 按 [P6.4 复测单](docs/B-P64.md) 独立复跑并登记 APK、模型和界面结果。tools/start-a8.cmd 现在优先读取 VIRTUAL_ENV，未激活时沿用 A0。先构建 APK 再启动服务，设备 8001 反向转发至电脑 8008。调试探针在 A8 启用时补验 menu → plan → resume。A3ViewModel、正式接口和旧档无需调整。普通体验重启服务后不能续接在途会话，调试 Room 恢复另验。
+
 ## 2026-12-27 · P6.1 固定路线与贪心对照
 
 本卡没有新客户端接口或数据迁移。两次后端全量回归中 backend/tests/agents/test_a3.py:42 期望 PHOTO，实得 EXPLORE。单跑通过。backend/a3_api.py 的预览用 randbits(32) 选种子。实测 AndroidFlow(None, seed=0) 与 seed=4 对 romance、scholar、duanqiao、30 分钟调用 stops_for，首站分别为 PHOTO 与 EXPLORE。请 A 核对预览策略，若该用例专测照片链路，可仅在该测试固定 seed=0，另外覆盖 seed=4 的探索链路。B 未改 A 的预览或断言。

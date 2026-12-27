@@ -50,7 +50,7 @@ def pack(context, state, root, data, monkeypatch):
 
     @app.get("/fixture")
     def fixture():
-        return dict(plan=plan, repair=repair, pack=dict(
+        return dict(tour=os.getenv("EVERLOGUE_A8") == "1", plan=plan, repair=repair, pack=dict(
             scenePackId=source.pack_id, scenePackVersion=source.version,
             roles=[c["characterId"] for c in data["characters"] if c["isPlayable"]],
             themes=[t["themeId"] for t in data["themes"]],
@@ -119,7 +119,11 @@ def test_device(pack, caplog):
                 trace = output.split("trace=")[1][:32]
                 rows = [r.getMessage() for r in caplog.records if f"request={trace} " in r.getMessage()]
                 print(*rows, sep="\n")
-                assert len(rows) == 9
+                if os.getenv("EVERLOGUE_A8") == "1":
+                    assert sum("route=/a4/tour/action status=200" in r for r in rows) == 2
+                    assert len(rows) == 12
+                else:
+                    assert len(rows) == 9
                 assert any("base.schemaVersion/literal_error" in row for row in rows)
                 assert any("budgetMinutes/int_type" in row for row in rows)
                 assert any("budgetMinutes/missing" in row for row in rows)
