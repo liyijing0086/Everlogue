@@ -55,7 +55,7 @@ internal fun Core(vm:A3ViewModel, legacy:()->Unit) {
         go("行囊")
     }
     fun back() {
-        go(if(page=="行囊" && caller!=null) "入景" else "首页")
+        go(if(page=="行囊" && caller?.tool=="A7") "实时旅程" else if(page=="行囊" && caller!=null) "入景" else "首页")
         caller=null
     }
     BackHandler(page!="首页") { back() }
@@ -91,7 +91,10 @@ internal fun Core(vm:A3ViewModel, legacy:()->Unit) {
                     Text("入景   Everlogue",style=MaterialTheme.typography.headlineLarge)
                     Text("西湖 · 杭州")
                     if(LocalContext.current.assets.list("")?.contains("a6.json")==true)
-                        OutlinedButton({go("联合演示")}) { Text("A6 联合演示 · 合成") }
+                        Row {
+                            OutlinedButton({go("实时旅程")}) { Text("入景 · A7 实时") }
+                            TextButton({go("联合演示")}) { Text("A6 演示回放") }
+                        }
                     for ((name,caption) in listOf("入景" to "选择身份，规划故事","行囊" to "听景、识景与拾遗","行迹" to "重读旅程与故事卡")) {
                         ElevatedCard({go(name)},Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp)) {
@@ -108,7 +111,8 @@ internal fun Core(vm:A3ViewModel, legacy:()->Unit) {
                         if(caller!=null) TextButton({back()}) { Text("返回剧情") }
                         Text(page,style=MaterialTheme.typography.headlineMedium)
                     }
-                    if(page=="行囊") Bag(vm,caller) { back() } else if(page=="联合演示") Lab(vm) else History(vm)
+                    if(page=="实时旅程") Live(vm){caller=ToolCall("","","","A7");go("行囊")}
+                    else if(page=="行囊") Bag(vm,caller?.takeUnless { it.tool=="A7" }) { back() } else if(page=="联合演示") Lab(vm) else History(vm)
                 }
             }
         }

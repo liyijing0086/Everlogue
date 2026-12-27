@@ -78,11 +78,11 @@ class Journal:
                 allowed.append((score,r))
                 reason="eligible"
             reasons[r.id]=reason
-        if mode=="ours":
+        if mode in ("ours","no_feedback","no_cross"):
             allowed.sort(key=lambda pair:(pair[0],pair[1].version),reverse=True)
         result={}
         for n,(score,r) in enumerate(allowed):
-            keep=mode!="ours" or n<4
+            keep=mode in ("A","B") or n<4
             reasons[r.id]=f"score={score} "+("selected" if keep else "excluded")
             if keep:
                 result[r.id]=r.summary[:100]
@@ -148,14 +148,14 @@ def compose(item,index,c,action,chat,guard,mode="ours",capture=False):
         if actor:
             data["speaker"]={k:c.voice.get(k) for k in ("displayName","speechStyle","behavior")}
         system=("游客本人就是该身份。禁止出现书生、画师、信使这三个称呼，始终称你。严禁描写眼前风景、气味、物件归属或捏造字源。"
-                "若memory中有选择记录，opening必须逐字点出选项，明确只是个人选择；若有拒绝须写拒绝。"
+                "若有选择记录，用对应意象承接而非复述操作，不得假定取得物品。尊重拒绝，不推定后续行为。"
                 "只返回template对应JSON，refs是实际引用的memory键数组，没有引用则为空。"
                 "只写当前场景，不写地名人名、后续、任务成败、现场断言和未证实行为。传说注明版本。"
                 "按游客身份改变观察角度，书生校读字义异文，画师借构图光影，信使关注话语出处。"
                 "转达意愿不等于送达。"+
-                ("以本站人物口吻向游客提出一句开放问题。若有测试已送达回执必须直接回应消息。本站任务尚未操作，只能邀请。不要猜游客过去。"
+                ("以本站人物独有的口吻给出具体回应或示范，少用反问，不重复操作。若有测试已送达回执必须直接回应消息。本站任务尚未操作，只能邀请。不要猜游客过去。"
                  if actor else "第二人称写约80字过渡opening和一句guide。延续已有选择与悬念，明确呼应具体意象或拒绝，不替游客决定。"))
-        for n in range(3 if mode=="ours" else 1):
+        for n in range(3 if mode in ("ours","no_sort","no_cross") else 1):
             guard()
             raw=""
             stats={}
@@ -170,6 +170,8 @@ def compose(item,index,c,action,chat,guard,mode="ours",capture=False):
                     raise ValueError()
                 text=" ".join(draft[k] for k in fields)
                 errors=inspect_output(ctx,c,text,refs,mem,reasons,actor)
+                if mode=="no_cross" and getattr(chat,"synthetic_fault",False):
+                    errors=[e for e in errors if e!="HISTORY_CONTRADICTION"]
             except (KeyError,ValueError,TypeError,TimeoutError,RuntimeError,OSError):
                 errors=["INVALID_RESPONSE"]
             guard()

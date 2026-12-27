@@ -130,7 +130,10 @@ class Production:
         self.guard()
         try:
             rules = TASK_RULES if stage in ("arc", "repair") else ""
-            message, stats = self.chat.call(encode(data), system=RULES + BOUNDARY + rules + INSTRUCTIONS[stage],
+            message, stats = self.chat.call(encode(data), system=RULES + BOUNDARY + rules + INSTRUCTIONS[stage] +
+                                            "用身份独有的动作和语气回应，少用反问。让意象自然复现，不复述操作。"
+                                            "只用获准的材料和共享记忆。传说须有传说口吻，地名不能证明天气或现场。"
+                                            "任务写明动作和动机。意愿不代表已送达，听闻不代表亲见。",
                                             response_format={"type": "json_object"},
                                             max_tokens=min(6500, 1200 + 650 * len(data.get("stops", []))),
                                             temperature=0.55)

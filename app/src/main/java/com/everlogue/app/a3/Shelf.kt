@@ -20,7 +20,7 @@ import java.util.UUID
 
 internal fun archiveEntry(id:String,card:JSONObject):JSONObject {
     val summary=card.getJSONObject("summary")
-    return JSONObject().put("version",1).put("trip",id).put("source",if(summary.words("mode").startsWith("A6 合成演示")) "A6_DEMO" else if(summary.words("mode").startsWith("A3.5")) "A3_CARD" else "A4_TEST")
+    return JSONObject().put("version",1).put("trip",id).put("source",if(summary.words("mode").let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") }) "A6_DEMO" else if(summary.words("mode").startsWith("A3.5")) "A3_CARD" else "A4_TEST")
         .put("summary",JSONObject(summary.toString()))
 }
 
@@ -161,8 +161,8 @@ internal fun History(vm:A3ViewModel) {
         if(rows.isEmpty()) Text("旅程结束后，回顾和故事卡会留在这里。")
         rows.filter {
             category=="全部" || (category=="仅故事卡" && it.words("source")=="A3_CARD") ||
-                (category=="合成演示" && it.optJSONObject("summary")?.words("mode")?.startsWith("A6 合成演示")==true) ||
-                (category=="独立测试" && it.words("source")=="A4_TEST" && !it.getJSONObject("summary").words("mode").startsWith("A6 合成演示"))
+                (category=="合成演示" && it.optJSONObject("summary")?.words("mode")?.let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") }==true) ||
+                (category=="独立测试" && it.words("source")=="A4_TEST" && !it.getJSONObject("summary").words("mode").let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") })
         }.forEach { r ->
             val s=r.getJSONObject("summary")
             ElevatedCard({selected=r.getString("trip")},Modifier.fillMaxWidth()) {

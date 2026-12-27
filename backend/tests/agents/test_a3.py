@@ -18,7 +18,9 @@ def test_diverse_seeded_compatible_route():
     assert all(flow.check_stop(setup, s) is None for s in stops)
 
 
-def test_android_confirm_resume_and_review(tmp_path):
+def test_android_confirm_resume_and_review(tmp_path, monkeypatch):
+    # This flow specifically exercises PHOTO submission. Other seeds can select EXPLORE.
+    monkeypatch.setattr("backend.a3_api.randbits", lambda bits: 0)
     chat = ChatFixture()
     app = TestClient(build_app(lambda: chat, tmp_path))
     items = app.get("/a3/catalog").json()

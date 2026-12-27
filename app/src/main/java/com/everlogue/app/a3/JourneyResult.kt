@@ -91,7 +91,7 @@ internal fun JourneyResult(vm:A3ViewModel,card:JSONObject,history:Boolean=false)
     var saving by remember { mutableStateOf(false) }
     Text(s.words("title"),style=MaterialTheme.typography.headlineSmall)
     Text(s.words("mode")+" · "+s.words("theme")+" · "+s.words("role"))
-    if(s.words("mode").startsWith("A6 合成演示")) {
+    if(s.words("mode").let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") }) {
         Text("互动场景 · "+s.words("stations"))
         Text(s.words("short"))
     } else if(card.words("source")=="A3_CARD") Text(s.words("short")) else {

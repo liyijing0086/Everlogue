@@ -82,15 +82,16 @@ def synthetic(plan, root, history):
     # Only for B's injected fixture lacking the editorial tables.
     places = {p["placeId"]: p for p in read_array(root / "places.json")}
     tasks = {t["taskId"]: t for t in read_array(root / "tasks.json")}
+    portrait = plan.get("portrait", {})
     chapters = []
     for row in plan["rows"]:
         actions = [dict(taskInstanceId=i, taskId=t, eventId=e, action=tasks[t]["action"],
                         goal="从湖水的不同取景中辨认心境", materials=[]) for i, t, e in row["actions"]]
         chapters.append(Chapter(**(row | dict(actions=actions)), name=places[row["place"]]["displayName"],
                                 voice=dict(characterId=plan["role"], displayName="取景人",
-                                           speechStyle="用构图记录心绪"), mode="SELF_MEMORY", culture={}))
-    return Context(plan["source"], dict(characterId=plan["role"], displayName="取景人",
-                   approach="用画面回应朋友的信"), plan["theme"], dict(storyId=plan["story"],
+                                           speechStyle="用构图记录心绪，少反问，向"+portrait.get("person","取景人")+"示范如何取景"), mode="SELF_MEMORY", culture={}))
+    return Context(plan["source"], dict(characterId=plan["role"], displayName=portrait.get("person","取景人"),
+                   approach=portrait.get("approach","用画面回应朋友的信")+"，构图偏好"+portrait.get("focus","自然")), portrait.get("emotion",plan["theme"]), dict(storyId=plan["story"],
                    conflict="同一片水能否留下两种不同记忆", category="合成演绎"),
                    chapters, history, plan["budget"], (), {}, {})
 

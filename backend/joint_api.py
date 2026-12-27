@@ -54,3 +54,7 @@ if os.getenv("EVERLOGUE_A6_DEMO") == "1":
             return adjust(body, PlanSource(fixtures / "a6", "fixture_lake"), intent_parser, None)
         finally:
             _demo_context.reset(token)
+
+if os.getenv("EVERLOGUE_A7") == "1":
+    from backend.agents.a7 import router as live_router
+    app.include_router(live_router)

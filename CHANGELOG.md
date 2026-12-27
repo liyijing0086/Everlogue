@@ -1,5 +1,9 @@
 # 代码修改日志
 
+## 2026-12-27 · A7 本地实时联调
+
+新增 [A7 实时模式](docs/A7-realtime-integration.md)、[合成算法评测](docs/A7-algorithm-evaluation.md)和[设备验收](docs/A7-acceptance.md)。使用隔离合成包、在线 T3、T2 确认后局部更新、Room 恢复及行迹重读。A6 回放保留。修复摄影测试随机性及构图反馈字段外泄。Python 453 通过、10 子测试、2 条件跳过，Android 73 通过，两种 APK 构建成功。正式西湖未通过发布检查。
+
 ## 2026-12-27 · A6 联合演示与 PR #24 回归
 
 新增 [A6 联调报告](docs/A6-integration-status.md)、合成录制、受开关控制的 T2 调度入口、Room 实时回执与重放、行迹演示卡及 tools/start-a6.cmd。修正换站意图字段提示和行迹重读。正式西湖发布未通过，未变更 B 求解器和发布门槛。
