@@ -1,0 +1,225 @@
+{
+  "ms": {
+    "first": {
+      "n": 1,
+      "p50": 101.41,
+      "p95": 101.41,
+      "maximum": 101.41
+    },
+    "serial": {
+      "n": 30,
+      "p50": 52.65,
+      "p95": 60.1,
+      "maximum": 73.43
+    },
+    "timeout": {
+      "n": 1,
+      "p50": 21.51,
+      "p95": 21.51,
+      "maximum": 21.51
+    },
+    "retry": {
+      "n": 1,
+      "p50": 51.86,
+      "p95": 51.86,
+      "maximum": 51.86
+    },
+    "create": {
+      "n": 16,
+      "p50": 237.94,
+      "p95": 265.55,
+      "maximum": 265.55
+    },
+    "resume": {
+      "n": 48,
+      "p50": 11.5,
+      "p95": 15.28,
+      "maximum": 17.68
+    },
+    "expired": {
+      "n": 1,
+      "p50": 4.92,
+      "p95": 4.92,
+      "maximum": 4.92
+    }
+  },
+  "failures": {},
+  "resources": {
+    "first": {
+      "blocks": 741673,
+      "threads": 3,
+      "sessions": 0
+    },
+    "serial10": {
+      "blocks": 742071,
+      "threads": 3,
+      "sessions": 0
+    },
+    "serial20": {
+      "blocks": 742331,
+      "threads": 3,
+      "sessions": 0
+    },
+    "serial30": {
+      "blocks": 742444,
+      "threads": 3,
+      "sessions": 0
+    },
+    "created": {
+      "blocks": 746175,
+      "threads": 10,
+      "sessions": 16
+    },
+    "resume16": {
+      "blocks": 746219,
+      "threads": 10,
+      "sessions": 16
+    },
+    "resume32": {
+      "blocks": 746277,
+      "threads": 10,
+      "sessions": 16
+    },
+    "resume48": {
+      "blocks": 746380,
+      "threads": 10,
+      "sessions": 16
+    },
+    "poolClosed": {
+      "blocks": 746274,
+      "threads": 6,
+      "sessions": 16
+    },
+    "expired": {
+      "blocks": 745115,
+      "threads": 6,
+      "sessions": 0
+    }
+  },
+  "startupMs": 3853.08,
+  "audit": {
+    "releasePassed": false,
+    "issues": 299,
+    "missing": {
+      "duanqiao": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "qingbo_gate": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "leifeng_pagoda": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "wansong_academy": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "long_bridge": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "sudi": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "crane_pavilion": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "yue_temple": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "yu_shrine": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ],
+      "qiu_jin_tomb": [
+        "entrance",
+        "latitude",
+        "longitude",
+        "coordinateSystem",
+        "triggerRadiusMeters",
+        "openingHours",
+        "openingWindows",
+        "visitMinutes"
+      ]
+    },
+    "walks": {
+      "placeCount": 10,
+      "expected": 90,
+      "recorded": 90,
+      "missing": 0,
+      "measured": 0,
+      "approved": 0,
+      "estimated": 0,
+      "pending": 90,
+      "unreachable": 0,
+      "verified": 0,
+      "usable": 0,
+      "verifiedRatio": 0.0
+    },
+    "substitutions": {
+      "pending": 15
+    },
+    "removed": [],
+    "added": []
+  }
+}

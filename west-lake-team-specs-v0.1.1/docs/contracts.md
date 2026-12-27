@@ -171,3 +171,7 @@ route 内部将 WGS84/GCJ02 统一为 WGS84 后计算距离，地图展示再转
 ## P5.2 动态故事卡
 
 PersistedDynamicTrips.readStoryCardData(tripId) 返回 Outcome<DynamicStoryCardData>。包含 tripId、pack、按实际到站排序的 visits 和 endingId。CardVisit 含 stopId、placeId、按 taskInstanceId 索引的 results 与 choices。素材引用不代表授权。无记录为 NOT_FOUND，未完成或无结局为 INVALID_STATE。动态旧档重放，无需迁移。原两站入口不变。见 [共享验收样例](../../app/src/androidTest/java/com/everlogue/app/trip/JourneyProbe.kt)。
+
+## P7.1 体验会话
+
+A8 测试 /a4/tour/action 的 version 是会话版本，成功预览调整和拒绝也返回新版本。后续指令使用当前 version 和 card.binding，旧版本 409。锁等待失败 503，调整超时 504。正式双版本接口和已有 Room 存档不变。见[共享用例](../../backend/tests/test_p71.py)。

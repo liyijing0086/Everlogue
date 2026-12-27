@@ -1,42 +1,80 @@
 """Read-only AB3 preflight. Success still requires human review and formal T2."""
 import asyncio
+from collections import Counter, defaultdict
 import json
+import re
 from itertools import permutations
 from pathlib import Path
 
 import httpx
+from pydantic import ValidationError
 
 from backend.api.plan import plan_source
 from backend.content.matrix import build_matrix
+from backend.content.reader import asset_notice
 from backend.content.story_check import check_stories
 from backend.content.task_check import check_tasks
+from backend.models.planning import WalkEdge
 from backend.services.knowledge.catalogue import load
 from backend.services.knowledge.check_content import check
+
+
+def issue_summary(issues):
+    groups = defaultdict(Counter)
+    notices = 0
+    for issue in issues:
+        field = re.sub(r"\[\d+\]", "", issue["field"]).lstrip(".")
+        groups[issue["severity"]][issue["file"] + ":" + field] += 1
+        notices += asset_notice(issue["severity"], issue["file"])
+    return dict(planningBlockers=len(issues) - notices, assetNotices=notices, groups=dict(groups))
 
 
 def missing_geography(data):
     stations = {s["placeId"] for s in data["stations"]}
     places = {p["placeId"] for p in data["places"]}
-    edges = {(p["placeId"], e["toPlaceId"]) for p in data["places"]
-             for e in p.get("walkEdges", []) if e.get("source") not in ("PENDING", "ESTIMATED")}
+    edges = set()
+    seen = Counter()
+    for place in data["places"]:
+        for raw in place.get("walkEdges", []):
+            if not isinstance(raw, dict) or not isinstance(raw.get("toPlaceId"), str):
+                continue
+            pair = place["placeId"], raw["toPlaceId"]
+            seen[pair] += 1
+            try:
+                edge = WalkEdge.model_validate(raw)
+            except ValidationError:
+                continue
+            if edge.fromPlaceId == pair[0] and (edge.verified_minutes is not None or edge.source == "UNREACHABLE"):
+                edges.add(pair)
+    edges = {pair for pair in edges if seen[pair] == 1}
     return sorted(stations ^ places), sorted(set(permutations(stations, 2)) - edges)
 
 
 def binding_gaps(data, story_reports):
     """Require shared IDs and authorized bindings, not just matching totals."""
-    tasks = {t["taskId"]: t for t in data["tasks"] + data.get("interactions", [])}
-    linked = {t["taskId"]: t for t in data["taskLinks"]}
+    tasks, linked = defaultdict(list), defaultdict(list)
+    for task in data["tasks"] + data.get("interactions", []):
+        tasks[task["taskId"]].append(task)
+    for link in data["taskLinks"]:
+        linked[link["taskId"]].append(link)
     gaps = {}
-    for key, link in linked.items():
-        task = tasks.get(key)
-        if not task:
+    for key in sorted(tasks.keys() | linked.keys()):
+        if len(tasks[key]) > 1:
+            gaps[key] = "DUPLICATE_TEMPLATE"
+        elif not tasks[key]:
             gaps[key] = "NO_TEMPLATE"
-        elif set(task.get("roleIds", [])) != set(link["roleIds"]):
-            gaps[key] = "ROLE_MISMATCH"
-        elif task.get("integration") == "CONTENT_ONLY":
-            gaps[key] = "COMPONENT_PENDING"
-        elif link["adjudication"] == "AWAITING_B" or link["adjudication"] != task.get("completion"):
-            gaps[key] = "NO_ADJUDICATION"
+        elif len(linked[key]) != 1:
+            gaps[key] = "DUPLICATE_TASK_LINK" if linked[key] else "NO_TASK_LINK"
+        else:
+            task, link = tasks[key][0], linked[key][0]
+            judgment = link.get("adjudication")
+            if set(task.get("roleIds", [])) != set(link["roleIds"]):
+                gaps[key] = "ROLE_MISMATCH"
+            elif task.get("integration") == "CONTENT_ONLY":
+                gaps[key] = "COMPONENT_PENDING"
+            elif (not isinstance(judgment, str) or not judgment.strip()
+                  or judgment.strip() == "AWAITING_B" or judgment != task.get("completion")):
+                gaps[key] = "NO_ADJUDICATION"
 
     authored = {e["eventId"]: e for e in data["events"]}
     allowed = {s["storyId"]: s["endingIds"] for s in data["storyLinks"]}
@@ -116,7 +154,8 @@ async def audit():
                 confirmations={rule["endingId"]: rule["requiredConfirmations"]
                                for s in data["stories"] for rule in s.get("endingRules", [])
                                if rule.get("requiredConfirmations")},
-                releaseIssues=len(tasks["issues"]), endingStatus=story["endingStatus"],
+                releaseIssues=len(tasks["issues"]), issueSummary=issue_summary(tasks["issues"]),
+                endingStatus=story["endingStatus"],
                 probes=probes, **links)
 
 

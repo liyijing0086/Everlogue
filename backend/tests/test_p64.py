@@ -40,7 +40,12 @@ def test_tour_http(skip, monkeypatch):
             result = step(send)
             if skip and result["canAdjust"] and not adjusted:
                 pending = send("adjust")
-                assert pending["adjustment"] and send("decline") == result
+                assert pending["adjustment"]
+                declined = send("decline")
+                assert declined["version"] > pending["version"] > result["version"]
+                expected = dict(result, version=declined["version"])
+                expected["card"] = dict(expected["card"], binding=dict(expected["card"]["binding"], stateVersion=declined["version"]))
+                assert declined == expected
                 send("adjust")
                 current = send("accept")
                 assert current["progress"] == 2 and current["cursor"] == 2

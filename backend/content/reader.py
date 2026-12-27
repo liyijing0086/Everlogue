@@ -26,6 +26,11 @@ CHILDREN = {
 }
 
 
+def asset_notice(severity: str, file: str) -> bool:
+    """Rights review stays mandatory for publication, independent of planning."""
+    return severity == "pending" and file == "assets.json"
+
+
 @dataclass
 class Issue:
     severity: str
@@ -374,10 +379,8 @@ class Content:
                 issues.append(Issue("gap", file, "-", group,
                                     f"目标 {target}，{'已收集' if research else '可用'} {progress}",
                                     f"补齐或核验 {target - progress} 项"))
-        blocked = any(i.severity == "error" for i in issues)
-        if mode == "release":
-            blocked |= any(i.severity == "gap" or (i.severity == "pending" and i.file != "assets.json")
-                           for i in issues)
+        blocked = any(i.severity == "error" or (mode == "release" and not asset_notice(i.severity, i.file))
+                      for i in issues)
         return dict(mode="research" if research else mode, passed=not blocked,
                     counts=counts, issues=[asdict(i) for i in issues])
 

@@ -1,5 +1,25 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-28 · P7.3 B 方收尾 P73-02
+
+以 [02 指纹](docs/P73-candidate-02.json) 为准，按 [复测单](docs/B-P73.md) 构建后运行 `python tools/p73_candidate.py --check docs/P73-candidate-02.json`。本轮没有页面、API 或存档迁移改动。先核对 [正式预检](docs/P73-ab3.json) 中 missingDirections、bindingErrors 和 confirmations，再验 /plan → /a4/v2/preview。当前两端 14 组均拒绝未就绪数据。请 A 核实 37 项组件判定、素材权限及现场依据，和 B 确认回执来源，联验时补设备与网络记录。
+
+## 2026-12-28 · P7.3 最终复测与演示
+
+部署须保留 docs/phase-0/interfaces.json，数据复核还需 docs/P35-A-review/02-substitution-review.json。请按 [P7.3](docs/B-P73.md) 在另一主机比对源码、内容、APK 指纹，安装后按 menu → plan → start → task → adjust → decline → adjust → accept → resume 验证跳站，另验正常、无解和途中断网。回填设备网络、版本、耗时、授权和回顾结果。接口与页面无改动，无须迁移或清档。A8 服务重启后旧票据失效，已归档作品应保留。
+
+## 2026-12-28 · P7.2 服务稳定性与数据复核
+
+接口、页面及旧存档无需调整。请 A 在同版 APK 与服务上按设备和网络分别记录冷启动、/a4/tour/action 的 plan → resume、断网后恢复耗时及失败数。切换 36/90 分钟旅程，核对 trip 和预览无串档。记录设备、网络、样本数、P50/P95、最慢值与用户可接受等待时间，和 B 共同确定阈值。回环数据见 docs/p72，不能直接作为手机阈值。
+
+请 A 核实入口、开放窗口和停留依据，复审 15 条定向替代的事实范围。双方补齐步行方向实测或授权来源，B 再跑发布校验及受影响实验，保留旧版本。
+
+## 2026-12-27 · P7.1 结果真实性回归
+
+/a4/tour/action 的 adjust 和 decline 成功后刷新 version 和 card.binding.stateVersion。A3ViewModel.operate 已读最新结果，A 的页面请勿缓存旧 binding。接受前以最新预览版本发送 accept。409 重读 resume，503 忙时稍后重试，504 超时先重读进度。重复同一确认使用原命令和原请求。progress、站序和已交任务不随预览或拒绝推进。
+
+A8 结束时 Shelf.archive 使用 durable=true 在 IO 线程确认写盘，成功后清 active，失败保留继续入口，重试调用 resume。旧归档和 Room 无迁移，损坏原文不覆盖。请 A 复测真实设备存储失败、重新提案时迟到的确认、仅提示后提前结束及在线回顾超时。复现见 [P7.1](docs/B-acceptance.md)。
+
 ## 2026-12-27 · P6.4 主线整合与交叉复测
 
 请 A 按 [P6.4 复测单](docs/B-P64.md) 独立复跑并登记 APK、模型和界面结果。tools/start-a8.cmd 现在优先读取 VIRTUAL_ENV，未激活时沿用 A0。先构建 APK 再启动服务，设备 8001 反向转发至电脑 8008。调试探针在 A8 启用时补验 menu → plan → resume。A3ViewModel、正式接口和旧档无需调整。普通体验重启服务后不能续接在途会话，调试 Room 恢复另验。
