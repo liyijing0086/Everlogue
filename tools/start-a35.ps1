@@ -3,7 +3,11 @@ param([switch]$Stop, [switch]$Build, [switch]$SkipInstall, [switch]$BackendOnly,
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $kit = Join-Path $env:LOCALAPPDATA 'EverlogueA0'
-$python = Join-Path $kit 'ab05\Scripts\python.exe'
+$python = if ($env:VIRTUAL_ENV) {
+    Join-Path $env:VIRTUAL_ENV 'Scripts\python.exe'
+} else {
+    Join-Path $kit 'ab05\Scripts\python.exe'
+}
 $sdk = if ($env:ANDROID_HOME -and (Test-Path -LiteralPath "$env:ANDROID_HOME\platform-tools\adb.exe")) {
     $env:ANDROID_HOME
 } elseif (Test-Path -LiteralPath "$kit\sdk\platform-tools\adb.exe") {
