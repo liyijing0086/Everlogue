@@ -14,6 +14,21 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** Only actual arrivals and committed inputs. Asset IDs do not grant permission to render. */
+data class DynamicStoryCardData(
+    val tripId: String,
+    val pack: PackIdentity,
+    val visits: List<CardVisit>,
+    val endingId: String
+)
+
+data class CardVisit(
+    val stopId: String,
+    val placeId: String,
+    val results: Map<String, TaskResult>,
+    val choices: Map<String, String>
+)
+
 /** Room owns the acknowledged state. Each transaction operates on an isolated replay. */
 class PersistedDynamicTrips(
     private val store: TripStore,
@@ -56,6 +71,22 @@ class PersistedDynamicTrips(
     suspend fun resumeTrip(tripId: String): Outcome<DynamicSnapshot> = transaction {
         val row = read(tripId) ?: return@transaction Outcome.Failure(ErrorCode.NOT_FOUND)
         Outcome.Success(restore(row).snapshot())
+    }
+
+    suspend fun readStoryCardData(tripId: String): Outcome<DynamicStoryCardData> = transaction {
+        val row = read(tripId) ?: return@transaction Outcome.Failure(ErrorCode.NOT_FOUND)
+        val session = restore(row)
+        val snapshot = session.snapshot()
+        val ending = snapshot.endingId
+        if (snapshot.phase != Phase.COMPLETED || ending == null)
+            return@transaction Outcome.Failure(ErrorCode.INVALID_STATE)
+        val visits = snapshot.arrivals.keys.map { id ->
+            val stop = session.visited.getValue(id)
+            val instances = stop.tasks.map { it.taskInstanceId }.toSet()
+            CardVisit(id, stop.placeId, snapshot.taskResults.filterKeys { it in instances },
+                snapshot.choices.filterKeys { it in instances })
+        }
+        Outcome.Success(DynamicStoryCardData(tripId, session.pack, visits, ending))
     }
 
     fun observeTrip(tripId: String): Flow<DynamicSnapshot> = store.observe(tripId).map { row ->
@@ -116,6 +147,8 @@ class PersistedDynamicTrips(
     }
 
     private inner class Session(plan: DynamicPlan) {
+        val pack = requireNotNull(plan.pack)
+        val visited = linkedMapOf<String, DynamicStop>()
         val events = JSONArray()
         val ids = mutableSetOf<String>()
         private val tripId = plan.tripId
@@ -137,7 +170,13 @@ class PersistedDynamicTrips(
             require(ids.add(event.requiredText("id")))
             historical = event
             try {
-                require(execute(event) is Outcome.Success)
+                val result = execute(event)
+                require(result is Outcome.Success)
+                // Resolve at arrival, before a later confirmation replaces the remaining route.
+                if (event.requiredText("kind") == "arrival") {
+                    val id = event.requiredText("stop")
+                    if (id !in visited) visited[id] = result.value.route.single { it.stopId == id }
+                }
                 events.put(event)
             } finally {
                 historical = null

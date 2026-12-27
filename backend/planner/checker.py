@@ -89,7 +89,7 @@ class RouteChecker:
             raise ValueError("replan context required")
         return self._replay(route.stops if route else [], ending_id, rules)
 
-    def _replay(self, stops, ending_id, rules):
+    def _replay(self, stops, ending_id, rules, *, prefix_only=False):
         repair = self.replan
         here = repair.currentPlaceId if repair else self.plan.startPlaceId
         end = self.plan.endPlaceId
@@ -193,6 +193,12 @@ class RouteChecker:
                               visitMinutes=location.visitMinutes, taskMinutes=minutes,
                               overlapMinutes=overlap, elapsedMinutes=elapsed))
             here = place
+
+        # Greedy ranking only. A prefix never certifies completion or an ending.
+        if prefix_only:
+            if elapsed > min(budget, day_limit):
+                return _failure("PREFIX_OVER_BUDGET")
+            return dict(valid=True, elapsedMinutes=elapsed)
 
         final = self._walk(here, end)
         if final is None:

@@ -1,5 +1,21 @@
 # Everlogue B 到 A 对接说明
 
+## 2026-12-27 · P6.1 固定路线与贪心对照
+
+本卡没有新客户端接口或数据迁移。两次后端全量回归中 backend/tests/agents/test_a3.py:42 期望 PHOTO，实得 EXPLORE。单跑通过。backend/a3_api.py 的预览用 randbits(32) 选种子。实测 AndroidFlow(None, seed=0) 与 seed=4 对 romance、scholar、duanqiao、30 分钟调用 stops_for，首站分别为 PHOTO 与 EXPLORE。请 A 核对预览策略，若该用例专测照片链路，可仅在该测试固定 seed=0，另外覆盖 seed=4 的探索链路。B 未改 A 的预览或断言。
+
+## 2026-12-27 · P5.3 故障恢复与实验准备
+
+A3ViewModel.kt 接入时在事务外请求提案。断开、超时、格式无效时保留当前快照，回包比对 tripId、内容版本和双版本。仅在游客确认时调用 confirm。恢复通过 resumeTrip 和 observeTrip 读取现态。重试沿用原 commandId 和载荷，旧回执只用于核对操作，不能覆盖较新的观察结果。旧两站和动态存档均无需迁移。请在真机补测切网、后台退出、迟到回包和重进页面，核对任务与结局不重复。见 [矩阵](docs/B-acceptance.md)。
+
+## 2026-12-27 · P5.2 动态旅程与故事卡
+
+A3ViewModel.kt 的原型流程有独立的 exercise、cardPhoto 和 cardWriting。JourneyResult.kt 的导出复用预览 bitmap。接动态 Room 时请按 tripId 隔离这些状态，确认后观察 observeTrip，按双版本丢弃旧回调。读行囊不提交任务。拒绝时丢弃候选，接受时 confirm 后更新目标。
+
+到达结局后每次预览、保存、分享都重新调用 PersistedDynamicTrips.readStoryCardData(tripId)。用返回的 pack 和已绑定的主题、角色解析文案，按 visits 顺序映射实际站点、实例结果和选择，按 endingId 取结局。勿用剩余路线或暂选照片推导历史。用户明确授权后对已提交 PhotoResult 调用 TripPhotoStore.decodeForCard(tripId, assetId)，返回 null 则用文字版重新绘制。旧两站继续原入口，动态旧档直接重放。
+
+按 [P5.2 样例](docs/B-acceptance.md) 复核两条路线，特别检查在预览后撤权再保存、跨行程切换、行囊返回和相册分享。模拟器已验证服务和绘图函数，A 页面接入及 AB 签收待办。
+
 ## 2026-12-27 · P5.1 设备连通与协议核对
 
 A 继续使用 A3ViewModel.kt 的 Debug 地址 http://127.0.0.1:8001 和原明文回环策略。网络层每次操作生成 UUID 去连字符的 32 位小写十六进制 X-Request-ID，连续工具调用共用，读取响应同名头。排错只显示阶段、HTTP 状态与关联号。旧存档和错误正文沿用既有契约。待 A 选定 USB 调试机后按 [设备说明](docs/B-P51-connectivity.md) 运行，提供机型、Android API、应用版本、脱敏 trace 及九行服务端记录。练习和正式内容按包 ID 区分。
