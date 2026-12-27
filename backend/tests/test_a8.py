@@ -59,7 +59,12 @@ def test_tour_adjust_and_finish(monkeypatch):
     old=step(send)
     assert old["canAdjust"]
     pending=send("adjust")
-    assert pending["adjustment"] and send("decline")==old
+    assert pending["adjustment"]
+    declined = send("decline")
+    assert declined["version"] > pending["version"] > old["version"]
+    expected = dict(old, version=declined["version"])
+    expected["card"] = dict(expected["card"], binding=dict(expected["card"]["binding"], stateVersion=declined["version"]))
+    assert declined == expected
     send("adjust")
     changed=send("accept")
     assert changed["cursor"]==2 and changed["progress"]==2

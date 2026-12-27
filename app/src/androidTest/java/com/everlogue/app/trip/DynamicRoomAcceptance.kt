@@ -26,6 +26,31 @@ class DynamicRoomAcceptance : Instrumentation() {
 
     override fun onStart() {
         try {
+            if (stage == "archive") {
+                val context = object : android.content.ContextWrapper(targetContext) {
+                    override fun getSharedPreferences(name: String, mode: Int) =
+                        targetContext.getSharedPreferences("p71-archive-test", mode)
+                }
+                val prefs = context.getSharedPreferences("test", 0)
+                val key = "trip:p71"
+                val shelf = com.everlogue.app.a3.Shelf(context)
+                val card = org.json.JSONObject().put("summary", org.json.JSONObject().put("title", "test"))
+                try {
+                    check(prefs.edit().putString(key, "broken").commit())
+                    check(!shelf.archive("p71", card, durable = true))
+                    check(prefs.getString(key, null) == "broken") { "damaged archive overwritten" }
+                    check(prefs.edit().remove(key).commit())
+                    check(shelf.archive("p71", card, durable = true))
+                    val before = prefs.getString(key, null)
+                    check(before != null)
+                    shelf.archive("p71", card, durable = true)
+                    check(before == prefs.getString(key, null))
+                } finally {
+                    prefs.edit().remove(key).commit()
+                }
+                finish(Activity.RESULT_OK, Bundle().apply { putString("result", "PASS archive") })
+                return
+            }
             if (stage == "protocol") {
                 val probe = ProtocolProbe()
                 probe.run(badPort)

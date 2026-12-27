@@ -51,11 +51,26 @@ internal class Shelf(private val context:Context) {
             readShelfEntry(key,raw)
         }.sortedByDescending {it.optLong("created")}
     }
-    fun archive(id:String,card:JSONObject) {
-        if(id.isNotBlank() && readShelfEntry("trip:"+id,prefs.all["trip:"+id])==null) {
-            prefs.edit().putString("trip:"+id,archiveEntry(id,card).put("created",System.currentTimeMillis()).toString()).apply()
-            revision++
+    @Synchronized
+    fun archive(id:String,card:JSONObject, durable:Boolean = false): Boolean {
+        if (id.isBlank()) return false
+        val key = "trip:$id"
+        val old = prefs.all[key]
+        if (old != null && readShelfEntry(key, old) == null) return false
+        val raw = old as? String ?: archiveEntry(id,card).put("created",System.currentTimeMillis()).toString()
+        if (!durable) {
+            if (old == null) {
+                prefs.edit().putString(key, raw).apply()
+                revision++
+            }
+            return true
         }
+        // SharedPreferences may update RAM even when a disk commit fails.
+        // Force retries to flush the same entry before clearing the active trip.
+        val saved = prefs.edit().putString(key, raw)
+            .putString("archiveWrite", UUID.randomUUID().toString()).commit()
+        if (saved) revision++
+        return saved
     }
     fun demo(model:JSONObject,catalog:JSONObject?) {
         val recap=model.getJSONObject("recap")

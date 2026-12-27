@@ -1,0 +1,27 @@
+{
+  "base": "799db1a432f2b0fea84eceda5ec620e67d9523ac",
+  "backend": {
+    "files": 152,
+    "sha256": "35b0f46b0a0690f9a3223488256d08b30b961e9ba2ee4d03f975b0dfe5d25231"
+  },
+  "content": {
+    "files": 16,
+    "sha256": "5cc2dfec77b7793baac350c93f435fe4fd00fb6f7d7d53e051a5a57db897e783"
+  },
+  "interface": {
+    "files": 1,
+    "sha256": "b3a652500330d62956cc90d5d4ce584b28855900460a5aa9a53d8289e73779f8"
+  },
+  "review": {
+    "files": 1,
+    "sha256": "a5a0c1559093d13f0fd4cf1926c77d8ebad8d293cb429b689a33fa86eb527a57"
+  },
+  "android": {
+    "files": 89,
+    "sha256": "1672d75ddd463e40ead52d963baeb579d86e665e3301d44dc561ad43d4274569"
+  },
+  "packages": {
+    "debug/app-debug.apk": "56ff3760e925861aa6beac69563d82630cd47b4641123e5b1a2965741c6bd73e",
+    "androidTest/debug/app-debug-androidTest.apk": "2d3bd809c3f1391fc9eb8314a87ee75e7dcb7cb45989c9c0e6c96bc1cd1d93ec"
+  }
+}

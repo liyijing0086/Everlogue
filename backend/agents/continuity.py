@@ -20,6 +20,7 @@ class Record:
     ai: bool = True
     readers: tuple = ()
     pending: bool = False
+    hint: bool = False
 
 
 @dataclass
@@ -53,7 +54,7 @@ class Journal:
         allow = attempt.consent.ai and not (e and e.kind=="WRITE")
         self.records.append(Record(attempt.submissionId,item.trip,item.revision+1,item.cursor,
             action["eventId"],key,"visitor",text,allow,
-            (c.voice["characterId"],) if attempt.consent.npc else (),status!="HINT"))
+            (c.voice["characterId"],) if attempt.consent.npc else (),status!="HINT",hint=status=="HINT"))
 
     def recap(self):
         return [f"{r.index+1} · "+(r.summary if r.ai and r.id not in self.revoked else "个人互动，内容不展示")

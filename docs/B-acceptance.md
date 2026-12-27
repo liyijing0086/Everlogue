@@ -1,5 +1,60 @@
 # B 方开发验收记录
 
+## 2026-12-28 · P7.3 B 方收尾 P73-02
+
+B 799db1a 加本地 P7 工作区。输入、分类、预期及待签见 [复测单](B-P73.md) 和 [正式库实测](P73-ab3.json)。首轮三个新反例失败，修正方向、任务关联与分类后 `python -m pytest backend/tests/test_content.py backend/tests/agents/test_joint_api.py -q -W error` 41 通过。按复测单全量回归 487 通过、10 子测试通过，在线意图和设备两项跳过。隔离目录启动 4812.22 ms，98 次请求符合预期，10 项复测通过。旧指纹对照仅 backend 不同，新指纹一致。旧 90 条重新统计与原文相同，输入及算法未改，未重做求解。正式预检退出 1，238 项阻断及 61 项核权提示。未接真机，A/B 交接见根目录说明。
+
+## 2026-12-28 · P7.3 最终复测与演示
+
+B 799db1a 加 P7.1、P7.2 工作区。见 [四路径输入、实测、命令、首次失败与七项自查](B-P73.md) 及 [候选指纹](P73-candidate.json)。同机新环境及模拟器复测通过，正式发布和 A 异机签收待验。
+
+## 2026-12-28 · P7.2 服务稳定性与数据复核
+
+B 799db1a 加工作区 P7.1。Windows、CPython 3.12.7，仓库根执行两次 `python -X utf8 -m backend.evaluation.stability`。新进程单实例 Uvicorn 回环随机端口，进程内覆盖 /plan 使用 a6 合成库，真实求解，无模型调用。见 [首轮](p72/run-1.json) 和 [复跑](p72/run-2.json)。启动从模块开始至服务就绪，HTTP 含客户端，分位向上取整，最大值见 JSON。
+
+| 每轮负载 | 首轮 ms | 复跑 ms |
+|---|---:|---:|
+| 冷启动 | 3853.08 | 3905.49 |
+| 首次 /plan | 101.41 | 111.86 |
+| 90 分钟连续 30 次 P50 / P95 | 52.65 / 60.10 | 54.10 / 59.61 |
+| 求解预算压至 1 ns 后恢复 5 秒，超时 / 原请求重试 | 21.51 / 51.86 | 27.47 / 55.32 |
+| 4 并发建 16 个旅程 P50 / P95 | 237.94 / 265.55 | 237.25 / 285.26 |
+| 倒序恢复三轮共 48 次 P50 / P95 | 11.50 / 15.28 | 11.41 / 14.45 |
+
+每轮 98 次。预期一次 504 TIMEOUT 可重试和一次强制过期后 409，其余 200。检查候选 base、36/90 分钟预览的三/四站及预算、trip 和恢复完整响应。两轮 failures 均为空，无异常 HTTP、传输或响应校验失败。退出码只判服务负载，发布另看 audit.releasePassed。
+
+连续规划线程维持 3，首请求至连续 30 次结束 GC 后 Python 分配块净增 771 / 760。恢复阶段线程维持 10，会话维持 16，分配块增长 205 / 175。关闭执行池并触发过期清理后会话归零，仍有 6 线程，分配块高于首请求。统计含同进程客户端，未测原生内存、长时泄漏或真实 24 小时到期。
+
+正式库只读复核未通过，release 共 299 项。十站入口、坐标、触发半径、开放窗口及停留时间缺口按 ID 见 missing。90 个方向全部 pending，可用 0。与 P35-A-review/02-substitution-review.json 按任务方向、事实、条件、增时及 requiresAny 比对，15 条无增删改，全部 pending。未改内容、算法或契约。用 backend.evaluation.report.generate 读取 docs/p62/run-001 的 90 条，汇总与 docs/p63/summary.md 全文一致，未重新求解。后续输入变更须另建版本重跑。
+
+`python -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short -rs` 通过 484 项及 10 个子测试，真实意图和 Android 目标两项跳过。adb devices 为空。真机网络、可接受耗时及正式数据待 A/B 联验，见根目录交接说明。
+
+## 2026-12-27 · P7.1 结果真实性回归
+
+B 799db1a。按 [P6.4](B-P64.md) 联合环境和 API 37 模拟器操作。先跑失败输入再改实现。[后端用例](../backend/tests/test_p71.py) 首轮 8 项均失败，后补末站超时也失败。另有无提案拒绝的保护测试。[归档用例](../app/src/androidTest/java/com/everlogue/app/trip/DynamicRoomAcceptance.kt) 使用隔离偏好库。
+
+| 输入 | 修复前 | 同输入复测 |
+|---|---|---|
+| 同 ID 损坏归档 broken | damaged archive overwritten | 原文保留，正常写入与重复归档一致 |
+| 提前结束时回顾超时 | 错误后读到结束 | 保持原页，重试完成 |
+| 末站 NEXT 回顾超时 | cursor 4→5，version 10→11 | 保留第 4 项索引及原回执，重试才结束 |
+| 拒绝后再预览，旧 accept 到达 | 接受了新候选 | 409，最新预览不变，新确认重放一次生效 |
+| 仅 HINT 后结束 | 站点进入回顾 | 尚未互动 |
+| 分别删选择后果、改 31 分钟、替换 tripId | 均可预览 | 均 409，保留提交与原路线 |
+| 调整抛 TimeoutError | 503 混同一般失败 | 504，快照不变 |
+| 持锁 1 秒，测试等待限额 10 ms | 等待释放后仍返回成功 | 503，释放后恢复，实际会话锁等待限额 5 秒 |
+
+```powershell
+python -X utf8 -m pytest backend/tests/test_p71.py -q --tb=short -W error
+python -X utf8 -m pytest backend/tests backend/tests/plan_http_smoke.py -q -W error --tb=short -rs
+.\gradlew.bat --offline -PdynamicRoomAcceptance=true :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify-arrival.ps1
+```
+
+实测专项 10 通过。全量 484 通过，10 子测试通过，在线意图、指定设备两项跳过。含 test_p64 两路 HTTP、重复确认、P6 手算与原始记录复查。Android 74 项通过，Debug 与测试包安装成功，到站脚本退出 0。按 P6.4 安装和指定设备后复跑 test_p51.py 3 项通过，trace 0c5197cdf86b4c0181e67f9fb013c637。用同一 instrumentation 依次运行 archive、journeys、faultStart、faultConfirm、faultSubmit、faultRestore、prepare、write、read 均 PASS。旧两站、动态重放、重复命令与图文导出通过。
+
+范围限合成体验、离线叙事、演示到站。会话锁等待上限不等于整个模型调用上限。未模拟真实磁盘写满、真机 GPS、在线模型及 A 的手动验收。服务重启后 A8 在途会话仍失效，损坏归档保留待恢复。P6 的 11 条联合无解和对照失败保留原义，不补造证据或改写实验。上轮正式内容 299 项发布问题与缺少 90 个方向仍阻断正式规划，本卡未重测发布或改变准入。
+
 ## 2026-12-27 · P6.4 主线整合与交叉复测
 
 基线 B 991d0d6，整合 main 0c0ceb7。[复测单及证据](B-P64.md)含启动阻断修复、两路输入及实测、责任分工和剩余门槛。B 侧已执行 A8.5 交叉检查，AB6-1、2、6 保留双方复测、正式阻断处理及签收。

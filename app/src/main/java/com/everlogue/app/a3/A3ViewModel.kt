@@ -124,7 +124,12 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
                     observation=null
                 }
                 if(result.words("phase")=="end") {
-                    shelf.archive(trip,result.getJSONObject("card"))
+                    if (!withContext(Dispatchers.IO) { shelf.archive(trip,result.getJSONObject("card"), durable = true) }) {
+                        error = "回顾未能保存，已保留继续入口。请检查存储和原归档后重试。"
+                        canRetry = true
+                        retryAction = { operate("resume") }
+                        return@run
+                    }
                     tourPrefs.edit().remove("active").apply()
                 }
                 tour=result
@@ -161,7 +166,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private fun run(apply: (JSONObject) -> Unit, fetch: () -> JSONObject) {
+    private fun run(apply: suspend (JSONObject) -> Unit, fetch: () -> JSONObject) {
         if (busy) return
         busy = true
         error = ""

@@ -289,7 +289,9 @@ def test_classic_ten_stations_and_directed_gaps(root, data):
                    for i in report["issues"])
     stations = [{"placeId": f"s{i}"} for i in range(10)]
     assert len(missing_geography(dict(stations=stations, places=[]))[1]) == 90
-    places = [dict(s, walkEdges=[{"toPlaceId": t["placeId"]} for t in stations if s != t])
+    places = [dict(s, walkEdges=[dict(fromPlaceId=s["placeId"], toPlaceId=t["placeId"],
+                                    source="MEASURED", minutes=5, evidence="survey")
+                                 for t in stations if s != t])
               for s in stations]
     places[0]["walkEdges"].pop(0)
     assert missing_geography(dict(stations=stations, places=places)) == ([], [("s0", "s1")])
@@ -306,3 +308,44 @@ def test_ab3_rejects_wrong_ending_and_unbound_role():
     gaps = binding_gaps(data, reports)
     assert gaps["missingEndings"] == ["delivery"]
     assert gaps["bindingErrors"] == {"photo": "ROLE_MISMATCH", "intent": "INVALID_ENDING_BINDING"}
+
+
+def test_ab3_requires_evidence_and_unique_direction():
+    from backend.content.ab3 import missing_geography
+
+    a = dict(fromPlaceId="a", toPlaceId="b", source="APPROVED", minutes=5, evidence="survey")
+    b = dict(fromPlaceId="b", toPlaceId="a", source="UNREACHABLE", minutes=None, evidence="closed")
+    stations = [dict(placeId=i) for i in ("a", "b")]
+    for edges in ([a], [a, a], [dict(a, evidence=None)], [dict(a, source="ESTIMATED")],
+                  [dict(a, fromPlaceId="c")], [dict(toPlaceId="b")]):
+        data = dict(stations=stations, places=[dict(stations[0], walkEdges=edges),
+                                               dict(stations[1], walkEdges=[b])])
+        assert missing_geography(data) == ([], [] if edges == [a] else [("a", "b")])
+
+
+def test_ab3_requires_unambiguous_task_links():
+    from backend.content.ab3 import binding_gaps
+
+    task = dict(taskId="photo", roleIds=["artist"], completion="OK")
+    link = dict(taskId="photo", roleIds=["artist"], adjudication="OK")
+    data = dict(tasks=[task], storyLinks=[], endings=[], events=[])
+    for links, reason in [([], "NO_TASK_LINK"), ([link, link], "DUPLICATE_TASK_LINK"),
+                          ([dict(link, adjudication=" ")], "NO_ADJUDICATION")]:
+        assert binding_gaps(dict(data, taskLinks=links), {})["bindingErrors"] == {"photo": reason}
+    assert binding_gaps(dict(data, taskLinks=[link], interactions=[task]), {})["bindingErrors"] == {
+        "photo": "DUPLICATE_TEMPLATE"}
+    assert not binding_gaps(dict(data, taskLinks=[link]), {})["bindingErrors"]
+
+
+def test_ab3_separates_asset_notices_from_planning_blockers():
+    from backend.content.ab3 import issue_summary
+
+    issues = [dict(file="assets.json", severity="pending", field="[0].usage"),
+              dict(file="assets.json", severity="error", field="[1].usage"),
+              dict(file="places.json", severity="gap", field="walkEdges")]
+    issues += [dict(file="places.json", severity="pending", field=f"[{i}].walkEdges[1].source")
+               for i in range(2)]
+    summary = issue_summary(issues)
+    assert summary["planningBlockers"] == 4
+    assert summary["assetNotices"] == 1
+    assert summary["groups"]["pending"]["places.json:walkEdges.source"] == 2

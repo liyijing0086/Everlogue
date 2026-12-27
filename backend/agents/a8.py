@@ -1,4 +1,6 @@
 """Visitor-facing rehearsal over T1/T2 time slots and checked editorial tasks."""
+from contextlib import contextmanager
+from copy import copy
 import json
 import logging
 from dataclasses import replace
@@ -20,6 +22,8 @@ from backend.agents.t1 import resolve
 from backend.agents.t3 import Production, public
 from backend.agents.t3_context import Catalogue, DEFAULT_ROOT, load, History, retrieve
 from backend.api.plan import PlanSource
+from backend.models.planning import Proposal, ReplanRequest
+from backend.planner.checker import RouteChecker
 from backend.services.llm.chat import Chat
 
 router = APIRouter(prefix="/a4/tour")
@@ -221,6 +225,52 @@ def measured(stage,trace):
                  sum(r["ms"] for r in calls))
 
 
+LOCK_SECONDS = 5.0
+
+
+@contextmanager
+def session_lock(lock):
+    if not lock.acquire(timeout=LOCK_SECONDS):
+        raise HTTPException(503, "本次操作仍在处理，请稍后重读进度")
+    try:
+        yield
+    finally:
+        lock.release()
+
+
+def checked_adjustment(item):
+    """Bind the A8 rehearsal to its own A6 checkpoint and 30-minute request."""
+    result = a7.propose(item.payload)
+    if getattr(result, "status_code", None) == 504:
+        raise HTTPException(504, "调整超时，请稍后重试")
+    try:
+        trace = result["trace"]
+        candidate = Proposal.model_validate(result["candidate"])
+        context = a7.context(item.payload)
+        state = context.state
+        request = ReplanRequest(snapshot=state.snapshot, currentPlaceId=state.currentPlaceId,
+                                currentTime=state.currentTime, remainingMinutes=30,
+                                skipStopIds=["stop_2"], refusedTaskInstanceIds=[])
+        if (not result["requiresConfirmation"] or trace["calls"][-1] != "VALID"
+                or trace["proposalId"] != candidate.proposalId or trace["writes"] != 0
+                or trace["remainingMinutes"] != 30 or trace["skipStopIds"] != request.skipStopIds
+                or not candidate.repair or candidate.endingId != context.endingId):
+            raise ValueError()
+        replay = RouteChecker(request, a7.ROOT).check_proposal(candidate)
+        if not replay["valid"]:
+            raise ValueError()
+        facts = set(state.snapshot.acquiredFactIds) | set(replay["projectedFactIds"])
+        required = {f"choice:{choice}:{key}": context.consequenceRules[key]
+                    for choice, keys in state.consequencesByChoice.items() for key in keys}
+        kept = candidate.repair.preservedConsequences
+        if kept.keys() != required.keys() or any(
+                kept[k] not in groups or not set(kept[k]) <= facts for k, groups in required.items()):
+            raise ValueError()
+        return candidate.model_dump(mode="json")
+    except (KeyError, TypeError, IndexError, ValueError):
+        raise HTTPException(409, "没有通过复核的方案，原计划保留") from None
+
+
 def process(item,a):
     if a.op in ("resume","plan"):
         return view(item)
@@ -233,8 +283,9 @@ def process(item,a):
         item.revision+=1
     elif not item.result or item.cursor>=len(item.proposal["rows"]):
         raise HTTPException(409,"当前没有可操作的任务")
-    elif a.op=="decline":
+    elif a.op=="decline" and item.adjustment:
         item.adjustment=None
+        item.revision+=1
     elif a.op=="accept" and item.adjustment:
         update=item.adjustment
         item.proposal["rows"]=update["rows"]
@@ -253,10 +304,7 @@ def process(item,a):
     elif item.adjustment:
         raise HTTPException(409,"请先接受或取消调整")
     elif a.op=="adjust" and view(item)["canAdjust"]:
-        res=a7.propose(item.payload)
-        if not isinstance(res,dict) or res["trace"]["calls"][-1]!="VALID":
-            raise HTTPException(409,"没有通过复核的方案，原计划保留")
-        candidate=res["candidate"]
+        candidate=checked_adjustment(item)
         old=item.proposal["rows"]
         rest=rows_for(candidate["remainingRoute"]["stops"],item.bindings)
         changed=old[:2]+rest
@@ -267,6 +315,8 @@ def process(item,a):
             drop=[x["taskName"] for x in old if x["taskName"] not in {r["taskName"] for r in changed}],
             add=[r["taskName"] for r in rest if r["taskName"] not in {x["taskName"] for x in old}],
             previous=candidate["repair"]["originalMinutes"],minutes=candidate["preview"]["totalMinutes"]))
+        # Version the pending decision separately from the confirmed plan epoch.
+        item.revision+=1
     elif a.op=="chat" and a.text.strip():
         c=item.result["context"].chapters[item.cursor]
         earlier=item.journal.select(item.trip,item.revision,item.cursor+1,c,True)[0]
@@ -320,7 +370,7 @@ def action(a: Action):
             sessions[a.trip]=item
     if not item:
         raise HTTPException(409,"体验会话已过期，请重新规划。已归档作品仍在行迹。")
-    with item.lock:
+    with session_lock(item.lock):
         if a.op in ("plan","resume"):
             return view(item)
         digest=sha256(a.model_dump_json().encode()).digest()
@@ -329,9 +379,22 @@ def action(a: Action):
                 raise HTTPException(409,"重复指令内容不一致")
             return view(item)
         try:
-            result=process(item,a)
+            # A final NEXT can fail while building the recap, after advancing the cursor.
+            terminal = a.op == "finish" or (a.op == "task" and a.attempt and (
+                a.attempt.status == "FINISH" or
+                (a.attempt.status == "NEXT" and item.cursor + 1 == len(item.proposal["rows"]))))
+            if terminal and item.result:
+                staged = copy(item)
+                staged.result = item.result.copy()
+                staged.receipts = item.receipts.copy()
+                result = process(staged, a)
+                item.__dict__.update(vars(staged))
+            else:
+                result = process(item, a)
         except HTTPException:
             raise
+        except TimeoutError:
+            raise HTTPException(504, "操作超时，请重读进度") from None
         except Exception as exc:
             log.warning("tour operation failed %s",type(exc).__name__)
             raise HTTPException(503,"生成服务暂不可用，请重读进度再试") from None

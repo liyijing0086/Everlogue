@@ -26,6 +26,9 @@ def project(item):
         if (r.instance,r.event)!=(a["taskInstanceId"],a["eventId"]):
             reasons[r.id]="binding"
             continue
+        if r.hint:
+            reasons[r.id]="hint only"
+            continue
         if not r.ai:
             reasons[r.id]="private"
             events.setdefault(r.index,(c,"个人互动，内容不展示"))
