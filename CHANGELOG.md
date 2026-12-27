@@ -1,5 +1,31 @@
 # 代码修改日志
 
+## 2026-12-27 · P6.3 统计与失败复盘
+
+- B 增加 backend/evaluation/report.py 和 test_p63.py，复读 run-001 全部 90 条原始记录，生成[指标表](docs/p63/summary.md)、逐条明细与[失败复盘](docs/p63/README.md)。原始实验、客户端及业务接口不变。
+- P6 专项 9 通过，后端 419 通过、10 子测试通过，在线模型与 Android 网络 2 项跳过。未测真机、正式内容及 T3 增益。
+
+## 2026-12-27 · P6.2 批量对照实验
+
+- B 在 backend/evaluation 增加批量入口和逐方法调用，冻结 p62_synthetic@1 合成包，新增 test_p62.py。已保存 [run-001](docs/p62/run-001/results.jsonl)、输入和环境，见 [验收记录](docs/B-acceptance.md)。
+- 7 项专项通过，10 条初始旅程、30 个场景、90 条唯一调用实测完成。全量 417 通过、10 子测试通过，在线模型和设备网络 2 项跳过。未验证正式西湖数据和真机，无客户端或存档变化。
+
+## 2026-12-27 · P6.1 固定路线与贪心对照
+
+- B 新增 backend/evaluation/compare.py 和 test_p61.py。RouteChecker 内部支持动作前缀计时，完整回放的默认行为不变。三组共用 P5.3 输入与终局核验。无客户端、公共 API 或旧档变更。
+- 29 项专项通过，含命令行、手算、并列、拒绝、后果缺失和终点不可达。两次全量均为 414 通过、10 子测试通过、1 失败、2 跳过。A3 随机首站断言单跑通过，种子差异已复现并交接。见 [验收记录](docs/B-acceptance.md)。未运行正式 90 次、在线模型或 Android。
+
+## 2026-12-27 · P5.3 故障恢复与实验准备
+
+- B 扩展 DynamicRoomAcceptance 四进程断点验收。新增 backend/evaluation/pilot.py、单场景输入、无解和伪造耗时回归。[故障矩阵](docs/B-acceptance.md)及[试跑记录](docs/B-P53-pilot.json)随附。无正式业务接口、存档或配置变化。
+- Debug、设备包、64 项 Android 单测、到站回归和 API 37 模拟器四进程及 journeys 通过。后端 410 项、10 子测试通过，2 跳过。未验在线模型、实体机、真实网络切换与页面。试跑不计入正式 90 次。
+
+## 2026-12-27 · P5.2 动态旅程与故事卡
+
+- B 基于 ae9ca14 在 PersistedDynamicTrips 增加按 tripId 回放实际到访、任务、选择和结局的只读入口。补充 DynamicArchiveTest 与 Android journeys 验收。旧档、Room 版本与 A 页面不变。
+- Android Debug 和设备测试包构建成功，64 项单测通过，到站脚本退出 0。API 37 模拟器两条路线与六次 PNG 读回通过。详见 [复测步骤](docs/B-acceptance.md)。
+- 合成计划、演示到站、备用对白。正式求解到页面的联调、真机 GPS、在线模型、相册和分享待验。
+
 ## 2026-12-27 · P5.1 设备连通与协议核对
 
 - B 在 backend/joint_api.py 增加 X-Request-ID 与脱敏错误位置，补充隔离测试宿主、Android 测试探针、[设备核对表](docs/B-P51-connectivity.md)及 A 交接。

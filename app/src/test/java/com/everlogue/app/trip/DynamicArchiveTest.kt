@@ -91,9 +91,25 @@ class DynamicArchiveTest {
         assertEquals(receipt, offline().confirm(id, "apply", candidate))
         assertEquals(final, offline().resumeTrip(id))
         assertEquals("reunited", offline().observeTrip(id).first().endingId)
+        val card = DynamicStoryCardData(id, plan.pack!!, listOf(
+            CardVisit("bridge", "bridge", mapOf("a" to PhotoResult("asset", "lake")), mapOf("a" to "believe")),
+            CardVisit("stop_2", "market", mapOf("item_2" to DialectResult("near", true)), emptyMap())
+        ), "reunited")
+        assertEquals(Outcome.Success(card), offline().readStoryCardData(id))
         assertEquals(saved, store.committed.value)
         val conflict = offline().confirm(id, "apply", JSONObject(candidate).put("reason", "changed").toString())
         assertEquals("COMMAND_CONFLICT", (conflict as Outcome.Failure).detail)
+    }
+
+    @Test fun noCardWithoutMatchingTripAndEnding() = runBlocking {
+        assertEquals(Outcome.Failure(ErrorCode.NOT_FOUND), offline().readStoryCardData("missing"))
+        check(live.startTrip(plan.copy(stops = listOf(start))) is Outcome.Success)
+        check(live.reportArrival(arrival, rev) is Outcome.Success)
+        check(live.selectChoice(id, "bridge", "a", "believe", CommandToken("choice", TripRevision(1, 2))) is Outcome.Success)
+        val result = live.submitTaskResult(InstanceCommand(id, "bridge", "a", "photo", PhotoResult("asset", "lake")),
+            CommandToken("submit", TripRevision(1, 3)))
+        assertEquals(Phase.COMPLETED, (result as Outcome.Success).value.phase)
+        assertEquals(Outcome.Failure(ErrorCode.INVALID_STATE), offline().readStoryCardData(id))
     }
 
     @Test fun rollbackAndRaceAcrossSessions() = runBlocking {

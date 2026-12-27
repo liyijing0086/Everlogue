@@ -32,7 +32,9 @@ class DynamicRoomAcceptance : Instrumentation() {
                 finish(Activity.RESULT_OK, Bundle().apply { putString("result", "PASS protocol trace=" + probe.trace) })
                 return
             }
-            runBlocking { verify() }
+            runBlocking {
+                if (stage == "journeys") verifyJourneys(targetContext) else verify()
+            }
             finish(Activity.RESULT_OK, Bundle().apply { putString("result", "PASS $stage pid=" + android.os.Process.myPid()) })
         } catch (error: Throwable) {
             finish(Activity.RESULT_CANCELED, Bundle().apply { putString("failure", error.stackTraceToString()) })
@@ -40,7 +42,8 @@ class DynamicRoomAcceptance : Instrumentation() {
     }
 
     private suspend fun verify() {
-        val file = "p43-room-acceptance.db"
+        val file = if (stage.startsWith("fault")) "p53-fault.db" else "p43-room-acceptance.db"
+        if (stage == "faultStart") targetContext.deleteDatabase(file)
         if (stage == "prepare") targetContext.deleteDatabase(file)
         val db = Room.databaseBuilder(targetContext, TripDatabase::class.java, file).build()
         try {
@@ -50,7 +53,10 @@ class DynamicRoomAcceptance : Instrumentation() {
             val next = DynamicStop("n", "q", listOf(Instance("j", "photo", "new", produces = setOf("seen"))))
             val plan = DynamicPlan(id, listOf(old), listOf(TaskDefinition("photo", TaskType.PHOTO, setOf("lake"))),
                 EndingRule("done", listOf(setOf("seen"))), pack = PackIdentity("sample", 1))
-            val media = MediaAssetReader { error("historical media lookup") }
+            val media = MediaAssetReader {
+                check(stage == "faultSubmit")
+                Outcome.Success(MediaAsset(it, id, "PHOTO", false))
+            }
             val verifier = RepairVerifier { _, _ -> check(stage != "read"); listOf(next) }
             val trips = PersistedDynamicTrips(store, media, verifier)
             val json = """{"proposalId":"repair","operation":"REPLAN","endingId":"done",
@@ -59,6 +65,79 @@ class DynamicRoomAcceptance : Instrumentation() {
                 "preview":{"totalMinutes":5,"placeIdsInOrder":["q"]},
                 "remainingRoute":{"stops":[{"stopId":"n","placeId":"q","tasks":[
                 {"taskInstanceId":"j","taskId":"photo","eventId":"new"}]}]}}"""
+            if (stage.startsWith("fault")) {
+                val task = InstanceCommand(id, "n", "j", "photo", PhotoResult("sample", "lake"))
+                val token = CommandToken("task", TripRevision(2, 3))
+                val offline = PersistedDynamicTrips(store, MediaAssetReader { error("offline") })
+                fun recovered(result: Outcome<DynamicSnapshot>, revision: TripRevision): DynamicSnapshot {
+                    check(result is Outcome.Success && result.value.revision == revision)
+                    return result.value
+                }
+                when (stage) {
+                    "faultStart" -> recovered(trips.startTrip(plan), TripRevision())
+                    "faultConfirm" -> {
+                        val initial = recovered(offline.resumeTrip(id), TripRevision())
+                        check(initial.currentStopId == "s" && initial.changes.isEmpty())
+                        check(trips.previewRepair(id, json) == Outcome.Success(listOf("q")))
+                        recovered(trips.confirm(id, "apply", json), TripRevision(2, 2))
+                    }
+                    "faultSubmit" -> {
+                        val confirmed = recovered(offline.resumeTrip(id), TripRevision(2, 2))
+                        check(confirmed.currentStopId == "n" && confirmed.taskResults.isEmpty())
+                        check(offline.confirm(id, "apply", json) == Outcome.Success(confirmed))
+                        recovered(trips.reportArrival(ArrivalCommand("arr", id, "n", ArrivalSource.DEMO),
+                            confirmed.revision), token.expected)
+                        recovered(trips.submitTaskResult(task, token), TripRevision(2, 4))
+                    }
+                    "faultRestore" -> {
+                        val final = recovered(offline.resumeTrip(id), TripRevision(2, 4))
+                        check(final.endingId == "done" && final.taskResults == mapOf("j" to task.result))
+                        check(final.changes.size == 1 && final.facts == setOf("seen"))
+                    }
+                    else -> error("unknown fault stage")
+                }
+                val before = store.read(id)
+                val snapshot = offline.resumeTrip(id)
+                // Isolated loopback peer either closes without a reply or holds the response.
+                val loopback = java.net.InetAddress.getLoopbackAddress()
+                for (disconnect in listOf(true, false)) {
+                    java.net.ServerSocket(0, 1, loopback).use { server ->
+                        java.net.Socket(loopback, server.localPort).use { client ->
+                            client.soTimeout = 150
+                            server.accept().use { peer ->
+                                client.getOutputStream().write(1)
+                                check(peer.getInputStream().read() == 1)
+                                if (disconnect) peer.close()
+                                try {
+                                    val response = client.getInputStream().bufferedReader().readLine()
+                                    check(disconnect && response == null)
+                                } catch (_: java.net.SocketTimeoutException) {
+                                    check(!disconnect)
+                                }
+                            }
+                        }
+                    }
+                    check(offline.resumeTrip(id) == snapshot)
+                }
+                check(trips.previewRepair(id, "{") is Outcome.Failure)
+                check(trips.confirm(id, "malformed", "{}") is Outcome.Failure)
+                if (stage == "faultStart") {
+                    check(trips.startTrip(plan) == snapshot)
+                } else {
+                    val stale = Outcome.Failure(ErrorCode.INVALID_STATE, "STALE_VERSION")
+                    check(trips.previewRepair(id, json) == stale)
+                    check(trips.confirm(id, "late", json) == stale)
+                    recovered(offline.confirm(id, "apply", json), TripRevision(2, 2))
+                    if (stage != "faultConfirm") {
+                        check(offline.submitTaskResult(task, token) == snapshot)
+                        val changed = task.copy(result = PhotoResult("other", "lake"))
+                        check(offline.submitTaskResult(changed, token) ==
+                            Outcome.Failure(ErrorCode.INVALID_INPUT, "COMMAND_CONFLICT"))
+                    }
+                }
+                check(offline.resumeTrip(id) == snapshot && store.read(id) == before)
+                return
+            }
             when (stage) {
                 "prepare" -> {
                     fun fixture(name: String) = targetContext.assets.open("v1/$name.json").bufferedReader().use { it.readText() }
