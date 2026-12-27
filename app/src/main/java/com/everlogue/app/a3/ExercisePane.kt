@@ -36,10 +36,22 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject) {
         var text by remember { mutableStateOf(vm.testDrafts[prefix+"text"].orEmpty()) }
         var ai by remember { mutableStateOf(!write) }
         var npc by remember { mutableStateOf(!write) }
+        val launch=OpenTool.current
+        if(photo || kind=="OBSERVE") {
+            OutlinedButton({launch("识景")},enabled=!vm.busy){Text("调用识景")}
+            vm.observation?.takeIf { it.call.matches(b) }?.let { result ->
+                LaunchedEffect(result) {
+                    if(photo) {image=result.image;localRef=result.ref;vision=false}
+                }
+                Text("识景草稿 · "+result.visible+" · 请自行选择并提交")
+                if(!photo) TextButton({text=result.visible;vm.testDrafts[prefix+"text"]=text}) {Text("引用观察至说明")}
+            }
+        }
         val receipt = card.optJSONObject("receipt")
         LaunchedEffect(receipt) {
             if (receipt?.optString("status") in listOf("CANCELLED","REFUSED")) {
                 text = ""; option = ""; response = ""; localRef = ""
+                image=null; vision=false; vm.observation=null; ai=!write; npc=!write
             }
         }
         fun send(status: String) {
@@ -75,7 +87,7 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject) {
             card.strings("readings").forEach { Text(it) }
         if (photo) {
             key(receipt?.optString("submissionId").takeIf { receipt?.optString("status") in listOf("CANCELLED","REFUSED") }) {
-                PracticePhoto(vm.busy) { ref,bmp -> localRef=ref; image=bmp; vision=false }
+                PracticePhoto(vm.busy) { ref,bmp -> vm.observation=null; localRef=ref; image=bmp; vision=false }
                 if (card.optBoolean("online")) Row {
                     Checkbox(vision,{vision=it},enabled=!vm.busy && image!=null)
                     Text("授权上传压缩图给 AI 分析并由本站角色回应")

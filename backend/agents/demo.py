@@ -65,7 +65,7 @@ def interpret(text, correction=False):
 
 
 def online(text, correction=False, *, client=None):
-    prompt = "仅输出 JSON，remainingMinutes 正整数，skipNext、continueStory、replacePlace 布尔。"
+    prompt = "仅输出 JSON，remainingMinutes 正整数，skipNext、continueStory、replacePlace 布尔。replacePlace 表示允许在其他地点延续故事，跳过下一站且要求继续故事时为 true，明确不换地点时为 false。游客原话如下。\n"
     if correction:
         prompt += "上次结构不合规，请按字段类型修正，不要添加字段。"
     message, log = (client or Chat()).call(prompt + text, response_format={"type": "json_object"})

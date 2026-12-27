@@ -1,0 +1,18 @@
+正常三站|token trust wish|缺许可和送达，保留个人回顾
+选择金钗|token trust wish|k4相识，不得称有伞
+选择雨伞|token trust wish|仅k5不产k4，须单独核读
+拒绝辨认|escort trust wish|仅另行同意核读，不能补辨认
+跳过断桥|trust wish|无k4，暂停依赖链
+暂不转达|escort trust wish|锁定不转达，禁止收信回复
+愿转未送|escort trust wish|缺送达，保留意向
+已获正式送达回执|escort trust wish|仅合成许可与送达同时存在可达
+拒绝清波门任务|token wish|无释义和转达选择
+跳过清波门|token wish|只可另述背景，不见许仙，愿望可另存拾遗
+跳过雷峰塔|escort trust|无愿望，不推已创作
+拒绝愿望|escort trust|不得默认愿意承担
+愿望不披露|token trust wish|保留本人提交，任何NPC不得读取
+缩时去末站|token trust|待T2确认，只测删站后果
+第二站提前结束|token trust|只生成已有回顾
+改画师|token trust wish|沿用身份交集，重绑实例
+旧实例回传|token|拒绝旧版本，不新增信任
+不可逆暂缓后重排|escort trust wish|保留暂缓，即使旧回执仍在也禁止送达结局

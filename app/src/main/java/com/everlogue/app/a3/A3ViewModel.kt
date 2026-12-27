@@ -56,9 +56,10 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         private set
     private var retryAction: (() -> Unit)? = null
 
-    private fun request(path: String, body: JSONObject? = null): JSONObject {
+    internal fun request(path: String, body: JSONObject? = null): JSONObject {
         val con = URL(if (path.startsWith("/a4/")) host.removeSuffix("/a3") + path else host + path).openConnection() as HttpURLConnection
         if (path.startsWith("/a4/")) con.setRequestProperty("X-A4-Session", session)
+        con.setRequestProperty("X-Request-ID",java.util.UUID.randomUUID().toString().replace("-",""))
         con.connectTimeout = 5000
         con.readTimeout = 150_000
         con.instanceFollowRedirects = false
@@ -141,6 +142,14 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         request("/a4/v2/preview", body).also { validatePreview(it, body.getInt("minutes")) }
     }
 
+    internal var observation by mutableStateOf<Observation?>(null)
+    internal var formal by mutableStateOf<FormalTrip?>(null)
+        private set
+    internal fun bindConfirmed(service:everlogue.trip.dynamic.DynamicTripService, photos:RegisteredPhotos, pack:everlogue.trip.dynamic.PackIdentity?=null) {
+        check(formal==null)
+        formal=FormalTrip(service,viewModelScope,photos,pack)
+    }
+    internal val shelf = Shelf(app)
     var cardPhoto by mutableStateOf<android.graphics.Bitmap?>(null)
     var cardWriting by mutableStateOf("")
     val testDrafts = mutableMapOf<String, String>()
@@ -150,13 +159,17 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         val candidate = t1 ?: return
         val body = outlineBody(candidate).put("attempt", attempt)
         run({ if (t1 === candidate) {
-            if (attempt?.optString("status") in listOf("NEXT","FINISH","CANCELLED","REFUSED")) testDrafts.clear()
+            if (attempt?.optString("status") in listOf("NEXT","FINISH","CANCELLED","REFUSED")) {
+                testDrafts.clear()
+                observation=null
+            }
             if (attempt?.optString("status") in listOf("SUBMITTED","REFUSED","CANCELLED")) {
                 when (attempt?.optJSONObject("binding")?.optString("taskType")) {
                     "PHOTO" -> cardPhoto=picture
                     "WRITE" -> cardWriting=writing.orEmpty()
                 }
             }
+            if (it.optBoolean("end")) shelf.archive(candidate.getString("tripId"),it)
             exercise = it
         } }) { request("/a4/test-task", body) }
     }
@@ -189,6 +202,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         data.getString("tripId")
         previous = null
         story = null
+        observation=null
         cardPhoto=null
         cardWriting=""
         testDrafts.clear()
@@ -227,6 +241,11 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
     fun home() {
         if (!busy) {
             snapshot = null
+            if (t1?.optBoolean("practice")==true) {
+                observation=null
+                cardWriting=""
+                cardPhoto=null
+            }
             t1?.let { if (!it.optBoolean("practice")) previous = it to story else { exercise = null; testDrafts.clear() } }
             story = null
             t1 = null

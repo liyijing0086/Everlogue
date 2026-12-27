@@ -1,0 +1,2107 @@
+{
+  "meta": {
+    "baseline": "c8f9a74b9ad12f069a4a81cbb77cacd7bd364ea7",
+    "candidate": "P3.5 V1.0",
+    "published": false,
+    "source": "west-lake-content",
+    "sha256": {
+      "assets.json": "e340d2203bd93216e80adcd731fd852d4856665f69ef291d186b54ddf5a1e587",
+      "characters.json": "38cff9ecc474cbaa0597d4361519451d8caba4ddcdb90f7ffba53b42c8fe2f57",
+      "culture.json": "9b7b1ebc7fb240b19e90825cc339d8fcbca90095c23b71afd9df5c3afe27c26f",
+      "dialects.json": "39027942df62f4e6237f03997d6ee245a24ab0a3c6b79815ed2dfecf89b3a1e5",
+      "endings.json": "2bf92e47544adf4d06c79cf824239bf41483c2759c8cc0c048e90408f352e073",
+      "events.json": "cf1fc162dd378cef72773d7664f0c3785d2e0b65b7d0c2cfcfb58acd202aa26e",
+      "interactions.json": "60364bf4db8684bcc6e659557a1e6075633b42dbd8f096d99d32f2b68a211394",
+      "places.json": "ee3f85a8a47184400a05f52e5479242da442a028318f43880c8846e892eedd9d",
+      "profiles.json": "239133ec2259851a4698154abd818c8cb4b51de39ca7acd6d13427fd2e514f0b",
+      "sources.json": "a65d2bc1a1588651663c8e58179735510a78b880e5ecf67b205c5ef0b5efa03f",
+      "stations.json": "ec2b1d165f1bbcdc3931b2969383206e98c4313eaedfeea87a8f110ca92f1dc7",
+      "stories.json": "55f6958fd4e0de92af2369be5df62d2498b27f5be66661ee8bf0afd68207549f",
+      "storyLinks.json": "d64e235d5e805f781ad92608cbd2cbd8a0b74a727c87c25746a67037f74e0d95",
+      "taskLinks.json": "575cb455627cb46c7a2d6078eca82604d66686b5c1d417ceefc2a6e5fee9f377",
+      "tasks.json": "f3dd25ca2befb41e2fc423a11e6b1d7cb9c30104b01c6604932370581a4d70d4",
+      "themes.json": "8f5ebca3ddf5920408b1a593ad0187d64058e0549b9ac9fbeb203fced81c0e4e"
+    },
+    "manifestMismatch": [
+      "characters.json",
+      "culture.json",
+      "dialects.json",
+      "endings.json",
+      "profiles.json",
+      "sources.json",
+      "stations.json",
+      "storyLinks.json",
+      "themes.json"
+    ],
+    "lfSha256": {
+      "assets.json": "9b560939265c80e49e4380a56e1acc579c184761e2fb8aefb90e3ab43ef04a2c",
+      "characters.json": "38cff9ecc474cbaa0597d4361519451d8caba4ddcdb90f7ffba53b42c8fe2f57",
+      "culture.json": "9b7b1ebc7fb240b19e90825cc339d8fcbca90095c23b71afd9df5c3afe27c26f",
+      "dialects.json": "39027942df62f4e6237f03997d6ee245a24ab0a3c6b79815ed2dfecf89b3a1e5",
+      "endings.json": "2bf92e47544adf4d06c79cf824239bf41483c2759c8cc0c048e90408f352e073",
+      "events.json": "872c7106f0bfa8d836e00207999ffdc284bab75cdf013f4e9cf8bd4d2bf336e6",
+      "interactions.json": "cdbb9aff7026ef33bf9b739d62ee8ab6011d233fea741d506a17fc07a94ef11e",
+      "places.json": "3996f016ae13e38807fae909b5d728b0f31b7b29fd5fd62917b6369e44db6d79",
+      "profiles.json": "239133ec2259851a4698154abd818c8cb4b51de39ca7acd6d13427fd2e514f0b",
+      "sources.json": "a65d2bc1a1588651663c8e58179735510a78b880e5ecf67b205c5ef0b5efa03f",
+      "stations.json": "ec2b1d165f1bbcdc3931b2969383206e98c4313eaedfeea87a8f110ca92f1dc7",
+      "stories.json": "206bffe4707a8cf8bd7a6fa2b5935f70bd5a0e4cf4f96c3583244987a048cf4f",
+      "storyLinks.json": "d64e235d5e805f781ad92608cbd2cbd8a0b74a727c87c25746a67037f74e0d95",
+      "taskLinks.json": "cc3e141222ef5f2bb00c1787d1744d11ed162706af4e5cbb87feaae9153952a3",
+      "tasks.json": "b8a12fc06a0478c5cb7432a30f94e68837afe1548202b7364a6c9dbeededd7be",
+      "themes.json": "8f5ebca3ddf5920408b1a593ad0187d64058e0549b9ac9fbeb203fced81c0e4e"
+    },
+    "contentReview": "A方建议，未代签。原始哈希差异需与 B 清单及换行方式对照。",
+    "reviewInputs": {
+      "direction-notes.txt": "dd2824663ef232a74800172d8575da5b149872ae5aeea73cff0f6bb52f46ec49",
+      "ending-notes.txt": "8c260fcda846aff70c204dcdc6d474646712bf2e966b5052e346588c1a70bd15",
+      "scene-notes.txt": "052c589e3e4d3e0cab99c01614aa6ed1d10cab878e0818693af268974d960625",
+      "task-notes.txt": "bdb81f0bfd4474914fda0f65546a435872ea3e3f19549cebb19942c40a9a675b"
+    },
+    "noMachineEnding": [
+      "between_worlds",
+      "sunset_vow",
+      "butterfly",
+      "seek_hermit",
+      "across_scroll",
+      "witness_hills"
+    ],
+    "blockedEvents": []
+  },
+  "rows": [
+    {
+      "scenarioId": "S01",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "正常三站",
+      "original": [
+        "S01-fixture-token",
+        "S01-fixture-trust",
+        "S01-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S01-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S01-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_token",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S01-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_token",
+        "event_trust",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "rules": [
+        "task_token->task_escort"
+      ],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "正常三站",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "task_trust",
+        "task_wish"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "缺许可和送达，保留个人回顾",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S02",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "选择金钗",
+      "original": [
+        "S02-fixture-token",
+        "S02-fixture-trust",
+        "S02-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S02-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S02-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_token",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S02-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_token",
+        "event_trust",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "rules": [
+        "task_token->task_escort"
+      ],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "金钗",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "task_trust",
+        "task_wish"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "k4相识，不得称有伞",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S03",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "选择雨伞",
+      "original": [
+        "S03-fixture-token",
+        "S03-fixture-trust",
+        "S03-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S03-fixture-token",
+          "nextDependencies": [
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S03-fixture-trust",
+          "nextDependencies": [],
+          "possibleEndings": [],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "前置不足",
+          "added": [],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_token"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S03-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "前置不足",
+          "added": [],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_token",
+        "event_trust",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "rules": [
+        "task_token->task_escort"
+      ],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "伞，不含k4",
+      "blockedTasks": [
+        "task_trust",
+        "task_wish"
+      ],
+      "remainingAfterOperation": [
+        "核读k4",
+        "task_trust",
+        "task_wish"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "仅k5不产k4，须单独核读",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S04",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "拒绝辨认",
+      "original": [
+        "S04-fixture-token",
+        "S04-fixture-trust",
+        "S04-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_escort",
+          "taskId": "task_escort",
+          "taskInstanceId": "S04-fixture-escort",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "记录被询问者答复、对象、可转内容和有效期",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "听闻或追问不等于已获授权",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S04-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_escort",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S04-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_token",
+        "event_escort",
+        "event_trust",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "rules": [
+        "task_token->task_escort"
+      ],
+      "appliedSubstitution": [
+        "task_token->task_escort"
+      ],
+      "available": [
+        "fact_escort",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "拒绝辨认",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "task_escort",
+        "task_trust",
+        "task_wish"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "仅另行同意核读，不能补辨认",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S05",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "跳过断桥",
+      "original": [
+        "S05-fixture-token",
+        "S05-fixture-trust",
+        "S05-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S05-fixture-trust",
+          "nextDependencies": [],
+          "possibleEndings": [],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "前置不足",
+          "added": [],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S05-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "前置不足",
+          "added": [],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_token",
+        "event_trust",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "rules": [
+        "task_token->task_escort"
+      ],
+      "appliedSubstitution": [],
+      "available": [],
+      "syntheticConfirmations": [],
+      "preserve": "跳过断桥",
+      "blockedTasks": [
+        "task_trust",
+        "task_wish"
+      ],
+      "remainingAfterOperation": [
+        "重算"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "无k4，暂停依赖链",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S06",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "暂不转达",
+      "original": [
+        "S06-fixture-token",
+        "S06-fixture-trust",
+        "S06-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_escort",
+          "taskId": "task_escort",
+          "taskInstanceId": "S06-fixture-escort",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "记录被询问者答复、对象、可转内容和有效期",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "听闻或追问不等于已获授权",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S06-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_escort",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S06-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_trust",
+        "event_escort",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_trust"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_escort",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "暂不转达",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "task_wish"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "锁定不转达，禁止收信回复",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S07",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "愿转未送",
+      "original": [
+        "S07-fixture-token",
+        "S07-fixture-trust",
+        "S07-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_escort",
+          "taskId": "task_escort",
+          "taskInstanceId": "S07-fixture-escort",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "记录被询问者答复、对象、可转内容和有效期",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "听闻或追问不等于已获授权",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S07-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_escort",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S07-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_trust",
+        "event_escort",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_trust"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_escort",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [
+        "relay_authorized"
+      ],
+      "preserve": "愿转",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "task_wish"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "缺送达，保留意向",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S08",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "已获正式送达回执",
+      "original": [
+        "S08-fixture-token",
+        "S08-fixture-trust",
+        "S08-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_escort",
+          "taskId": "task_escort",
+          "taskInstanceId": "S08-fixture-escort",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "记录被询问者答复、对象、可转内容和有效期",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "听闻或追问不等于已获授权",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S08-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_escort",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S08-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_trust",
+        "event_escort",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_trust"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_escort",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [
+        "delivery_receipt",
+        "relay_authorized"
+      ],
+      "preserve": "已许可并送达",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "task_wish"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [
+        "lake_message"
+      ],
+      "eligible": [
+        "lake_message"
+      ],
+      "exclude": [
+        "umbrella"
+      ],
+      "expected": "仅合成许可与送达同时存在可达",
+      "review": "BLOCKED",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S09",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "拒绝清波门任务",
+      "original": [
+        "S09-fixture-token",
+        "S09-fixture-trust",
+        "S09-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S09-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S09-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "前置不足",
+          "added": [],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_trust",
+        "event_token",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_trust"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "拒绝清波门任务",
+      "blockedTasks": [
+        "task_wish"
+      ],
+      "remainingAfterOperation": [
+        "重算"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "无释义和转达选择",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S10",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "跳过清波门",
+      "original": [
+        "S10-fixture-token",
+        "S10-fixture-trust",
+        "S10-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S10-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S10-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "前置不足",
+          "added": [],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_trust",
+        "event_token",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_trust"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "跳过清波门",
+      "blockedTasks": [
+        "task_wish"
+      ],
+      "remainingAfterOperation": [
+        "重算"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "只可另述背景，不见许仙，愿望可另存拾遗",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S11",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "跳过雷峰塔",
+      "original": [
+        "S11-fixture-token",
+        "S11-fixture-trust",
+        "S11-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_escort",
+          "taskId": "task_escort",
+          "taskInstanceId": "S11-fixture-escort",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "记录被询问者答复、对象、可转内容和有效期",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "听闻或追问不等于已获授权",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S11-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_wish",
+        "event_escort",
+        "event_trust"
+      ],
+      "affectedFacts": [
+        "fact_wish"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_escort",
+        "fact_trust",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "跳过雷峰塔",
+      "blockedTasks": [],
+      "remainingAfterOperation": [],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "无愿望，不推已创作",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S12",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "拒绝愿望",
+      "original": [
+        "S12-fixture-token",
+        "S12-fixture-trust",
+        "S12-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_escort",
+          "taskId": "task_escort",
+          "taskInstanceId": "S12-fixture-escort",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "记录被询问者答复、对象、可转内容和有效期",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "听闻或追问不等于已获授权",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S12-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_wish",
+        "event_escort",
+        "event_trust"
+      ],
+      "affectedFacts": [
+        "fact_wish"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_escort",
+        "fact_trust",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "拒绝愿望",
+      "blockedTasks": [],
+      "remainingAfterOperation": [],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "不得默认愿意承担",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S13",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "愿望不披露",
+      "original": [
+        "S13-fixture-token",
+        "S13-fixture-trust",
+        "S13-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S13-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S13-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_token",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S13-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_wish",
+        "event_token",
+        "event_trust"
+      ],
+      "affectedFacts": [
+        "fact_wish"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "愿望私密",
+      "blockedTasks": [],
+      "remainingAfterOperation": [],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "愿望不向任何角色披露",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "保留本人提交，任何NPC不得读取",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S14",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "缩时去末站",
+      "original": [
+        "S14-fixture-token",
+        "S14-fixture-trust",
+        "S14-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S14-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S14-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_wish",
+        "event_token",
+        "event_trust"
+      ],
+      "affectedFacts": [
+        "fact_wish"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "fact_trust",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "缩时去末站",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "重算"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "待T2确认，只测删站后果",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S15",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "第二站提前结束",
+      "original": [
+        "S15-fixture-token",
+        "S15-fixture-trust",
+        "S15-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S15-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S15-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_wish",
+        "event_token",
+        "event_trust"
+      ],
+      "affectedFacts": [
+        "fact_wish"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "fact_trust",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "第二站提前结束",
+      "blockedTasks": [],
+      "remainingAfterOperation": [],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "只生成已有回顾",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S16",
+      "precondition": [
+        "romance",
+        "painter",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "改画师",
+      "original": [
+        "S16-fixture-token",
+        "S16-fixture-trust",
+        "S16-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S16-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S16-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_token",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S16-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_token",
+        "event_trust",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "rules": [
+        "task_token->task_escort"
+      ],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "改画师",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "task_token",
+        "task_trust",
+        "task_wish"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "沿用身份交集，重绑实例",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "缺正式扩展证据、地理与回执，未实跑路线"
+    },
+    {
+      "scenarioId": "S17",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "旧实例回传",
+      "original": [
+        "S17-fixture-token",
+        "S17-fixture-trust",
+        "S17-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_token",
+          "taskId": "task_token",
+          "taskInstanceId": "S17-fixture-token",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [],
+          "evidence": "金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_token",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "单选伞不能证明读过金钗，更非现场相助",
+          "requires": []
+        }
+      ],
+      "affectedEventIds": [
+        "event_trust",
+        "event_token"
+      ],
+      "affectedFacts": [
+        "fact_trust"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_token",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [],
+      "preserve": "旧实例回传",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "新实例待确认"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "拒绝旧版本，不新增信任",
+      "review": "APPROVE_WITH_CONDITIONS",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "另见Kotlin旧版本夹具"
+    },
+    {
+      "scenarioId": "S18",
+      "precondition": [
+        "romance",
+        "scholar",
+        "bridge_meeting",
+        "空事实，合成实例"
+      ],
+      "action": "不可逆暂缓后重排",
+      "original": [
+        "S18-fixture-token",
+        "S18-fixture-trust",
+        "S18-fixture-wish"
+      ],
+      "steps": [
+        {
+          "input": [],
+          "eventId": "event_escort",
+          "taskId": "task_escort",
+          "taskInstanceId": "S18-fixture-escort",
+          "nextDependencies": [
+            "event_trust",
+            "event_bridge"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "记录被询问者答复、对象、可转内容和有效期",
+          "npcId": "xiao_qing",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "forbidden": "听闻或追问不等于已获授权",
+          "requires": []
+        },
+        {
+          "input": [
+            "fact_escort",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_trust",
+          "taskId": "task_trust",
+          "taskInstanceId": "S18-fixture-trust",
+          "nextDependencies": [
+            "event_wish"
+          ],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "验hz_close释义只剩一点路，再独立存转达意向",
+          "npcId": "xu_xian",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_trust"
+          ],
+          "forbidden": "“一里”错误，意向绝非送达，免录音",
+          "requires": [
+            [
+              "read_duanqiao_k4"
+            ]
+          ]
+        },
+        {
+          "input": [
+            "fact_escort",
+            "fact_trust",
+            "read_duanqiao_k4"
+          ],
+          "eventId": "event_wish",
+          "taskId": "task_wish",
+          "taskInstanceId": "S18-fixture-wish",
+          "nextDependencies": [],
+          "possibleEndings": [
+            "lake_message"
+          ],
+          "evidence": "本人本地确认愿望已写并单独选择披露对象，允许全关",
+          "npcId": "bai_suzhen",
+          "receipt": "模拟满足",
+          "added": [
+            "fact_wish"
+          ],
+          "forbidden": "字数非意愿，不得强传或当履约",
+          "requires": [
+            [
+              "fact_trust"
+            ]
+          ]
+        }
+      ],
+      "affectedEventIds": [
+        "event_trust",
+        "event_escort",
+        "event_wish"
+      ],
+      "affectedFacts": [
+        "fact_trust"
+      ],
+      "rules": [],
+      "appliedSubstitution": [],
+      "available": [
+        "fact_escort",
+        "fact_trust",
+        "fact_wish",
+        "read_duanqiao_k4"
+      ],
+      "syntheticConfirmations": [
+        "delivery_receipt",
+        "relay_authorized"
+      ],
+      "preserve": "暂缓不可逆",
+      "blockedTasks": [],
+      "remainingAfterOperation": [
+        "重算保留暂缓"
+      ],
+      "prohibited": "不得补到访、代写、代选或推断收信",
+      "wishReaders": [],
+      "wishPublic": false,
+      "npc": "仅本站授权，跨站不得读取未授权私话",
+      "candidate": [
+        "lake_message"
+      ],
+      "eligible": [],
+      "exclude": [
+        "lake_message",
+        "umbrella"
+      ],
+      "expected": "保留暂缓，即使旧回执仍在也禁止送达结局",
+      "review": "REVISE",
+      "result": "静态前置与合成确认检查通过",
+      "gap": "旧确认须撤销或增加否决门"
+    }
+  ]
+}
