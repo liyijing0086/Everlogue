@@ -105,9 +105,11 @@ def retrieve(plan, root=DEFAULT_ROOT, history=History()):
         actions, notes = [], {}
         for instance, task, event in row["actions"]:
             info = cat.context(row["place"], plan["theme"], plan["role"], event,
-                               plan["story"], allowed={task})
+                               row.get("story",plan["story"]), allowed={task})
             if info["mode"] == "PAUSED" or info["executableTaskIds"] != [task]:
                 raise ValueError("no editorial binding")
+            if not chapters:
+                first_story = info["story"]
             refs = []
             for note in info["narratorOnly"]:
                 if (note["placeId"] == row["place"] and note["verificationStatus"] == "VERIFIED"
@@ -120,10 +122,10 @@ def retrieve(plan, root=DEFAULT_ROOT, history=History()):
                                 phrases=option.get("phrases", []), materials=refs))
         voice = info["npc"] or (info["role"] if info["mode"] == "SELF_MEMORY"
                                 else dict(characterId="", displayName="旁白"))
-        chapters.append(Chapter(**(row | dict(actions=actions)), name=info["place"]["displayName"],
+        chapters.append(Chapter(**({k:row[k] for k in ("id","place","minutes","constraints")} | dict(actions=actions)), name=info["place"]["displayName"],
                                 voice=voice, mode=info["mode"], culture=notes))
     hidden = tuple(x["displayName"] for x in cat.db["endings"].values())
-    return Context(plan["source"], info["role"], info["theme"]["displayName"], info["story"],
+    return Context(plan["source"], info["role"], info["theme"]["displayName"], first_story if plan.get("tour") else info["story"],
                    chapters, history, plan["budget"], hidden,
                    {k: v["displayName"] for k, v in cat.db["stations"].items()},
                    {k: v["displayName"] for k, v in cat.db["characters"].items() if v["canBeNpc"]})

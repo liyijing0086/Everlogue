@@ -9,7 +9,7 @@ import java.util.UUID
 internal fun disclose(ai: Boolean, npc: Boolean) = ai && npc
 
 @Composable
-internal fun ExercisePane(vm: A3ViewModel, card: JSONObject) {
+internal fun ExercisePane(vm: A3ViewModel, card: JSONObject, tour:Boolean=false) {
     if (card.optBoolean("end")) {
         Text("旅程回顾 · 独立测试，未写入正式旅程")
         JourneyResult(vm,card)
@@ -77,7 +77,9 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject) {
                 }
                 attempt.put("evidence",e)
             }
-            vm.interact(attempt, if(status=="SUBMITTED") image else null,
+            if(tour) vm.operate("task",attempt=attempt,image=if(status=="SUBMITTED") image else null,
+                writing=if(write && status=="SUBMITTED") text else null)
+            else vm.interact(attempt, if(status=="SUBMITTED") image else null,
                 if(write && status=="SUBMITTED") text else null)
         }
         Text(card.words("station")+" · "+card.words("npc")+" · "+card.words("name"))
@@ -97,9 +99,14 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject) {
         receipt?.let {
             Text(it.words("line"))
             if (kind=="DIALOGUE") Text("可修改提问继续追问，保留最近三轮。")
-            Text("测试回执 · 未正式判定 "+it.words("status")+" "+it.optJSONObject("evidence"))
+            Text(if(tour) when(it.words("status")) {
+                "SUBMITTED" -> "已记录互动 · 仅测试，不代表正式通过"
+                "REFUSED" -> "已拒绝，未记作完成"
+                "CANCELLED" -> "已取消"
+                else -> "仅供提示"
+            } else "测试回执 · 未正式判定 "+it.words("status")+" "+it.optJSONObject("evidence"))
             if (it.words("status") in listOf("SUBMITTED","REFUSED"))
-                Button({ send("NEXT") },enabled=!vm.busy) { Text("继续测试") }
+                Button({ send("NEXT") },enabled=!vm.busy) { Text(if(tour)"继续旅程" else "继续测试") }
         }
         if (dialect) Text("杭州话 · "+card.words("phrase"))
         if (!write) {
@@ -120,6 +127,7 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject) {
                 Checkbox(npc,{npc=it},enabled=!vm.busy); Text("告知本站人物")
             }
         } else Text("在线模式会将回答交给 AI 生成反馈，请勿填写隐私。")
+        if(tour && write) Text("灵感 · 从一件不舍得带走的景物写起，给未来的自己留一句话。")
         if (kind=="LISTEN") {
             var seconds by remember { mutableStateOf(0) }
             LaunchedEffect(seconds) { if(seconds>0) { kotlinx.coroutines.delay(1000); seconds-- } }
@@ -132,6 +140,6 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject) {
             TextButton({send("REFUSED")},enabled=!vm.busy){Text("拒绝")}
             TextButton({send("CANCELLED")},enabled=!vm.busy){Text("取消")}
         }
-        TextButton({send("FINISH")},enabled=!vm.busy){Text("提前结束并回顾")}
+        if(!tour) TextButton({send("FINISH")},enabled=!vm.busy){Text("提前结束并回顾")}
     }
 }

@@ -87,11 +87,11 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
                 else notice="采集版本已失效，请返回旅程"
             },enabled=!busy){Text("带回本次正式摄影草稿")}
         }
-        val bound = vm.exercise?.optJSONObject("binding")
+        val bound = if(call?.trip==vm.tourId && vm.tourId.isNotEmpty()) vm.tour?.optJSONObject("card")?.optJSONObject("binding") else vm.exercise?.optJSONObject("binding")
         if (call != null && call.matches(bound) && photo != null &&
             (analysis != null || bound?.words("taskType")=="PHOTO")) {
                 Button({
-                    if(!vm.busy && call.matches(vm.exercise?.optJSONObject("binding"))) {
+                    if(!vm.busy && call.matches(if(call.trip==vm.tourId) vm.tour?.optJSONObject("card")?.optJSONObject("binding") else vm.exercise?.optJSONObject("binding"))) {
                         vm.observation=Observation(call,ref,requireNotNull(photo),analysis?.words("visible") ?: "仅本机照片，未经 AI 分析")
                         back()
                     } else notice="任务已变化，不能带回"
@@ -135,7 +135,7 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
         var answer by remember { mutableStateOf<JSONObject?>(null) }
         var waiting by remember { mutableStateOf(false) }
         val local=rememberCoroutineScope()
-        val role=vm.exercise?.words("npc").orEmpty()
+        val role=if(call?.trip==vm.tourId) vm.tour?.optJSONObject("card")?.words("npc").orEmpty() else vm.exercise?.words("npc").orEmpty()
         var character by remember { mutableStateOf(false) }
         if(call!=null && place==call.place && role.isNotBlank()) Row {
             Checkbox(character,{character=it}); Text("允许使用"+role+"口吻讲解")

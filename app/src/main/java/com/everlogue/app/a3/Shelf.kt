@@ -21,7 +21,7 @@ import java.util.UUID
 internal fun archiveEntry(id:String,card:JSONObject):JSONObject {
     val summary=card.getJSONObject("summary")
     return JSONObject().put("version",1).put("trip",id).put("source",if(summary.words("mode").let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") }) "A6_DEMO" else if(summary.words("mode").startsWith("A3.5")) "A3_CARD" else "A4_TEST")
-        .put("summary",JSONObject(summary.toString()))
+        .put("summary",JSONObject(summary.toString())).put("recap",card.optJSONArray("recap"))
 }
 
 internal fun usable(row:JSONObject,trip:String)=trip.isNotBlank() && row.words("trip")==trip &&

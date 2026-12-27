@@ -134,6 +134,8 @@ def feedback(state, c, attempt, trace, guard, prior=None):
                 goal=c.actions[0]["action"] if state.get("practice") else state["arc"].chapters[ctx.chapters.index(c)].goal,
                 history=visible(ctx,c,True),status=attempt.status,formal="未判定",
                 evidence=attempt.evidence.model_dump(exclude={"localRef","jpeg"}) if attempt.evidence else None)
+    if state.get("tour_dialogue"):
+        data["本次本站对话，仅用于回应"]=state["tour_dialogue"][-3:]
     if isinstance(attempt.evidence, Photograph):
         data["范围"]="只收到游客自选主景标签，未见照片，不描述照片画面。"
         if attempt.evidence.jpeg:
@@ -173,6 +175,11 @@ def feedback(state, c, attempt, trace, guard, prior=None):
                 and not any(x in line for x in ("通过","完成","下一站","获得","授予","解锁","你已经","眼前","亲眼","必须","史实","抵达"))):
             return line
         data["修正"]="只重写这一句，省略姓名地名，不断言结果、环境或游客行为。"
+    if isinstance(attempt.evidence, Meaning) and attempt.status == "SUBMITTED":
+        # No inference about speech, message delivery or formal evidence.
+        line = "文字释义提示：一耐耐路，指只剩一点路，并非精确距离。"
+        if not risks(ctx,c,line,"character"):
+            return line
     raise HTTPException(503,"反馈未通过校验或服务不可用，请重试")
 
 

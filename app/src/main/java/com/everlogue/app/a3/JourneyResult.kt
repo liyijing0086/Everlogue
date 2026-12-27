@@ -79,6 +79,9 @@ internal fun drawJourney(lines: List<String>, photo: Bitmap?): Bitmap {
 
 @Composable
 internal fun JourneyResult(vm:A3ViewModel,card:JSONObject,history:Boolean=false) {
+    val unified=!history && vm.tour?.optJSONObject("card")===card
+    val currentPhoto=if(unified)vm.tourPhoto else vm.cardPhoto
+    val currentWriting=if(unified)vm.tourWriting else vm.cardWriting
     val s=card.optJSONObject("summary")
     if(s==null) { card.strings("recap").forEach { Text(it) }; return }
     val context=LocalContext.current
@@ -109,10 +112,10 @@ internal fun JourneyResult(vm:A3ViewModel,card:JSONObject,history:Boolean=false)
     Button({preview=!preview}) { Text(if(preview) "收起故事卡" else "预览故事卡") }
     if(!preview) return
     Row { Checkbox(show,{show=it},enabled=!saving); Text("公开互动经历和寄语") }
-    if(!history && vm.cardPhoto!=null) Row { Checkbox(photo,{photo=it},enabled=!saving); Text("公开本次照片") }
-    if(!history && vm.cardWriting.isNotBlank()) Row { Checkbox(writing,{writing=it},enabled=!saving); Text("公开创作摘录，替换寄语") }
+    if(!history && currentPhoto!=null) Row { Checkbox(photo,{photo=it},enabled=!saving); Text("公开本次照片") }
+    if(!history && currentWriting.isNotBlank()) Row { Checkbox(writing,{writing=it},enabled=!saving); Text("公开创作摘录，替换寄语") }
     Text("仅当前预览生效。已导出的图片无法撤回。")
-    val trip=if(history) card.words("trip") else vm.t1?.words("tripId").orEmpty()
+    val trip=if(history) card.words("trip") else if(unified) vm.tourId else vm.t1?.words("tripId").orEmpty()
     val options=remember(vm.shelf.revision,trip){vm.shelf.rows("item").filter { usable(it,trip) || (it.words("trip").isBlank() && it.optBoolean("card") && it.optBoolean("local")) }}
     var choice by remember { mutableStateOf("") }
     options.forEach { row ->
@@ -127,7 +130,7 @@ internal fun JourneyResult(vm:A3ViewModel,card:JSONObject,history:Boolean=false)
         value=withContext(Dispatchers.IO){vm.shelf.image(item)}
     } }
     val bitmap=remember(s,show,photo,writing,item,selected) {
-        drawJourney(cardLines(s,show,item?.words("text") ?: if(writing) vm.cardWriting else ""),if(item?.optBoolean("photo")==true) selected else if(photo) vm.cardPhoto else null)
+        drawJourney(cardLines(s,show,item?.words("text") ?: if(writing) currentWriting else ""),if(item?.optBoolean("photo")==true) selected else if(photo) currentPhoto else null)
     }
     if (item?.optBoolean("photo")==true && selected==null) Text("收藏照片尚未载入或已丢失，当前仅显示文字。")
     Image(bitmap.asImageBitmap(),"故事卡预览",Modifier.fillMaxWidth())

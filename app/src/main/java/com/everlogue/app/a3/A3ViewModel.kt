@@ -56,6 +56,82 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         private set
     private var retryAction: (() -> Unit)? = null
 
+    private val tourPrefs=app.getSharedPreferences("tour-v1",Application.MODE_PRIVATE)
+    var tourId by mutableStateOf(tourPrefs.getString("active","").orEmpty())
+        private set
+    var tour by mutableStateOf<JSONObject?>(null)
+        private set
+    var tourMenu by mutableStateOf<JSONObject?>(null)
+        private set
+    var official by mutableStateOf<JSONObject?>(null)
+        private set
+    var tourPhoto by mutableStateOf<android.graphics.Bitmap?>(null)
+    var tourWriting by mutableStateOf("")
+    fun loadTours()=run({ tourMenu=it }) {request("/a4/tour/menu")}
+    fun leaveTour() {
+        if(busy) return
+        tourPrefs.edit().remove("active").apply()
+        testDrafts.keys.removeAll { it.startsWith(tourId) }
+        tourId=""
+        tour=null
+        observation=null
+        tourPhoto=null
+        tourWriting=""
+        official=null
+        error=""
+        canRetry=false
+        retryAction=null
+    }
+    fun officialPreview(q:JSONObject) {
+        official=null
+        val data=JSONObject(q.toString())
+        data.remove("preference")
+        data.put("startTime",java.time.OffsetDateTime.now(java.time.ZoneOffset.ofHours(8))
+            .withHour(data.getInt("hour")).withMinute(0).withSecond(0).withNano(0)
+            .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX")))
+        data.remove("hour")
+        run({official=it}) {request("/a4/v2/preview",data)}
+    }
+    fun operate(op:String, setup:JSONObject?=null, attempt:JSONObject?=null, text:String="",
+                image:android.graphics.Bitmap?=null, writing:String?=null) {
+        if(busy) return
+        fun id()=java.util.UUID.randomUUID().toString().replace("-","")
+        val trip=if(op=="plan") id() else tourId
+        val old=tour?.optJSONObject("card")?.optJSONObject("binding")
+        val body=JSONObject().put("trip",trip).put("command",attempt?.words("submissionId") ?: id())
+            .put("op",op).put("version",tour?.optInt("version")?:0)
+            .put("setup",setup).put("attempt",attempt).put("text",text)
+        run({result ->
+            if(result.words("trip")==trip && (op=="plan" || tourId==trip) &&
+                (op=="plan" || result.optInt("version") >= (tour?.optInt("version")?:0))) {
+                if(op=="plan") {
+                    tourPhoto=null
+                    tourWriting=""
+                    observation=null
+                    official=null
+                }
+                tourId=trip
+                if(result.words("phase")!="end") tourPrefs.edit().putString("active",trip).apply()
+                if(attempt?.words("status")=="SUBMITTED"){
+                    if(image!=null) tourPhoto=image
+                    if(writing!=null) tourWriting=writing
+                }
+                if(op=="forget"){tourWriting=""; tourPhoto=null}
+                val current=result.optJSONObject("card")?.optJSONObject("binding")
+                if(old!=null && old.words("taskInstanceId")!=current?.words("taskInstanceId")){
+                    val key=trip+old.words("taskInstanceId")
+                    testDrafts.keys.removeAll { it.startsWith(key) }
+                    observation=null
+                }
+                if(result.words("phase")=="end") {
+                    shelf.archive(trip,result.getJSONObject("card"))
+                    tourPrefs.edit().remove("active").apply()
+                }
+                tour=result
+            }
+        }) { request("/a4/tour/action",body) }
+    }
+
     internal fun request(path: String, body: JSONObject? = null): JSONObject {
         val con = URL(if (path.startsWith("/a4/")) host.removeSuffix("/a3") + path else host + path).openConnection() as HttpURLConnection
         if (path.startsWith("/a4/")) con.setRequestProperty("X-A4-Session", session)
@@ -77,7 +153,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
             val result = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
                 ?.let { runCatching { JSONObject(it) }.getOrNull() }
             if (status !in 200..299 || result == null) throw A3HttpError(status,
-                result?.optString("detail").orEmpty().ifBlank { "服务暂不可用（HTTP $status）" }
+                if(result?.optString("code")=="DATA_NOT_READY") "DATA_NOT_READY · 正式景区尚未发布，未切换旅程。" else result?.optString("detail").orEmpty().ifBlank { "服务暂不可用（HTTP $status）" }
             )
             return result
         } finally {

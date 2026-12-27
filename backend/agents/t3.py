@@ -117,7 +117,8 @@ class Production:
     def generate(self, state, schema, data):
         stage = state["stage"]
         data["feedback"] = [dict(type=e.conflictType, field=e.violatedConstraint,
-                                 fix={"NPC_SCOPE": "删去人名，用他、她或对方指代。",
+                                 fix={"NPC": "npcId 必须逐字符照抄 template.npcId，不填人物姓名、玩家编号或空字符串。",
+                                        "NPC_SCOPE": "删去人名，用他、她或对方指代。",
                                       "LOCATION": "去掉地名，只围绕当前章节的行动写。",
                                       "UNSUPPORTED_OBSERVATION": "去掉现场断言，改为设想或询问。"
                                       }.get(e.conflictType, e.repairAdvice),
@@ -184,6 +185,8 @@ class Production:
         ctx, stage = s["context"], s["stage"]
         c = ctx.chapters[s["index"]]
         data = dict(role=ctx.role, theme=ctx.theme, motif=ctx.story, budget=ctx.budget)
+        if s["plan"].get("tour"):
+            data["授权旁白摘要，不代表确认事实"]=s["plan"].get("priorNotes",[])
         if stage in ("arc", "repair"):
             data["style"] = "章节目标、衔接和引导一律省略人名与地名。只用你和对方指代人物。"
             chapters = ctx.chapters if stage == "arc" else [c]
@@ -191,6 +194,16 @@ class Production:
             if stage == "arc":
                 data["template"] = dict(thread="不含谜底的意象", chapters=[template(x) for x in chapters])
                 return self.generate(s, Arc, data)
+            if s["plan"].get("tour") and s["attempts"] >= 2:
+                # Rebuild only this beat from its original bindings. review() still
+                # checks the complete arc, including IDs, materials and disclosure.
+                raw = template(c)
+                raw.update(goal="从本站材料里辨认一处值得追问的细节",
+                           transition="带着尚未解开的疑问，换一个角度再看。")
+                for task, action in zip(raw["tasks"], c.actions, strict=True):
+                    task["guide"] = action["action"] if not risks(ctx,c,action["action"]) else "请按下方任务说明选择你的回应。"
+                self.trace.append(dict(node="repair",fallback="bound_beat",index=s["index"]))
+                return {"draft": Beat.model_validate(raw)}
             data.update(thread=s["arc"].thread, template=template(c))
             return self.generate(s, Beat, data)
         data.update(thread=s["arc"].thread, localGoal=s["arc"].chapters[s["index"]].goal,
@@ -214,6 +227,9 @@ class Production:
                     player=ctx.role["displayName"], place=c.name, mode=c.mode, known=allowed,
                     shared=public, invitation=[dict(goal=a["goal"], action=a["action"]) for a in c.actions],
                     template=dict(npcId=who, line="角色回应", factIds=[], choiceIds=[], completedIds=[]))
+        data["style"] = ("npcId 字段严格复制 template.npcId。对白只用我、你称呼，省略人物姓名、官衔、年代与地名。"
+                         "只围绕本站动作提问，不猜测你已持有物品，不照抄字段或编号。"
+                         "若为跨时代的文字或题刻，只以文字寄语发问，不写当面相遇。")
         return self.generate(s, Speech, data)
 
     def review(self, s):
@@ -244,6 +260,17 @@ class Production:
         else:
             errors = check_copy(ctx, c, draft)
         self.trace[-1].update(conflicts=[e.model_dump() for e in errors], accepted=not errors)
+        if errors and stage == "character" and s["attempts"] >= 2 and s.get("plan", {}).get("tour"):
+            # An invalid line never becomes dialogue. Retain the validated opening and
+            # validate a question with no claims or disclosures under the same rules.
+            line = ("我愿先留一个疑问，等读过这里的材料，再决定如何落笔。"
+                    if c.mode == "SELF_MEMORY" else
+                    "读到这里，你最想追问哪一句？不妨先留个疑问，等有了依据再下判断。")
+            safe = Speech(npcId=c.voice["characterId"], line=line,
+                          factIds=[], choiceIds=[], completedIds=[])
+            if not check_copy(ctx,c,safe):
+                self.trace[-1]["fallback"]="checked_question"
+                return dict(stage="done", speech=safe, attempts=0, errors=[])
         if errors:
             same = changes.get("index", idx) == idx
             changes.update(errors=errors, attempts=s["attempts"] + 1 if same else 1)
