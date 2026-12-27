@@ -11,9 +11,9 @@ $sdk = if ($env:ANDROID_HOME -and (Test-Path -LiteralPath "$env:ANDROID_HOME\pla
 } else {
     "$env:LOCALAPPDATA\Android\Sdk"
 }
-$servicePort = if ($Joint) { 8004 } else { 8001 }
+$servicePort = if ($Joint -and $env:EVERLOGUE_A8 -eq '1') { 8008 } elseif ($Joint -and $env:EVERLOGUE_A7 -eq '1') { 8007 } elseif ($Joint) { 8004 } else { 8001 }
 $entry = if ($Joint) { 'backend.joint_api:app' } else { 'backend.a3_api:app' }
-$mode = if ($Joint) { 'A4 T1' } else { 'A3.5' }
+$mode = if ($servicePort -eq 8008) { 'A8' } elseif ($Joint) { 'A4 T1' } else { 'A3.5' }
 $url = "http://127.0.0.1:$servicePort/a3/catalog"
 
 if ($Stop) {

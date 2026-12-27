@@ -62,16 +62,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val demo by lazy { AppGraph.demoTrip(this) }
         setContent {
-            var legacy by rememberSaveable { mutableStateOf(!BuildConfig.DEBUG) }
+            var legacy by rememberSaveable { mutableStateOf(false) }
             if (!legacy) {
                 val prototype: A3ViewModel = viewModel()
-                A3Screen(prototype) { legacy = true }
+                EverlogueTheme { com.everlogue.app.a3.Core(prototype) { legacy = true } }
                 return@setContent
             }
             val vm: TripViewModel = viewModel(factory = object : androidx.lifecycle.ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = TripViewModel(demo) as T
             })
+            androidx.activity.compose.BackHandler { legacy = false }
             EverlogueTheme { TripScreen(vm) }
         }
     }

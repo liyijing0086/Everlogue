@@ -35,7 +35,12 @@ internal fun copyPicture(context: Context, source: Uri): File {
     require(options.outWidth > 0 && options.outHeight > 0) { "无法读取这张图片。" }
     var sample = 1
     while (maxOf(options.outWidth, options.outHeight) / sample > 1800) sample *= 2
-    val bitmap = resolver.openInputStream(source)?.use {
+    val bitmap = if (android.os.Build.VERSION.SDK_INT >= 28) {
+        android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(resolver,source)) { decoder,_,_ ->
+            decoder.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+            decoder.setTargetSampleSize(sample)
+        }
+    } else resolver.openInputStream(source)?.use {
         BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
     } ?: error("无法解码图片。")
     val file = File.createTempFile("a3-preview-", ".jpg", context.cacheDir)
@@ -169,6 +174,10 @@ internal fun copyPicture(context: Context, source: Uri): File {
     }
     val observedRecorder by rememberUpdatedState(recorder)
     val stopActive by rememberUpdatedState<(Boolean) -> Unit>(::stopRecording)
+    val visible=JourneyVisible.current
+    androidx.compose.runtime.LaunchedEffect(visible) {
+        if(!visible && observedRecorder!=null) stopActive(false)
+    }
     DisposableEffect(owner, key) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP && observedRecorder != null) stopActive(false)
@@ -238,6 +247,7 @@ internal fun copyPicture(context: Context, source: Uri): File {
             }
             if (!photo) {
                 val player = remember(asset) { android.media.MediaPlayer() }
+                androidx.compose.runtime.LaunchedEffect(visible) { if(!visible) runCatching { player.reset() } }
                 androidx.compose.runtime.DisposableEffect(player) { onDispose { player.release() } }
                 OutlinedButton({
                     try {

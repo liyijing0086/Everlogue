@@ -5,6 +5,7 @@ from fastapi.exceptions import RequestValidationError
 
 from backend.api.correlation import correlate, validation_issue
 from backend.api.adjustment import router as adjustment_router
+from backend.agents.bag import router as bag_router
 from backend.a3_api import build_app
 from backend.api.health import router as health_router
 from backend.agents.a45_api import router as narrative_router
@@ -14,6 +15,7 @@ from backend.api.replan import router as replan_router
 
 app = build_app(joint=True)
 app.middleware("http")(correlate)
+app.include_router(bag_router)
 app.include_router(t1_router)
 app.include_router(adjustment_router)
 app.include_router(narrative_router)
@@ -33,3 +35,30 @@ async def invalid(request, exc):
     if request.url.path in ("/plan", "/replan"):
         return await invalid_request(request, exc)
     return await _a3_invalid(request, exc)
+
+
+# Explicit opt-in, fixed synthetic context only. Never override the production plan source.
+import os
+if os.getenv("EVERLOGUE_A6_DEMO") == "1":
+    from pathlib import Path
+    from backend.api.adjustment import Adjustment, adjust, intent_parser
+    from backend.api.plan import PlanSource
+    from backend.api.replan import RepairContext, _demo_context
+
+    @app.post("/a4/a6/adjust")
+    def rehearse(body: Adjustment):
+        fixtures = Path(__file__).parent / "tests" / "fixtures"
+        sample = RepairContext.model_validate_json((fixtures / "a6-state.json").read_bytes())
+        token = _demo_context.set(sample)
+        try:
+            return adjust(body, PlanSource(fixtures / "a6", "fixture_lake"), intent_parser, None)
+        finally:
+            _demo_context.reset(token)
+
+if os.getenv("EVERLOGUE_A7") == "1":
+    from backend.agents.a7 import router as live_router
+    app.include_router(live_router)
+
+if os.getenv("EVERLOGUE_A8") == "1":
+    from backend.agents.a8 import router as tour_router
+    app.include_router(tour_router)

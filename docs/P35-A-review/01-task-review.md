@@ -1,0 +1,1443 @@
+# 01-task-review
+
+P3.5 V1.0 · c8f9a74 · A 侧建议，未联合签收。原始规则与校验值见[结构化结果](01-task-review.json)。
+
+## task_span
+
+- **taskId**　task_span
+- **name**　断处在哪里
+- **taskType**　OBSERVE
+- **placeId**　duanqiao
+- **npcId**　xiao_qing
+- **eventIds**　["event_span"]
+- **storyIds**　["bridge_meeting"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　duanqiao_k1 桥在堤头、duanqiao_k2 雪残桥断、duanqiao_k3 南北水面
+- **goal**　从宽阔岸路找桥与堤相接的一段，描述颜色或遮挡造成的断续
+- **candidate**　仅验本站现场观察，不接受转述。核验对象：桥堤的实际轮廓
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　观察记录
+- **options**　["堤桥相接处", "桥面明暗"]
+- **evidence**　option,explanation
+- **targetFields**　现场依据,观察说明
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　现场描述一处堤桥色差或遮挡
+- **invalid**　桥名释义不能证明目击
+- **decline**　无雪也可只读桥名，不补景；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_span": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_span": {"requires": [], "onlyAfterReceipt": ["fact_span"]}}
+- **forbidden**　不得越事件授予；桥名释义不能证明目击
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　桥名释义不能证明目击
+- **revision**　现场描述一处堤桥色差或遮挡
+
+## task_token
+
+- **taskId**　task_token
+- **name**　两件信物
+- **taskType**　CLUE
+- **placeId**　duanqiao
+- **npcId**　xiao_qing
+- **eventIds**　["event_token", "event_bridge"]
+- **storyIds**　["bridge_meeting"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　duanqiao_k4 金钗识人、duanqiao_k5 春雨借伞
+- **goal**　对照授权的同一传说摘记，分清金钗引出相识还是伞促成再见
+- **candidate**　核对来源编号、摘记与所选线索，保留版本差异。核验对象：传说中的信物用途。须核读 duanqiao_k4 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　线索选择及解释
+- **options**　["金钗", "伞"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,option,摘记
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证
+- **invalid**　单选伞不能证明读过金钗，更非现场相助
+- **decline**　没有摘记就不确认物主；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_token->task_escort"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_token": ["scholar", "painter", "messenger", "bai_suzhen"], "event_bridge": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_token": {"requires": [], "onlyAfterReceipt": ["fact_token", "read_duanqiao_k4"]}, "event_bridge": {"requires": [["fact_token", "fact_escort"]], "onlyAfterReceipt": ["fact_bridge"]}}
+- **forbidden**　不得越事件授予；单选伞不能证明读过金钗，更非现场相助
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　单选伞不能证明读过金钗，更非现场相助
+- **revision**　金钗引用k4说明相识，伞引用k5说明借还；另验k4才发共享读证
+
+## task_escort
+
+- **taskId**　task_escort
+- **name**　同行的分寸
+- **taskType**　DIALOGUE
+- **placeId**　duanqiao
+- **npcId**　xiao_qing
+- **eventIds**　["event_escort", "event_bridge"]
+- **storyIds**　["bridge_meeting"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　duanqiao_k4 金钗识人、duanqiao_k6 断桥再见
+- **goal**　围绕一件同行者愿意公开的小事自由追问，先征询能否提到第三人
+- **candidate**　记录实际回应和可披露范围，不代答。核验对象：本次实际获准的转述范围。须核读 duanqiao_k4 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　提问
+- **options**　["信物描述", "初遇和重逢的差别"]
+- **evidence**　option,explanation
+- **targetFields**　问题,真实答复,披露范围
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　记录被询问者答复、对象、可转内容和有效期
+- **invalid**　听闻或追问不等于已获授权
+- **decline**　未答复即守密；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_escort->task_token"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_escort": ["scholar", "painter", "messenger", "bai_suzhen"], "event_bridge": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_escort": {"requires": [], "onlyAfterReceipt": ["fact_escort", "read_duanqiao_k4"]}, "event_bridge": {"requires": [["fact_token", "fact_escort"]], "onlyAfterReceipt": ["fact_bridge"]}}
+- **forbidden**　不得越事件授予；听闻或追问不等于已获授权
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　听闻或追问不等于已获授权
+- **revision**　记录被询问者答复、对象、可转内容和有效期
+
+## task_guard
+
+- **taskId**　task_guard
+- **name**　守口还是开口
+- **taskType**　CHOICE
+- **placeId**　duanqiao
+- **npcId**　xiao_qing
+- **eventIds**　["event_guard"]
+- **storyIds**　["green_white"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　duanqiao_k6 断桥再见
+- **goal**　从只说自己所见、询问本人、暂缓三种处理里说明取舍
+- **candidate**　仅接受本人确认的有效选项。核验对象：游客选择的披露范围
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　对照与理由
+- **options**　["只说自己所见", "询问本人", "暂缓"]
+- **evidence**　option,explanation
+- **targetFields**　option,reason,来源
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　确认只说所见、征询或暂缓及披露范围
+- **invalid**　暂缓不等于存在未寄信件
+- **decline**　不改变任何授权；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_guard": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_guard": {"requires": [], "onlyAfterReceipt": ["fact_guard"]}}
+- **forbidden**　不得越事件授予；暂缓不等于存在未寄信件
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　暂缓不等于存在未寄信件
+- **revision**　确认只说所见、征询或暂缓及披露范围
+
+## task_gate
+
+- **taskId**　task_gate
+- **name**　没有城楼的城门
+- **taskType**　CLUE
+- **placeId**　qingbo_gate
+- **npcId**　xu_xian
+- **eventIds**　["event_gate"]
+- **storyIds**　["between_worlds"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　qingbo_gate_k1 早先水门、qingbo_gate_k4 门去名留、qingbo_gate_k2 暗门旧称
+- **goal**　在公开标志或注明来源的地名资料中找旧城门线索，注明证据来自哪里
+- **candidate**　核对来源编号、摘记与所选线索，保留版本差异。核验对象：旧门与现址的区别
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　线索选择及解释
+- **options**　["地名标志", "位置说明"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,option,摘记
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　标出旧称与今址的区别并选择标志或地名来源
+- **invalid**　不得凭旧门名定位
+- **decline**　留下未定位的旧称；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_gate": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_gate": {"requires": [], "onlyAfterReceipt": ["fact_gate"]}}
+- **forbidden**　不得越事件授予；不得凭旧门名定位
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不得凭旧门名定位
+- **revision**　标出旧称与今址的区别并选择标志或地名来源
+
+## task_address
+
+- **taskId**　task_address
+- **name**　两封不同的信
+- **taskType**　READ
+- **placeId**　qingbo_gate
+- **npcId**　xu_xian
+- **eventIds**　["event_address", "event_medicine"]
+- **storyIds**　["between_worlds"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　qingbo_gate_k5 地址异文
+- **goal**　比对话本与京剧的地址，给每个地名标明版本与人物
+- **candidate**　核对材料编号与摘记出处。核验对象：版本与收信人的对应。须核读 qingbo_gate_k5 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　阅读摘记
+- **options**　["地址异文"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,摘记,理解
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　分列话本箭桥与京剧清波门外及各自所指
+- **invalid**　不能拼成同一送信地址
+- **decline**　暂扣信件；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_address->task_rumor"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_address": ["scholar", "painter", "messenger", "bai_suzhen"], "event_medicine": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_address": {"requires": [], "onlyAfterReceipt": ["fact_address", "read_qingbo_gate_k5"]}, "event_medicine": {"requires": [["fact_address", "fact_rumor"]], "onlyAfterReceipt": ["fact_medicine"]}}
+- **forbidden**　不得越事件授予；不能拼成同一送信地址
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不能拼成同一送信地址
+- **revision**　分列话本箭桥与京剧清波门外及各自所指
+
+## task_rumor
+
+- **taskId**　task_rumor
+- **name**　问清谁说的
+- **taskType**　DIALOGUE
+- **placeId**　qingbo_gate
+- **npcId**　xu_xian
+- **eventIds**　["event_rumor", "event_medicine"]
+- **storyIds**　["between_worlds"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　qingbo_gate_k5 地址异文、qingbo_gate_k6 病后疑心
+- **goal**　区分本人担忧与旁人说法，围绕出处追问一次，可接受拒答
+- **candidate**　记录实际回应和可披露范围，不代答。核验对象：对话中实际给出的来源或拒答。须核读 qingbo_gate_k5 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　提问
+- **options**　["不同版本的称呼", "疑问来自谁"]
+- **evidence**　option,explanation
+- **targetFields**　问题,真实答复,披露范围
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　记录实际答复来源或明确拒答，核读地址单列
+- **invalid**　未回答不能登记为本人证实
+- **decline**　不把沉默当承认；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_rumor->task_address"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_rumor": ["scholar", "painter", "messenger", "bai_suzhen"], "event_medicine": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_rumor": {"requires": [], "onlyAfterReceipt": ["fact_rumor", "read_qingbo_gate_k5"]}, "event_medicine": {"requires": [["fact_address", "fact_rumor"]], "onlyAfterReceipt": ["fact_medicine"]}}
+- **forbidden**　不得越事件授予；未回答不能登记为本人证实
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　未回答不能登记为本人证实
+- **revision**　记录实际答复来源或明确拒答，核读地址单列
+
+## task_trust
+
+- **taskId**　task_trust
+- **name**　近在一耐耐路
+- **taskType**　DIALECT_TEXT
+- **placeId**　qingbo_gate
+- **npcId**　xu_xian
+- **eventIds**　["event_trust"]
+- **storyIds**　["bridge_meeting"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　qingbo_gate_k3 柴担进城
+- **goal**　选读杭州话表示路近的短句，辨认安慰与准确距离的差别，再决定是否转达
+- **candidate**　核对 hz_close 释义与独立转达选择，不推断发音或送达。核验对象：对口语的理解与传递选择
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　释义及转述选择
+- **options**　["只剩一点路", "还要走很远", "精确的一里路"]
+- **evidence**　option,response
+- **targetFields**　phraseId,释义,意向
+- **gap**　仅A侧建议字段，缺正式TaskResult；文字不转音频
+- **minimum**　验hz_close释义只剩一点路，再独立存转达意向
+- **invalid**　“一里”错误，意向绝非送达，免录音
+- **decline**　改用普通话说明不确定；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_trust": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_trust": {"requires": [["read_duanqiao_k4"]], "onlyAfterReceipt": ["fact_trust"]}}
+- **forbidden**　不得越事件授予；“一里”错误，意向绝非送达，免录音
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE
+- **reason**　“一里”错误，意向绝非送达，免录音
+- **revision**　验hz_close释义只剩一点路，再独立存转达意向
+
+## task_silhouette
+
+- **taskId**　task_silhouette
+- **name**　塔影入框
+- **taskType**　PHOTO
+- **placeId**　leifeng_pagoda
+- **npcId**　bai_suzhen
+- **eventIds**　["event_silhouette"]
+- **storyIds**　["sunset_vow"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　leifeng_pagoda_k1 旧塔别称、leifeng_pagoda_k4 斜照入景
+- **goal**　在许可的公共远观处拍摄或导入本趟无人景图，选塔身或天际为主景
+- **candidate**　内容建议：本趟可读的授权风景图及一个允许的主景标签，待 B 验收
+- **componentReady**　true
+- **formalType**　PhotoResult
+- **currentRuleSource**　taskLinks.adjudication / tasks.completion
+- **interaction**　A3 摄影与视觉分析
+- **options**　["塔身", "天际"]
+- **evidence**　localRef,option,tagId,jpeg?
+- **targetFields**　assetId,sceneryTagId
+- **gap**　需登记本趟媒体，tagId映射sceneryTagId，视觉与到访另验
+- **minimum**　绑定本趟可读授权照片及塔身或天际标签
+- **invalid**　标签不证明拍到雷峰塔
+- **decline**　不拍就不记照片；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_silhouette": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_silhouette": {"requires": [], "onlyAfterReceipt": ["fact_silhouette"]}}
+- **forbidden**　不得越事件授予；标签不证明拍到雷峰塔
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　标签不证明拍到雷峰塔
+- **revision**　绑定本趟可读授权照片及塔身或天际标签
+
+## task_brick
+
+- **taskId**　task_brick
+- **name**　旧塔和今天
+- **taskType**　READ
+- **placeId**　leifeng_pagoda
+- **npcId**　bai_suzhen
+- **eventIds**　["event_brick"]
+- **storyIds**　["sunset_vow"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　leifeng_pagoda_k2 木檐与塔芯、leifeng_pagoda_k3 塔倒之日
+- **goal**　在带年代的资料中排木檐损毁、旧塔倒塌与重建，不触砖石
+- **candidate**　核对材料编号与摘记出处。核验对象：塔史先后
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　阅读摘记
+- **options**　["木檐与塔芯", "塔倒之日"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,摘记,理解
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　提交木檐损毁、1924年旧塔倒塌、后重建的有序序列
+- **invalid**　仅引一条资料不能完成排序
+- **decline**　不指认构件年代；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_brick": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_brick": {"requires": [], "onlyAfterReceipt": ["fact_brick"]}}
+- **forbidden**　不得越事件授予；仅引一条资料不能完成排序
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　仅引一条资料不能完成排序
+- **revision**　提交木檐损毁、1924年旧塔倒塌、后重建的有序序列
+
+## task_version
+
+- **taskId**　task_version
+- **name**　另一种收场
+- **taskType**　CHOICE
+- **placeId**　leifeng_pagoda
+- **npcId**　bai_suzhen
+- **eventIds**　["event_version"]
+- **storyIds**　["between_worlds"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　leifeng_pagoda_k5 塔下故事、leifeng_pagoda_k6 另一种结尾
+- **goal**　分辨镇塔与重聚分别属于哪一版，选择保留一个讲法或并列两说
+- **candidate**　仅接受本人确认的有效选项。核验对象：采用的版本标记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　对照与理由
+- **options**　["保留镇塔讲法", "保留重聚讲法", "并列两说"]
+- **evidence**　option,explanation
+- **targetFields**　option,reason,来源
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　分别标出镇塔和重聚的版本后任选或并列
+- **invalid**　有效选项无法排除混编
+- **decline**　维持未选版本；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_version": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_version": {"requires": [["fact_gate", "read_qingbo_gate_k5"]], "onlyAfterReceipt": ["fact_version"]}}
+- **forbidden**　不得越事件授予；有效选项无法排除混编
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　有效选项无法排除混编
+- **revision**　分别标出镇塔和重聚的版本后任选或并列
+
+## task_wish
+
+- **taskId**　task_wish
+- **name**　塔外一愿
+- **taskType**　WRITE
+- **placeId**　leifeng_pagoda
+- **npcId**　bai_suzhen
+- **eventIds**　["event_wish"]
+- **storyIds**　["bridge_meeting"]
+- **roleIds**　["scholar", "painter", "messenger", "bai_suzhen"]
+- **materials**　leifeng_pagoda_k4 斜照入景、leifeng_pagoda_k5 塔下故事
+- **goal**　写一件自己愿意承担的事，决定是否让同伴知道
+- **candidate**　核对本人确认、来源及授权范围，私密内容不外传。核验对象：仅本人愿望及可见范围
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　私密创作与授权
+- **options**　["天际线", "叙述来源"]
+- **evidence**　origin,length,text?
+- **targetFields**　origin,length,本人确认,授权对象
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　本人本地确认愿望已写并单独选择披露对象，允许全关
+- **invalid**　字数非意愿，不得强传或当履约
+- **decline**　不要求许愿；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_wish": ["scholar", "painter", "messenger", "bai_suzhen"]}
+- **conditionalEffects**　{"event_wish": {"requires": [["fact_trust"]], "onlyAfterReceipt": ["fact_wish"]}}
+- **forbidden**　不得越事件授予；字数非意愿，不得强传或当履约
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE
+- **reason**　字数非意愿，不得强传或当履约
+- **revision**　本人本地确认愿望已写并单独选择披露对象，允许全关
+
+## task_inscription
+
+- **taskId**　task_inscription
+- **name**　门堂各有名
+- **taskType**　OBSERVE
+- **placeId**　wansong_academy
+- **npcId**　liang_shanbo
+- **eventIds**　["event_inscription"]
+- **storyIds**　["classmates"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　wansong_academy_k1 书院三用、wansong_academy_k2 门堂殿
+- **goal**　从开放区读一处建筑标识，描述它怎样提示用途
+- **candidate**　仅验本站现场观察，不接受转述。核验对象：实际读到的名称
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　观察记录
+- **options**　["空间用途", "建筑名"]
+- **evidence**　option,explanation
+- **targetFields**　现场依据,观察说明
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　开放区读出一处标识并解释用途
+- **invalid**　资料中的堂名不能冒充目读
+- **decline**　不猜堂名；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_inscription": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_inscription": {"requires": [], "onlyAfterReceipt": ["fact_inscription"]}}
+- **forbidden**　不得越事件授予；资料中的堂名不能冒充目读
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　资料中的堂名不能冒充目读
+- **revision**　开放区读出一处标识并解释用途
+
+## task_peer
+
+- **taskId**　task_peer
+- **name**　同读不同意
+- **taskType**　DIALOGUE
+- **placeId**　wansong_academy
+- **npcId**　liang_shanbo
+- **eventIds**　["event_peer", "event_school"]
+- **storyIds**　["classmates"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　wansong_academy_k3 三载同窗、wansong_academy_k5 口耳相承
+- **goal**　就同窗故事中求学与陪伴何者更重要交换看法，追问对方理由
+- **candidate**　记录实际回应和可披露范围，不代答。核验对象：双方明确表达的理解。须核读 wansong_academy_k3 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　提问
+- **options**　["传说说明", "讲述者"]
+- **evidence**　option,explanation
+- **targetFields**　问题,真实答复,披露范围
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　双方各表达求学或陪伴理由并确认共同点
+- **invalid**　提问或有回复不代表达成共识
+- **decline**　保留单方理解；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_peer->task_page"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_peer": ["scholar", "painter", "messenger"], "event_school": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_peer": {"requires": [], "onlyAfterReceipt": ["fact_peer", "read_wansong_academy_k3"]}, "event_school": {"requires": [["fact_peer", "fact_page"]], "onlyAfterReceipt": ["fact_school"]}}
+- **forbidden**　不得越事件授予；提问或有回复不代表达成共识
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　提问或有回复不代表达成共识
+- **revision**　双方各表达求学或陪伴理由并确认共同点
+
+## task_page
+
+- **taskId**　task_page
+- **name**　把缺页放回去
+- **taskType**　CLUE
+- **placeId**　wansong_academy
+- **npcId**　liang_shanbo
+- **eventIds**　["event_page", "event_school"]
+- **storyIds**　["classmates"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　wansong_academy_k3 三载同窗、wansong_academy_k4 同题异曲
+- **goal**　把书院传说、改编作品两张文字卡分别归类，写明缺少哪一类依据
+- **candidate**　核对来源编号、摘记与所选线索，保留版本差异。核验对象：证据类别和缺口。须核读 wansong_academy_k3 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　线索选择及解释
+- **options**　["传说说明", "表达媒介"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,option,摘记
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　标明传说与改编两类并指出缺少的证明
+- **invalid**　两张卡不构成历史实证
+- **decline**　保留待校页；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_page->task_peer"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_page": ["scholar", "painter", "messenger"], "event_school": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_page": {"requires": [], "onlyAfterReceipt": ["fact_page", "read_wansong_academy_k3"]}, "event_school": {"requires": [["fact_peer", "fact_page"]], "onlyAfterReceipt": ["fact_school"]}}
+- **forbidden**　不得越事件授予；两张卡不构成历史实证
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　两张卡不构成历史实证
+- **revision**　标明传说与改编两类并指出缺少的证明
+
+## task_mark
+
+- **taskId**　task_mark
+- **name**　只有你认得的符号
+- **taskType**　WRITE
+- **placeId**　wansong_academy
+- **npcId**　liang_shanbo
+- **eventIds**　["event_mark"]
+- **storyIds**　["classmates"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　wansong_academy_k2 门堂殿
+- **goal**　借一处堂名的字形拟一个虚构记号，决定是否附解释，不在实物书写
+- **candidate**　核对本人确认、来源及授权范围，私密内容不外传。核验对象：创作记号及分享意愿
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　私密创作与授权
+- **options**　["建筑名"]
+- **evidence**　origin,length,text?
+- **targetFields**　origin,length,本人确认,授权对象
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　原创记号注明所借堂名字形和解释意愿
+- **invalid**　虚构标记不能证明旧识
+- **decline**　不生成记号；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_mark": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_mark": {"requires": [["read_wansong_academy_k3"]], "onlyAfterReceipt": ["fact_mark"]}}
+- **forbidden**　不得越事件授予；虚构标记不能证明旧识
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　虚构标记不能证明旧识
+- **revision**　原创记号注明所借堂名字形和解释意愿
+
+## task_hint
+
+- **taskId**　task_hint
+- **name**　短桥与长话
+- **taskType**　CHOICE
+- **placeId**　long_bridge
+- **npcId**　zhu_yingtai
+- **eventIds**　["event_hint"]
+- **storyIds**　["farewell"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　long_bridge_k2 送别场景、long_bridge_k3 十八的讲法
+- **goal**　把相送的反复理解为惜别、犹豫或未知，给出所依据的细节
+- **candidate**　仅接受本人确认的有效选项。核验对象：对比喻的个人解释。须核读 long_bridge_k2 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　对照与理由
+- **options**　["惜别", "犹豫", "未知"]
+- **evidence**　option,explanation
+- **targetFields**　option,reason,来源
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　选惜别、犹豫或未知并给出相送细节
+- **invalid**　比喻不能确认对方心意
+- **decline**　保留多义；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_hint->task_say_it"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_hint": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_hint": {"requires": [], "onlyAfterReceipt": ["fact_hint", "read_long_bridge_k2"]}}
+- **forbidden**　不得越事件授予；比喻不能确认对方心意
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　比喻不能确认对方心意
+- **revision**　选惜别、犹豫或未知并给出相送细节
+
+## task_reflection
+
+- **taskId**　task_reflection
+- **name**　倒影的边界
+- **taskType**　PHOTO
+- **placeId**　long_bridge
+- **npcId**　zhu_yingtai
+- **eventIds**　["event_reflection"]
+- **storyIds**　["farewell"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　long_bridge_k4 桥畔有亭、long_bridge_k5 影与塔
+- **goal**　从允许拍摄的平地取一张本趟无人水景，选择清晰轮廓或水纹作重点
+- **candidate**　内容建议：本趟可读的授权风景图及一个允许的主景标签，待 B 验收
+- **componentReady**　true
+- **formalType**　PhotoResult
+- **currentRuleSource**　taskLinks.adjudication / tasks.completion
+- **interaction**　A3 摄影与视觉分析
+- **options**　["轮廓", "水纹"]
+- **evidence**　localRef,option,tagId,jpeg?
+- **targetFields**　assetId,sceneryTagId
+- **gap**　需登记本趟媒体，tagId映射sceneryTagId，视觉与到访另验
+- **minimum**　本趟无人水景和轮廓或水纹标签
+- **invalid**　自选水纹不能推出有塔影
+- **decline**　无图不补倒影；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_reflection": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_reflection": {"requires": [], "onlyAfterReceipt": ["fact_reflection"]}}
+- **forbidden**　不得越事件授予；自选水纹不能推出有塔影
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　自选水纹不能推出有塔影
+- **revision**　本趟无人水景和轮廓或水纹标签
+
+## task_say_it
+
+- **taskId**　task_say_it
+- **name**　把暗示说直
+- **taskType**　DIALOGUE
+- **placeId**　long_bridge
+- **npcId**　zhu_yingtai
+- **eventIds**　["event_say_it"]
+- **storyIds**　["farewell"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　long_bridge_k2 送别场景、long_bridge_k3 十八的讲法
+- **goal**　请送行人澄清一个借景说法，也允许保留比喻
+- **candidate**　记录实际回应和可披露范围，不代答。核验对象：被明确解释的部分。须核读 long_bridge_k2 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　提问
+- **options**　["岸路延伸", "反复意象"]
+- **evidence**　option,explanation
+- **targetFields**　问题,真实答复,披露范围
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　记录送行人实际解释或保留比喻的回应
+- **invalid**　保留比喻不等于表白
+- **decline**　未回应就不判心意；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_say_it->task_hint"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_say_it": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_say_it": {"requires": [], "onlyAfterReceipt": ["fact_say_it", "read_long_bridge_k2"]}}
+- **forbidden**　不得越事件授予；保留比喻不等于表白
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　保留比喻不等于表白
+- **revision**　记录送行人实际解释或保留比喻的回应
+
+## task_butterfly
+
+- **taskId**　task_butterfly
+- **name**　离别的写法
+- **taskType**　WRITE
+- **placeId**　long_bridge
+- **npcId**　zhu_yingtai
+- **eventIds**　["event_butterfly"]
+- **storyIds**　["butterfly"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　long_bridge_k6 蝶的讲述
+- **goal**　借化蝶意象写一句留别，明确写给自己还是交给对方
+- **candidate**　核对本人确认、来源及授权范围，私密内容不外传。核验对象：寄语和寄送意愿
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　私密创作与授权
+- **options**　["蝶意象"]
+- **evidence**　origin,length,text?
+- **targetFields**　origin,length,本人确认,授权对象
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　原创留别并区分自留、拟交给对方
+- **invalid**　寄送意愿不能等于收悉
+- **decline**　允许无言分别；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_butterfly": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_butterfly": {"requires": [], "onlyAfterReceipt": ["fact_butterfly"]}}
+- **forbidden**　不得越事件授予；寄送意愿不能等于收悉
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　寄送意愿不能等于收悉
+- **revision**　原创留别并区分自留、拟交给对方
+
+## task_weather
+
+- **taskId**　task_weather
+- **name**　雨晴两相宜
+- **taskType**　READ
+- **placeId**　sudi
+- **npcId**　su_shi
+- **eventIds**　["event_weather"]
+- **storyIds**　["lake_friends"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi"]
+- **materials**　sudi_k2 晴雨皆宜、sudi_k3 雨中会友
+- **goal**　对照两首湖上诗的题目，分辨天气与访友线索
+- **candidate**　核对材料编号与摘记出处。核验对象：一项有出处的诗意。须核读 sudi_k2 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　阅读摘记
+- **options**　["晴雨皆宜", "雨中会友"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,摘记,理解
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　两首诗各对应天气或访友依据
+- **invalid**　不得由诗推今日天气
+- **decline**　不引用未读诗；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_weather->task_poem"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_weather": ["scholar", "painter", "messenger", "su_shi"]}
+- **conditionalEffects**　{"event_weather": {"requires": [], "onlyAfterReceipt": ["fact_weather", "read_sudi_k2"]}}
+- **forbidden**　不得越事件授予；不得由诗推今日天气
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不得由诗推今日天气
+- **revision**　两首诗各对应天气或访友依据
+
+## task_lake_frame
+
+- **taskId**　task_lake_frame
+- **name**　水与堤如何分幅
+- **taskType**　PHOTO
+- **placeId**　sudi
+- **npcId**　su_shi
+- **eventIds**　["event_lake_frame", "event_shore"]
+- **storyIds**　["dredge_lake"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi"]
+- **materials**　sudi_k5 长堤分水
+- **goal**　在许可退让区拍摄或导入本趟无人湖景，选水面或堤线为主景
+- **candidate**　内容建议：本趟可读的授权风景图及一个允许的主景标签，待 B 验收
+- **componentReady**　true
+- **formalType**　PhotoResult
+- **currentRuleSource**　taskLinks.adjudication / tasks.completion
+- **interaction**　A3 摄影与视觉分析
+- **options**　["水面", "堤线"]
+- **evidence**　localRef,option,tagId,jpeg?
+- **targetFields**　assetId,sceneryTagId
+- **gap**　需登记本趟媒体，tagId映射sceneryTagId，视觉与到访另验
+- **minimum**　可读授权湖景及水面或堤线标签
+- **invalid**　取景不证明水利功效
+- **decline**　不用图像结论；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_lake_frame": ["scholar", "painter", "messenger", "su_shi"], "event_shore": ["scholar", "painter", "messenger", "su_shi"]}
+- **conditionalEffects**　{"event_lake_frame": {"requires": [], "onlyAfterReceipt": ["fact_lake_frame"]}, "event_shore": {"requires": [["fact_channel"]], "onlyAfterReceipt": ["fact_shore"]}}
+- **forbidden**　不得越事件授予；取景不证明水利功效
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　取景不证明水利功效
+- **revision**　可读授权湖景及水面或堤线标签
+
+## task_channel
+
+- **taskId**　task_channel
+- **name**　堤下的路
+- **taskType**　OBSERVE
+- **placeId**　sudi
+- **npcId**　su_shi
+- **eventIds**　["event_channel"]
+- **storyIds**　["dredge_lake"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi", "yue_fei"]
+- **materials**　sudi_k4 疏浚成堤、sudi_k5 长堤分水
+- **goal**　在安全处看堤线、水域与通行关系，分开描述可见现象和工程资料
+- **candidate**　仅验本站现场观察，不接受转述。核验对象：观察记录及不能确定的水路
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　观察记录
+- **options**　["堤岸延伸", "远岸宽窄"]
+- **evidence**　option,explanation
+- **targetFields**　现场依据,观察说明
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　记一处可见水堤关系和一项未知水路
+- **invalid**　不由外观推出工程原理
+- **decline**　保留水路未知；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_channel": ["scholar", "painter", "messenger", "su_shi"]}
+- **conditionalEffects**　{"event_channel": {"requires": [], "onlyAfterReceipt": ["fact_channel"]}}
+- **forbidden**　不得越事件授予；不由外观推出工程原理
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不由外观推出工程原理
+- **revision**　记一处可见水堤关系和一项未知水路
+
+## task_poem
+
+- **taskId**　task_poem
+- **name**　一行赠答
+- **taskType**　WRITE
+- **placeId**　sudi
+- **npcId**　su_shi
+- **eventIds**　["event_poem", "event_shore"]
+- **storyIds**　["dredge_lake", "lake_friends"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi"]
+- **materials**　sudi_k2 晴雨皆宜、sudi_k3 雨中会友
+- **goal**　写下自己的湖景短句并标明原创，选择给友人还是给未来读者
+- **candidate**　核对本人确认、来源及授权范围，私密内容不外传。核验对象：原创文字和目标读者。须核读 sudi_k2 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　私密创作与授权
+- **options**　["天色", "诗题"]
+- **evidence**　origin,length,text?
+- **targetFields**　origin,length,本人确认,授权对象
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　本人原创短句标记友人或未来读者
+- **invalid**　选择读者不能推出等候回音
+- **decline**　不替游客作诗；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_poem->task_weather"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_poem": ["scholar", "painter", "messenger", "su_shi"], "event_shore": ["scholar", "painter", "messenger", "su_shi"]}
+- **conditionalEffects**　{"event_poem": {"requires": [], "onlyAfterReceipt": ["fact_poem", "read_sudi_k2"]}, "event_shore": {"requires": [["fact_channel"]], "onlyAfterReceipt": ["fact_shore"]}}
+- **forbidden**　不得越事件授予；选择读者不能推出等候回音
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　选择读者不能推出等候回音
+- **revision**　本人原创短句标记友人或未来读者
+
+## task_branch
+
+- **taskId**　task_branch
+- **name**　枝间看水
+- **taskType**　OBSERVE
+- **placeId**　crane_pavilion
+- **npcId**　lin_bu
+- **eventIds**　["event_branch"]
+- **storyIds**　["seek_hermit"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi"]
+- **materials**　crane_pavilion_k2 梅影入诗、crane_pavilion_k3 岸边梅树
+- **goal**　不靠近树木，从公开步道找一段枝间空隙，无梅也可描述遮挡
+- **candidate**　仅验本站现场观察，不接受转述。核验对象：视野内的疏密
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　观察记录
+- **options**　["枝间空隙", "树枝轮廓"]
+- **evidence**　option,explanation
+- **targetFields**　现场依据,观察说明
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　报告公开步道所见枝间空隙或遮挡
+- **invalid**　不把梅诗当作花讯
+- **decline**　不补花讯；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_branch": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_branch": {"requires": [], "onlyAfterReceipt": ["fact_branch"]}}
+- **forbidden**　不得越事件授予；不把梅诗当作花讯
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不把梅诗当作花讯
+- **revision**　报告公开步道所见枝间空隙或遮挡
+
+## task_listen
+
+- **taskId**　task_listen
+- **name**　容一刻安静
+- **taskType**　LISTEN
+- **placeId**　crane_pavilion
+- **npcId**　lin_bu
+- **eventIds**　["event_listen"]
+- **storyIds**　["seek_hermit"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　crane_pavilion_k1 隐居孤山、crane_pavilion_k4 以鹤传讯
+- **goal**　在允许停驻处静听片刻，用文字辨环境声与静默，不录人声
+- **candidate**　仅记录实际听感，不推断声源身份。核验对象：听感或不可分辨。须核读 crane_pavilion_k4 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　听后记录
+- **options**　["山居环境", "亭名"]
+- **evidence**　option,explanation
+- **targetFields**　本站听感或无法分辨
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　记录当下听感或不可辨，另验鹤讯资料
+- **invalid**　计时或听逸闻不能证明听到鹤声，不要求录音
+- **decline**　可直接离开；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_listen->task_visit"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_listen": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_listen": {"requires": [], "onlyAfterReceipt": ["fact_listen", "read_crane_pavilion_k4"]}}
+- **forbidden**　不得越事件授予；计时或听逸闻不能证明听到鹤声，不要求录音
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　计时或听逸闻不能证明听到鹤声，不要求录音
+- **revision**　记录当下听感或不可辨，另验鹤讯资料
+
+## task_visit
+
+- **taskId**　task_visit
+- **name**　有客不必惊鹤
+- **taskType**　CHOICE
+- **placeId**　crane_pavilion
+- **npcId**　lin_bu
+- **eventIds**　["event_visit"]
+- **storyIds**　["seek_hermit"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi"]
+- **materials**　crane_pavilion_k4 以鹤传讯
+- **goal**　读放鹤传讯逸闻后选择留字、静候或不打扰
+- **candidate**　仅接受本人确认的有效选项。核验对象：访客的处置。须核读 crane_pavilion_k4 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　对照与理由
+- **options**　["留字", "静候", "不打扰"]
+- **evidence**　option,explanation
+- **targetFields**　option,reason,来源
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　读放鹤逸闻后确认留字、静候或不打扰
+- **invalid**　不打扰也是有效决定，不是已传讯
+- **decline**　默认不打扰；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_visit->task_listen"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_visit": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_visit": {"requires": [], "onlyAfterReceipt": ["fact_visit", "read_crane_pavilion_k4"]}}
+- **forbidden**　不得越事件授予；不打扰也是有效决定，不是已传讯
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE
+- **reason**　不打扰也是有效决定，不是已传讯
+- **revision**　读放鹤逸闻后确认留字、静候或不打扰
+
+## task_scroll
+
+- **taskId**　task_scroll
+- **name**　隔卷和答
+- **taskType**　WRITE
+- **placeId**　crane_pavilion
+- **npcId**　lin_bu
+- **eventIds**　["event_scroll"]
+- **storyIds**　["across_scroll"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi"]
+- **materials**　crane_pavilion_k5 卷后和诗、crane_pavilion_k6 章法留白
+- **goal**　在页面上区分原作者和后来的回应者，再另写自己的读后一句
+- **candidate**　核对本人确认、来源及授权范围，私密内容不外传。核验对象：作者归属与新题记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　私密创作与授权
+- **options**　["题跋作者", "书影中的字距"]
+- **evidence**　origin,length,text?
+- **targetFields**　origin,length,本人确认,授权对象
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　分列原作和后人回应，再标原创题记
+- **invalid**　作者与回应者不能跨代面谈
+- **decline**　只存已核作者；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_scroll": ["scholar", "painter", "messenger", "su_shi"]}
+- **conditionalEffects**　{"event_scroll": {"requires": [], "onlyAfterReceipt": ["fact_scroll"]}}
+- **forbidden**　不得越事件授予；作者与回应者不能跨代面谈
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　作者与回应者不能跨代面谈
+- **revision**　分列原作和后人回应，再标原创题记
+
+## task_wall
+
+- **taskId**　task_wall
+- **name**　一字之别
+- **taskType**　READ
+- **placeId**　yue_temple
+- **npcId**　yue_fei
+- **eventIds**　["event_wall"]
+- **storyIds**　["loyalty"]
+- **roleIds**　["scholar", "painter", "messenger", "yue_fei", "su_shi"]
+- **materials**　yue_temple_k5 尽忠与精忠
+- **goal**　静读照壁或公开释文，对比尽与精，分别标出出处
+- **candidate**　核对材料编号与摘记出处。核验对象：字样对应的证据层。须核读 yue_temple_k5 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　阅读摘记
+- **options**　["尽忠与精忠"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,摘记,理解
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　对照背字尽忠与手书精忠，分列来源
+- **invalid**　不能把释文当现场见碑
+- **decline**　待核字样；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_wall->task_attribution"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_wall": ["scholar", "painter", "messenger", "yue_fei"]}
+- **conditionalEffects**　{"event_wall": {"requires": [], "onlyAfterReceipt": ["fact_wall", "read_yue_temple_k5"]}}
+- **forbidden**　不得越事件授予；不能把释文当现场见碑
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不能把释文当现场见碑
+- **revision**　对照背字尽忠与手书精忠，分列来源
+
+## task_chronicle
+
+- **taskId**　task_chronicle
+- **name**　墓与庙谁在先
+- **taskType**　CLUE
+- **placeId**　yue_temple
+- **npcId**　yue_fei
+- **eventIds**　["event_chronicle"]
+- **storyIds**　["loyalty"]
+- **roleIds**　["scholar", "painter", "messenger", "yue_fei"]
+- **materials**　yue_temple_k2 改葬、yue_temple_k3 先墓后庙
+- **goal**　依据资料给改葬与建庙排序，指出两者的时间差异
+- **candidate**　核对来源编号、摘记与所选线索，保留版本差异。核验对象：两个有据的时间节点
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　线索选择及解释
+- **options**　["纪年", "建庙年代"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,option,摘记
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　两个来源分别对应先改葬后建庙
+- **invalid**　不能把纪念时间当生卒时间
+- **decline**　不推测先后；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_chronicle": ["scholar", "painter", "messenger", "yue_fei"]}
+- **conditionalEffects**　{"event_chronicle": {"requires": [], "onlyAfterReceipt": ["fact_chronicle"]}}
+- **forbidden**　不得越事件授予；不能把纪念时间当生卒时间
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不能把纪念时间当生卒时间
+- **revision**　两个来源分别对应先改葬后建庙
+
+## task_attribution
+
+- **taskId**　task_attribution
+- **name**　谁在讲述
+- **taskType**　CHOICE
+- **placeId**　yue_temple
+- **npcId**　yue_fei
+- **eventIds**　["event_attribution"]
+- **storyIds**　["loyalty"]
+- **roleIds**　["scholar", "painter", "messenger", "yue_fei", "su_shi"]
+- **materials**　yue_temple_k4 空间分区、yue_temple_k5 尽忠与精忠
+- **goal**　从生平、史书转引、后人题写中选出当前文字的性质
+- **candidate**　仅接受本人确认的有效选项。核验对象：已核来源类型。须核读 yue_temple_k5 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　对照与理由
+- **options**　["生平", "史书转引", "后人题写"]
+- **evidence**　option,explanation
+- **targetFields**　option,reason,来源
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　来源选项绑定当前文字与出处
+- **invalid**　分类有效不代表归属正确
+- **decline**　不引未核文字；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_attribution->task_wall"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_attribution": ["scholar", "painter", "messenger", "yue_fei"]}
+- **conditionalEffects**　{"event_attribution": {"requires": [], "onlyAfterReceipt": ["fact_attribution", "read_yue_temple_k5"]}}
+- **forbidden**　不得越事件授予；分类有效不代表归属正确
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　分类有效不代表归属正确
+- **revision**　来源选项绑定当前文字与出处
+
+## task_resolve
+
+- **taskId**　task_resolve
+- **name**　守护的对象
+- **taskType**　WRITE
+- **placeId**　yue_temple
+- **npcId**　yue_fei
+- **eventIds**　["event_resolve"]
+- **storyIds**　["loyalty"]
+- **roleIds**　["scholar", "painter", "messenger", "yue_fei", "su_shi"]
+- **materials**　yue_temple_k1 南宋将领、yue_temple_k6 保护沿革
+- **goal**　静写自己想守护的人或事，区分个人感想与将军事迹
+- **candidate**　核对本人确认、来源及授权范围，私密内容不外传。核验对象：个人志愿
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　私密创作与授权
+- **options**　["祠墓位置", "保护说明"]
+- **evidence**　origin,length,text?
+- **targetFields**　origin,length,本人确认,授权对象
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　本人确认个人守护意愿与史料分开
+- **invalid**　不让岳飞代答或背书
+- **decline**　允许静默；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_resolve": ["scholar", "painter", "messenger", "yue_fei"]}
+- **conditionalEffects**　{"event_resolve": {"requires": [["fact_chronicle", "read_yue_temple_k5"]], "onlyAfterReceipt": ["fact_resolve"]}}
+- **forbidden**　不得越事件授予；不让岳飞代答或背书
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不让岳飞代答或背书
+- **revision**　本人确认个人守护意愿与史料分开
+
+## task_lime
+
+- **taskId**　task_lime
+- **name**　读石灰的比喻
+- **taskType**　READ
+- **placeId**　yu_shrine
+- **npcId**　yu_qian
+- **eventIds**　["event_lime"]
+- **storyIds**　["clear_conscience"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　yu_shrine_k3 石灰寄志
+- **goal**　读作品概要，指出清白和石灰之间的比喻，不补写原句
+- **candidate**　核对材料编号与摘记出处。核验对象：自述的比喻理解。须核读 yu_shrine_k3 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　阅读摘记
+- **options**　["石灰寄志"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,摘记,理解
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　据作品梗概解释清白与石灰的联系
+- **invalid**　不凭印象补诗句
+- **decline**　不解释未读诗；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　["task_lime->task_hand"]
+- **compensationPolicy**　无强制补做；仅同站另行核读
+- **roleByEvent**　{"event_lime": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_lime": {"requires": [], "onlyAfterReceipt": ["fact_lime", "read_yu_shrine_k3"]}}
+- **forbidden**　不得越事件授予；不凭印象补诗句
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不凭印象补诗句
+- **revision**　据作品梗概解释清白与石灰的联系
+
+## task_defense
+
+- **taskId**　task_defense
+- **name**　危局中的决定
+- **taskType**　CLUE
+- **placeId**　yu_shrine
+- **npcId**　yu_qian
+- **eventIds**　["event_defense"]
+- **storyIds**　["clear_conscience"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi", "yue_fei"]
+- **materials**　yu_shrine_k1 钱塘人、yu_shrine_k2 守城抉择
+- **goal**　从事件说明中区分危局、反对南迁和守城行动
+- **candidate**　核对来源编号、摘记与所选线索，保留版本差异。核验对象：经材料支持的行动
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　线索选择及解释
+- **options**　["名与字", "事迹顺序"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,option,摘记
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　以依据区分危局、反对南迁与守城
+- **invalid**　不由赞词推断具体行动
+- **decline**　缺证就不排年表；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_defense": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_defense": {"requires": [], "onlyAfterReceipt": ["fact_defense"]}}
+- **forbidden**　不得越事件授予；不由赞词推断具体行动
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不由赞词推断具体行动
+- **revision**　以依据区分危局、反对南迁与守城
+
+## task_hand
+
+- **taskId**　task_hand
+- **name**　作者与书者
+- **taskType**　CHOICE
+- **placeId**　yu_shrine
+- **npcId**　yu_qian
+- **eventIds**　["event_hand"]
+- **storyIds**　["clear_conscience"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi", "yue_fei"]
+- **materials**　yu_shrine_k3 石灰寄志、yu_shrine_k6 后人书诗
+- **goal**　根据可读资料标出诗作者、后世书者或尚难判定
+- **candidate**　仅接受本人确认的有效选项。核验对象：确认的题署层次。须核读 yu_shrine_k3 并核对摘记
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　对照与理由
+- **options**　["诗作者", "后世书者", "尚难判定"]
+- **evidence**　option,explanation
+- **targetFields**　option,reason,来源
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　依资料选诗作者、后书者或无法确认
+- **invalid**　不可把后书当真迹
+- **decline**　保留未知；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_hand": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_hand": {"requires": [], "onlyAfterReceipt": ["fact_hand", "read_yu_shrine_k3"]}}
+- **forbidden**　不得越事件授予；不可把后书当真迹
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　不可把后书当真迹
+- **revision**　依资料选诗作者、后书者或无法确认
+
+## task_inherit
+
+- **taskId**　task_inherit
+- **name**　一件清白小事
+- **taskType**　WRITE
+- **placeId**　yu_shrine
+- **npcId**　yu_qian
+- **eventIds**　["event_inherit"]
+- **storyIds**　["clear_conscience"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　yu_shrine_k2 守城抉择、yu_shrine_k3 石灰寄志、yu_shrine_k4 旌功旧名
+- **goal**　静写今日能做到的一件公正小事，标为尚未实行
+- **candidate**　核对本人确认、来源及授权范围，私密内容不外传。核验对象：一条未来计划
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　私密创作与授权
+- **options**　["事迹顺序", "诗与物"]
+- **evidence**　origin,length,text?
+- **targetFields**　origin,length,本人确认,授权对象
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　本人自愿确认一项尚未实行的公正计划
+- **invalid**　不得记为已实践
+- **decline**　不代写承诺；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_inherit": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_inherit": {"requires": [["fact_defense", "read_yu_shrine_k3"]], "onlyAfterReceipt": ["fact_inherit"]}}
+- **forbidden**　不得越事件授予；不得记为已实践
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE
+- **reason**　不得记为已实践
+- **revision**　本人自愿确认一项尚未实行的公正计划
+
+## task_byline
+
+- **taskId**　task_byline
+- **name**　女侠的自号
+- **taskType**　READ
+- **placeId**　qiu_jin_tomb
+- **npcId**　qiu_jin
+- **eventIds**　["event_byline"]
+- **storyIds**　["mirror_lake"]
+- **roleIds**　["scholar", "painter", "messenger"]
+- **materials**　qiu_jin_tomb_k1 女侠之号、qiu_jin_tomb_k3 报纸与读者
+- **goal**　静读名号与刊名，分别标人物自称和出版物
+- **candidate**　核对材料编号与摘记出处。核验对象：可核的名字与刊物
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　阅读摘记
+- **options**　["女侠之号", "报纸与读者"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,摘记,理解
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　分别核对自称与刊名并标来源
+- **invalid**　刊物不等于笔名
+- **decline**　不猜署名；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_byline": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_byline": {"requires": [], "onlyAfterReceipt": ["fact_byline"]}}
+- **forbidden**　不得越事件授予；刊物不等于笔名
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　刊物不等于笔名
+- **revision**　分别核对自称与刊名并标来源
+
+## task_years
+
+- **taskId**　task_years
+- **name**　把年代放回去
+- **taskType**　CLUE
+- **placeId**　qiu_jin_tomb
+- **npcId**　qiu_jin
+- **eventIds**　["event_years"]
+- **storyIds**　["mirror_lake"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi", "yue_fei"]
+- **materials**　qiu_jin_tomb_k2 留学与结社、qiu_jin_tomb_k5 绍兴与西泠
+- **goal**　比对留学和绍兴经历，区分活动地与纪念地
+- **candidate**　核对来源编号、摘记与所选线索，保留版本差异。核验对象：地点与行动对应
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　线索选择及解释
+- **options**　["年代", "两地分工"]
+- **evidence**　option,explanation
+- **targetFields**　materialId,option,摘记
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　分开留学、绍兴活动与西泠纪念
+- **invalid**　纪念地点不能替代活动地点
+- **decline**　不补足缺年；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_years": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_years": {"requires": [], "onlyAfterReceipt": ["fact_years"]}}
+- **forbidden**　不得越事件授予；纪念地点不能替代活动地点
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　APPROVE_WITH_CONDITIONS
+- **reason**　纪念地点不能替代活动地点
+- **revision**　分开留学、绍兴活动与西泠纪念
+
+## task_friend
+
+- **taskId**　task_friend
+- **name**　身后的回声
+- **taskType**　CHOICE
+- **placeId**　qiu_jin_tomb
+- **npcId**　qiu_jin
+- **eventIds**　["event_friend", "event_memory"]
+- **storyIds**　["mirror_lake"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi", "yue_fei"]
+- **materials**　qiu_jin_tomb_k4 友人相助、qiu_jin_tomb_k6 一九三九年的纪念
+- **goal**　在友人营葬和后人纪念中选一种，说明谁在何时回应
+- **candidate**　仅接受本人确认的有效选项。核验对象：所选见证及主体
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　对照与理由
+- **options**　["友人营葬", "后人纪念"]
+- **evidence**　option,explanation
+- **targetFields**　option,reason,来源
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　明确友人营葬或后人纪念的主体和时代
+- **invalid**　仅选见证类别不足以定年
+- **decline**　保留未选；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_friend": ["scholar", "painter", "messenger"], "event_memory": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_friend": {"requires": [], "onlyAfterReceipt": ["fact_friend"]}, "event_memory": {"requires": [["fact_friend", "fact_reader"]], "onlyAfterReceipt": ["fact_memory"]}}
+- **forbidden**　不得越事件授予；仅选见证类别不足以定年
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　仅选见证类别不足以定年
+- **revision**　明确友人营葬或后人纪念的主体和时代
+
+## task_reader
+
+- **taskId**　task_reader
+- **name**　写给下一位读者
+- **taskType**　WRITE
+- **placeId**　qiu_jin_tomb
+- **npcId**　qiu_jin
+- **eventIds**　["event_reader", "event_memory"]
+- **storyIds**　["mirror_lake"]
+- **roleIds**　["scholar", "painter", "messenger", "su_shi", "yue_fei"]
+- **materials**　qiu_jin_tomb_k3 报纸与读者、qiu_jin_tomb_k6 一九三九年的纪念
+- **goal**　以今天读者身份写下愿意传递的事实和自己的感想，分两行
+- **candidate**　核对本人确认、来源及授权范围，私密内容不外传。核验对象：带出处的个人寄语
+- **componentReady**　false
+- **formalType**　null
+- **currentRuleSource**　taskLinks.adjudication / interactions.completion
+- **interaction**　私密创作与授权
+- **options**　["刊名", "后世评价"]
+- **evidence**　origin,length,text?
+- **targetFields**　origin,length,本人确认,授权对象
+- **gap**　仅A侧建议字段，缺正式TaskResult；不可用练习回执晋级
+- **minimum**　分开当代寄语和有据事实，原文留本地
+- **invalid**　不得由创作授权推出允许公开史料摘记
+- **decline**　不在墓地留下实物；保留拒绝，不发原事实
+- **skip**　保留跳过，不记到访，依赖项重算
+- **compensation**　[]
+- **compensationPolicy**　无定向替代，按依赖重算或保留未决
+- **roleByEvent**　{"event_reader": ["scholar", "painter", "messenger"], "event_memory": ["scholar", "painter", "messenger"]}
+- **conditionalEffects**　{"event_reader": {"requires": [], "onlyAfterReceipt": ["fact_reader"]}, "event_memory": {"requires": [["fact_friend", "fact_reader"]], "onlyAfterReceipt": ["fact_memory"]}}
+- **forbidden**　不得越事件授予；不得由创作授权推出允许公开史料摘记
+- **ai**　可选反馈，不作裁决
+- **privacy**　本机、AI、NPC、卡片、分享逐项授权
+- **review**　REVISE
+- **reason**　不得由创作授权推出允许公开史料摘记
+- **revision**　分开当代寄语和有据事实，原文留本地

@@ -1,0 +1,403 @@
+{
+  "source": "SYNTHETIC",
+  "route": {
+    "stops": [
+      {
+        "stopId": "stop_0",
+        "placeId": "p0",
+        "tasks": [
+          {
+            "taskInstanceId": "item_0",
+            "taskId": "photo",
+            "eventId": "event_0"
+          }
+        ]
+      },
+      {
+        "stopId": "stop_1",
+        "placeId": "p1",
+        "tasks": [
+          {
+            "taskInstanceId": "item_1",
+            "taskId": "photo",
+            "eventId": "event_1"
+          },
+          {
+            "taskInstanceId": "item_2",
+            "taskId": "photo",
+            "eventId": "event_2"
+          }
+        ]
+      },
+      {
+        "stopId": "stop_2",
+        "placeId": "p2",
+        "tasks": [
+          {
+            "taskInstanceId": "item_3",
+            "taskId": "photo",
+            "eventId": "event_3"
+          }
+        ]
+      },
+      {
+        "stopId": "stop_3",
+        "placeId": "p3",
+        "tasks": [
+          {
+            "taskInstanceId": "item_4",
+            "taskId": "photo",
+            "eventId": "event_4"
+          }
+        ]
+      }
+    ]
+  },
+  "before": {
+    "opening": "你站在水岸，手指搭在取景框上，迟迟没有按下。朋友的信里说，同一片水，有人看见的是晴，有人看见的是雨。你低头看信纸，纸边被水汽洇得微卷。湖面平静，天光落在水上，碎成深浅不一的色块。你试着把镜头对准远处，又移回近岸。取景框里，水纹把倒影切成两半，一半亮，一半暗。你想起信里那句没写完的话，忽然觉得，也许该先决定自己要留下哪一层。",
+    "line": "取景人，你站在水岸边，镜头里是湖面倒影。传说里，雪落湖面时倒影最静。你想先框住哪一处——近岸的水纹，还是远处的水天交界？",
+    "chapters": 4,
+    "trace": [
+      {
+        "node": "planner"
+      },
+      {
+        "node": "culture"
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "usage": {
+          "prompt_tokens": 1120,
+          "completion_tokens": 765,
+          "total_tokens": 1885,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 864
+        },
+        "status": "ok",
+        "ms": 7318,
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "usage": {
+          "prompt_tokens": 593,
+          "completion_tokens": 271,
+          "total_tokens": 864,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 337
+        },
+        "status": "ok",
+        "ms": 7129,
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "usage": {
+          "prompt_tokens": 530,
+          "completion_tokens": 74,
+          "total_tokens": 604,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 274
+        },
+        "status": "ok",
+        "ms": 3990,
+        "accepted": true
+      }
+    ]
+  },
+  "after": {
+    "opening": "你站在柳湾水边，把取景框举到眼前。水面平缓，倒影随波轻晃，像一幅未干的画。你想起朋友信里的话：同一片水，能不能留下两种不同的记忆？你曾听同行人讲过柳湾的旧事，说雪落时湖面会映出另一番光景，可那只是传说，你尚未亲见。此刻你手中的取景框，既可以框住眼前的水色，也可以试着框住心里听来的画面。你调整焦距，水纹在镜头里慢慢清晰，又慢慢散开。你忽然意识到，取景不只是对准风景，也是对准自己此刻愿意相信什么。",
+    "line": "取景时，湖面像一张未干的底片。你若愿意，可先试拍倒影，再告诉我它更像静还是更像动。",
+    "chapters": 2,
+    "trace": [
+      {
+        "node": "planner"
+      },
+      {
+        "node": "culture"
+      },
+      {
+        "node": "arc",
+        "round": 0,
+        "index": 0,
+        "usage": {
+          "prompt_tokens": 982,
+          "completion_tokens": 479,
+          "total_tokens": 1461,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 598
+        },
+        "status": "ok",
+        "ms": 6138,
+        "accepted": true
+      },
+      {
+        "node": "opening",
+        "round": 0,
+        "index": 0,
+        "usage": {
+          "prompt_tokens": 629,
+          "completion_tokens": 299,
+          "total_tokens": 928,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 373
+        },
+        "status": "ok",
+        "ms": 5743,
+        "accepted": true
+      },
+      {
+        "node": "character",
+        "round": 0,
+        "index": 0,
+        "usage": {
+          "prompt_tokens": 530,
+          "completion_tokens": 58,
+          "total_tokens": 588,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 274
+        },
+        "status": "ok",
+        "ms": 4918,
+        "accepted": true
+      }
+    ]
+  },
+  "candidate": {
+    "proposalId": "repair_909f9024c0a34df4a6e95c87e282a526",
+    "base": {
+      "schemaVersion": "p0.4-draft",
+      "scenePackId": "fixture_lake",
+      "scenePackVersion": 1,
+      "tripId": "repair-demo",
+      "planVersion": 2,
+      "stateVersion": 7
+    },
+    "operation": "REPLAN",
+    "preview": {
+      "summary": "剩余 2 站，跳过 1 站，另调整 1 项任务，预计 25 分钟，比原余程减少 5 分钟。确认后生效。",
+      "totalMinutes": 25,
+      "placeIdsInOrder": [
+        "p1",
+        "p3"
+      ]
+    },
+    "remainingRoute": {
+      "stops": [
+        {
+          "stopId": "stop_ecf410dfc2f04dacba2f900b45cfbca8",
+          "placeId": "p1",
+          "tasks": [
+            {
+              "taskInstanceId": "item_ac49a8d7eb5a444c97ca0f816e000a1d",
+              "taskId": "photo",
+              "eventId": "event_2"
+            }
+          ]
+        },
+        {
+          "stopId": "stop_3",
+          "placeId": "p3",
+          "tasks": [
+            {
+              "taskInstanceId": "item_e9dfc9a97bb7444a84fecce2a935e7f1",
+              "taskId": "interview",
+              "eventId": "testimony"
+            },
+            {
+              "taskInstanceId": "item_4",
+              "taskId": "photo",
+              "eventId": "event_4"
+            }
+          ]
+        }
+      ]
+    },
+    "reason": "保留原结局和必要选择后果，依次减少站次变化、任务改动、顺序变化与用时。",
+    "projectedFactIds": [
+      "answer",
+      "heard",
+      "link"
+    ],
+    "endingId": "end",
+    "repair": {
+      "status": "OPTIMAL",
+      "before": [
+        {
+          "stopId": "stop_1",
+          "placeId": "p1",
+          "tasks": [
+            {
+              "taskInstanceId": "item_2",
+              "taskId": "photo",
+              "eventId": "event_2"
+            }
+          ]
+        },
+        {
+          "stopId": "stop_2",
+          "placeId": "p2",
+          "tasks": [
+            {
+              "taskInstanceId": "item_3",
+              "taskId": "photo",
+              "eventId": "event_3"
+            }
+          ]
+        },
+        {
+          "stopId": "stop_3",
+          "placeId": "p3",
+          "tasks": [
+            {
+              "taskInstanceId": "item_4",
+              "taskId": "photo",
+              "eventId": "event_4"
+            }
+          ]
+        }
+      ],
+      "originalMinutes": 30,
+      "deltaMinutes": -5,
+      "changes": [
+        {
+          "kind": "REBIND",
+          "source": {
+            "taskInstanceId": "item_2",
+            "taskId": "photo",
+            "eventId": "event_2",
+            "stopId": "stop_1",
+            "placeId": "p1"
+          },
+          "target": {
+            "taskInstanceId": "item_ac49a8d7eb5a444c97ca0f816e000a1d",
+            "taskId": "photo",
+            "eventId": "event_2",
+            "stopId": "stop_ecf410dfc2f04dacba2f900b45cfbca8",
+            "placeId": "p1"
+          },
+          "basis": "event/task place binding"
+        },
+        {
+          "kind": "SUBSTITUTE",
+          "source": {
+            "taskInstanceId": "item_3",
+            "taskId": "photo",
+            "eventId": "event_3",
+            "stopId": "stop_2",
+            "placeId": "p2"
+          },
+          "target": {
+            "taskInstanceId": "item_e9dfc9a97bb7444a84fecce2a935e7f1",
+            "taskId": "interview",
+            "eventId": "testimony",
+            "stopId": "stop_3",
+            "placeId": "p3"
+          },
+          "basis": {
+            "substituteTaskId": "interview",
+            "factIds": [
+              "heard"
+            ],
+            "condition": "trusted witness",
+            "requiresAny": [
+              [
+                "trusted"
+              ]
+            ],
+            "extraMinutes": 2
+          }
+        }
+      ],
+      "droppedTaskInstanceIds": [],
+      "preservedConsequences": {
+        "choice:believe:preserve_trust": [
+          "trusted",
+          "link"
+        ]
+      },
+      "costs": {
+        "changedVisits": 0,
+        "taskEdits": 1,
+        "inversions": 0,
+        "totalMinutes": 25
+      },
+      "stops": [
+        {
+          "stopId": "stop_ecf410dfc2f04dacba2f900b45cfbca8",
+          "placeId": "p1",
+          "walkMinutes": 0,
+          "waitMinutes": 0,
+          "visitMinutes": 5,
+          "taskMinutes": 2,
+          "overlapMinutes": 0,
+          "elapsedMinutes": 7
+        },
+        {
+          "stopId": "stop_3",
+          "placeId": "p3",
+          "walkMinutes": 3,
+          "waitMinutes": 0,
+          "visitMinutes": 5,
+          "taskMinutes": 7,
+          "overlapMinutes": 0,
+          "elapsedMinutes": 22
+        }
+      ],
+      "endPlaceId": "p4",
+      "endWalkMinutes": 3,
+      "terminalOnly": false
+    }
+  },
+  "trace": {
+    "traceId": "e0eddbe534584408bc63f212a93e5b3c",
+    "base": {
+      "schemaVersion": "p0.4-draft",
+      "scenePackId": "fixture_lake",
+      "scenePackVersion": 1,
+      "planVersion": 2,
+      "stateVersion": 7
+    },
+    "writes": 0,
+    "skipStopIds": [
+      "stop_2"
+    ],
+    "remainingMinutes": 30,
+    "gapCount": 2,
+    "calls": [
+      "VALID"
+    ],
+    "intentAttempts": 2,
+    "intentSource": "rule",
+    "stages": [
+      "Supervisor",
+      "Itinerary",
+      "Story",
+      "replan",
+      "Supervisor",
+      "Culture",
+      "Character"
+    ],
+    "proposalId": "repair_909f9024c0a34df4a6e95c87e282a526",
+    "changes": [
+      "REBIND",
+      "SUBSTITUTE"
+    ],
+    "deltaMinutes": -5
+  },
+  "minutes": 42,
+  "names": {
+    "p0": "水岸",
+    "p1": "柳湾",
+    "p2": "石桥",
+    "p3": "湖亭",
+    "p4": "渡口",
+    "p5": "景点"
+  }
+}

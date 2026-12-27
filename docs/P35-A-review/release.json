@@ -1,0 +1,2528 @@
+{
+  "mode": "release",
+  "passed": false,
+  "counts": {
+    "themes": {
+      "target": 3,
+      "actual": 3,
+      "usable": 3,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "playable": {
+      "target": 6,
+      "actual": 6,
+      "usable": 6,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "npcs": {
+      "target": 6,
+      "actual": 10,
+      "usable": 10,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "places": {
+      "target": 6,
+      "actual": 10,
+      "usable": 0,
+      "pending": 10,
+      "invalid": 0,
+      "missing": 0
+    },
+    "cultureNotes": {
+      "target": 60,
+      "actual": 60,
+      "usable": 60,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "stories": {
+      "target": 6,
+      "actual": 15,
+      "usable": 15,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "endingTexts": {
+      "target": 12,
+      "actual": 67,
+      "usable": 67,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "dialects": {
+      "target": 8,
+      "actual": 8,
+      "usable": 8,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "tasks": {
+      "target": 40,
+      "actual": 40,
+      "usable": 0,
+      "pending": 40,
+      "invalid": 0,
+      "missing": 0
+    },
+    "facts": {
+      "target": 30,
+      "actual": 53,
+      "usable": 53,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "events": {
+      "target": 40,
+      "actual": 45,
+      "usable": 0,
+      "pending": 45,
+      "invalid": 0,
+      "missing": 0
+    },
+    "substitutions": {
+      "target": 15,
+      "actual": 15,
+      "usable": 0,
+      "pending": 15,
+      "invalid": 0,
+      "missing": 0
+    },
+    "endingRules": {
+      "target": 12,
+      "actual": 12,
+      "usable": 0,
+      "pending": 12,
+      "invalid": 0,
+      "missing": 0
+    },
+    "walkEdges": {
+      "target": 90,
+      "actual": 90,
+      "usable": 0,
+      "pending": 90,
+      "invalid": 0,
+      "missing": 0
+    },
+    "characters": {
+      "target": null,
+      "actual": 13,
+      "usable": 13,
+      "pending": 0,
+      "invalid": 0,
+      "missing": 0
+    },
+    "assets": {
+      "target": null,
+      "actual": 61,
+      "usable": 0,
+      "pending": 61,
+      "invalid": 0,
+      "missing": 0
+    }
+  },
+  "issues": [
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_west_lake",
+      "field": "[0].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_west_lake",
+      "field": "[1].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_arc",
+      "field": "[2].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_boat",
+      "field": "[3].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_book",
+      "field": "[4].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_button",
+      "field": "[5].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_button_pressed",
+      "field": "[6].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_diamond",
+      "field": "[7].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_down",
+      "field": "[8].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_location",
+      "field": "[9].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_seal",
+      "field": "[10].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_sound_off",
+      "field": "[11].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_sound_on",
+      "field": "[12].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_tagline",
+      "field": "[13].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_title",
+      "field": "[14].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "home_wordmark",
+      "field": "[15].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_back",
+      "field": "[16].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_brush_ring",
+      "field": "[17].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_next",
+      "field": "[18].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_prev",
+      "field": "[19].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_selected",
+      "field": "[20].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_stamp",
+      "field": "[21].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_embroiderer",
+      "field": "[22].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "avatar_embroiderer",
+      "field": "[23].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "name_embroiderer",
+      "field": "[24].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_florist",
+      "field": "[25].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "avatar_florist",
+      "field": "[26].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "name_florist",
+      "field": "[27].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_painter",
+      "field": "[28].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "avatar_painter",
+      "field": "[29].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "name_painter",
+      "field": "[30].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "role_traveler",
+      "field": "[31].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "avatar_traveler",
+      "field": "[32].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "name_traveler",
+      "field": "[33].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "mandarin_greeting",
+      "field": "[34].usage",
+      "reason": "DEBUG_ONLY",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "mandarin_farewell",
+      "field": "[35].usage",
+      "reason": "DEBUG_ONLY",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "demo_dialect_tone",
+      "field": "[36].usage",
+      "reason": "DEBUG_ONLY",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "west_lake_boat",
+      "field": "[37].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "bg_theme_lake",
+      "field": "[38].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "bg_role_lake",
+      "field": "[39].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "theme_lake_header",
+      "field": "[40].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "ic_next_step",
+      "field": "[41].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "ic_parasol",
+      "field": "[42].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "ic_swap_theme",
+      "field": "[43].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "theme_checked",
+      "field": "[44].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "theme_outline",
+      "field": "[45].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "portrait_bai",
+      "field": "[46].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "avatar_bai",
+      "field": "[47].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "name_bai",
+      "field": "[48].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "portrait_qing",
+      "field": "[49].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "avatar_qing",
+      "field": "[50].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "name_qing",
+      "field": "[51].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "portrait_xu",
+      "field": "[52].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "avatar_xu",
+      "field": "[53].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "name_xu",
+      "field": "[54].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "cover_romance",
+      "field": "[55].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "title_romance",
+      "field": "[56].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "cover_friendship",
+      "field": "[57].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "title_friendship",
+      "field": "[58].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "cover_heritage",
+      "field": "[59].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "assets.json",
+      "recordId": "title_heritage",
+      "field": "[60].usage",
+      "reason": "LOCAL",
+      "fix": "发布使用前核权，调试素材不得发布"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao",
+      "field": "[0].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao",
+      "field": "[0].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao",
+      "field": "[0].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate",
+      "field": "[1].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate",
+      "field": "[1].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate",
+      "field": "[1].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda",
+      "field": "[2].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda",
+      "field": "[2].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda",
+      "field": "[2].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy",
+      "field": "[3].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy",
+      "field": "[3].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy",
+      "field": "[3].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge",
+      "field": "[4].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge",
+      "field": "[4].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge",
+      "field": "[4].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi",
+      "field": "[5].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi",
+      "field": "[5].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi",
+      "field": "[5].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion",
+      "field": "[6].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion",
+      "field": "[6].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion",
+      "field": "[6].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple",
+      "field": "[7].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple",
+      "field": "[7].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple",
+      "field": "[7].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine",
+      "field": "[8].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine",
+      "field": "[8].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine",
+      "field": "[8].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb",
+      "field": "[9].coordinateStatus",
+      "reason": "坐标待核",
+      "fix": "核验入口、坐标及半径"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb",
+      "field": "[9].entrance",
+      "reason": "入口未知",
+      "fix": "核实实际步行起止入口"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb",
+      "field": "[9].openingHours",
+      "reason": "没有可计算的时段",
+      "fix": "核实后补充开放窗口"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_span",
+      "field": "[0].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_token",
+      "field": "[1].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_escort",
+      "field": "[2].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_guard",
+      "field": "[3].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_gate",
+      "field": "[4].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_address",
+      "field": "[5].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_rumor",
+      "field": "[6].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_trust",
+      "field": "[7].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_brick",
+      "field": "[8].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_version",
+      "field": "[9].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_wish",
+      "field": "[10].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_inscription",
+      "field": "[11].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_peer",
+      "field": "[12].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_page",
+      "field": "[13].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_mark",
+      "field": "[14].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_hint",
+      "field": "[15].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_say_it",
+      "field": "[16].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_butterfly",
+      "field": "[17].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_weather",
+      "field": "[18].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_channel",
+      "field": "[19].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_poem",
+      "field": "[20].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_branch",
+      "field": "[21].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_listen",
+      "field": "[22].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_visit",
+      "field": "[23].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_scroll",
+      "field": "[24].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_wall",
+      "field": "[25].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_chronicle",
+      "field": "[26].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_attribution",
+      "field": "[27].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_resolve",
+      "field": "[28].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_lime",
+      "field": "[29].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_defense",
+      "field": "[30].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_hand",
+      "field": "[31].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_inherit",
+      "field": "[32].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_byline",
+      "field": "[33].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_years",
+      "field": "[34].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_friend",
+      "field": "[35].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_reader",
+      "field": "[36].integration",
+      "reason": "扩展组件尚未开放正式提交",
+      "fix": "核定成本并接入实例判定"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:qingbo_gate",
+      "field": "[0].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:leifeng_pagoda",
+      "field": "[0].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:wansong_academy",
+      "field": "[0].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:long_bridge",
+      "field": "[0].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:sudi",
+      "field": "[0].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:crane_pavilion",
+      "field": "[0].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:yue_temple",
+      "field": "[0].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:yu_shrine",
+      "field": "[0].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "duanqiao:qiu_jin_tomb",
+      "field": "[0].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:duanqiao",
+      "field": "[1].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:leifeng_pagoda",
+      "field": "[1].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:wansong_academy",
+      "field": "[1].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:long_bridge",
+      "field": "[1].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:sudi",
+      "field": "[1].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:crane_pavilion",
+      "field": "[1].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:yue_temple",
+      "field": "[1].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:yu_shrine",
+      "field": "[1].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qingbo_gate:qiu_jin_tomb",
+      "field": "[1].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:duanqiao",
+      "field": "[2].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:qingbo_gate",
+      "field": "[2].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:wansong_academy",
+      "field": "[2].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:long_bridge",
+      "field": "[2].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:sudi",
+      "field": "[2].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:crane_pavilion",
+      "field": "[2].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:yue_temple",
+      "field": "[2].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:yu_shrine",
+      "field": "[2].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "leifeng_pagoda:qiu_jin_tomb",
+      "field": "[2].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:duanqiao",
+      "field": "[3].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:qingbo_gate",
+      "field": "[3].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:leifeng_pagoda",
+      "field": "[3].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:long_bridge",
+      "field": "[3].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:sudi",
+      "field": "[3].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:crane_pavilion",
+      "field": "[3].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:yue_temple",
+      "field": "[3].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:yu_shrine",
+      "field": "[3].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "wansong_academy:qiu_jin_tomb",
+      "field": "[3].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:duanqiao",
+      "field": "[4].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:qingbo_gate",
+      "field": "[4].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:leifeng_pagoda",
+      "field": "[4].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:wansong_academy",
+      "field": "[4].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:sudi",
+      "field": "[4].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:crane_pavilion",
+      "field": "[4].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:yue_temple",
+      "field": "[4].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:yu_shrine",
+      "field": "[4].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "long_bridge:qiu_jin_tomb",
+      "field": "[4].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:duanqiao",
+      "field": "[5].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:qingbo_gate",
+      "field": "[5].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:leifeng_pagoda",
+      "field": "[5].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:wansong_academy",
+      "field": "[5].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:long_bridge",
+      "field": "[5].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:crane_pavilion",
+      "field": "[5].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:yue_temple",
+      "field": "[5].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:yu_shrine",
+      "field": "[5].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "sudi:qiu_jin_tomb",
+      "field": "[5].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:duanqiao",
+      "field": "[6].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:qingbo_gate",
+      "field": "[6].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:leifeng_pagoda",
+      "field": "[6].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:wansong_academy",
+      "field": "[6].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:long_bridge",
+      "field": "[6].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:sudi",
+      "field": "[6].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:yue_temple",
+      "field": "[6].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:yu_shrine",
+      "field": "[6].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "crane_pavilion:qiu_jin_tomb",
+      "field": "[6].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:duanqiao",
+      "field": "[7].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:qingbo_gate",
+      "field": "[7].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:leifeng_pagoda",
+      "field": "[7].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:wansong_academy",
+      "field": "[7].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:long_bridge",
+      "field": "[7].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:sudi",
+      "field": "[7].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:crane_pavilion",
+      "field": "[7].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:yu_shrine",
+      "field": "[7].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yue_temple:qiu_jin_tomb",
+      "field": "[7].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:duanqiao",
+      "field": "[8].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:qingbo_gate",
+      "field": "[8].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:leifeng_pagoda",
+      "field": "[8].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:wansong_academy",
+      "field": "[8].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:long_bridge",
+      "field": "[8].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:sudi",
+      "field": "[8].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:crane_pavilion",
+      "field": "[8].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:yue_temple",
+      "field": "[8].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "yu_shrine:qiu_jin_tomb",
+      "field": "[8].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:duanqiao",
+      "field": "[9].walkEdges[0].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:qingbo_gate",
+      "field": "[9].walkEdges[1].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:leifeng_pagoda",
+      "field": "[9].walkEdges[2].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:wansong_academy",
+      "field": "[9].walkEdges[3].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:long_bridge",
+      "field": "[9].walkEdges[4].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:sudi",
+      "field": "[9].walkEdges[5].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:crane_pavilion",
+      "field": "[9].walkEdges[6].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:yue_temple",
+      "field": "[9].walkEdges[7].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "places.json",
+      "recordId": "qiu_jin_tomb:yu_shrine",
+      "field": "[9].walkEdges[8].source",
+      "reason": "方向时间待核",
+      "fix": "补充实测或获准的步行成本及依据"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "umbrella",
+      "field": "[0].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：umbrella_present, helped_in_person, both_stay",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "lake_message",
+      "field": "[0].endingRules[1].requiredConfirmations",
+      "reason": "待核对可信回执：relay_authorized, delivery_receipt",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "held_letter",
+      "field": "[1].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：private_expression, defer_chosen, unsent",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "resonance",
+      "field": "[4].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：mutual_reply, shared_understanding",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "meet_again",
+      "field": "[4].endingRules[1].requiredConfirmations",
+      "reason": "待核对可信回执：prior_contact, recognition",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "part_friends",
+      "field": "[5].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：farewell_confirmed, separate_paths",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "brief_love",
+      "field": "[5].endingRules[1].requiredConfirmations",
+      "reason": "待核对可信回执：feelings_expressed, parting_chosen",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "blank_invite",
+      "field": "[7].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：await_reply",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "public_good",
+      "field": "[10].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：practice_verified, public_action_selected",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "pure_heart",
+      "field": "[11].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：action_verified, praise_distinguished",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "carry_forward",
+      "field": "[12].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：voluntary_plan",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "evidence",
+      "field": "[13].endingRules[0].requiredConfirmations",
+      "reason": "待核对可信回执：source_periods_compared",
+      "fix": "接入对应历史校验前不得授予结局"
+    },
+    {
+      "severity": "pending",
+      "file": "tasks.json",
+      "recordId": "task_silhouette",
+      "field": "[0].placeIds",
+      "reason": "依赖 leifeng_pagoda 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "tasks.json",
+      "recordId": "task_reflection",
+      "field": "[1].placeIds",
+      "reason": "依赖 long_bridge 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "tasks.json",
+      "recordId": "task_lake_frame",
+      "field": "[2].placeIds",
+      "reason": "依赖 sudi 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_span",
+      "field": "[0].events[0].placeIds",
+      "reason": "依赖 duanqiao 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_token",
+      "field": "[0].events[1].placeIds",
+      "reason": "依赖 duanqiao 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_escort",
+      "field": "[0].events[2].placeIds",
+      "reason": "依赖 duanqiao 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_trust",
+      "field": "[0].events[3].placeIds",
+      "reason": "依赖 qingbo_gate 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_wish",
+      "field": "[0].events[4].placeIds",
+      "reason": "依赖 leifeng_pagoda 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_bridge",
+      "field": "[0].events[5].placeIds",
+      "reason": "依赖 duanqiao 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_guard",
+      "field": "[1].events[0].placeIds",
+      "reason": "依赖 duanqiao 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_gate",
+      "field": "[2].events[0].placeIds",
+      "reason": "依赖 qingbo_gate 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_address",
+      "field": "[2].events[1].placeIds",
+      "reason": "依赖 qingbo_gate 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_rumor",
+      "field": "[2].events[2].placeIds",
+      "reason": "依赖 qingbo_gate 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_medicine",
+      "field": "[2].events[3].placeIds",
+      "reason": "依赖 qingbo_gate 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_version",
+      "field": "[2].events[4].placeIds",
+      "reason": "依赖 leifeng_pagoda 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_silhouette",
+      "field": "[3].events[0].placeIds",
+      "reason": "依赖 leifeng_pagoda 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_brick",
+      "field": "[3].events[1].placeIds",
+      "reason": "依赖 leifeng_pagoda 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_inscription",
+      "field": "[4].events[0].placeIds",
+      "reason": "依赖 wansong_academy 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_peer",
+      "field": "[4].events[1].placeIds",
+      "reason": "依赖 wansong_academy 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_page",
+      "field": "[4].events[2].placeIds",
+      "reason": "依赖 wansong_academy 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_mark",
+      "field": "[4].events[3].placeIds",
+      "reason": "依赖 wansong_academy 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_school",
+      "field": "[4].events[4].placeIds",
+      "reason": "依赖 wansong_academy 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_hint",
+      "field": "[5].events[0].placeIds",
+      "reason": "依赖 long_bridge 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_say_it",
+      "field": "[5].events[1].placeIds",
+      "reason": "依赖 long_bridge 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_reflection",
+      "field": "[5].events[2].placeIds",
+      "reason": "依赖 long_bridge 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_butterfly",
+      "field": "[6].events[0].placeIds",
+      "reason": "依赖 long_bridge 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_weather",
+      "field": "[7].events[0].placeIds",
+      "reason": "依赖 sudi 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_poem",
+      "field": "[7].events[1].placeIds",
+      "reason": "依赖 sudi 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_listen",
+      "field": "[8].events[0].placeIds",
+      "reason": "依赖 crane_pavilion 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_visit",
+      "field": "[8].events[1].placeIds",
+      "reason": "依赖 crane_pavilion 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_branch",
+      "field": "[8].events[2].placeIds",
+      "reason": "依赖 crane_pavilion 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_scroll",
+      "field": "[9].events[0].placeIds",
+      "reason": "依赖 crane_pavilion 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_channel",
+      "field": "[10].events[0].placeIds",
+      "reason": "依赖 sudi 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_lake_frame",
+      "field": "[10].events[1].placeIds",
+      "reason": "依赖 sudi 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_shore",
+      "field": "[10].events[2].placeIds",
+      "reason": "依赖 sudi 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_wall",
+      "field": "[11].events[0].placeIds",
+      "reason": "依赖 yue_temple 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_attribution",
+      "field": "[11].events[1].placeIds",
+      "reason": "依赖 yue_temple 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_chronicle",
+      "field": "[11].events[2].placeIds",
+      "reason": "依赖 yue_temple 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_resolve",
+      "field": "[11].events[3].placeIds",
+      "reason": "依赖 yue_temple 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_lime",
+      "field": "[12].events[0].placeIds",
+      "reason": "依赖 yu_shrine 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_hand",
+      "field": "[12].events[1].placeIds",
+      "reason": "依赖 yu_shrine 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_defense",
+      "field": "[12].events[2].placeIds",
+      "reason": "依赖 yu_shrine 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_inherit",
+      "field": "[12].events[3].placeIds",
+      "reason": "依赖 yu_shrine 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_byline",
+      "field": "[13].events[0].placeIds",
+      "reason": "依赖 qiu_jin_tomb 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_years",
+      "field": "[13].events[1].placeIds",
+      "reason": "依赖 qiu_jin_tomb 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_friend",
+      "field": "[13].events[2].placeIds",
+      "reason": "依赖 qiu_jin_tomb 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_reader",
+      "field": "[13].events[3].placeIds",
+      "reason": "依赖 qiu_jin_tomb 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "stories.json",
+      "recordId": "event_memory",
+      "field": "[13].events[4].placeIds",
+      "reason": "依赖 qiu_jin_tomb 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_token:task_escort",
+      "field": "[1].substitutions[0].owner",
+      "reason": "依赖 task_token 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_escort:task_token",
+      "field": "[2].substitutions[0].owner",
+      "reason": "依赖 task_escort 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_address:task_rumor",
+      "field": "[5].substitutions[0].owner",
+      "reason": "依赖 task_address 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_rumor:task_address",
+      "field": "[6].substitutions[0].owner",
+      "reason": "依赖 task_rumor 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_peer:task_page",
+      "field": "[12].substitutions[0].owner",
+      "reason": "依赖 task_peer 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_page:task_peer",
+      "field": "[13].substitutions[0].owner",
+      "reason": "依赖 task_page 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_hint:task_say_it",
+      "field": "[15].substitutions[0].owner",
+      "reason": "依赖 task_hint 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_say_it:task_hint",
+      "field": "[16].substitutions[0].owner",
+      "reason": "依赖 task_say_it 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_weather:task_poem",
+      "field": "[18].substitutions[0].owner",
+      "reason": "依赖 task_weather 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_poem:task_weather",
+      "field": "[20].substitutions[0].owner",
+      "reason": "依赖 task_poem 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_listen:task_visit",
+      "field": "[22].substitutions[0].owner",
+      "reason": "依赖 task_listen 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_visit:task_listen",
+      "field": "[23].substitutions[0].owner",
+      "reason": "依赖 task_visit 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_wall:task_attribution",
+      "field": "[25].substitutions[0].owner",
+      "reason": "依赖 task_wall 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_attribution:task_wall",
+      "field": "[27].substitutions[0].owner",
+      "reason": "依赖 task_attribution 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "pending",
+      "file": "interactions.json",
+      "recordId": "task_lime:task_hand",
+      "field": "[29].substitutions[0].owner",
+      "reason": "依赖 task_lime 待核",
+      "fix": "先核验目标记录"
+    },
+    {
+      "severity": "gap",
+      "file": "places.json",
+      "recordId": "-",
+      "field": "places",
+      "reason": "目标 6，可用 0",
+      "fix": "补齐或核验 6 项"
+    },
+    {
+      "severity": "gap",
+      "file": "tasks.json",
+      "recordId": "-",
+      "field": "tasks",
+      "reason": "目标 40，可用 0",
+      "fix": "补齐或核验 40 项"
+    },
+    {
+      "severity": "gap",
+      "file": "stories.json",
+      "recordId": "-",
+      "field": "events",
+      "reason": "目标 40，可用 0",
+      "fix": "补齐或核验 40 项"
+    },
+    {
+      "severity": "gap",
+      "file": "tasks.json",
+      "recordId": "-",
+      "field": "substitutions",
+      "reason": "目标 15，可用 0",
+      "fix": "补齐或核验 15 项"
+    },
+    {
+      "severity": "gap",
+      "file": "stories.json",
+      "recordId": "-",
+      "field": "endingRules",
+      "reason": "目标 12，可用 0",
+      "fix": "补齐或核验 12 项"
+    },
+    {
+      "severity": "gap",
+      "file": "places.json",
+      "recordId": "-",
+      "field": "walkEdges",
+      "reason": "目标 90，可用 0",
+      "fix": "补齐或核验 90 项"
+    }
+  ]
+}

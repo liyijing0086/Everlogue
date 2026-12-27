@@ -67,7 +67,7 @@ internal fun PracticeMenu(vm: A3ViewModel, theme: String, role: String) {
 }
 
 @Composable
-internal fun PracticePhoto(busy: Boolean, changed: (String, Bitmap?) -> Unit) {
+internal fun PracticePhoto(busy: Boolean, preview:Boolean=true, changed: (String, Bitmap?) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
@@ -112,5 +112,5 @@ internal fun PracticePhoto(busy: Boolean, changed: (String, Bitmap?) -> Unit) {
         },enabled=!busy) { Text("拍摄或重拍") }
     }
     if (error) Text("无法读取照片，请重新选择。")
-    bitmap?.let { Image(it.asImageBitmap(),"主景预览",Modifier.height(160.dp)) }
+    if(preview) bitmap?.let { Image(it.asImageBitmap(),"主景预览",Modifier.height(160.dp)) }
 }

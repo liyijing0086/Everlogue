@@ -41,8 +41,16 @@ class RepairContext(Contract):
     consequenceRules: dict[Id, list[RequiredIds]]
 
 
+from contextvars import ContextVar
+
+# Scoped to a single synchronous synthetic request. Never change the process environment.
+_demo_context = ContextVar("a6_demo_context", default=None)
+
+
 def read_context():
     """Local single-trip adapter. No lookup path comes from the HTTP request."""
+    if _demo_context.get() is not None:
+        return _demo_context.get().model_copy(deep=True)
     path = os.getenv("EVERLOGUE_REPAIR_CONTEXT")
     if not path:
         return None

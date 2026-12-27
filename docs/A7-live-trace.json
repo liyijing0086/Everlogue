@@ -1,0 +1,70 @@
+{
+  "source": "synthetic",
+  "scope": "A0",
+  "revision": [
+    "2/2",
+    "2/7",
+    "3/8",
+    "3/13"
+  ],
+  "initial": [
+    "水岸",
+    "柳湾",
+    "石桥",
+    "湖亭"
+  ],
+  "remaining": [
+    "柳湾",
+    "湖亭"
+  ],
+  "historyRetained": 2,
+  "repairReason": "skip+30",
+  "adjustHttpMs": [
+    608,
+    443
+  ],
+  "model": [
+    {
+      "stage": "start/scholar",
+      "calls": 3,
+      "tokens": 3659,
+      "ms": 22737
+    },
+    {
+      "stage": "repair/scholar",
+      "calls": 3,
+      "tokens": 3163,
+      "ms": 21824
+    },
+    {
+      "stage": "card/scholar",
+      "calls": 1,
+      "tokens": 165,
+      "ms": 4606
+    },
+    {
+      "stage": "start/painter",
+      "calls": 3,
+      "tokens": 3657,
+      "ms": 22200
+    },
+    {
+      "stage": "feedback/painter",
+      "calls": 1,
+      "tokens": 190,
+      "ms": 5397
+    },
+    {
+      "stage": "start/courier",
+      "calls": 3,
+      "tokens": 3593,
+      "ms": 21785
+    },
+    {
+      "stage": "feedback/courier",
+      "calls": 1,
+      "tokens": 162,
+      "ms": 5069
+    }
+  ]
+}

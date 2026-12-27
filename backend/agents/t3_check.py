@@ -77,7 +77,7 @@ def risks(ctx, chapter, text, owner="director", task=None):
         "FUTURE": bool(re.search("下一站.{0,10}(将会|必然|已经|得到|揭开)|后来你|原来真相", text)),
         "COMPLETION": bool(re.search("已(?:经)?(?:完成|获得|解锁|拍下|提交|抵达)|恭喜获得|任务完成", text)),
         "FACT_LEAK": bool(re.search(r"[a-z]+_[a-z0-9_]+|(?:event|task|fact|end)\d+", text)) or any(
-            word in text for word in ("projectedFactIds", "candidateRef", "endingId", "producesFactIds")),
+            word in text for word in ("taskInstanceId", "chapterId", "placeId", "npcId", "factIds", "choiceIds", "completedIds", "projectedFactIds", "candidateRef", "endingId", "producesFactIds")),
         "TIME_CLAIM": bool(re.search(r"\d+\s*(?:分钟|公里|米|点钟|年)|开放时间|[0-9]:[0-9]", text)),
         "LOCATION": any(k != chapter.place and name in text for k, name in ctx.places.items()),
         "NPC_SCOPE": any(k not in (chapter.voice["characterId"], ctx.role["characterId"])

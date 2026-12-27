@@ -78,7 +78,10 @@ internal fun drawJourney(lines: List<String>, photo: Bitmap?): Bitmap {
 }
 
 @Composable
-internal fun JourneyResult(vm:A3ViewModel,card:JSONObject) {
+internal fun JourneyResult(vm:A3ViewModel,card:JSONObject,history:Boolean=false) {
+    val unified=!history && vm.tour?.optJSONObject("card")===card
+    val currentPhoto=if(unified)vm.tourPhoto else vm.cardPhoto
+    val currentWriting=if(unified)vm.tourWriting else vm.cardWriting
     val s=card.optJSONObject("summary")
     if(s==null) { card.strings("recap").forEach { Text(it) }; return }
     val context=LocalContext.current
@@ -91,6 +94,10 @@ internal fun JourneyResult(vm:A3ViewModel,card:JSONObject) {
     var saving by remember { mutableStateOf(false) }
     Text(s.words("title"),style=MaterialTheme.typography.headlineSmall)
     Text(s.words("mode")+" · "+s.words("theme")+" · "+s.words("role"))
+    if(s.words("mode").let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") }) {
+        Text("互动场景 · "+s.words("stations"))
+        Text(s.words("short"))
+    } else if(card.words("source")=="A3_CARD") Text(s.words("short")) else {
     Text(s.words("started")+" — "+s.words("ended"))
     Text(s.words("identity"))
     Text(s.words("tagline"))
@@ -101,15 +108,31 @@ internal fun JourneyResult(vm:A3ViewModel,card:JSONObject) {
     Text("尾声 · "+s.words("epilogue"))
     Text("资料 · "+s.words("sources"))
     if(s.optBoolean("fallback")) Text("含本地规则整理内容")
+    }
     Button({preview=!preview}) { Text(if(preview) "收起故事卡" else "预览故事卡") }
     if(!preview) return
     Row { Checkbox(show,{show=it},enabled=!saving); Text("公开互动经历和寄语") }
-    if(vm.cardPhoto!=null) Row { Checkbox(photo,{photo=it},enabled=!saving); Text("公开本次照片") }
-    if(vm.cardWriting.isNotBlank()) Row { Checkbox(writing,{writing=it},enabled=!saving); Text("公开创作摘录，替换寄语") }
+    if(!history && currentPhoto!=null) Row { Checkbox(photo,{photo=it},enabled=!saving); Text("公开本次照片") }
+    if(!history && currentWriting.isNotBlank()) Row { Checkbox(writing,{writing=it},enabled=!saving); Text("公开创作摘录，替换寄语") }
     Text("仅当前预览生效。已导出的图片无法撤回。")
-    val bitmap=remember(s,show,photo,writing) {
-        drawJourney(cardLines(s,show,if(writing) vm.cardWriting else ""),if(photo) vm.cardPhoto else null)
+    val trip=if(history) card.words("trip") else if(unified) vm.tourId else vm.t1?.words("tripId").orEmpty()
+    val options=remember(vm.shelf.revision,trip){vm.shelf.rows("item").filter { usable(it,trip) || (it.words("trip").isBlank() && it.optBoolean("card") && it.optBoolean("local")) }}
+    var choice by remember { mutableStateOf("") }
+    options.forEach { row ->
+        Row { Checkbox(choice==row.words("id"),{choice=if(it) row.words("id") else ""},enabled=!saving)
+            Text("加入拾遗 · "+row.words("text").take(32)) }
     }
+    LaunchedEffect(options,choice) {
+        if(choice.isNotEmpty() && options.none { it.words("id")==choice }) choice=""
+    }
+    val item=options.find {it.words("id")==choice}
+    val selected by key(item) { produceState<Bitmap?>(null) {
+        value=withContext(Dispatchers.IO){vm.shelf.image(item)}
+    } }
+    val bitmap=remember(s,show,photo,writing,item,selected) {
+        drawJourney(cardLines(s,show,item?.words("text") ?: if(writing) currentWriting else ""),if(item?.optBoolean("photo")==true) selected else if(photo) currentPhoto else null)
+    }
+    if (item?.optBoolean("photo")==true && selected==null) Text("收藏照片尚未载入或已丢失，当前仅显示文字。")
     Image(bitmap.asImageBitmap(),"故事卡预览",Modifier.fillMaxWidth())
     fun export(share:Boolean) {
         saving=true

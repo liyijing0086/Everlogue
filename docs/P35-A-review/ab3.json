@@ -1,0 +1,625 @@
+{
+  "preflightPassed": false,
+  "inventory": {
+    "themes": 3,
+    "players": 6,
+    "npcs": 10,
+    "shared": 3,
+    "people": 13,
+    "stations": 10,
+    "stories": 15,
+    "events": 45,
+    "tasks": 40,
+    "culture": 60,
+    "phrases": 8,
+    "endings": 12,
+    "combinations": 14,
+    "geoRows": 10,
+    "publicTasks": 3,
+    "extendedTasks": 37,
+    "noAudio": 8,
+    "unboundArt": 16
+  },
+  "placeIdMismatch": [],
+  "missingDirections": [
+    [
+      "crane_pavilion",
+      "duanqiao"
+    ],
+    [
+      "crane_pavilion",
+      "leifeng_pagoda"
+    ],
+    [
+      "crane_pavilion",
+      "long_bridge"
+    ],
+    [
+      "crane_pavilion",
+      "qingbo_gate"
+    ],
+    [
+      "crane_pavilion",
+      "qiu_jin_tomb"
+    ],
+    [
+      "crane_pavilion",
+      "sudi"
+    ],
+    [
+      "crane_pavilion",
+      "wansong_academy"
+    ],
+    [
+      "crane_pavilion",
+      "yu_shrine"
+    ],
+    [
+      "crane_pavilion",
+      "yue_temple"
+    ],
+    [
+      "duanqiao",
+      "crane_pavilion"
+    ],
+    [
+      "duanqiao",
+      "leifeng_pagoda"
+    ],
+    [
+      "duanqiao",
+      "long_bridge"
+    ],
+    [
+      "duanqiao",
+      "qingbo_gate"
+    ],
+    [
+      "duanqiao",
+      "qiu_jin_tomb"
+    ],
+    [
+      "duanqiao",
+      "sudi"
+    ],
+    [
+      "duanqiao",
+      "wansong_academy"
+    ],
+    [
+      "duanqiao",
+      "yu_shrine"
+    ],
+    [
+      "duanqiao",
+      "yue_temple"
+    ],
+    [
+      "leifeng_pagoda",
+      "crane_pavilion"
+    ],
+    [
+      "leifeng_pagoda",
+      "duanqiao"
+    ],
+    [
+      "leifeng_pagoda",
+      "long_bridge"
+    ],
+    [
+      "leifeng_pagoda",
+      "qingbo_gate"
+    ],
+    [
+      "leifeng_pagoda",
+      "qiu_jin_tomb"
+    ],
+    [
+      "leifeng_pagoda",
+      "sudi"
+    ],
+    [
+      "leifeng_pagoda",
+      "wansong_academy"
+    ],
+    [
+      "leifeng_pagoda",
+      "yu_shrine"
+    ],
+    [
+      "leifeng_pagoda",
+      "yue_temple"
+    ],
+    [
+      "long_bridge",
+      "crane_pavilion"
+    ],
+    [
+      "long_bridge",
+      "duanqiao"
+    ],
+    [
+      "long_bridge",
+      "leifeng_pagoda"
+    ],
+    [
+      "long_bridge",
+      "qingbo_gate"
+    ],
+    [
+      "long_bridge",
+      "qiu_jin_tomb"
+    ],
+    [
+      "long_bridge",
+      "sudi"
+    ],
+    [
+      "long_bridge",
+      "wansong_academy"
+    ],
+    [
+      "long_bridge",
+      "yu_shrine"
+    ],
+    [
+      "long_bridge",
+      "yue_temple"
+    ],
+    [
+      "qingbo_gate",
+      "crane_pavilion"
+    ],
+    [
+      "qingbo_gate",
+      "duanqiao"
+    ],
+    [
+      "qingbo_gate",
+      "leifeng_pagoda"
+    ],
+    [
+      "qingbo_gate",
+      "long_bridge"
+    ],
+    [
+      "qingbo_gate",
+      "qiu_jin_tomb"
+    ],
+    [
+      "qingbo_gate",
+      "sudi"
+    ],
+    [
+      "qingbo_gate",
+      "wansong_academy"
+    ],
+    [
+      "qingbo_gate",
+      "yu_shrine"
+    ],
+    [
+      "qingbo_gate",
+      "yue_temple"
+    ],
+    [
+      "qiu_jin_tomb",
+      "crane_pavilion"
+    ],
+    [
+      "qiu_jin_tomb",
+      "duanqiao"
+    ],
+    [
+      "qiu_jin_tomb",
+      "leifeng_pagoda"
+    ],
+    [
+      "qiu_jin_tomb",
+      "long_bridge"
+    ],
+    [
+      "qiu_jin_tomb",
+      "qingbo_gate"
+    ],
+    [
+      "qiu_jin_tomb",
+      "sudi"
+    ],
+    [
+      "qiu_jin_tomb",
+      "wansong_academy"
+    ],
+    [
+      "qiu_jin_tomb",
+      "yu_shrine"
+    ],
+    [
+      "qiu_jin_tomb",
+      "yue_temple"
+    ],
+    [
+      "sudi",
+      "crane_pavilion"
+    ],
+    [
+      "sudi",
+      "duanqiao"
+    ],
+    [
+      "sudi",
+      "leifeng_pagoda"
+    ],
+    [
+      "sudi",
+      "long_bridge"
+    ],
+    [
+      "sudi",
+      "qingbo_gate"
+    ],
+    [
+      "sudi",
+      "qiu_jin_tomb"
+    ],
+    [
+      "sudi",
+      "wansong_academy"
+    ],
+    [
+      "sudi",
+      "yu_shrine"
+    ],
+    [
+      "sudi",
+      "yue_temple"
+    ],
+    [
+      "wansong_academy",
+      "crane_pavilion"
+    ],
+    [
+      "wansong_academy",
+      "duanqiao"
+    ],
+    [
+      "wansong_academy",
+      "leifeng_pagoda"
+    ],
+    [
+      "wansong_academy",
+      "long_bridge"
+    ],
+    [
+      "wansong_academy",
+      "qingbo_gate"
+    ],
+    [
+      "wansong_academy",
+      "qiu_jin_tomb"
+    ],
+    [
+      "wansong_academy",
+      "sudi"
+    ],
+    [
+      "wansong_academy",
+      "yu_shrine"
+    ],
+    [
+      "wansong_academy",
+      "yue_temple"
+    ],
+    [
+      "yu_shrine",
+      "crane_pavilion"
+    ],
+    [
+      "yu_shrine",
+      "duanqiao"
+    ],
+    [
+      "yu_shrine",
+      "leifeng_pagoda"
+    ],
+    [
+      "yu_shrine",
+      "long_bridge"
+    ],
+    [
+      "yu_shrine",
+      "qingbo_gate"
+    ],
+    [
+      "yu_shrine",
+      "qiu_jin_tomb"
+    ],
+    [
+      "yu_shrine",
+      "sudi"
+    ],
+    [
+      "yu_shrine",
+      "wansong_academy"
+    ],
+    [
+      "yu_shrine",
+      "yue_temple"
+    ],
+    [
+      "yue_temple",
+      "crane_pavilion"
+    ],
+    [
+      "yue_temple",
+      "duanqiao"
+    ],
+    [
+      "yue_temple",
+      "leifeng_pagoda"
+    ],
+    [
+      "yue_temple",
+      "long_bridge"
+    ],
+    [
+      "yue_temple",
+      "qingbo_gate"
+    ],
+    [
+      "yue_temple",
+      "qiu_jin_tomb"
+    ],
+    [
+      "yue_temple",
+      "sudi"
+    ],
+    [
+      "yue_temple",
+      "wansong_academy"
+    ],
+    [
+      "yue_temple",
+      "yu_shrine"
+    ]
+  ],
+  "matrixReady": false,
+  "coverage": {
+    "placeCount": 10,
+    "expected": 90,
+    "recorded": 90,
+    "missing": 0,
+    "measured": 0,
+    "approved": 0,
+    "estimated": 0,
+    "pending": 90,
+    "unreachable": 0,
+    "verified": 0,
+    "usable": 0,
+    "verifiedRatio": 0.0
+  },
+  "confirmations": {
+    "umbrella": [
+      "umbrella_present",
+      "helped_in_person",
+      "both_stay"
+    ],
+    "lake_message": [
+      "relay_authorized",
+      "delivery_receipt"
+    ],
+    "held_letter": [
+      "private_expression",
+      "defer_chosen",
+      "unsent"
+    ],
+    "resonance": [
+      "mutual_reply",
+      "shared_understanding"
+    ],
+    "meet_again": [
+      "prior_contact",
+      "recognition"
+    ],
+    "part_friends": [
+      "farewell_confirmed",
+      "separate_paths"
+    ],
+    "brief_love": [
+      "feelings_expressed",
+      "parting_chosen"
+    ],
+    "blank_invite": [
+      "await_reply"
+    ],
+    "public_good": [
+      "practice_verified",
+      "public_action_selected"
+    ],
+    "pure_heart": [
+      "action_verified",
+      "praise_distinguished"
+    ],
+    "carry_forward": [
+      "voluntary_plan"
+    ],
+    "evidence": [
+      "source_periods_compared"
+    ]
+  },
+  "releaseIssues": 299,
+  "endingStatus": {
+    "REACHABLE": 12,
+    "UNREACHABLE": 0,
+    "UNKNOWN": 0
+  },
+  "probes": [
+    {
+      "theme": "friendship",
+      "role": "scholar",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "friendship",
+      "role": "painter",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "friendship",
+      "role": "messenger",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "friendship",
+      "role": "su_shi",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "friendship",
+      "role": "bai_suzhen",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "romance",
+      "role": "scholar",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "romance",
+      "role": "painter",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "romance",
+      "role": "messenger",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "romance",
+      "role": "bai_suzhen",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "patriotism",
+      "role": "scholar",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "patriotism",
+      "role": "painter",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "patriotism",
+      "role": "messenger",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "patriotism",
+      "role": "su_shi",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    },
+    {
+      "theme": "patriotism",
+      "role": "yue_fei",
+      "http": 503,
+      "status": "DATA_NOT_READY",
+      "previewHttp": 503,
+      "previewCode": "DATA_NOT_READY",
+      "consistent": true
+    }
+  ],
+  "bindingErrors": {
+    "task_span": "COMPONENT_PENDING",
+    "task_token": "COMPONENT_PENDING",
+    "task_escort": "COMPONENT_PENDING",
+    "task_guard": "COMPONENT_PENDING",
+    "task_gate": "COMPONENT_PENDING",
+    "task_address": "COMPONENT_PENDING",
+    "task_rumor": "COMPONENT_PENDING",
+    "task_trust": "COMPONENT_PENDING",
+    "task_brick": "COMPONENT_PENDING",
+    "task_version": "COMPONENT_PENDING",
+    "task_wish": "COMPONENT_PENDING",
+    "task_inscription": "COMPONENT_PENDING",
+    "task_peer": "COMPONENT_PENDING",
+    "task_page": "COMPONENT_PENDING",
+    "task_mark": "COMPONENT_PENDING",
+    "task_hint": "COMPONENT_PENDING",
+    "task_say_it": "COMPONENT_PENDING",
+    "task_butterfly": "COMPONENT_PENDING",
+    "task_weather": "COMPONENT_PENDING",
+    "task_channel": "COMPONENT_PENDING",
+    "task_poem": "COMPONENT_PENDING",
+    "task_branch": "COMPONENT_PENDING",
+    "task_listen": "COMPONENT_PENDING",
+    "task_visit": "COMPONENT_PENDING",
+    "task_scroll": "COMPONENT_PENDING",
+    "task_wall": "COMPONENT_PENDING",
+    "task_chronicle": "COMPONENT_PENDING",
+    "task_attribution": "COMPONENT_PENDING",
+    "task_resolve": "COMPONENT_PENDING",
+    "task_lime": "COMPONENT_PENDING",
+    "task_defense": "COMPONENT_PENDING",
+    "task_hand": "COMPONENT_PENDING",
+    "task_inherit": "COMPONENT_PENDING",
+    "task_byline": "COMPONENT_PENDING",
+    "task_years": "COMPONENT_PENDING",
+    "task_friend": "COMPONENT_PENDING",
+    "task_reader": "COMPONENT_PENDING"
+  },
+  "missingEvents": [],
+  "missingEndings": []
+}

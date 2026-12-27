@@ -53,7 +53,7 @@ private val Seal = Color(0xFF9D4739)
 fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
     val model = vm.snapshot
     var tab by rememberSaveable { mutableStateOf("故事") }
-    LaunchedEffect(model?.optString("token")) { tab = "故事" }
+
     LaunchedEffect(Unit) { if (vm.catalog == null) vm.loadCatalog() }
     MaterialTheme(colorScheme = lightColorScheme(primary = Green, secondary = Seal, surface = Paper,
         background = Paper, onSurface = Ink, onBackground = Ink)) {
@@ -61,7 +61,7 @@ fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("入景 · 西湖", style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.padding(vertical = 12.dp))
-                if (model != null || vm.t1 != null) TextButton(onClick = vm::home, enabled = !vm.busy) { Text("首页") }
+                if (model != null || vm.t1 != null) TextButton(onClick = vm::home, enabled = !vm.busy) { Text("重新选景") }
             }
             if (vm.busy) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -112,7 +112,7 @@ fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
                             if (test) Button({ vm.interact() }, enabled = !vm.busy) { Text("进入互动测试") }
                             }
                         }
-                        Button(vm::home) { Text("返回首页") }
+                        Button(vm::home,enabled=!vm.busy) { Text("返回选景") }
                     } else if (model == null) SetupPane(vm, legacy)
                     else {
                         Text("开发路线 · 时长为体验估算", color = Green, style = MaterialTheme.typography.labelLarge)
@@ -120,7 +120,13 @@ fun A3Screen(vm: A3ViewModel, legacy: () -> Unit) {
                         val recap = model.optJSONObject("recap")
                         val pending = model.optJSONObject("pending")
                         when {
-                            recap != null -> RecapPane(recap)
+                            recap != null -> {
+                                RecapPane(recap)
+                                var archived by remember { mutableStateOf(false) }
+                                Button({vm.shelf.demo(model,vm.catalog); archived=true},enabled=!archived) {
+                                    Text(if(archived) "已存入行迹" else "保存本次演示故事卡至行迹")
+                                }
+                            }
                             model.isNull("prologue") -> PreviewPane(vm, model)
                             pending != null -> {
                                 Head("确认行程调整")
@@ -207,7 +213,7 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
         if (joint) {
             Row {
                 Pick("正式 T1 预览", formal, !vm.busy) { vm.home(); formal = true; place = "" }
-                Pick("A3.5 开发演示", !formal, !vm.busy) { vm.home(); formal = false; place = "" }
+                if (com.everlogue.app.BuildConfig.DEBUG) Pick("A3.5 开发演示", !formal, !vm.busy) { vm.home(); formal = false; place = "" }
             }
         } else Text("A3.5 开发演示")
         Head("选择主题")
@@ -224,7 +230,7 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
             }
         }
         if (role.isNotEmpty()) {
-            if (formal && catalog.optBoolean("outlineAvailable") && theme == "romance" && role in listOf("scholar", "painter", "messenger")) {
+            if (com.everlogue.app.BuildConfig.DEBUG && formal && catalog.optBoolean("outlineAvailable") && theme == "romance" && role in listOf("scholar", "painter", "messenger")) {
                 OutlinedButton({ vm.storyTest(role) }, enabled = !vm.busy) {
                     Text("独立体验断桥故事（测试，未经 T1）")
                 }
@@ -294,7 +300,7 @@ private fun SetupPane(vm: A3ViewModel, legacy: () -> Unit) {
             }
         }
     }
-    TextButton(legacy, enabled = !vm.busy) { Text("旧版离线演示") }
+    if (com.everlogue.app.BuildConfig.DEBUG) TextButton(legacy, enabled = !vm.busy) { Text("旧版离线演示") }
 }
 
 @Composable private fun Pick(title: String, selected: Boolean, enabled: Boolean, action: () -> Unit) =

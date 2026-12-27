@@ -1,0 +1,15 @@
+task_token->task_escort 金钗摘记可共读。问许可不能证明辨出信物，后续只谈读过此版。
+task_escort->task_token 识别金钗不代表同伴同意披露。无同意仍守密，阻断传书。
+task_address->task_rumor 追问出处不等于完成两版地址匹配。许仙只能称询过来源。
+task_rumor->task_address 核读地址不能证明本人或旁人作过陈述，消息出处仍待问。
+task_peer->task_page 区分改编和传说不产生双向理解，重识与共鸣另验。
+task_page->task_peer 交流求学观点不能代补作品分类或史料缺页，联合核读同窗传说即可。
+task_hint->task_say_it 送行人解释不能代游客作释义选择，仍需明确个人取舍。
+task_say_it->task_hint 游客理解送别不能冒充送行人答复，不据此宣告告别或表白。
+task_weather->task_poem 新诗不是古诗天气比较的证据，只能核读晴雨一篇。
+task_poem->task_weather 读诗不产生游客原创、赠予或待复，不能解锁 blank_invite。
+task_listen->task_visit 读传鹤逸闻后决定静候，不能声称现场听见鹤鸣。
+task_visit->task_listen 听感不能替游客决定留字或不扰，逸闻与声音分别核验。
+task_wall->task_attribution 判定题写类别不等于逐字比较尽与精，不声称登临照壁。
+task_attribution->task_wall 区分字样不能自动判定本句出处，pure_heart 仍需史料层次确认。
+task_lime->task_hand 署名判断不能代替清白比喻理解。单向核读，不创建反向规则。

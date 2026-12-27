@@ -1,0 +1,267 @@
+{
+  "case": "A",
+  "source": "A4-7B isolated editorial test",
+  "simulated": {
+    "local": {
+      "mode": "ours",
+      "calls": 4,
+      "fallback": false,
+      "tokens": 0,
+      "ms": 0,
+      "nodes": [
+        {
+          "node": "opening",
+          "attempt": 0,
+          "errors": [
+            "HISTORY_CONTRADICTION"
+          ],
+          "basis": [
+            "m1"
+          ]
+        },
+        {
+          "node": "opening",
+          "attempt": 1,
+          "errors": [],
+          "basis": [
+            "m1"
+          ]
+        },
+        {
+          "node": "line",
+          "attempt": 0,
+          "errors": [
+            "INVALID_RESPONSE"
+          ],
+          "basis": []
+        },
+        {
+          "node": "line",
+          "attempt": 1,
+          "errors": [],
+          "basis": []
+        }
+      ]
+    },
+    "no_feedback": {
+      "mode": "no_feedback",
+      "calls": 2,
+      "fallback": true,
+      "tokens": 0,
+      "ms": 0,
+      "nodes": [
+        {
+          "node": "opening",
+          "attempt": 0,
+          "errors": [
+            "HISTORY_CONTRADICTION"
+          ],
+          "basis": [
+            "m1"
+          ]
+        },
+        {
+          "node": "line",
+          "attempt": 0,
+          "errors": [
+            "INVALID_RESPONSE"
+          ],
+          "basis": []
+        }
+      ]
+    },
+    "whole": [
+      {
+        "mode": "no_feedback",
+        "calls": 2,
+        "fallback": true,
+        "tokens": 0,
+        "ms": 0,
+        "nodes": [
+          {
+            "node": "opening",
+            "attempt": 0,
+            "errors": [
+              "HISTORY_CONTRADICTION"
+            ],
+            "basis": [
+              "m1"
+            ]
+          },
+          {
+            "node": "line",
+            "attempt": 0,
+            "errors": [
+              "INVALID_RESPONSE"
+            ],
+            "basis": []
+          }
+        ]
+      },
+      {
+        "mode": "no_feedback",
+        "calls": 2,
+        "fallback": false,
+        "tokens": 0,
+        "ms": 0,
+        "nodes": [
+          {
+            "node": "opening",
+            "attempt": 0,
+            "errors": [],
+            "basis": [
+              "m1"
+            ]
+          },
+          {
+            "node": "line",
+            "attempt": 0,
+            "errors": [],
+            "basis": []
+          }
+        ]
+      }
+    ],
+    "without_sort": {
+      "mode": "no_sort",
+      "calls": 4,
+      "fallback": false,
+      "tokens": 0,
+      "ms": 0,
+      "nodes": [
+        {
+          "node": "opening",
+          "attempt": 0,
+          "errors": [
+            "HISTORY_CONTRADICTION"
+          ],
+          "basis": [
+            "m1"
+          ]
+        },
+        {
+          "node": "opening",
+          "attempt": 1,
+          "errors": [],
+          "basis": [
+            "m1"
+          ]
+        },
+        {
+          "node": "line",
+          "attempt": 0,
+          "errors": [
+            "INVALID_RESPONSE"
+          ],
+          "basis": []
+        },
+        {
+          "node": "line",
+          "attempt": 1,
+          "errors": [],
+          "basis": []
+        }
+      ]
+    },
+    "without_cross": {
+      "mode": "no_cross",
+      "calls": 3,
+      "fallback": false,
+      "tokens": 0,
+      "ms": 0,
+      "nodes": [
+        {
+          "node": "opening",
+          "attempt": 0,
+          "errors": [],
+          "basis": [
+            "m1"
+          ]
+        },
+        {
+          "node": "line",
+          "attempt": 0,
+          "errors": [
+            "INVALID_RESPONSE"
+          ],
+          "basis": []
+        },
+        {
+          "node": "line",
+          "attempt": 1,
+          "errors": [],
+          "basis": []
+        }
+      ]
+    }
+  },
+  "real": [
+    {
+      "mode": "A",
+      "calls": 2,
+      "fallback": false,
+      "tokens": 1233,
+      "ms": 11544,
+      "nodes": [
+        {
+          "node": "opening",
+          "attempt": 0,
+          "errors": [],
+          "basis": []
+        },
+        {
+          "node": "line",
+          "attempt": 0,
+          "errors": [],
+          "basis": []
+        }
+      ]
+    },
+    {
+      "mode": "B",
+      "calls": 2,
+      "fallback": false,
+      "tokens": 1298,
+      "ms": 12385,
+      "nodes": [
+        {
+          "node": "opening",
+          "attempt": 0,
+          "errors": [],
+          "basis": [
+            "m1"
+          ]
+        },
+        {
+          "node": "line",
+          "attempt": 0,
+          "errors": [],
+          "basis": []
+        }
+      ]
+    },
+    {
+      "mode": "ours",
+      "calls": 2,
+      "fallback": false,
+      "tokens": 1284,
+      "ms": 10837,
+      "nodes": [
+        {
+          "node": "opening",
+          "attempt": 0,
+          "errors": [],
+          "basis": [
+            "m1"
+          ]
+        },
+        {
+          "node": "line",
+          "attempt": 0,
+          "errors": [],
+          "basis": []
+        }
+      ]
+    }
+  ]
+}
