@@ -4,6 +4,7 @@ import json
 import re
 
 from .t3 import notes, visible
+from . import story_direction as fiction
 from .t3_check import risks
 
 
@@ -91,7 +92,7 @@ class Journal:
         return result,reasons
 
 
-def inspect_output(ctx,c,text,refs,memory,reasons,actor):
+def inspect_output(ctx,c,text,refs,memory,reasons,actor,*,narrative=False):
     errors=[]
     for ref in refs:
         if ref not in memory:
@@ -115,9 +116,9 @@ def inspect_output(ctx,c,text,refs,memory,reasons,actor):
         errors.append("ROLE_INCONSISTENCY")
     if not actor:
         for value in memory.values():
-            if value.startswith("选择") and value.split("；")[0][2:] not in text:
+            if not narrative and value.startswith("选择") and value.split("；")[0][2:] not in text:
                 errors.append("HISTORY_CONTRADICTION")
-            if "拒绝" in value and not any(w in text for w in ("拒绝","暂不","未作","暂留","搁下","不愿","放下","搁置")):
+            if not narrative and "拒绝" in value and not any(w in text for w in ("拒绝","暂不","未作","暂留","搁下","不愿","放下","搁置")):
                 errors.append("HISTORY_CONTRADICTION")
     if "下一站" in text:
         errors.append("FUTURE_DISCLOSURE")
@@ -148,29 +149,66 @@ def compose(item,index,c,action,chat,guard,mode="ours",capture=False):
                   memory=mem,template={**{k:"文字" for k in fields},"refs":[]})
         if actor:
             data["speaker"]={k:c.voice.get(k) for k in ("displayName","speechStyle","behavior")}
-        system=("游客本人就是该身份。禁止出现书生、画师、信使这三个称呼，始终称你。严禁描写眼前风景、气味、物件归属或捏造字源。"
-                "若有选择记录，用对应意象承接而非复述操作，不得假定取得物品。尊重拒绝，不推定后续行为。"
+        system=("游客本人就是该身份。禁止出现书生、画师、信使这三个称呼，始终称你。人物、生活和关系优先，不要用一件物品、一句话或一个漂亮意象硬串全篇。"
+                "若有选择记录，用对应的人物反应承接而非复述操作，不得假定取得物品。尊重拒绝，不推定后续行为。"
                 "只返回template对应JSON，refs是实际引用的memory键数组，没有引用则为空。"
-                "只写当前场景，不写地名人名、后续、任务成败、现场断言和未证实行为。传说注明版本。"
+                "只写当前场景，不写其他地点、未来、任务成败、现场断言和未证实行为；详细经历放在对话里，不要只用碎片旁白制造悬念。传说注明版本。"
                 "按游客身份改变观察角度，书生校读字义异文，画师借构图光影，信使关注话语出处。"
-                "转达意愿不等于送达。"+
-                ("以本站人物独有的口吻给出具体回应或示范，少用反问，不重复操作。若有测试已送达回执必须直接回应消息。本站任务尚未操作，只能邀请。不要猜游客过去。"
-                 if actor else "第二人称写约80字过渡opening和一句guide。延续已有选择与悬念，明确呼应具体意象或拒绝，不替游客决定。"))
+                "转达意愿不等于送达。")
+        brief = fiction.chapter_brief(item.result, index, actor)
+        long_scene = bool(brief) and not actor
+        if not long_scene:
+            system += ("以本站人物独有的口吻给出具体回应或示范；人物有自己今天在忙的事、认识的人和没说出口的顾虑，不要只负责推动任务。少用反问，不重复操作。若有测试已送达回执必须直接回应消息。本站任务尚未操作，只能邀请。不要猜游客过去。"
+                 if actor else "第二人称写约80字过渡opening和一句guide。接住上一场人物关系和拒绝，不要为了呼应而硬用某件物品或意象，不强行制造悬念，不替游客决定。")
+        if brief:
+            data.update(drama=brief, cast=fiction.scene_notes(c))
+            if long_scene:
+                system = ("只输出template对应JSON，refs列出实际使用的memory键，不能把键写到正文。"
+                          "不写其他站点、未来事件和未证实行为。授权意愿不等于送达。拒绝不能写成接受。"
+                          "guide仅一句顺势邀请，别提前宣布任务。"
+                          "以人物、生活和关系为主，不要把这一章压成单件物品或谜题；详细经历放进对话，不要只用碎片旁白制造悬念。")
+                direction = item.result.get("direction") if isinstance(item.result, dict) else None
+                if isinstance(direction, dict) and direction.get("story"):
+                    system = ("只输出template对应JSON，refs列出实际使用的memory键，不能把键写到正文。"
+                              "可按当前故事里的其他人物、地点和时代生活推进；不写结局、未来剧透、未证实行为。"
+                              "以人物、生活和关系为主，不要把这一章压成单件物品或谜题；详细经历放进对话。"
+                              "授权意愿不等于送达，拒绝不能写成接受。guide只一句顺势邀请，别提前宣布任务。")
+                data["speakers"] = fiction.speakers(ctx,c)
+                data["开篇身世，仅用于保持一致"] = item.result.get("backstory","")
+                data["template"]["title"] = "章名"
+                data["sameScene"] = index > 0 and c.place == ctx.chapters[index-1].place
+                data["sameSpeaker"] = index > 0 and c.voice["characterId"] == ctx.chapters[index-1].voice["characterId"]
+                # Do not replay prose derived from invalidated or withdrawn inputs.
+                if not journal.revoked and not journal.invalid:
+                    previous = journal.shown.get(index-1, {})
+                    data["priorScene"] = dict(opening=previous.get("opening","")[-550:],
+                                              line=previous.get("line","")[-160:])
+                data["turningPoint"] = next((r.summary for r in reversed(journal.records)
+                                              if r.id in mem and r.index == index-1 and not r.hint), "")
+            system += fiction.STYLE + (fiction.SCENE if long_scene else fiction.VOICE)
         for n in range(3 if mode in ("ours","no_sort","no_cross") else 1):
             guard()
             raw=""
             stats={}
             try:
                 msg,stats=chat.call(json.dumps(data,ensure_ascii=False),system=system,
-                    response_format={"type":"json_object"},temperature=0.45,max_tokens=480)
+                    response_format={"type":"json_object"},temperature=0.62 if brief else 0.45,max_tokens=3500 if long_scene else 480)
                 raw=msg["content"] if msg else ""
                 draft=json.loads(raw)
                 refs=draft["refs"]
                 if not isinstance(refs,list) or not all(isinstance(x,str) for x in refs) or not all(
-                        isinstance(draft[k],str) and 1<=len(draft[k].strip())<=300 for k in fields):
+                        isinstance(draft[k],str) and 1<=len(draft[k].strip())<=(2400 if long_scene and k=="opening" else 300) for k in fields):
                     raise ValueError()
+                if long_scene:
+                    draft["opening"] = fiction.normalize(draft["opening"])
                 text=" ".join(draft[k] for k in fields)
-                errors=inspect_output(ctx,c,text,refs,mem,reasons,actor)
+                if long_scene:
+                    draft["title"] = fiction.title(draft.get("title"))
+                    text = draft["title"] + " " + text
+                check_ctx = fiction.scene_context(ctx,c) if long_scene else ctx
+                errors=inspect_output(check_ctx,c,text,refs,mem,reasons,actor,narrative=long_scene)
+                if long_scene and not fiction.readable(draft["opening"], data["speakers"], relaxed=n >= 2):
+                    errors.append("SCENE_FORMAT")
                 if mode=="no_cross" and getattr(chat,"synthetic_fault",False):
                     errors=[e for e in errors if e!="HISTORY_CONTRADICTION"]
             except (KeyError,ValueError,TypeError,TimeoutError,RuntimeError,OSError):
@@ -182,12 +220,22 @@ def compose(item,index,c,action,chat,guard,mode="ours",capture=False):
                 record["raw"]=raw
             journal.audit.append(record)
             if not errors:
+                if long_scene:
+                    page["title"] = draft["title"]
                 page.update({k:draft[k] for k in fields})
                 break
-            data["repair"]="删去身份称呼，不创造同行者，明确提及记忆中的选择词。仅改当前输出，删除越权或未证实表达，仅引用许可键："+",".join(errors)
+            if "SCENE_FORMAT" in errors:
+                data["formatFix"]="先连续叙事至少45字，再有至少三句不同人物对白，含【我】，按speakers分行，全文至少450字。"
+            data["repair"]="只使用许可的称谓和角色，尊重已授权的选择。仅改当前输出，删除越权或未证实表达，仅引用许可键："+",".join(errors)
         else:
-            page.update(line="你愿意先说说自己的想法吗？") if actor else page.update(
-                opening="前一段经历暂且记下，新的疑问留待你判断。",guide=action["action"])
+            if long_scene:
+                beat = item.result["arc"].chapters[index-item.result.get("arc_start",0)]
+                page.update(opening=fiction.short_scene(brief["scene"], brief["turn"]),
+                            guide=beat.tasks[0].guide)
+            elif actor:
+                page.update(line="你愿意先说说自己的想法吗？")
+            else:
+                page.update(opening="前一段经历暂且记下，新的疑问留待你判断。",guide=action["action"])
             page["fallback"]=True
     prior,_=journal.select(item.trip,item.revision,index,c,False,mode)
     page["previous"]="。".join(list(prior.values())[:2]) or "从这里继续"

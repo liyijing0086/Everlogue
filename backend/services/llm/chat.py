@@ -2,6 +2,8 @@
 import json
 import os
 import time
+from urllib.parse import urlparse
+from urllib.request import getproxies, proxy_bypass
 from pathlib import Path
 
 import httpx
@@ -34,6 +36,15 @@ class Chat:
         if not self.key or not self.base.startswith("https://") or not 0 <= self.retries <= 3:
             raise ValueError("Check LLM key, HTTPS endpoint and retries")
 
+    def proxy_options(self):
+        # HTTPX eagerly initializes ALL_PROXY even for an explicit HTTPS proxy.
+        proxies = getproxies()
+        if (proxies.get("all", "").startswith("socks") and
+                proxies.get("https", "").startswith(("http://", "https://")) and
+                not proxy_bypass(urlparse(self.base).netloc)):
+            return {"proxy": proxies["https"]}
+        return {}
+
     def call(self, prompt=None, *, messages=None, system=None, max_tokens=256,
              temperature=None, on_delta=None, **options):
         """Return (message, trace). A partial stream never counts as success."""
@@ -61,7 +72,7 @@ class Chat:
             try:
                 if on_delta is None:
                     response = httpx.post(self.base + "/chat/completions", json=body,
-                                          headers=self.headers, timeout=self.timeout)
+                                          headers=self.headers, timeout=self.timeout, **self.proxy_options())
                     response.raise_for_status()
                     data = response.json()
                 else:
@@ -107,7 +118,7 @@ class Chat:
         done = False
         with httpx.stream("POST", self.base + "/chat/completions", headers=self.headers,
                           json=body | {"stream": True, "stream_options": {"include_usage": True}},
-                          timeout=self.timeout) as response:
+                          timeout=self.timeout, **self.proxy_options()) as response:
             response.raise_for_status()
             for line in response.iter_lines():
                 if not line.startswith("data:"):

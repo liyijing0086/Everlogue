@@ -35,9 +35,11 @@ class Input(BaseModel):
     focus: Literal["留白", "倒影"] = "留白"
 
 
-def context(q):
+def context(q, story=None):
     ctx = RepairContext.model_validate_json((ROOT.parent / "a6-state.json").read_bytes())
     snap = ctx.state.snapshot
+    if story is not None:
+        snap.request.storyCatalog = story
     # B's checkpoint is 35 minutes into the synthetic schedule.
     snap.request.budgetMinutes = q.minutes
     ctx.state.remainingMinutes = q.minutes - 35
@@ -88,8 +90,8 @@ def initial(q):
                 base=ctx.state.snapshot.request.base.model_dump(), before=render(q, plan, History()))
 
 
-def preview(q):
-    ctx = context(q)
+def preview(q, story=None):
+    ctx = context(q, story)
     token = _demo_context.set(ctx)
     try:
         return adjust(Adjustment(text=TEXT, base=ctx.state.snapshot.request.base),
@@ -180,7 +182,7 @@ def closing(encoded):
         raise HTTPException(409, "STALE_VERSION")
     boundary = "只听同行者讲述，未亲见，不写亲见或到访石桥。" if q.plan==3 else "按原定行程完成。"
     msg, stats = Chat().call(json.dumps(style(q), ensure_ascii=False)+boundary,
-        system="为合成旅程写给旧友的信。一句话用选定的构图意象回应信任，不列行动，不提地点、天气、人名或收信结果，70字内。只返回 JSON，title 和 short 两个字符串。",
+        system="为合成旅程写给旧友的信。用一句自然、具体的近况回应信任，不要堆砌比喻或意象，不列行动，不提地点、天气、人名或收信结果，70字内。只返回 JSON，title 和 short 两个字符串。",
         response_format={"type":"json_object"})
     result = json.loads(msg["content"])
     line = result["short"]
@@ -220,7 +222,7 @@ def card(q: Snapshot):
 @lru_cache(maxsize=64)
 def respond(q):
     msg, stats = Chat().call(f"游客身份为{q.role}，故事主题为{q.theme}，构图选了「{q.focus}」。",
-        system="你是虚构的取景人。用纯中文自然地说话。只用一句话回应这项选择，再示范一个可做的动作。用游客身份熟悉的比喻。不要提实际环境、用户完成、收信、天气或未公开信息。只返回包含 line 的 JSON。",
+        system="你是虚构的取景人。用纯中文自然地说话。只用一句话回应这项选择，再示范一个可做的动作。说游客能懂的日常话，不要堆砌比喻或意象，不要替游客决定。不要提实际环境、用户完成、收信、天气或未公开信息。只返回包含 line 的 JSON。",
         response_format={"type":"json_object"})
     line=json.loads(msg["content"])["line"]
     if not isinstance(line,str) or not 1<=len(line)<=130 or any(w in line for w in ("送达","已经","拍好","刚才拍","亲眼","focus","approach","persona")):

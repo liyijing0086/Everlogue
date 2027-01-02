@@ -2,6 +2,11 @@ package com.everlogue.app.a3
 
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -11,6 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.*
 import org.json.JSONObject
 
@@ -29,14 +39,36 @@ internal fun nextPlace(route:List<String>, now:String?, visited:Int?):String? {
     return if (index < 0 || route.lastIndexOf(now) != index) null else route.getOrNull(index+1)
 }
 
+// Save identifiers and the captured revision only. Photos and evidence stay with their owner.
+private val callerSaver = androidx.compose.runtime.saveable.listSaver<ToolCall?, Any>(
+    save = { call ->
+        if (call == null) emptyList() else buildList {
+            add(call.binding); add(call.place); add(call.trip); add(call.tool)
+            call.formal?.let {
+                add(it.revision.planVersion); add(it.revision.stateVersion)
+                add(it.stop); add(it.instance); add(it.task); add(it.event)
+            }
+        }
+    },
+    restore = { values ->
+        val formal = if (values.size == 10) Capture(values[2] as String,
+            everlogue.trip.dynamic.TripRevision(values[4] as Long, values[5] as Long),
+            values[6] as String, values[7] as String, values[8] as String, values[9] as String) else null
+        ToolCall(values[0] as String, values[1] as String, values[2] as String, values[3] as String, formal)
+    }
+)
+
 internal val JourneyVisible=compositionLocalOf { true }
 internal val OpenTool = staticCompositionLocalOf<(String)->Unit> { {} }
 
 @Composable
 internal fun Core(vm:A3ViewModel, legacy:()->Unit) {
     var page by rememberSaveable { mutableStateOf("首页") }
+    var coverIntroDone by rememberSaveable { mutableStateOf(false) }
+    var setupGeneration by rememberSaveable { mutableIntStateOf(0) }
     var opened by rememberSaveable { mutableStateOf(false) }
-    var caller by remember { mutableStateOf<ToolCall?>(null) }
+    var independentTool by rememberSaveable { mutableStateOf<String?>(null) }
+    var caller by rememberSaveable(stateSaver = callerSaver) { mutableStateOf<ToolCall?>(null) }
     fun go(name:String) {
         if(name=="旧版") opened=true
         page=name
@@ -61,11 +93,48 @@ internal fun Core(vm:A3ViewModel, legacy:()->Unit) {
         go("行囊")
     }
     fun back() {
+        if (page == "行囊" && caller == null && independentTool != null) {
+            independentTool = null
+            return
+        }
         go(if(page=="行囊" && caller?.tool=="A7") "实时旅程" else if(page=="行囊" && caller!=null) { if(caller?.trip==vm.tourId && vm.tourId.isNotEmpty()) "入景" else "旧版" } else "首页")
         caller=null
     }
     BackHandler(page!="首页") { back() }
-    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+    val holder=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    val activity=LocalContext.current as? android.app.Activity
+    val window=activity?.window
+    // 用户要求每次重新打开都从首页开始；旋转属于配置变化，仍保留当前页面。
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        val host=activity
+        if(host!=null && !host.isChangingConfigurations && !host.isFinishing){
+            page="首页"
+        }
+    }
+    SideEffect {
+        if(window!=null) androidx.core.view.WindowCompat.getInsetsController(window,window.decorView)
+            .isAppearanceLightStatusBars=true
+    }
+    LakeTheme {
+    val standalone = page == "行囊" && caller == null
+    val landing = standalone && independentTool == null
+    val setupChrome = page == "入景" && vm.tour == null && vm.tourId.isEmpty() && vm.tourMenu != null
+    val storyPlay = page == "入景" && vm.tour?.optString("phase") == "play" && vm.tour?.optJSONObject("adjustment") == null
+    AnimatedContent(
+        targetState = page,
+        modifier = Modifier.fillMaxSize(),
+        transitionSpec = {
+            fadeIn(tween(EverlogueMotion.pageEnterMs, easing = EverlogueMotion.standard)) togetherWith
+                fadeOut(tween(EverlogueMotion.pageEnterMs, easing = EverlogueMotion.standard))
+        },
+        label = "pageBackground"
+    ) { bgPage ->
+        val bgLanding = bgPage == "行囊" && caller == null && independentTool == null
+        Box(Modifier.fillMaxSize().background(if (bgLanding) BagPaper else LakePaper)) {
+            if (bgPage == "首页") LakeImage(com.everlogue.app.R.drawable.cover_west_lake, Modifier.matchParentSize())
+        }
+    }
+    Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
         // Keep the active composition and its task draft while covering it with another module.
         if(opened) androidx.compose.ui.layout.Layout(content={
             Column {
@@ -88,49 +157,78 @@ internal fun Core(vm:A3ViewModel, legacy:()->Unit) {
             val child=children.first().measure(c)
             layout(child.width,child.height) { if(page=="旧版") child.place(0,0) }
         }
-        if(page!="旧版") key(page) {
-            val scroll=rememberScrollState()
-            if(page=="入景") LaunchedEffect(vm.tour?.words("phase"),vm.tour?.optInt("cursor"),vm.error) {
-                if(vm.error.isNotBlank() || !vm.busy) scroll.scrollTo(0)
-            }
-            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(20.dp),
-                verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                if(page=="首页") {
-                    Image(androidx.compose.ui.res.painterResource(com.everlogue.app.R.drawable.home_west_lake),
-                        null,Modifier.fillMaxWidth().height(164.dp),contentScale=androidx.compose.ui.layout.ContentScale.Crop)
-                    Text("入景   Everlogue",style=MaterialTheme.typography.headlineLarge)
-                    Text("西湖 · 杭州")
-                    for ((name,caption) in listOf("入景" to "选择身份，规划故事","行囊" to "听景、识景与拾遗","行迹" to "重读旅程与故事卡")) {
-                        ElevatedCard({go(name)},Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(16.dp)) {
-                                Text(name,style=MaterialTheme.typography.titleLarge)
-                                Text(caption)
+        if(page!="旧版") {
+            Column(Modifier.fillMaxSize()){
+                val nav=page=="首页" || standalone || page=="行迹"
+                Box(Modifier.weight(1f)){
+                    key(page){
+                        val enter=rememberPageEnter(page!="首页" || coverIntroDone)
+                        Box(Modifier.fillMaxSize().graphicsLayer {
+                            alpha=enter.value
+                            translationY=(1f-enter.value)*EverlogueMotion.contentRiseDp.dp.toPx()
+                        }){
+                            if(page=="首页") LakeHome(
+                                vm,
+                                playIntro = !coverIntroDone,
+                                onIntroStarted = { coverIntroDone = true }
+                            ){dest->
+                                if(dest=="入景" && vm.tourId.isEmpty()) {
+                                    holder.removeState("入景")
+                                    setupGeneration++
+                                }
+                                go(dest)
+                            } else if (landing) {
+                                BagLanding { independentTool = it }
+                            } else holder.SaveableStateProvider(when {
+                                standalone -> "独立工具/$independentTool"
+                                page == "行囊" -> "工具"+caller?.tool+caller?.trip+caller?.place
+                                else -> page
+                            }) {
+                                BoxWithConstraints(Modifier.fillMaxSize()) {
+                                val pageHeight = maxHeight
+                                val pageWidth = maxWidth
+                                val scroll=rememberScrollState()
+                                val scope=rememberCoroutineScope()
+                                val top:()->Unit={scope.launch{scroll.scrollTo(0)};Unit}
+                                if(page=="入景") LaunchedEffect(vm.tour?.words("phase"),vm.tour?.optInt("cursor"),vm.error,vm.tour?.optJSONObject("adjustment")!=null) {
+                                    if(vm.error.isNotBlank() || !vm.busy) scroll.scrollTo(0)
+                                }
+                                Column(Modifier.fillMaxSize()){
+                                    if((!nav || standalone) && !setupChrome && !storyPlay) Row(Modifier.fillMaxWidth().padding(horizontal=8.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+                                        PressIconButton({back()},modifier=Modifier.semantics{contentDescription="返回"}){Mark(3,Jade)}
+                                        PressTextButton({back()},contentPadding=PaddingValues(horizontal=4.dp)){
+                                            Text(if(standalone)"返回行囊" else if(caller!=null)"返回剧情" else "返回首页",color=Jade,fontSize=14.sp)
+                                        }
+                                        Spacer(Modifier.weight(1f))
+                                        Caption(if(page=="入景")"入 景  /  西 湖" else independentTool ?: page)
+                                        Spacer(Modifier.width(12.dp))
+                                    }
+                                    if(vm.busy && page=="入景" && scroll.value>0) LinearProgressIndicator(Modifier.fillMaxWidth())
+                                    CompositionLocalProvider(SetupPageHeight provides pageHeight,SetupPageWidth provides pageWidth,ScrollToStart provides top,OpenTool provides ::open){
+                                        Column(if(storyPlay) Modifier.fillMaxSize()
+                                            else Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal=SetupSidePadding,vertical=14.dp),
+                                            verticalArrangement=if(storyPlay) Arrangement.Top
+                                            else Arrangement.spacedBy(if(setupChrome) 0.dp else 13.dp)){
+                                            when(page){
+                                                "入景"->key(setupGeneration){Tour(vm){back()}}
+                                                "实时旅程"->Live(vm){caller=ToolCall("","","","A7");go("行囊")}
+                                                "行囊"->Bag(vm,caller?.takeUnless{it.tool=="A7"},independentTool){back()}
+                                                "联合演示"->Lab(vm)
+                                                else->History(vm)
+                                            }
+                                            if(!setupChrome && !storyPlay) Spacer(Modifier.height(12.dp))
+                                        }
+                                    }
+                                }
+                                }
                             }
                         }
                     }
-                    if(vm.tourId.isNotEmpty() && vm.tour?.words("phase")!="end")
-                        OutlinedButton({go("入景")}){Text("继续上次体验")}
-                    if(com.everlogue.app.BuildConfig.DEBUG) {
-                        var debug by remember {mutableStateOf(false)}
-                        TextButton({debug=!debug}){Text("开发工具")}
-                        if(debug) {
-                            TextButton({go("旧版")}){Text("旧版旅程与独立练习")}
-                            TextButton({go("实时旅程")}){Text("A7 实时旅程")}
-                            TextButton({go("联合演示")}){Text("A6 回放")}
-                        }
-                    }
-                } else {
-                    Row {
-                        TextButton({caller=null;go("首页")}) { Text("首页") }
-                        if(caller!=null) TextButton({back()}) { Text("返回剧情") }
-                        Text(page,style=MaterialTheme.typography.headlineMedium)
-                    }
-                    if(page=="入景") CompositionLocalProvider(OpenTool provides ::open) { Tour(vm) }
-                    else if(page=="实时旅程") Live(vm){caller=ToolCall("","","","A7");go("行囊")}
-                    else if(page=="行囊") Bag(vm,caller?.takeUnless { it.tool=="A7" }) { back() } else if(page=="联合演示") Lab(vm) else History(vm)
                 }
+                if(nav)LakeNav(page){independentTool=null;caller=null;go(it)}
             }
         }
+    }
     }
 }
 

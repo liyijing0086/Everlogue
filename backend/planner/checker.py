@@ -31,6 +31,16 @@ class RouteChecker:
                                    capabilities=capabilities)
         # Trusted (place, task) pairs whose activity is included in the dwell.
         self.included_tasks = included_tasks
+        if self.plan.storyCatalog is not None:
+            # Lazy import keeps the legacy file-based planner independent of
+            # the AI story layer when no per-journey catalog is supplied.
+            from backend.agents.story_catalog import StoryCatalog
+            try:
+                catalog = StoryCatalog.model_validate(self.plan.storyCatalog)
+            except ValueError as exc:
+                raise ValueError("invalid story catalog") from exc
+            if not catalog.reachable():
+                raise ValueError("story ending unreachable")
         self.places = {
             key: GeographicPlace.model_validate({k: v for k, v in row.items()
                                                  if k in GeographicPlace.model_fields})
@@ -115,9 +125,17 @@ class RouteChecker:
                  if key[0] == "fact" and row["storyId"] == story and row["initial"]}
         done = set()
         blocked_instances = set()
+        selected_choices = set()
         if repair:
             snapshot = repair.snapshot
             known.update(snapshot.acquiredFactIds)
+            selected_choices = set(snapshot.selectedChoiceIds)
+            for node, row in nodes(data=True):
+                if node[0] != "event" or row.get("storyId") != story:
+                    continue
+                for choice in row.get("choices", []):
+                    if choice["choiceId"] in selected_choices:
+                        known.update(choice["producesFactIds"])
             blocked_instances.update(snapshot.completedTaskInstanceIds)
             done.update(t.eventId for s in snapshot.route.stops for t in s.tasks
                         if t.taskInstanceId in blocked_instances)
@@ -162,7 +180,14 @@ class RouteChecker:
                     return _failure("CAUSAL_GAP", missingByGroup=_missing(groups, known), **where)
                 duration = nodes["task", task.taskId]["estimatedMinutes"]
                 rule = rules.get(task.taskInstanceId)
-                produced = event["producesFactIds"]
+                produced = list(event["producesFactIds"])
+                chosen = [choice for choice in event.get("choices", [])
+                          if choice["choiceId"] in selected_choices]
+                if len(chosen) > 1:
+                    return _failure("CHOICE_CONFLICT", eventId=event_id,
+                                    choiceIds=[c["choiceId"] for c in chosen], **where)
+                if chosen:
+                    produced.extend(chosen[0]["producesFactIds"])
                 if rule is not None:
                     if (task.taskId != rule.substituteTaskId or not set(rule.factIds) <= set(produced)
                             or satisfied_group(rule.requiresAny, known) is None

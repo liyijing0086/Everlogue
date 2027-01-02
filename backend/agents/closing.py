@@ -75,10 +75,20 @@ def valid(ctx,text,memory,actor=False):
     return not any("你是"+w in text and w!=ctx.role["displayName"] for w in ("画师","书生","信使"))
 
 
+def choose_ending(arc, flags):
+    if not arc:
+        return None, False
+    for ending in (getattr(arc, "ending", None), getattr(arc, "fallbackEnding", None)):
+        if ending and set(ending.required) <= set(flags):
+            return ending, True
+    return getattr(arc, "ending", None), False
+
+
 def finish(item,guard,client=None):
     ctx=item.result["context"]
     j=item.journal
-    key=(item.revision,frozenset(j.invalid),frozenset(j.revoked))
+    key=(item.revision,frozenset(j.invalid),frozenset(j.revoked),
+         frozenset(item.result.get("story_flags", [])))
     if getattr(item,"summary_key",None)==key:
         return item.summary
     view=project(item)
@@ -109,9 +119,9 @@ def finish(item,guard,client=None):
             data["template"]={k:{"text":"文字","refs":["实际引用的记忆键"]} for k in pending}
             system=("仅返回template形状的JSON。每字段引用至少一个给定记忆键，键不进入正文。"
                     "仅为测试故事，别把断桥残雪当成真实下雪。勿虚构到访、动作、完成、消息送达、史料和原话。勿提人名地名。"
-                    "根据身份观察方式和实际选项创作，传说只作意象，意愿不等于发生。"
-                    +("以角色口吻写一句具体的临别寄语，不替游客决定。" if actor else
-                      "title十四字内，tagline一句话，review约百字首尾呼应，epilogue文学尾声，short六十字内适合卡片。只写要求的字段。"))
+                    "根据身份观察方式和实际选项创作，传说只作旧事和背景，意愿不等于发生。"
+                    +("以角色口吻写一句具体的临别寄语，说人物自己的生活和牵挂，不替游客决定。" if actor else
+                      "title十四字内，tagline一句话，review约百字回顾人物选择与关系变化，不强行首尾呼应；epilogue写人物后续的日常生活，不用物件升华；short六十字内适合卡片。只写要求的字段。"))
             stats={}
             try:
                 msg,stats=client.call(json.dumps(data,ensure_ascii=False),system=system,
@@ -138,7 +148,15 @@ def finish(item,guard,client=None):
             pending=failed
             data["repair"]="只修复所列字段，仅使用授权记忆，不添加经历。"
         fallback=True
-    generate(("title","tagline","review","epilogue","short"),dict(memory=mem,theme=ctx.theme,role=role,story=view["story"]))
+    narrator = dict(memory=mem,theme=ctx.theme,role=role,story=view["story"])
+    if item.result.get("direction") and item.result.get("arc"):
+        arc = item.result["arc"]
+        narrator["戏中起因，不是游客经历"] = arc.thread
+        narrator["收束"] = ("提前离开，只收住眼前的问题，后续留白。" if getattr(item,"early",False)
+                          else "用首尾两次获准的互动回应开篇矛盾。给人物一个具体的反应，避免罗列足迹或升华说教。")
+        narrator["已展开的戏中矛盾"] = [beat.goal for i,beat in enumerate(
+            arc.chapters, item.result.get("arc_start",0)) if i in j.shown]
+    generate(("title","tagline","review","epilogue","short"),narrator)
     speaker="旅程寄语"
     for c in reversed(ctx.chapters):
         authorized={r.id:mem[r.id] for r in j.records if r.id in mem and c.voice["characterId"] in r.readers}
@@ -146,6 +164,14 @@ def finish(item,guard,client=None):
             speaker=c.voice["displayName"]
             generate(("farewell",),dict(memory=authorized,speaker=speaker,style=c.voice.get("speechStyle"),role=role["displayName"]),True)
             break
+    arc=item.result.get("arc")
+    ending, met = choose_ending(arc, item.result.get("story_flags", []))
+    if ending:
+        result.update(endingTitle=ending.title, endingMet=met,
+                      endingRequired=list(ending.required),
+                      endingActual=list(item.result.get("story_flags", [])))
+        if met:
+            result["epilogue"]=ending.text
     result.update(farewell=speaker+" · "+result["farewell"],theme=ctx.theme,story=view["story"],role=view["role"],
                   identity=role["behavior"],started=getattr(item,"started",now()),ended=now(),
                   mode="提前结束 · 测试" if getattr(item,"early",False) else "独立测试尾声",

@@ -119,6 +119,8 @@ def retrieve(plan, root=DEFAULT_ROOT, history=History()):
             option = info["taskOptions"][0]
             actions.append(dict(taskInstanceId=instance, taskId=task, eventId=event,
                                 action=option["action"], goal=info["event"]["goal"],
+                                taskName=option.get("displayName", ""), taskType=option.get("taskType", ""),
+                                options=list(option.get("observe", [])),
                                 phrases=option.get("phrases", []), materials=refs))
         voice = info["npc"] or (info["role"] if info["mode"] == "SELF_MEMORY"
                                 else dict(characterId="", displayName="旁白"))

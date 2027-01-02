@@ -5,12 +5,30 @@ from typing import Literal
 from backend.agents.narrative_types import Shape, Short, Line
 
 
+class TaskOutcome(Shape):
+    fact: Short
+    text: Short
+
+
+class StoryEnding(Shape):
+    title: Short
+    required: list[Short]
+    text: Short
+
+
 class TaskCopy(Shape):
     taskInstanceId: Short
     taskId: Short
     eventId: Short
     materialId: str
     guide: Short
+    # Display copy is generated from the current scene and story. The task's
+    # type and its hidden choices/facts remain the realtime route's bindings.
+    taskType: str | None = None
+    title: Short | None = None
+    action: Short | None = None
+    options: list[Short] | None = None
+    outcomes: list[TaskOutcome] | None = None
 
 
 class Beat(Shape):
@@ -25,6 +43,8 @@ class Beat(Shape):
 class Arc(Shape):
     thread: Short
     chapters: list[Beat]
+    ending: StoryEnding | None = None
+    fallbackEnding: StoryEnding | None = None
 
 
 class Opening(Shape):
@@ -113,6 +133,57 @@ def check_beat(ctx, chapter, beat):
             errors.append(issue(chapter, "CULTURE", "materialId", allowed, t.materialId, tid))
         errors += risks(ctx, chapter, t.guide, task=tid)
     return errors
+
+
+def check_story_graph(arc, chapter, ctx=None):
+    """The story-level flags are AI-authored; they are not T1/T2 route facts yet."""
+    errors = []
+    produced = set()
+    for ch in arc.chapters:
+        for t in ch.tasks:
+            if t.options and t.outcomes and len(t.outcomes) != len(t.options):
+                errors.append(issue(chapter, "STORY_GRAPH", "outcomes", len(t.options), len(t.outcomes)))
+            for out in (t.outcomes or []):
+                produced.add(out.fact)
+    for ending in (arc.ending, arc.fallbackEnding):
+        if not ending:
+            continue
+        missing = [f for f in ending.required if f not in produced]
+        if missing:
+            errors.append(issue(chapter, "STORY_GRAPH", "ending.required",
+                                sorted(produced), missing))
+        elif not _cover(ending.required, arc.chapters):
+            # Each task can choose only one option. Two required facts that
+            # belong to different options of the same task cannot both happen.
+            errors.append(issue(chapter, "STORY_GRAPH", "ending.reachable",
+                                sorted(ending.required), "有互斥选项无法同时满足"))
+        # The ending is deliberately a future-facing promise ("后来你……");
+        # do not run the in-scene FUTURE/observation checks on it.
+    return errors
+
+
+def _cover(required, chapters):
+    tasks = []
+    for ch in chapters:
+        for t in ch.tasks:
+            tasks.append({o.fact for o in (t.outcomes or [])})
+    by_fact = {}
+    for i, facts in enumerate(tasks):
+        for fact in facts:
+            by_fact.setdefault(fact, []).append(i)
+    matched = {}
+
+    def assign(fact, seen):
+        for task in by_fact.get(fact, []):
+            if task in seen:
+                continue
+            seen.add(task)
+            if task not in matched or assign(matched[task], seen):
+                matched[task] = fact
+                return True
+        return False
+
+    return all(assign(fact, set()) for fact in set(required))
 
 
 def visible(ctx, chapter, actor):

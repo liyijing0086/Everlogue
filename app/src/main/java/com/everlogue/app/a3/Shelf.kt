@@ -127,7 +127,8 @@ internal class Shelf(private val context:Context) {
 internal fun Collection(shelf:Shelf,place:String) {
     val rows=remember(shelf.revision){shelf.rows("item")}
     var filter by remember { mutableStateOf("") }
-    Text("本机收藏 · "+rows.size)
+    Heading("收藏   /   "+rows.size,20)
+    if(rows.isEmpty())Caption("你收藏的照片和文字会留在这本手记里。")
     Row(Modifier.horizontalScroll(rememberScrollState())) {
         (listOf("","本站")+rows.map{it.words("kind")}.distinct()).forEach { f ->
             FilterChip(filter==f,{filter=f},{Text(f.ifEmpty{"全部"})})
@@ -136,7 +137,11 @@ internal fun Collection(shelf:Shelf,place:String) {
     rows.filter { filter=="" || filter==it.words("kind") || filter=="本站" && it.words("place")==place }
         .forEach { r -> key(r.words("id")) {
             var more by remember { mutableStateOf(false) }
-            TextButton({more=!more}){Text(r.words("place")+" · "+r.words("kind")+" · "+r.words("text").take(30))}
+            HorizontalDivider(color=Rule)
+              Column(Modifier.fillMaxWidth().clickable{more=!more}.padding(vertical=10.dp)){
+                  Caption(r.words("place")+"    /    "+r.words("kind"),LakeSeal)
+                  if(!more)Text(r.words("text"),maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+              }
             if(more) {
                 Text(java.text.DateFormat.getDateTimeInstance().format(java.util.Date(r.getLong("created")))+" · 仅本机")
                 Text(r.words("text")+"\n"+r.words("source"))
@@ -165,7 +170,10 @@ internal fun History(vm:A3ViewModel) {
     val rows=remember(shelf.revision){shelf.rows("trip")}
     var selected by rememberSaveable { mutableStateOf("") }
     val row=rows.find {it.words("trip")==selected}
+    val top=ScrollToStart.current
+    LaunchedEffect(selected){top()}
     if(row==null) {
+        Banner("行迹","我的手记    /    "+rows.size+" 段旅程",com.everlogue.app.R.drawable.home_west_lake)
         var category by rememberSaveable { mutableStateOf("全部") }
         Row(Modifier.horizontalScroll(rememberScrollState())) {
             listOf("全部","独立测试","合成演示","仅故事卡").forEach { kind ->
@@ -173,26 +181,37 @@ internal fun History(vm:A3ViewModel) {
             }
         }
         if(vm.t1!=null && vm.exercise?.optBoolean("end")==false) Text("独立测试进行中 · 从首页继续")
-        if(rows.isEmpty()) Text("旅程结束后，回顾和故事卡会留在这里。")
+        if(rows.isEmpty()) {
+            Image(androidx.compose.ui.res.painterResource(com.everlogue.app.R.drawable.home_boat),null,Modifier.fillMaxWidth().height(140.dp))
+            Heading("等一段湖上往事",20)
+            Caption("旅程结束后，回顾和故事卡会留在这里。")
+        }
         rows.filter {
             category=="全部" || (category=="仅故事卡" && it.words("source")=="A3_CARD") ||
                 (category=="合成演示" && it.optJSONObject("summary")?.words("mode")?.let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") }==true) ||
                 (category=="独立测试" && it.words("source")=="A4_TEST" && !it.getJSONObject("summary").words("mode").let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") })
         }.forEach { r ->
             val s=r.getJSONObject("summary")
-            ElevatedCard({selected=r.getString("trip")},Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
-                    Text(s.words("title")+" · "+s.words("mode"))
-                    Text(s.words("ended").take(10)+" · "+s.words("theme")+" · "+s.words("role"))
-                    Text(s.words("stations"))
+            val date=s.words("ended").take(10)
+            Row(Modifier.fillMaxWidth().clickable{selected=r.getString("trip")}.padding(vertical=11.dp)){
+                Column(Modifier.width(67.dp)){
+                    Heading(date.takeLast(2),27)
+                    Caption(date.take(7).replace("-","."))
                 }
+                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(6.dp)){
+                    Caption(s.words("theme")+"    ·    "+s.words("role"),LakeSeal)
+                    Heading(s.words("title"),19)
+                    Caption(s.words("stations"))
+                }
+                Mark(4,Stone)
             }
+            HorizontalDivider(color=Rule)
         }
         return
     }
     BackHandler {selected=""}
     TextButton({selected=""}){Text("全部旅程")}
-    Text("独立体验 · 本地回顾")
+    Caption("本机手记   /   体验记录")
     key(selected) { JourneyResult(vm,row,true) }
     Remove(shelf,row)
 }

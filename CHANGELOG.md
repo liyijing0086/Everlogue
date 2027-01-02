@@ -1,5 +1,228 @@
 # 代码修改日志
 
+## 2027-01-02 · 临时团队服务与团队 APK（方案一）
+
+- 本机 `backend/.env` 已设置随机 `EVERLOGUE_TEAM_CODE`（不写入仓库、不在输出中显示）；后端重启并验证：`/health` 公开 200，`/a4/tour/menu` 无码 401、带 Bearer 码 200。
+- Cloudflare Quick Tunnel 本次返回 429，因此临时使用 Serveo SSH 隧道；公网 `https://874ff018ef31e5e4-175-2-80-162.serveousercontent.com` 已连通，`/health` 200，AI 菜单鉴权通过。
+- 构建并复制预配置团队 APK：`C:\Users\z1033\Documents\ChatGPT\软创\Everlogue-team.apk`（BuildConfig `TEAM_ORIGIN` 已指向当前 Serveo URL，`TEAM_CODE` 已内置；模型密钥只在服务器）。
+- 限制：当前 APK 的 URL 绑定本次临时隧道；SSH 会话断开/重连后 URL 会变化，必须重新构建 APK。没有在实际全新手机上做安装后端到端验收；旧安装可能保留本机联调偏好，需要清数据或在「我的 → 连接」重连。正式数据仍未就绪。
+- 未执行 Git 提交、推送或合并。
+
+## 2027-01-02 · 团队共享 AI：访问码与预配置 APK
+
+- 新增 `backend/api/team_access.py`：设置 `EVERLOGUE_TEAM_CODE` 后，除 `/health` 和文档入口外的 API 都要求 `Authorization: Bearer <访问码>`；未设置时保持本地联调无鉴权。接入 `joint_api` 中间件；`.env.example` 增加访问码项。
+- Android 增加构建期默认服务器：`-PteamOrigin=https://... -PteamCode=...`（或写入本机 `local.properties`）生成 BuildConfig；新安装没有旧偏好时直接使用团队服务器。原有「我的 → 连接」手动云端连接保留。
+- 新增 [团队 AI 部署文档](docs/team-ai-deployment.md)：模型密钥只留后端 `.env`，后端通过 HTTPS 隧道/云服务器暴露；APK 只带团队访问码，不带 DeepSeek 密钥。团队访问码可被反编译提取，仅用于内部 demo，泄露后要更换并重构建。
+- 验证：`test_team_access.py` 2 passed；Android 构建成功、82 项单测通过；后端全量 **504 passed, 2 skipped, 10 subtests passed**；`git diff --check` 通过。未实际部署公网 HTTPS 隧道，也没有把任何真实团队 URL/访问码/模型密钥写进 APK 或仓库。正式内容仍是 `preflightPassed=false`（37 个 CONTENT_ONLY、90 条方向待核），团队可使用 A8 的 AI 故事体验，但正式路线仍未就绪。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · T1/T2 路线复核读取选项与 AND 结局
+
+- `planner/graphs._story` 纳入 `Event.choices` 产出的事实，并把 `Ending.requiredFactIds` 与原有 `requiresAny` 组合成 AND 结局条件；未知选项事实会在加载时报错。
+- `planner/checker.RouteChecker` 在 T2 修复快照有 `selectedChoiceIds` 时，只把已选选项的事实加入已知，并在事件执行时按所选分支产出；同一事件选多个分支返回 `CHOICE_CONFLICT`。测试覆盖“选择事实 + AND 结束条件”与未选择时无法达成结局。
+- 仍未做：T1 初始 CP-SAT 求解器没有为 `Event.choices` 建互斥变量；初始规划前没有已选分支；AI StoryCatalog 还未转换成正式内容 `Event.choices`。正式数据仍是内容阻塞（37 CONTENT_ONLY、90 条方向待核）。NPC/景点/经典对应未改动。
+- 验证：`test_route_checker.py` 13 passed；后端全量 **502 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · App 展示 T2 调整对结局的影响
+
+- `Tour.kt` 的调整确认页读取后端 `adjustment.storyEnding`：`keeps` 时提示当前故事结局仍可达成、接受调整会保留；`regenerate` 时提示当前结局依赖被跳过内容、接受后会重写后续故事与结局。玩家在确认跳站/缩时前能看到这项影响，不再只有后端标记。
+- 正式数据仍是内容阻塞：`preflightPassed=false`；37 个任务 `CONTENT_ONLY`、90 条方向待核；本轮没有伪造正式数据。T1/T2 分支求解、正式存档和正式数据尚未完成。
+- 验证：Android 单元测试 **82 passed**；`assembleDebug` 成功并覆盖安装到 emulator-5570；`git diff --check` 通过；后端 health 正常。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · A8 活跃会话跨后端重启恢复
+
+- 正式数据核对结果：`python -m backend.content.ab3` 仍为 `preflightPassed=false`；90 条地点方向全部待核，37 个任务仍为 `CONTENT_ONLY`；`matrixReady=false`、`endingStatus` 结构可达。这些是内容/审校缺口，不能用代码伪造。
+- A8 增加活跃会话快照：每次 `plan/resume/action` 后将 `Candidate`（含 result 内的 `story_catalog`、`story_flags`、receipts/commands、journal、路线与人物状态；排除线程锁）原子写入本地目录；后端重启后非 `plan` 操作可按 trip 自动恢复。TTL 24 小时；目录可由 `EVERLOGUE_A8_SESSION_DIR` 指定，默认系统临时目录 `everlogue-a8-sessions`。
+- 新增测试验证会话快照往返：故事标记、命令摘要、路线和锁可恢复。后端全量 **501 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。快照含当前旅程的私有内容，使用本机文件，不做跨设备同步；正式存档仍未接通。NPC/景点/经典对应未改动。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · AI 备选结局（fallbackEnding）
+
+- `Arc` 新增可选 `fallbackEnding`；T3 章节线提示词要求 AI 可选生成一条门槛不同、同样由人物关系/去留/信任/代价收束的备选结局。`check_story_graph` 会分别校验主结局和备选结局的事实存在性与可达性。
+- `StoryCatalog` 保存 `fallbackEnding`，结局可达性/已选匹配改为“主结局或备选结局至少一条成立”。`closing.choose_ending` 优先主结局，未满足时使用达成的备选结局；App 收尾继续显示选中的结局标题与文本。
+- 仍只作用在 AI 故事层：T1/T2 的正式结局/求解器未改变；备选结局未进入 T1/T2 正式数据；NPC/景点/经典对应未改动。
+- 验证：`test_story_catalog.py`、`test_story_direction.py`、`agents/test_closing.py`、`test_a8.py` 共 24 passed；后端全量 **500 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · T2 跳站预检使用剩余任务与已选故事事实
+
+- `StoryCatalog.reachable(remaining_task_ids=None, acquired=())` 支持把本趟已选 `story_flags` 作为已满足事实，再用剩余任务选项检查当前结局是否还可达。
+- A8 的 T2 调整预览现在计算 `storyEnding=keeps/regenerate`：若旧结局在跳站后仍可达则保留，否则标记为需要重写结局；接受调整后仍由 T3 生成新故事。
+- A8 的正式 `story_plan` 在 T1/T2 全局 RouteChecker 校验之外，再按当前路线任务做 StoryCatalog 可达性检查；任一失败则为 `invalid`。
+- 仍不是分支感知 T1 求解：T1 JointModel 没为 `Event.choices` 建 CP-SAT 变量；T2 的路线/时间仍由确定性 replan 生成；A8/A6 任务绑定仍不是同一套。NPC/景点/经典对应未改动。
+- 验证：`test_story_direction.py`、`test_story_catalog.py`、`test_a8.py` 共 17 passed；后端全量 **499 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。实现中修正了行结构读取（任务实例 ID 在每行的 `actions` 中，不在行顶层）。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · A8 故事目录进入正式 PlanRequest 校验
+
+- `a7.context(q, story=None)` / `preview(q, story=None)` 可把每趟 StoryCatalog 放入 A7 快照的 `PlanRequest`；默认行为不变。
+- A8 每次生成故事后编译 `story_catalog`，再用 A7 正式快照构造 `RouteChecker` 校验，记录 `story_plan=valid/invalid`。这把 A8 的实际故事接到 T1/T2 的 PlanRequest/RouteChecker 入口，不再只有独立测试能调用该字段。
+- 仍未做：T1 求解器不按 `Event.choices` 做分支；T2 调整前的旧路线不消费 StoryCatalog（若旧故事结局依赖被跳站，仍由接受后的 T3 重新生成故事）；A8 生成的 StoryCatalog 与 A6 正式任务 ID 不是同一套绑定，当前校验只是整趟结局可达。
+- 验证：`test_a8.py`、`test_a7.py`、`test_route_checker.py` 共 26 passed；后端全量 **499 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。NPC/景点/经典对应未改动。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · T1/T2 PlanRequest 接入 StoryCatalog 校验
+
+- `PlanRequest` 新增可选 `storyCatalog`（每趟 AI 选项/后果/结局目录），为空时序列化省略，旧 PlanRequest JSON 不变。
+- `RouteChecker` 在加载请求时校验该 StoryCatalog 的结构和结局可达性；不可达时拒绝请求。T2/`ReplanRequest` 仍通过其 `snapshot.request` 继承同一校验。
+- 新增 RouteChecker 测试：不可达结局目录被拒绝。T1 的路线/时间/任务类型求解仍按确定性路径运行，**没有**把 `Event.choices` 写成 CP-SAT 选择变量；A8 目前先 T1 规划再生成故事，尚未把每趟目录写回初始 PlanRequest。正式数据仍未就绪。
+- 这一轮采用“T1/T2 管路线时间类型 + StoryCatalog 管分支结局”的方案 A；条件分支规划器（方案 B）未做。NPC/景点/经典对应未改动。
+- 验证：`test_planning_contract.py`、`test_route_checker.py`、`test_story_catalog.py` 共 31 passed；后端全量 **499 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · T1 正式模型支持选项分支与 AND 结局
+
+- `backend/models/planning.py`：`Event` 新增可选 `choices: EventChoice[]`（同一事件的选择互斥；每个选择有 label/producesFactIds）；`Ending` 新增可选 `requiredFactIds`（AND 结局要求）。空列表序列化时省略，旧事件/结局 JSON 契约不变；新增契约测试覆盖分支事件和 AND 结局。
+- 目前只是正式数据模型能表达选项/结局；T1 的 JointModel/求解器仍按确定性 `producesFactIds` 运行，没有实现“每个选项一个分支”的 CP-SAT 选择；T2 也尚未按分支修复；`StoryCatalog` 还没有传入 `PlanRequest/RouteChecker`。正式数据仍未就绪。
+- 验证：`test_planning_contract.py` 18 项通过；后端全量 **498 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。下一步是分支感知的 T1 规划/T2 修复和 StoryCatalog→PlanRequest 接线。NPC/景点/经典对应未改动。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · 每趟 StoryCatalog 编译器
+
+- 新增 `backend/agents/story_catalog.py`：`StoryChoice/StoryTask/StoryCatalog` 把 AI 章节线的 `options/outcomes/ending` 编译成每趟独立目录；保留任务类型、地点、选项后果和结局要求。`reachable(remaining_task_ids)` 按剩余任务检查结局是否可达，`selected(flags)` 检查本趟选择是否满足结局。
+- `TaskCopy` 保留 `taskType`（模板/AI 不改变类型）；`a8.generate` 每趟把编译结果写入 `item.result["story_catalog"]`（缺失/不齐时为空，不阻塞正文生成）。
+- 新增 StoryCatalog 测试：编译、可达、跳过一个任务后不可达、已选标记满足/不满足结局。后端全量 **497 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。
+- 边界：这个目录仍是 AI 故事层产物。T1/T2 的 `Event` 还是“无选项分支”的确定性产出，`PlanSource/RouteChecker` 仍从文件式正式 Catalog 加载，所以 T1/T2 尚未消费 `story_catalog`；正式数据仍未就绪。下一步是把 Event/Ending 改成选项分支并让 T1/T2 读这个每趟目录。NPC/景点/经典对应未改动。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · T1/T2 任务模型扩展到剧情任务类型
+
+- `backend/models/planning.py` 的 `TaskTemplate` 从只支持 PHOTO/DIALECT 扩展到 PHOTO、DIALECT、OBSERVE、CHOICE、CLUE、DIALOGUE、DIALECT_TEXT、WRITE、READ、LISTEN；`resultType` 对剧情任务采用 `<taskType>_EVIDENCE`，PHOTO/DIALECT 原有标签/短句约束保持。
+- 新增规划契约测试验证 CHOICE 任务可被 T1 模型接受，同时仍拒绝给剧情任务附加 PHOTO/DIALECT 专属标签。后端全量 **496 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过。
+- 这仍是 T1/T2 动态化的第一步，尚未接入 AI：T1 的 `Event` 仍是确定性产出一组事实，没有“每个选项一个事实”的分支；`PlanSource/RouteChecker` 仍从文件式正式 `Catalog` 加载，AI `TaskCopy/outcomes/ending` 还未进入 T1/T2。正式数据仍未就绪。下一步是 StoryCatalog（每趟动态 Catalog）和带选项分支的 Event/Ending 模型。NPC/景点/经典对应未改动。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · AI 故事图可达性校验
+
+- `t3_check.check_story_graph` 增加真正的结局可达性检查：每个任务只能选一个选项，所以两个必须由不同选项产生的结局标记不能同时成立。用事实→任务匹配检查一组互斥选择是否足以覆盖 `ending.required`；不可达则不接受这版章节线。
+- 新增回归测试：同一任务的两个选项各自产生一个结局必需标记时，校验应失败；增加第二项任务提供另一个标记后可同时覆盖。后端全量 **495 passed, 2 skipped, 10 subtests passed**；Android 82 项通过；`git diff --check` 通过；后端已重启，health 正常。
+- 这一步只完成 AI 故事图的“编译/可达性”前半段。**T1/T2 的正式事实图仍没有接收这些 AI 事实/结局**：T1 的 `Catalog/PlanRequest` 依赖文件式正式数据与固定事件/任务/结局，正式数据本身仍 `DATA_NOT_READY`。因此还不能声称已通过 T1/T2 求解，也未把 AI 结局条件写入正式存档。NPC/景点/经典对应未改动。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · AI 结局上线与人物群像聚焦
+
+- 叙事提示词进一步要求以人物关系、去留、信任、误解和选择为主：一个字、一封信、一张纸、一个抄本、一件信物只能作引子，不能成为章节/任务/结局核心；即使任务类型是 CLUE/READ/DIALECT_TEXT，也不能写成辨字、认物、借伞或猜谜。NPC/景点对应不变。
+- `a47` 只为 `SUBMITTED` 的选择累加 `story_flags`。`closing.finish` 读取 `arc.ending`：当 `ending.required` 全部出现在本趟 `story_flags` 中，结局文本写入尾声并标记 `endingMet=true`；否则保留普通尾声并标 `endingMet=false`。摘要新增 `endingTitle/endingMet/endingRequired/endingActual`，缓存键包含故事标记。
+- `JourneyResult.kt`：回顾页在结局达成/未达成时显示“故事结局 · …”或“故事结局未达成 · …”，达成时尾声使用 AI 生成结局文本。此改动只显示故事层结局，不改变 T1/T2 路线或正式结局。
+- 验证：后端 **494 passed, 2 skipped, 10 subtests passed**；Android **82 项通过**，构建成功；`git diff --check` 通过。实时样章通过：标题“临安初逢”，结局“各自把话说完”要求 `listen_qing/leave_room/trust_her_walk` 等四个由选项产生的关系标记；五章主线围绕书生与许仙、小青、白素贞、梁山伯的去留/信任/放手，而不是辨字或认物。样例 [A10-story-sample-macro.txt](docs/A10-story-sample-macro.txt)。修复了结尾文本被游戏内 FUTURE 校验误伤、以及任务文案选项数量校验把正确 AI 结果退回的问题。T1/T2 的正式动态事实/结局编译仍未做，正式数据仍不可用。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · AI 选项后果与章节结局条件
+
+- `t3_check.py`：新增 `TaskOutcome(fact,text)`、`StoryEnding(title,required,text)`；`TaskCopy.outcomes` 与 `Arc.ending` 为可选扩展。新增 `check_story_graph`：选项后果数量与选项一致、结局 `required` 必须来自某些选项产生的事实标记。剧情/人物对应仍固定，API 结构沿用。
+- `t3.py`：章节线提示词要求 AI 为每个选项生成 `outcomes{fact,text}`，并在 Arc 顶层生成 `ending{title,required,text}`；未通过的结局条件会走原有修正/兜底。`a47.feedback` 把用户选中的内部选项映射到 AI 生成选项文案和对应后果，并把事实标记累加到本趟 `story_flags`；反馈提示词可引用该后果，NPC/景点对应不变。
+- 边界：这些 `story_flags` 是 AI 故事层标记，**尚未编译进 T1/T2 的正式事实图、结局求解与存档**；T1/T2 仍只约束路线、时间、任务类型/内部绑定。章节结局条件也尚未在 App 的最终卡片/回顾中展示。NPC/经典/景点对应未改动。
+- 验证：`python -m pytest backend/tests -q -p no:cacheprovider` → **494 passed, 2 skipped, 10 subtests passed**；Android 未改，沿用上一轮 82 项通过；`git diff --check` 通过；后端重启。实时试生成：标题“临安初逢”，结局 `话说到明处` 需要 `men_qian_shuo`、`ta_wu_xin`，这些标记均来自对应选项的 outcomes；样例 [A10-story-sample-outcomes.txt](docs/A10-story-sample-outcomes.txt)。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · 阶段一：故事与任务文案按每趟生成
+
+- `story_direction.py`：删除固定的《人间有情》`MANREN` 故事圣经与 `own_story`；故事、人物处境和章节线现在每趟由长篇导演提示词生成。旧任务材料不再作为剧情脚本。
+- `t3.py`：走长篇模式时，开场/章节线/角色对白不再收到旧 `culture`、`known`、旧任务名和旧选项；章节线只保留 taskId/taskType/optionCount 等结构绑定，AI 另生成 `TaskCopy.title/action/options`。`object` 的 `title/action/options` 为展示层，内部 taskId/eventId/options 仍由 T1/T2 与内容库绑定。`a47` 任务卡使用生成的标题/说明/选项文案，动态时隐藏旧 readings/restrictions；App `ExercisePane` 显示 AI 选项文案但提交内部值。路线预览的 `tasks` 改为类型标签（线索/问答/研读等），不再显示“两件信物/金钗/伞”。
+- NPC/经典/景点对应按要求锁定：断桥、清波门、雷峰塔对应白蛇传人物，万松书院对应梁祝人物；章节 `voice`/任务卡 NPC 继续取内容库，不再提出每趟生成新人物名单的方案。可加入同行者、街坊等陪衬人物，但不能替换当前景点的 NPC。该规则已写入 `story_direction` 的 FORMAT/ARC/TASK_RULES。
+- 本切片仍保留：任务内部选项值、事实、证据与结局仍由 T1/T2/内容库决定，尚未让 AI 生成选项的事实后果；这是下一段要动的非 NPC 部分。
+- 验证：`python -m pytest backend/tests -q -p no:cacheprovider` → **494 passed, 2 skipped, 10 subtests passed**；Android `:app:testDebugUnitTest :app:assembleDebug` → **82 项通过**；`git diff --check` 通过；APK 覆盖安装，后端重启、health 正常。实时试生成：`story=None`，标题“桥边问约”，2366 字，首章无金钗/伞、任务标题为“半句话的两种读法”并出现新选项文案；样例 [A10-story-sample-stage1.txt](docs/A10-story-sample-stage1.txt)。后续章节的固定人物是景点对应，不是缺陷；未完成的是内部选项的事实后果。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · 首页“我的”用户设置
+
+- `UserSettings.kt`（新）：本机资料 `everlogue-profile` 保存名字与“减少动效”；首页右上角入口显示“我的”+名字首字头像。点击打开全屏“我的”界面：改名并保存、减少动效开关、连接（原有 ServerSettings）、关于版本、DEBUG 开发工具。
+- `A3ViewModel` 启动时加载资料；`StoryStage` 对话里玩家一侧的称呼改为保存的名字（故事叙述仍用“你”）；`rememberReducedMotion` 同时尊重本机设置。名字默认“旅人”，只在本机，不发后端、不改旅程存档。
+- 首页底部“行囊/入景/行迹”操作栏未改；打开全屏“我的”时临时盖住，关闭即回到原状态。
+- 验证：Android `:app:testDebugUnitTest :app:assembleDebug` 成功，82 项通过；Debug APK 覆盖安装。A0 实测右上角“我的/旅”、打开“我的”、改名为 TingYu 并保存、头像变 T、返回首页；随后清除测试名字恢复默认“旅人”。截图见 [profile-settings.png](docs/A10-5-theme/profile-settings.png)、[home-profile.png](docs/A10-5-theme/home-profile.png)。
+- 未验证：减少动效开关的实际动画效果、云端连接设置在新界面里的完整流程、真机；名字不进入故事文本/后端。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · 前情缩短与全链路提示词统一
+
+- `story_direction.OPENING`：首章前情从约 1000–1300 字缩为 350–550 字，只做引子，交代时代、眼前生活和主角挂心的一件事；家人经历、朋友往事、详细关系明确后移到对白和动作。总目标仍 1800–2600 字，细节在对话中展开。
+- `StoryStage.kt`：前情页最多 3 页，每页至少 8 段（按总量均分）；之前每页 5 段、可能 4 页以上。标题卡、任务、输入框样式不变。
+- 叙事提示词统一到当前版本：`t3.py` 的旧兜底 arc/opening/character（不再有 700–850 字、14–16 行、每句换行、物件串章）；`narrative.RULES` 增加人物/生活/关系优先、反对单件物品和硬造首尾呼应、细节进对话；`continuity` 的人物的对白与长短场景、`closing` 的回顾/尾声、`a47.feedback` 的反馈、`a7` 的信件/取景人提示词去掉强行意象/比喻，故事模式允许人物名；故事模式下 `continuity`/`a47` 使用故事语境校验。识图、意图、资料抽取等工具提示词不承担叙事，未改。
+- 验证：`python -m pytest backend/tests -q -p no:cacheprovider` → **494 passed, 2 skipped, 10 subtests passed**；Android `:app:testDebugUnitTest :app:assembleDebug` 成功，**82 项通过**；`git diff --check` 通过。APK 已覆盖安装，后端重启。
+- 未验证/限制：改动后没有重新跑实时长文，前情页数按新代码最多 3 页；T1 任务卡/选项仍是旧内容（“两件信物/金钗/伞”），《人间有情》第一章的“同行的分寸”还需改任务映射；故事圣经仅覆盖湖上有情·书生·断桥→雷峰塔；旧活动会话因后端重启失效，历史/归档保留。未执行 Git 提交、推送或合并。
+
+## 2027-01-01 · 人间有情：湖上有情·书生故事圣经
+
+- `story_direction.py`：在原有长篇叙事提示词上补“主角自己的要紧事（家书/亲事/学业/生计）”“先生活后相遇”“人物各有生计”“不以单件信物串章、不为首尾呼应和以小见大牺牲故事”；章节标题禁止站名/景点名/天气物名；长篇允许故事世界里的地点和其他人物。新增 `MANREN` 故事圣经：南宋临安、书生、许仙/白素贞/小青/周伯、五章标题（临安初逢/渐生情愫/此心难言/世俗之见/人间有情）和首章事件，只在“湖上有情·书生·断桥→雷峰塔”时启用；其他主题仍用通用长篇提示。
+- `t3.py`/`a8.py`：该组合的开场、章节线、角色对白优先按故事圣经写；开场/对白不再注入旧的金钗/伞材料与 `initialKnowledge`，保留原 T1 任务绑定；角色对白可说故事人物；校验放行故事世界地点与固定人物；故事模式的兜底开场也使用对应章节标题；`a8.generate` 传递 `storyOffset`，续章/修复按实际章节取故事标题。
+- 验证：`test_a8.py` 10 项 + `test_story_direction.py` 5 项通过（15 passed）。本机另设 `LLM_TIMEOUT=90` 后离线试生成一次：标题“临安初逢”，正文含湖州家书/亲事、许仙与保和堂、断桥货郎、白素贞/小青、周伯、雨中共船；末尾小青问许仙是否婚配，不含金钗/伞。样例见 [A10-story-sample-manren.txt](docs/A10-story-sample-manren.txt)。
+- 未改 Android 代码/APK（标题卡已能显示后端 `chapter.title`）；本次不重新跑 Android 测试。当前运行中的 A8 还是旧代码，需重启；重启会使旧活动会话失效。限定：T1 任务卡/选项仍是旧内容（例如“两件信物/金钗/伞”），用户第一章的“同行的分寸”互动任务尚未替换，需下一步改任务映射；故事圣经只覆盖上述主题/身份/起终点。未执行 Git 提交、推送或合并。
+
+## 2026-12-31 · 临安初逢式长篇叙事和多人对白
+
+- story_direction、t3、a8、continuity、a47：依据身份选择旧交，首章用生活经历、故友相邀和场景铺垫过渡到互动。续章保留开篇人物背景及已授权的最近选择，允许用行为体现影响。放宽篇幅仅针对实时体验；对白限定在同传说人物与许可称谓，其他人名、完成状态和越权记忆继续校验。
+- StoryStage 和 StoryPlayback：chapter.title 为可选字段，缺失时显示原站名。前情阅读到首句对白，之后按原顺序显示对白、心理、动作。保留原有视觉样式和任务操作。已存的旧稿不需要迁移。Android 与后端配套使用才能正确显示新增发言人。
+- 离线复核：python -m pytest backend/tests -q -p no:cacheprovider，另跑 test_story_direction.py 五项。五章使用同一长文本替身检验到尾声的传递，不代表文学质量。Gradle 8.7 离线 :app:testDebugUnitTest :app:assembleDebug，82 项通过，APK 已构建。中文路径导致首次测试找不到类，临时 init 脚本 C:/workspace/story-gradle-1231/paths.gradle 将测试类路径复制到英文路径后通过，没有修改构建配置。
+- 验收时新建书生爱情线，检查章名、角色轮换、对白中的动作、末段互动与下一章衔接。DeepSeek 在生成大纲时 ConnectTimeout，未验证实时成文、延迟、真机和部署。
+
+## 2026-12-31 · 实时体验的长篇故事与人物关系
+
+- 仅修改后端游玩叙事。保留 Android 页面、章标题、前情分屏、对白标记、原接口和存档格式。新建行程按主题与变体构思冲突，带变体的故事偏好优先选故事线，避免固定选中断桥信物。路线仍使用原来的模拟规划。
+- A8、T3、continuity、a47、closing 共用本场戏与转折。前情使用允许的摘要，撤回或失效后不再重传前章正文。角色不接收旁白专用记忆。重排按剩余章节计算索引，提前结束不传未展开章。新增 story_direction.py 和 test_story_direction.py。
+- python -m pytest backend/tests -q -p no:cacheprovider --tb=short --disable-warnings -rs，493 通过、2 跳过、10 子测试通过。跳过在线意图及指定 Android 目标。git diff --check -- backend/agents 通过。
+- 断桥至雷峰塔，故事偏好，种子 0–99。书生 90 分钟与白素贞 36 分钟各出现四种首任务，完整任务名称序列分别 61 和 50 种。离线模型替身验证上下文及显示顺序，未实测线上文笔、等待时间、设备效果，未部署。
+
+## 2026-12-31 · 修复生成反复 503（内容校验兜底）
+
+- 根因不是模型/key/网络：后端 health 正常，`Chat` 配置有效；日志显示 `tour operation failed StopGeneration`，是开场/章节线连续 3 次出现其他站点或角色名（`LOCATION` / `NPC_SCOPE`）被 T3 校验拒绝，A8 统一包装成 503“生成服务暂不可用”。
+- `backend/agents/t3.py`：在 arc/repair 和 opening 连续失败后增加安全兜底（用当前章节绑定生成不越界的章节线和五类标记开场），character 原有兜底保留；AI 仍先正常生成，只有反复校验失败才用兜底。`a8.py` 对剩余 StopGeneration 返回更清楚的“内容复核未通过，请点重试”。
+- 验证：`backend/tests/test_a8.py` 10 项通过（新增 opening 兜底测试）；A8 重启后 A0 生成 3 站白素贞路线成功，显示第 1 章定帧标题卡（第 1 章/共 5 章）；Android 80 项单测通过；`git diff --check` 通过。
+- 兜底内容比正常 AI 出样朴素；如果触发，开场/章节目标会较通用。当前模拟器停在标题卡，历史/归档保留。未执行 Git 提交、推送或合并。
+
+## 2026-12-31 · 章节定帧页与前情阅读页
+
+- `StoryStage.kt`：每章开头增加全屏定帧标题卡（`第 X 章 / 共 Y 章`、站名大标题+朱印、“轻触进入”），随后是全屏前情阅读：只使用开场里的背景/旁白/心理/动作，不含引路人/NPC 对白；每页最多 5 段，点击逐段浮现，可翻 1/4、2/4…，读完才进入游玩。游玩保留原有一句一句推进，开场前情不再重复。
+- 章节状态按 `tripId+taskInstanceId` 保存；标题卡/前情读完进入游玩后不再重播，之前已推进到后面的章节直接进游玩。标题卡计数是内容章节（共 Y 章），游玩顶栏仍是路线站数（共 B 站）。底部常驻输入框在标题卡/前情页仍在，此时发送会切到同页对话模式。
+- 验证：Android 80 项单测通过，构建成功；A8 9 项通过；`git diff --check` 通过。A0 第 1 章显示定帧标题卡（第 1 章/共 5 章），点击进入 4 页前情（1/4），逐段点击可见文字增加，读完进入游玩并从引路人对白开始。截图见 [A10-story-flow](docs/A10-story-flow.md)。
+- 测试中 4 站“断桥残雪之行”连续两次生成失败，放弃后 3 站白素贞路线成功；长文本生成仍可能需要重试。当前旅程为湖上有情 · 白素贞（3 站），历史/归档保留。未执行 Git 提交、推送或合并。
+
+## 2026-12-31 · 故事与任务组合多样化
+
+- `backend/agents/t3.py`：删除开场提示词里硬写的“金钗/伞”和全局封死人物/地名的内容；改为只围绕本章给定的传说材料/事件，材料里有什么就讲什么，不自行添加信物、人物或故事；保留白话、清楚和分镜格式。样例 [A10-story-sample-variety.txt](docs/A10-story-sample-variety.txt)：“湖上疑云”，从清波门住处异文/无主传闻展开，不再围绕金钗/伞。
+- `backend/agents/a8.py`：`Setup` 新增可选 `variant`；`make` 把 variant 传给 `layout`，非空时用固定种子打乱站点/候选、去掉固定 DIALECT/WRITE/READ 偏向，同一设置多次新旅程会得到不同故事/任务；空 variant 保持旧确定性行为，原测试不受影响。
+- `Leaves.kt`：设置页头部新增“换个故事”，随机主题/身份/起终点/体验偏好并换 variant；体验偏好默认也随机；普通 plan 请求带 `variant`，正式预览不带。`UI` 的 5 个任务位尽量覆盖 5 种不同任务类型，具体哪 5 种随 variant/起点/偏好变化。
+- 验证：`backend/tests/test_a8.py` 9 项通过（新增 `test_variant_changes_task_kinds`）；Android 80 项单测通过，Build 成功；A0 用“换个故事”选中“山河有志 · 岳飞”，西泠桥·秋瑾墓→岳王庙，生成了“你站在西泠桥畔的墓前……”的新故事；样例二的任务类型为 CHOICE/CLUE/DIALOGUE/READ/WRITE 五种。记录见 [A10-story-flow](docs/A10-story-flow.md)。
+- 说明：T1 路线仍是 5 个任务位，数据库 8 种任务类型无法同趟全出；要一趟覆盖更多类型需改 T1 路线增加任务位。其他主题/身份仍需抽查；长文本生成偶尔仍会因校验失败，界面提供重试。未执行 Git 提交、推送或合并。
+
+## 2026-12-31 · 常驻对话输入条与白话文案
+
+- `StoryStage.kt`：把“我想自己说…”输入框固定在屏幕最下方，故事/对话/任务三种状态都可见；发送后同一纸面切到对话模式，显示游客刚才的话和 NPC 实时回应，“返回当前”回到原进度；保留“撤回历史授权”。移除页内折叠的“自由对话”，输入文字/对话状态按 `tripId+taskInstanceId` 保存。
+- `backend/agents/t3.py`：序章、NPC 对白和任务引子改为偏白话、因果清楚、能用两句不压一句；禁止连续比喻、四字成语堆叠、谜语和元叙述；开场只提当前一处与金钗/伞两种说法，明确不写许仙、法海、小青、白素贞及其他站名/地名，减少地点/人物范围校验失败。样例 [A10-story-sample.txt](docs/A10-story-sample.txt)：13 行、601 字，五类标记齐全，5 次模型调用约 16.7 秒。
+- 验证：Android `:app:testDebugUnitTest :app:assembleDebug` 成功，80 项通过；A8 后端测试 8 项通过；A0 新旅程生成成功，底部输入框常驻，输入 `hello` 发送后同一纸面显示“你 hello”和“小青”的实时回应，“返回当前”回故事；任务同屏此前已验证。当前模拟器停在第 1 站任务页，输入框仍在底部。记录见 [A10-story-flow](docs/A10-story-flow.md)。
+- 长文本生成仍可能因地点/人物范围校验反复而失败并提示重试；本次最终生成与对话成功。其他主题/身份、TalkBack、小屏超长文案未逐一验证；场景仍用现有西湖封面，人物/信物素材未就位。未执行 Git 提交、推送或合并。
+
+## 2026-12-31 · 单屏互动小说与分镜文案
+
+- `StoryStage.kt`（新）：播放页改为单屏互动小说，不插入设计稿图片，场景暂用现有西湖封面。顶部返回/主题/“查看路线”；章节标题+朱印、站数进度；下方纸面只显示上一句小字和当前一句大字，轻触纸面或“轻触继续”推进；无页签。任务在同一纸面展开，自由对话、资料与行囊同页折叠；路线、调整/提前结束、回看用弹窗。进度按 `tripId+taskInstanceId` 保存；对白引号清理。
+- `Core.kt`/`Tour.kt`：故事播放时隐藏旧顶栏与滚动内边距，整屏交给 `StoryStage`；计划预览/调整/结束沿用原布局。旧故事/对话/任务/路线页签代码移出播放页。
+- `backend/agents/t3.py`：开场改分镜脚本（约 850–1000 字、16–18 行，`【背景】【旁白】【心理】【动作】【引路人】` 五类）；NPC 台词约 160–220 字、4–6 句；任务引子 100–150 字、2–3 句；保持身份，禁止“你以……的身份”等元叙述。样例见 [A10-story-sample.txt](docs/A10-story-sample.txt)（白素贞，18 行、697 字，五类齐全）。
+- 验证：`:app:testDebugUnitTest :app:assembleDebug` 成功，Android 80 项通过；`backend/tests/test_a8.py` 8 项通过；`git diff --check` 通过。A0 实测新旅程第 1 站“背景”、第 2 站“许仙/线索”、同屏任务与回看/路线弹窗，见 [A10-story-flow](docs/A10-story-flow.md)。
+- 重启 A8 后端后旧活动会话失效，当前为新建的 3 站测试旅程，停在“湖上有情 · 白素贞”第 1 站“断桥残雪”；历史/归档保留。仅实测该主题/身份；设计稿中的角色立绘与信物插画素材未就位，未逐一验证其他组合、TalkBack 与小屏超长文案。未执行 Git 提交、推送或合并。
+
+## 2026-12-31 · 叙事逐句浮现与任务延后解锁
+
+- `backend/agents/t3.py`：序章提示词改为约 450 字、三到四段，先由不具名“引路人”叙述带游入景并说明规矩，再落到游客处境与目标；强调保持当前身份的职业/知识/语气，避免串成其他身份；角色台词更自然，任务引子改同行者口吻。
+- `app/.../a3/Tour.kt`：序章、NPC 台词、引子按句子/换行逐句显示，间隔 520 ms，最新一句 380 ms 淡入上移 6 dp；加“引路人/线索”标签和 NPC 竖线块。序章、NPC、线索全部浮现后才显示“对话/任务”、查看任务、聊聊天和资料；每折进度按 `taskInstanceId` 保存，减少动态效果时直接终态。
+- 验证：`backend/tests/test_a8.py` 8 项通过；新提示词独立生成“湖上有情 · 白素贞”开场 440 字、四段、含引路人叙述，3 次调用约 10.5 秒，无修正；Android 单测 80 项通过，Debug 构建并覆盖安装；A0 实测早期仅“故事/路线”，浮现完成后四页签齐全，下滚可见序章→小青→线索→查看任务。记录见 [A10-story-flow](docs/A10-story-flow.md)。
+- 重启 A8 后端后旧活动会话失效，当前这趟被替换为新建的“湖上有情 · 白素贞”旅程；本地历史与归档保留。仅实测该主题/身份，其他组合未逐一出样。未执行 Git 提交、推送或合并。
+
+## 2026-12-31 · 修复剧情生成 503（本地 LLM 配置）
+
+- 复现：主题/身份/路线可正常规划，但“确认路线，生成序章”返回 503“生成服务暂不可用”。定位为后端进程没有读到 LLM key：`backend/.env` 缺失，本机用户级 `DEEPSEEK_API_KEY` 未进入该后端进程，`Chat()` 构造抛 ValueError，被 A8 统一按生成服务不可用处理。
+- 用本机已配置的 `DEEPSEEK_API_KEY` 恢复 `backend/.env`（已在 .gitignore 中，不提交），后端无需重启；未修改业务代码、T1/T2/T3 或公共契约。
+- 重试成功：5 次模型调用、约 11.3 秒，A0 进入第 1/5 折“断桥残雪 · 小青”；活动旅程“湖上有情 · 白素贞”，互动 1/5。未在日志或文档中输出 key。
+
+## 2026-12-31 · 行囊图片淡入与界面过渡
+
+- 行囊 `BagLanding.kt`：标题和三幅插画改用已有采样缓存 `rememberSampledImage`，位图就绪后 220 ms 淡入；复用 32 MiB LRU 和 IO 解码，动画帧不重新解码。
+- `Core.kt`：页面背景用 `AnimatedContent` 230 ms 交叉淡入淡出；页面内容 230 ms 从透明淡入并上移 8 dp；返回首页只播页面进入，不重播封面书法/诗句/英文。`Leaves.kt` 的设置步骤切换增加 220 ms 淡入上移。
+- 验证：80 项单测通过，Debug APK 构建并覆盖安装；A0 录制 [transitions.mp4](docs/A10-5-theme/transitions.mp4)，抽查首页→行囊→行迹→首页→主题→身份→返回的过渡和行囊图片淡入，未见黑帧/闪烁；`git diff --check` 通过。最终停在首页。未执行 Git 提交、推送或合并。
+
+## 2026-12-31 · 启动图标与重新打开回首页
+
+- 启动图标换成红舟山水图：新增自适应图标 XML、宣纸底 `ic_launcher_background`、`drawable-nodpi/ic_launcher_foreground.png` 及 mdpi–xxxhdpi 传统图标，`AndroidManifest.xml` 绑定 `icon` / `roundIcon`。A0 应用抽屉已确认显示。
+- `Core.kt` 通过 `LifecycleEventEffect(ON_STOP)` 在非旋转、非结束的后台离开时把页面归位“首页”，使从桌面/最近任务/图标重新打开都从首页开始；旋转仍保留当前页。进行中的旅程、行迹、收藏、本地数据和封面入场标记均保留。
+- 验证：`:app:testDebugUnitTest :app:assembleDebug` 成功，80 项单测通过；A0 实测主题页按 Home 后从图标重开进入首页、旋转保留主题页、新图标显示；最终停在首页。`git diff --check` 通过。见 [A10-5 记录](docs/A10-5-theme.md)。
+
+## 2026-12-31 · A10-5 一卷三境与统一动效
+
+- Android 新增主题选择页（`Leaves.kt` / `SetupLeaves`）：稳定 ID 绑定三套主题、信物与引子，Canvas 曲线裁剪、云雾分隔、57.5/21.25 宽度展开、点击与左右滑动、480 ms 展开、320 ms 引子信物切换。保留身份选择、需求设置、角色筛选、起终点校验、正式/测试模式与规划绑定；新旅程使用 `setupGeneration` 重置旧表单。
+- 新增统一动效入口 `EverlogueMotion.kt`、`MotionModifiers.kt`、`EverlogueImages.kt`。封面题字/诗句/英文分层入场首次播放；主按钮、返回、底栏、行囊入口、主题标题复用 80/160 ms 按压反馈和 3 dp 箭头位移；图片按目标尺寸采样缓存。减少动画模式由系统动画倍率驱动。详见 [动效系统](docs/A10-motion-system.md)。
+- 复制 `theme_*` PNG/XML 到 `app/src/main/res`，未覆盖封面、行囊或素材包 demo。保留未提交开发成果与既有数据。
+- 验证：Android 80 项单测通过（新增 `ThemeSpreadTest` 5 项），`:app:assembleDebug` 成功，`git diff --check` 通过（仅原有 `backend/services/llm/chat.py` 换行警告）。A0 覆盖安装未清数据；冷启动、三主题选中/快速切换/滑动、身份往返、返回封面不重播、旋转/后台/进程恢复、系统关闭动画、320 dp + 1.3 倍字号、横屏、行囊三入口、行迹均实测。录屏与截图见 [A10-5 记录](docs/A10-5-theme.md)。
+- 未验证：完整九类任务/故事卡/正式景区链路、真机、TalkBack、0.5 倍动画倍率逐帧时长。此前进行中旅程的 A8 会话已过期，已用新规划预览验证继续后替换；行迹 10 段历史与本地数据保留。未提交、推送或合并。
+
+## 2026-12-28 · A10 西湖界面第一版
+
+- Android 更新三入口、分步开局、路线与故事、互动、收藏及故事卡。续玩摘要仅供本机显示。详见 [界面记录](docs/A10-ui-v1.md)。
+- Debug 构建成功，Android 75 项通过，Python 选测 90 通过、1 跳过。A0 核实冷启动、旧档、开局、对话和 PNG 导出。正式路线、全任务提交、真机媒体与分享接收端待验，见[验收记录](docs/A10-ui-acceptance.md)。
+
 ## 2026-12-28 · P7.3 B 方收尾 P73-02
 
 修正 backend/content/ab3.py 方向来源、依据、重复和任务关联漏检，复用 reader.py 素材提示规则。补充反例和候选指纹比对。41 项专项、487 项后端及 10 子测试通过，2 项跳过。隔离部署 98 次请求符合预期、10 项通过。正式预检仍受阻，真机和在线意图未复测。见 [候选 02](docs/B-P73.md)。
@@ -857,3 +1080,11 @@ $env:ANDROID_USER_HOME=Join-Path $env:GRADLE_USER_HOME 'android-user'
 ## 2026-12-09 · A 现场拍照、双短句与自愿录音
 
 在上一轮未提交路线改动上增量实现，保留原工作区。复用 MediaService 登记照片/录音，切新行程到 v2；旧行程仍读绑定内容。经用户同意，两条本地音频使用明确标注的普通话开发试音。验证结果与未验证项将在本轮完成时补记。
+
+## 2026-12-29 · A10-2 首页封面与一级导航
+
+Core、Lake 及七项 cover_ 素材。分层绘制西湖封面，按目的页绑定行囊、入景和行迹，保留设置与旅程确认。Android 单测 75/75、assembleDebug、git diff --check 通过。A0 原包覆盖安装，实测冷启、三入口、主题返回、设置、小屏与大字。独立包冷启继续和取消替换通过。未测完整结局、确认覆盖、云端鉴权、真机手势及定位。见[截图和复核](docs/A10-2-cover.md)。
+
+## 2026-12-29 · A10-3 行囊总览
+
+新增 BagLanding 与五项素材，Core 区分业务调用与独立工具，Bag 复用工具内容。单测 75/75、assembleDebug、git diff --check 通过。A0 覆盖安装，三工具、底栏、离线 4 条收藏、A7 返回、听景重建及小屏大字已验。A8 继续入口在验收期间消失，未恢复，原因未确认。未测上传、付费问答、真机朗读及正式任务证据。见[验收和截图](docs/A10-3-bag.md)。

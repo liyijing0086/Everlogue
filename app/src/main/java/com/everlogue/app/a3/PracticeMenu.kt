@@ -99,10 +99,11 @@ internal fun PracticePhoto(busy: Boolean, preview:Boolean=true, changed: (String
         }
         pending = null
     }
-    Text("默认照片留在本机。自选主景不证明到访。")
+    Caption("照片默认只存本机，所选主景不能证明到访。")
     Row {
-        TextButton({ runCatching { picker.launch("image/*") }.onFailure { error=true } },enabled=!busy) { Text("选择图片") }
-        TextButton({
+        OutlinedButton({ runCatching { picker.launch("image/*") }.onFailure { error=true } },enabled=!busy) { Text("选择图片") }
+        Spacer(Modifier.width(12.dp))
+        Button({
             runCatching {
                 val dir = File(context.filesDir,"captures").apply { mkdirs() }
                 val file = File.createTempFile("practice-", ".jpg",dir)

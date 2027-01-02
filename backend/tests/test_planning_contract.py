@@ -7,8 +7,8 @@ import pytest
 from pydantic import ValidationError
 
 from backend.models.planning import (
-    CandidateResult, Catalog, ConfirmCommand, Confirmed, Failure, PlanRequest,
-    ReplanRequest, Route, ToolRequest, Versions,
+    CandidateResult, Catalog, ConfirmCommand, Confirmed, Event, EventChoice, Ending,
+    Failure, PlanRequest, ReplanRequest, Route, TaskTemplate, ToolRequest, Versions,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures" / "p04"
@@ -22,6 +22,27 @@ def round_trip(model, payload):
     decoded = model.model_validate_json(json.dumps(payload))
     assert json.loads(decoded.model_dump_json()) == payload
     return decoded
+
+
+def test_story_event_choices_and_and_ending_are_valid():
+    event = Event(eventId="e1", placeIds=["p1"], taskIds=["t1"], roleIds=["r1"],
+                  requiresAny=[], producesFactIds=[], excludesEventIds=[],
+                  choices=[EventChoice(choiceId="c1", label="甲", producesFactIds=["f1"]),
+                           EventChoice(choiceId="c2", label="乙", producesFactIds=["f2"])])
+    ending = Ending(endingId="end1", storyId="s1", requiresAny=[], requiredFactIds=["f1", "f2"])
+    assert [c.choiceId for c in event.choices] == ["c1", "c2"]
+    assert ending.requiredFactIds == ["f1", "f2"]
+
+
+def test_story_task_type_is_accepted_by_the_planner_contract():
+    task = TaskTemplate(taskId="t_story", placeIds=["p1"], taskType="CHOICE",
+                        completion="选择", resultType="CHOICE_EVIDENCE", estimatedMinutes=5,
+                        allowedTagIds=[], allowedPhraseIds=[])
+    assert task.resultType == "CHOICE_EVIDENCE"
+    with pytest.raises(ValidationError):
+        TaskTemplate(taskId="t_story", placeIds=["p1"], taskType="CHOICE",
+                     completion="选择", resultType="CHOICE_EVIDENCE", estimatedMinutes=5,
+                     allowedTagIds=["tag"], allowedPhraseIds=[])
 
 
 @pytest.mark.parametrize("name,request_type,error", [

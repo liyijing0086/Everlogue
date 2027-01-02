@@ -3,6 +3,9 @@ package com.everlogue.app.a3
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
 import org.json.JSONObject
 import java.util.UUID
 
@@ -25,7 +28,7 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject, tour:Boolean=false)
         val write = kind == "WRITE"
         val dialect = kind == "DIALECT_TEXT"
         val prefix = b.getString("tripId")+b.getString("taskInstanceId")
-        card.optJSONObject("chapter")?.let {
+        if(!tour) card.optJSONObject("chapter")?.let {
             Text("前情 · "+it.words("previous"))
             Text(it.words("opening"))
             Text(card.words("npc")+" · "+it.words("line"))
@@ -82,11 +85,19 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject, tour:Boolean=false)
             else vm.interact(attempt, if(status=="SUBMITTED") image else null,
                 if(write && status=="SUBMITTED") text else null)
         }
-        Text(card.words("station")+" · "+card.words("npc")+" · "+card.words("name"))
+        val category=when(kind){
+            "WRITE"->"创作"; "CHOICE"->"抉择"; "CLUE"->"辨识"; "READ"->"研读"; "OBSERVE"->"观察"
+            "DIALOGUE"->"问答"; "PHOTO"->"摄影"; "DIALECT_TEXT"->"方言"; "LISTEN"->"静听"; else->"互动"
+        }
+        Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+            Stamp(category)
+            Spacer(Modifier.width(12.dp))
+            Heading(card.words("name"),20)
+        }
         Text(card.words("action"))
-        card.strings("restrictions").forEach { Text(it) }
+        card.strings("restrictions").forEach { Caption(it,LakeSeal) }
         if (kind in listOf("READ","CHOICE","CLUE","DIALOGUE"))
-            card.strings("readings").forEach { Text(it) }
+            card.strings("readings").forEach { Note(it.replace(" · LEGEND"," · 民间传说").replace(" · HISTORY"," · 史料")) }
         if (photo) {
             key(receipt?.optString("submissionId").takeIf { receipt?.optString("status") in listOf("CANCELLED","REFUSED") }) {
                 PracticePhoto(vm.busy) { ref,bmp -> vm.observation=null; localRef=ref; image=bmp; vision=false }
@@ -97,21 +108,31 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject, tour:Boolean=false)
             }
         }
         receipt?.let {
-            Text(it.words("line"))
+            Note(it.words("line"))
             if (kind=="DIALOGUE") Text("可修改提问继续追问，保留最近三轮。")
-            Text(if(tour) when(it.words("status")) {
+            Caption(if(tour) when(it.words("status")) {
                 "SUBMITTED" -> "已记录互动 · 仅测试，不代表正式通过"
                 "REFUSED" -> "已拒绝，未记作完成"
                 "CANCELLED" -> "已取消"
                 else -> "仅供提示"
             } else "测试回执 · 未正式判定 "+it.words("status")+" "+it.optJSONObject("evidence"))
             if (it.words("status") in listOf("SUBMITTED","REFUSED"))
-                Button({ send("NEXT") },enabled=!vm.busy) { Text(if(tour)"继续旅程" else "继续测试") }
+                Primary(if(tour)"继续旅程" else "继续测试",!vm.busy){send("NEXT")}
         }
-        if (dialect) Text("杭州话 · "+card.words("phrase"))
+        if (dialect) Heading("杭州话 · "+card.words("phrase"),20)
         if (!write) {
-            card.strings("options").forEach { value ->
-                OutlinedButton({ option=value; vm.testDrafts[prefix+"option"]=value },enabled=!vm.busy) { Text(if (option==value) "✓ $value" else value) }
+            val labels = card.strings("optionLabels")
+            card.strings("options").forEachIndexed { i,value ->
+                val chosen=option==value
+                OutlinedButton({option=value;vm.testDrafts[prefix+"option"]=value},Modifier.fillMaxWidth().heightIn(min=50.dp),
+                    enabled=!vm.busy,shape=androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                    colors=ButtonDefaults.outlinedButtonColors(containerColor=if(chosen)Wash else LakePaper),
+                    border=androidx.compose.foundation.BorderStroke(1.dp,if(chosen)Jade else Rule)){
+                    Text((i+1).toString().padStart(2,'0'),color=LakeSeal)
+                    Spacer(Modifier.width(14.dp))
+                    Text(labels.getOrNull(i) ?: value,Modifier.weight(1f))
+                    if(chosen) Text("已选",fontSize=androidx.compose.ui.unit.TextUnit.Unspecified)
+                }
             }
         }
         if (dialect) Row {
@@ -119,23 +140,24 @@ internal fun ExercisePane(vm: A3ViewModel, card: JSONObject, tour:Boolean=false)
                 OutlinedButton({ response=value; vm.testDrafts[prefix+"response"]=value },enabled=!vm.busy) { Text(if (response==value) "✓ $value" else value) }
             }
         } else if (!photo) OutlinedTextField(text,{ text=it.take(600); vm.testDrafts[prefix+"text"]=text },enabled=!vm.busy,
-            label={ Text(practiceLabel(kind)) })
+            modifier=Modifier.fillMaxWidth(),minLines=if(write)5 else 2,label={ Text(practiceLabel(kind)) })
         if (write) {
             Text("两项都开启才会上传原文，否则只提交字数。草稿仅留在当前测试内存中。")
             Row {
                 Checkbox(ai,{ai=it},enabled=!vm.busy); Text("允许 AI")
                 Checkbox(npc,{npc=it},enabled=!vm.busy); Text("告知本站人物")
             }
-        } else Text("在线模式会将回答交给 AI 生成反馈，请勿填写隐私。")
+        } else Caption("在线反馈会将回答交给 AI，请勿填写隐私。")
         if(tour && write) Text("灵感 · 从一件不舍得带走的景物写起，给未来的自己留一句话。")
         if (kind=="LISTEN") {
             var seconds by remember { mutableStateOf(0) }
             LaunchedEffect(seconds) { if(seconds>0) { kotlinx.coroutines.delay(1000); seconds-- } }
+            if(seconds>0) LinearProgressIndicator(progress={seconds/15f},modifier=Modifier.fillMaxWidth())
             TextButton({seconds=15}) { Text(if(seconds>0) "静听中 · $seconds 秒" else "静听十五秒（可选）") }
         }
         val valid = (write || option.isNotBlank()) && (if (dialect) response.isNotBlank() else if (photo) localRef.isNotBlank() else text.isNotBlank())
-        Row {
-            Button({send("SUBMITTED")},enabled=valid && !vm.busy){Text("提交")}
+        Primary("提交",valid && !vm.busy){send("SUBMITTED")}
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly) {
             TextButton({send("HINT")},enabled=!vm.busy){Text("提示")}
             TextButton({send("REFUSED")},enabled=!vm.busy){Text("拒绝")}
             TextButton({send("CANCELLED")},enabled=!vm.busy){Text("取消")}

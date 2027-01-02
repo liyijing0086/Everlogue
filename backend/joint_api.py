@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 
 from backend.api.correlation import correlate, validation_issue
+from backend.api.team_access import team_gate
 from backend.api.adjustment import router as adjustment_router
 from backend.agents.bag import router as bag_router
 from backend.a3_api import build_app
@@ -15,6 +16,7 @@ from backend.api.replan import router as replan_router
 
 app = build_app(joint=True)
 app.middleware("http")(correlate)
+app.middleware("http")(team_gate)
 app.include_router(bag_router)
 app.include_router(t1_router)
 app.include_router(adjustment_router)
