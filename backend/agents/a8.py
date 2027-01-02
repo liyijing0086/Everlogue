@@ -3,23 +3,30 @@ from contextlib import contextmanager
 from copy import copy
 import json
 import logging
+import os
+import pickle
+import random
+import tempfile
+import time
 from dataclasses import replace
 from functools import lru_cache
 from hashlib import sha256
 from itertools import permutations
-from threading import RLock
+from pathlib import Path
+from threading import Lock, RLock
 from time import monotonic
 from typing import Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from backend.agents import a7
+from backend.agents import a7, story_direction
+from backend.agents.story_catalog import StoryCatalog
 from backend.agents.a45_api import Candidate
 from backend.agents.a47 import Attempt, Choice, Consent, feedback, handle, inventory
 from backend.agents.a47c import Menu, available
 from backend.agents.t1 import resolve
-from backend.agents.t3 import Production, public
+from backend.agents.t3 import Production, public, StopGeneration
 from backend.agents.t3_context import Catalogue, DEFAULT_ROOT, load, History, retrieve
 from backend.api.plan import PlanSource
 from backend.models.planning import Proposal, ReplanRequest
@@ -30,6 +37,49 @@ router = APIRouter(prefix="/a4/tour")
 log = logging.getLogger("uvicorn.error")
 sessions = {}
 gate = RLock()
+# Local active-session snapshots let the backend restart without dropping the
+# current tour's story graph, selected outcomes and receipts. Set
+# EVERLOGUE_A8_SESSION_DIR to choose a durable location.
+SESSION_DIR = Path(os.getenv("EVERLOGUE_A8_SESSION_DIR",
+                             Path(tempfile.gettempdir()) / "everlogue-a8-sessions"))
+SESSION_TTL = 86400
+
+
+def _session_path(trip):
+    return SESSION_DIR / (trip + ".pkl")
+
+
+def _save_session(item):
+    try:
+        SESSION_DIR.mkdir(parents=True, exist_ok=True)
+        data = {key: value for key, value in vars(item).items() if key != "lock"}
+        path = _session_path(item.trip)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_bytes(pickle.dumps(data, protocol=pickle.HIGHEST_PROTOCOL))
+        tmp.replace(path)
+    except (OSError, pickle.PicklingError, TypeError, ValueError):
+        log.warning("tour session snapshot unavailable")
+
+
+def _load_session(trip):
+    path = _session_path(trip)
+    try:
+        if not path.exists() or time.time() - path.stat().st_mtime > SESSION_TTL:
+            return None
+        data = pickle.loads(path.read_bytes())
+        if not isinstance(data, dict) or data.get("trip") != trip:
+            return None
+        item = Candidate(trip, data.get("ref", ""), data.get("source") or PlanSource(),
+                         data.get("pack", b""), data.get("proposal") or {}, monotonic() + SESSION_TTL)
+        for key, value in data.items():
+            if key != "lock":
+                setattr(item, key, value)
+        item.lock = Lock()
+        item.expires = monotonic() + SESSION_TTL
+        return item
+    except (OSError, pickle.UnpicklingError, EOFError, AttributeError, TypeError, ValueError):
+        log.warning("tour session snapshot unreadable")
+        return None
 
 
 @lru_cache(maxsize=1)
@@ -65,6 +115,14 @@ class Setup(BaseModel):
     minutes: Literal[36,75,90]
     hour: int = Field(ge=8, le=16)
     preference: Literal["故事","摄影","对话","阅读","创作"]
+    variant: str = ""
+
+
+TASK_KIND_NAMES = {
+    "CLUE": "线索", "CHOICE": "抉择", "DIALOGUE": "问答", "READ": "研读",
+    "WRITE": "创作", "PHOTO": "摄影", "DIALECT_TEXT": "方言", "OBSERVE": "观察",
+    "LISTEN": "静听",
+}
 
 
 class Action(BaseModel):
@@ -77,7 +135,8 @@ class Action(BaseModel):
     text: str = Field(default="",max_length=300)
 
 
-def layout(q, stops):
+def layout(q, stops, seed=""):
+    rng = random.Random(seed) if seed else None
     pool = choices(q.theme,q.role)
     by_place = {}
     for x in pool:
@@ -98,17 +157,29 @@ def layout(q, stops):
         [p for p in by_place if p not in (q.start,q.end)],len(slots)-2)]
     if not orders:
         raise HTTPException(422,"这个身份可用站点较少，请选择短程或其他身份")
+    if rng: rng.shuffle(orders)
     mapping = dict(zip(slots,max(orders,key=rank)))
+    # Story preference has no required task type. Choose a dramatic thread
+    # before scoring tasks so the only CLUE at a place cannot win every run.
+    if rng and q.preference == "故事":
+        starts = sorted({v["story"] for v in pool if v["place"] == q.start})
+        focus = random.Random("story/" + seed).choice(starts)
+    else:
+        focus = None
     used, kinds, bindings = set(), set(), {}
     primary = None
     for stop in stops:
         place = mapping[stop.placeId]
         options = [v for v in pool if v["place"]==place]
+        if rng: rng.shuffle(options)
         for t in stop.tasks:
             def weight(v):
-                return (v["task"] not in used, v["kind"]==preferred and preferred not in kinds,
-                        v["kind"] not in kinds, v["story"]==primary,
-                        v["kind"] in ("DIALECT_TEXT","WRITE","READ"))
+                if focus:
+                    return (v["task"] not in used, v["story"] == focus, v["kind"] not in kinds)
+                base=(v["task"] not in used, v["kind"]==preferred and preferred not in kinds,
+                      v["kind"] not in kinds, v["story"]==primary)
+                if rng is None: return base+(v["kind"] in ("DIALECT_TEXT","WRITE","READ"),)
+                return base
             opt=max(options,key=weight)
             primary = primary or opt["story"]
             bindings[t.eventId] = opt
@@ -128,7 +199,7 @@ def rows_for(stops, bindings):
             opt=bindings[t["eventId"]]
             rows.append(dict(id=stop["stopId"]+"_"+t["taskInstanceId"],place=opt["place"],minutes=None,
                 constraints={}, story=opt["story"],slot=stop["stopId"],name=opt["station"],taskName=opt["name"],
-                actions=[(t["taskInstanceId"],opt["task"],opt["event"])]))
+                taskType=opt["kind"], actions=[(t["taskInstanceId"],opt["task"],opt["event"])]))
     return rows
 
 
@@ -146,10 +217,11 @@ def make(q, trip):
     t=monotonic()
     sk=resolve(req,PlanSource(a7.ROOT,"fixture_lake"),"SYNTHETIC")
     stops=sk.proposal.remainingRoute.stops
-    binding=layout(q,stops)
+    binding=layout(q,stops,q.variant)
     rows=rows_for(sk.proposal.remainingRoute.model_dump()["stops"],binding)
     item=Candidate(trip,uuid4().hex,PlanSource(),b"tour-test-v1",{},monotonic()+86400)
     item.setup,item.payload,item.bindings,item.epoch=q,payload,binding,1
+    item.direction=story_direction.direction(q, q.variant or trip)
     item.proposal=route(item,rows)
     item.total=sk.proposal.preview.totalMinutes
     item.dialog=[]
@@ -169,6 +241,11 @@ def generate(item):
         memory=item.journal.select(item.trip,item.revision,start,ctx.chapters[0],False)[0]
     history=History()
     plan["priorNotes"]=list(memory.values())
+    plan["direction"]=item.direction
+    plan["storyOffset"]=start
+    if start and item.result.get("arc"):
+        plan["continuation"]=item.result["arc"].thread
+        plan["backstory"]=item.result.get("backstory","")
     engine=Production(Chat())
     try:
         state=engine.run(plan,history=history)
@@ -180,12 +257,34 @@ def generate(item):
         item.metrics.append(dict(stage="repair" if start else "opening",**metrics))
         log.info("tour generation %s",metrics)
     if start:
+        state["backstory"] = item.result.get("backstory", "")
         old=item.result["context"]
         state["context"]=replace(old,chapters=old.chapters[:start]+state["context"].chapters,history=History())
+    else:
+        # The initial prologue precedes any submissions. Never derive this from a repair.
+        state["backstory"] = state["opening"].opening[:560]
+    state.update(direction=item.direction, arc_start=start)
     state["practice"]=True
     state["online"]=True
+    try:
+        state["story_catalog"]=StoryCatalog.compile(state["arc"]).model_dump() if state.get("arc") else None
+    except ValueError:
+        state["story_catalog"]=None
+    if state.get("story_catalog"):
+        try:
+            formal = a7.context(item.payload, state["story_catalog"])
+            RouteChecker(formal.state.snapshot.request, a7.ROOT)
+            story = StoryCatalog.model_validate(state["story_catalog"])
+            remaining = {a[0] for row in item.proposal["rows"] for a in row.get("actions", [])}
+            state["story_plan"]=("valid" if story.reachable(remaining, state.get("story_flags", []))
+                                 else "invalid")
+        except ValueError:
+            state["story_plan"]="invalid"
+    else:
+        state["story_plan"]=None
     item.result=state
     item.journal.shown[start]=dict(previous="沿着已保留的线索继续" if start else "故事序章",
+        title=story_direction.title(state["opening"].title),
         opening=state["opening"].opening,line=state["speech"].line,guide=state["arc"].chapters[0].tasks[0].guide)
     item.pending_generation=False
 
@@ -197,8 +296,8 @@ def guard():
 def view(item):
     rows=item.proposal["rows"]
     base=dict(trip=item.trip,version=item.revision,route=list(dict.fromkeys(r["name"] for r in rows)),
-              minutes=item.total, tasks=[r["taskName"] for r in rows], cursor=item.cursor,
-              dialogue=item.dialog,progress=item.epoch)
+              minutes=item.total, tasks=[TASK_KIND_NAMES.get(r.get("taskType"), r["taskName"]) for r in rows],
+              cursor=item.cursor, dialogue=item.dialog,progress=item.epoch)
     if item.pending_generation:
         return dict(**base,phase="repair")
     if not item.result:
@@ -308,12 +407,22 @@ def process(item,a):
         old=item.proposal["rows"]
         rest=rows_for(candidate["remainingRoute"]["stops"],item.bindings)
         changed=old[:2]+rest
+        story_note=""
+        if item.result and item.result.get("story_catalog"):
+            try:
+                catalog=StoryCatalog.model_validate(item.result["story_catalog"])
+                keeps=catalog.reachable({a[0] for row in rest for a in row.get("actions", [])},
+                                        item.result.get("story_flags", []))
+                story_note="keeps" if keeps else "regenerate"
+            except ValueError:
+                story_note="regenerate"
         item.adjustment=dict(rows=changed,display=dict(
             before=list(dict.fromkeys(x["name"] for x in old[1:])),
             after=list(dict.fromkeys(x["name"] for x in rest)),
             removed=[x["name"] for x in old if x["place"] not in {r["place"] for r in changed}],
             drop=[x["taskName"] for x in old if x["taskName"] not in {r["taskName"] for r in changed}],
             add=[r["taskName"] for r in rest if r["taskName"] not in {x["taskName"] for x in old}],
+            storyEnding=story_note,
             previous=candidate["repair"]["originalMinutes"],minutes=candidate["preview"]["totalMinutes"]))
         # Version the pending decision separately from the confirmed plan epoch.
         item.revision+=1
@@ -331,6 +440,7 @@ def process(item,a):
     elif a.op=="forget":
         item.dialog=[]
         item.result.pop("replies",None)
+        item.result.pop("tour_dialogue",None)
         item.journal.revoked.update(r.id for r in item.journal.records)
         item.revision+=1
     elif a.op=="task" and a.attempt:
@@ -347,6 +457,7 @@ def process(item,a):
         measured("transition",item.journal.audit[count:])
         if item.cursor!=prior:
             item.dialog=[]
+            item.result.pop("tour_dialogue",None)
     elif a.op=="finish":
         item.early=True
         item.cursor=len(item.proposal["rows"])
@@ -363,6 +474,10 @@ def action(a: Action):
             if sessions[key].expires<monotonic() and not sessions[key].lock.locked():
                 del sessions[key]
         item=sessions.get(a.trip)
+        if not item and a.op!="plan":
+            item=_load_session(a.trip)
+            if item:
+                sessions[a.trip]=item
         if not item and a.op=="plan" and a.setup:
             if len(sessions)>=64:
                 raise HTTPException(503,"体验服务繁忙")
@@ -372,6 +487,7 @@ def action(a: Action):
         raise HTTPException(409,"体验会话已过期，请重新规划。已归档作品仍在行迹。")
     with session_lock(item.lock):
         if a.op in ("plan","resume"):
+            _save_session(item)
             return view(item)
         digest=sha256(a.model_dump_json().encode()).digest()
         if a.command in item.commands:
@@ -395,10 +511,14 @@ def action(a: Action):
             raise
         except TimeoutError:
             raise HTTPException(504, "操作超时，请重读进度") from None
+        except StopGeneration:
+            log.warning("tour content review stopped")
+            raise HTTPException(503, "内容复核未通过，请点重试") from None
         except Exception as exc:
             log.warning("tour operation failed %s",type(exc).__name__)
             raise HTTPException(503,"生成服务暂不可用，请重读进度再试") from None
         if result.get("phase")=="end":
             measured("summary",getattr(item,"summary_trace",[]))
         item.commands[a.command]=digest
+        _save_session(item)
         return result

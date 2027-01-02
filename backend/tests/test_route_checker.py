@@ -29,6 +29,18 @@ def case(root, data):
     return plan, route
 
 
+def test_story_catalog_with_unreachable_ending_is_rejected(case, root):
+    plan, _ = case
+    story = {
+        "tasks": [{"taskInstanceId": "story_t1", "taskId": "task0", "placeId": "p0",
+                   "taskType": "CHOICE", "options": [
+                       {"text": "甲", "fact": "story_f1", "outcome": "后果"}]}],
+        "ending": {"title": "结局", "required": ["story_f2"], "text": "后来"},
+    }
+    with pytest.raises(ValueError, match="story ending unreachable"):
+        RouteChecker(plan.model_copy(update={"storyCatalog": story}), root)
+
+
 def test_exact_budget_and_overrun(case, root):
     plan, route = case
     report = RouteChecker(plan, root).check(route, "end0")
@@ -90,6 +102,27 @@ def test_invalid_binding(case, root):
     plan.roleId = "role0"
     route.stops[1].placeId = "p0"
     assert RouteChecker(plan, root).check(route, "end0")["code"] == "INVALID_BINDING"
+
+
+def test_replan_applies_selected_choice_to_and_ending(case, root, data):
+    plan, route = case
+    story = data["stories"][0]
+    story["facts"].append(dict(factId="choice_fact", acquisition="CHOICE", description="选择产生"))
+    story["events"][0]["choices"] = [
+        dict(choiceId="choice_a", label="甲", producesFactIds=["choice_fact"]),
+        dict(choiceId="choice_b", label="乙", producesFactIds=[]),
+    ]
+    story["endingRules"][0]["requiredFactIds"] = ["choice_fact"]
+    write(root, data)
+    snap = Snapshot(request=plan, route=route, currentStopId="s0", visitedStopIds=["s0"],
+                    acquiredFactIds=["fact0"], selectedChoiceIds=["choice_a"],
+                    completedTaskInstanceIds=["i0"])
+    req = ReplanRequest(snapshot=snap, currentPlaceId="p0", currentTime=plan.startTime,
+                        remainingMinutes=13, skipStopIds=[], refusedTaskInstanceIds=[])
+    remaining = Route(stops=route.stops[1:])
+    assert RouteChecker(req, root).check(remaining, "end0")["valid"]
+    snap.selectedChoiceIds = []
+    assert RouteChecker(req, root).check(remaining, "end0")["code"] == "NO_LEGAL_ENDING"
 
 
 def test_replan_is_read_only_and_checks_proposal(case, root):

@@ -53,8 +53,11 @@ def _story(graph, story, eligible_events):
     for event in story.events:
         node = ("event", event.eventId)
         graph.add_node(node, storyId=story.storyId, **event.model_dump())
-        if not facts.issuperset(event.producesFactIds) or not events.issuperset(event.excludesEventIds):
+        choice_facts = [f for choice in event.choices for f in choice.producesFactIds]
+        if not facts.issuperset([*event.producesFactIds, *choice_facts]) or not events.issuperset(event.excludesEventIds):
             raise ValueError(f"Unknown effect or exclusion: {event.eventId}")
+        for key in choice_facts:
+            graph.add_edge(node, ("fact", key), relation="produces")
         for key in event.taskIds:
             if ("task", key) not in graph:
                 raise ValueError(f"Unknown task: {key}")
@@ -68,6 +71,12 @@ def _story(graph, story, eligible_events):
         node = ("ending", ending.endingId)
         if ending.storyId != story.storyId:
             raise ValueError(f"Wrong story: {ending.endingId}")
+        required = list(getattr(ending, "requiredFactIds", []))
+        if not facts.issuperset(required):
+            raise ValueError(f"Unknown required fact: {ending.endingId}")
+        if required:
+            groups = [list(group) + required for group in ending.requiresAny] or [required]
+            ending = ending.model_copy(update={"requiresAny": groups})
         graph.add_node(node, eligible=not getattr(ending, "requiredConfirmations", []), **ending.model_dump())
         targets.append((node, ending))
     for node, target in targets:

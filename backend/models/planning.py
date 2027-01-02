@@ -101,6 +101,13 @@ class Fact(Contract):
     description: Text
 
 
+class EventChoice(Contract):
+    """One player-selectable branch of an event; all choices are exclusive."""
+    choiceId: Id
+    label: Text
+    producesFactIds: Ids
+
+
 class Event(Contract):
     eventId: Id
     placeIds: RequiredIds
@@ -109,20 +116,26 @@ class Event(Contract):
     requiresAny: list[RequiredIds]
     producesFactIds: Ids
     excludesEventIds: Ids
+    # Empty means the legacy deterministic event. When present, exactly one
+    # branch may be selected; T1/T2 branch-aware planning must respect that.
+    choices: list[EventChoice] = Field(default_factory=list, exclude_if=lambda v: not v)
 
 
 class Ending(Contract):
     endingId: Id
     storyId: Id
     requiresAny: list[RequiredIds]
+    # AND-requirements used by the story graph; legacy endings leave it empty.
+    requiredFactIds: Ids = Field(default_factory=list, exclude_if=lambda v: not v)
 
 
 class TaskTemplate(Contract):
     taskId: Id
     placeIds: RequiredIds
-    taskType: Literal["PHOTO", "DIALECT"]
+    taskType: Literal["PHOTO", "DIALECT", "OBSERVE", "CHOICE", "CLUE", "DIALOGUE",
+                      "DIALECT_TEXT", "WRITE", "READ", "LISTEN"]
     completion: Text
-    resultType: Literal["PhotoResult", "DialectResult"]
+    resultType: str
     estimatedMinutes: PositiveInt
     allowedTagIds: Ids
     allowedPhraseIds: Ids
@@ -131,10 +144,19 @@ class TaskTemplate(Contract):
     @model_validator(mode="after")
     def check_result(self) -> Self:
         photo = self.taskType == "PHOTO"
-        if photo != (self.resultType == "PhotoResult"):
+        dialect = self.taskType == "DIALECT"
+        if photo:
+            if self.resultType != "PhotoResult":
+                raise ValueError("result type mismatch")
+        elif dialect:
+            if self.resultType != "DialectResult":
+                raise ValueError("result type mismatch")
+        elif self.resultType != self.taskType + "_EVIDENCE":
             raise ValueError("result type mismatch")
-        if bool(self.allowedTagIds) != photo or bool(self.allowedPhraseIds) == photo:
+        if photo != bool(self.allowedTagIds) or dialect != bool(self.allowedPhraseIds):
             raise ValueError("invalid task options")
+        if not (photo or dialect) and (self.allowedTagIds or self.allowedPhraseIds):
+            raise ValueError("story task type cannot have photo/dialect options")
         if set(self.tagLabels) != set(self.allowedTagIds):
             raise ValueError("label keys must match allowed tags")
         return self
@@ -177,6 +199,9 @@ class PlanRequest(Contract):
     themeId: Id
     startPlaceId: Id
     endPlaceId: Id
+    # Per-journey AI story graph (options -> facts -> ending). Optional for
+    # legacy/file-based plans; T1/T2 validate its ending reachability.
+    storyCatalog: dict | None = Field(default=None, exclude_if=lambda v: v is None)
     startTime: AwareDatetime
     budgetMinutes: PositiveInt
     preferences: list[Text]

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
@@ -31,10 +32,10 @@ internal fun cardLines(s: JSONObject, show: Boolean, writing: String): List<Stri
         theme,if(show) s.words("stations") else "西湖",
         if(show) s.words("short") else s.words("identity"),
         writing.ifBlank { if(show) s.words("farewell") else "留一页空白，待下次入景。" },
-        s.words("ended").take(10)+"    "+s.words("mode"))
+        s.words("ended").take(10)+"    西湖  ·  体验手记")
 }
 
-internal fun drawJourney(lines: List<String>, photo: Bitmap?): Bitmap {
+internal fun drawJourney(lines: List<String>, photo: Bitmap?, landscape:Bitmap?=null): Bitmap {
     val bitmap=Bitmap.createBitmap(1080,1440,Bitmap.Config.ARGB_8888)
     val canvas=Canvas(bitmap)
     canvas.drawColor(Color.rgb(250,247,238))
@@ -44,11 +45,11 @@ internal fun drawJourney(lines: List<String>, photo: Bitmap?): Bitmap {
         val t=lines[i]
         var sz=size
         while(true) {
-            val p=TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color=ink; textSize=sz.toFloat(); isFakeBoldText=i==1 }
+            val p=TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color=ink; textSize=sz.toFloat(); isFakeBoldText=i==1; if(i==1 || i==5) typeface=android.graphics.Typeface.SERIF }
             val l=StaticLayout.Builder.obtain(t,0,t.length,p,908)
                 .setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false)
                 .setEllipsize(TextUtils.TruncateAt.END).setMaxLines(linesMax).build()
-            if(l.height<=room || sz<=20) {
+            if((l.height<=room && l.getEllipsisCount(l.lineCount-1)==0) || sz<=25) {
                 canvas.save()
                 canvas.translate(86f,y.toFloat())
                 l.draw(canvas)
@@ -58,22 +59,33 @@ internal fun drawJourney(lines: List<String>, photo: Bitmap?): Bitmap {
             sz-=2
         }
     }
-    block(0,72,31,1,52)
-    canvas.drawRect(86f,145f,994f,149f,paint)
-    block(1,183,65,2,175)
-    block(2,375,37,1,58)
-    block(3,452,32,2,90)
-    if(photo!=null) {
-        val scale=maxOf(908f/photo.width,345f/photo.height)
-        val w=(908/scale).toInt().coerceIn(1,photo.width)
-        val h=(345/scale).toInt().coerceIn(1,photo.height)
-        val x=(photo.width-w)/2
-        val y=(photo.height-h)/2
-        canvas.drawBitmap(photo,Rect(x,y,x+w,y+h),Rect(86,553,994,898),paint)
+    val picture=photo ?: landscape
+    if(picture!=null){
+        val scale=maxOf(1080f/picture.width,470f/picture.height)
+        val w=(1080/scale).toInt().coerceIn(1,picture.width)
+        val h=(470/scale).toInt().coerceIn(1,picture.height)
+        val x=(picture.width-w)/2
+        val y=if(photo==null)((picture.height-h)*.35f).toInt() else (picture.height-h)/2
+        canvas.drawBitmap(picture,Rect(x,y,x+w,y+h),Rect(0,0,1080,470),paint)
+        paint.shader=android.graphics.LinearGradient(0f,290f,0f,470f,Color.TRANSPARENT,Color.rgb(250,247,238),android.graphics.Shader.TileMode.CLAMP)
+        canvas.drawRect(0f,290f,1080f,470f,paint)
+        paint.shader=null
     }
-    block(4,if(photo==null) 610 else 930,42,4,205)
-    block(5,if(photo==null) 935 else 1150,32,4,157)
-    block(6,1320,28,1,65)
+    paint.color=Color.rgb(162,63,46)
+    canvas.drawRoundRect(923f,64f,1001f,213f,8f,8f,paint)
+    paint.color=Color.WHITE
+    paint.textSize=48f
+    canvas.drawText("入",938f,127f,paint)
+    canvas.drawText("景",938f,186f,paint)
+    block(0,414,29,1,50)
+    block(1,490,67,2,170)
+    block(2,672,36,1,54)
+    block(3,739,31,2,90)
+    paint.color=ink
+    canvas.drawRect(86f,850f,994f,852f,paint)
+    block(4,880,40,4,202)
+    block(5,1110,35,4,176)
+    block(6,1330,29,1,56)
     return bitmap
 }
 
@@ -92,21 +104,26 @@ internal fun JourneyResult(vm:A3ViewModel,card:JSONObject,history:Boolean=false)
     var preview by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
-    Text(s.words("title"),style=MaterialTheme.typography.headlineSmall)
-    Text(s.words("mode")+" · "+s.words("theme")+" · "+s.words("role"))
+    Banner(s.words("title"),s.words("theme")+"  /  "+s.words("role"))
+    Caption(s.words("ended").take(10)+"   ·   体验回顾")
     if(s.words("mode").let { mode -> mode.startsWith("A6 合成演示") || mode.startsWith("A7 实时合成") }) {
         Text("互动场景 · "+s.words("stations"))
         Text(s.words("short"))
     } else if(card.words("source")=="A3_CARD") Text(s.words("short")) else {
-    Text(s.words("started")+" — "+s.words("ended"))
+    Heading("一路所见",20)
     Text(s.words("identity"))
     Text(s.words("tagline"))
     Text("互动场景 · "+s.words("stations"))
     card.strings("recap").forEach { Text(it) }
     Text(s.words("review"))
-    Text(s.words("farewell"))
+    if (s.words("endingTitle").isNotBlank()) {
+        Text((if (s.optBoolean("endingMet")) "故事结局 · " else "故事结局未达成 · ") + s.words("endingTitle"))
+    }
+    Note(s.words("farewell"))
     Text("尾声 · "+s.words("epilogue"))
-    Text("资料 · "+s.words("sources"))
+    var sources by remember {mutableStateOf(false)}
+    TextButton({sources=!sources}){Text("查看资料来源")}
+    if(sources) Caption(s.words("sources"))
     if(s.optBoolean("fallback")) Text("含本地规则整理内容")
     }
     Button({preview=!preview}) { Text(if(preview) "收起故事卡" else "预览故事卡") }
@@ -129,8 +146,9 @@ internal fun JourneyResult(vm:A3ViewModel,card:JSONObject,history:Boolean=false)
     val selected by key(item) { produceState<Bitmap?>(null) {
         value=withContext(Dispatchers.IO){vm.shelf.image(item)}
     } }
-    val bitmap=remember(s,show,photo,writing,item,selected) {
-        drawJourney(cardLines(s,show,item?.words("text") ?: if(writing) currentWriting else ""),if(item?.optBoolean("photo")==true) selected else if(photo) currentPhoto else null)
+    val landscape=remember{android.graphics.BitmapFactory.decodeResource(context.resources,com.everlogue.app.R.drawable.role_west_lake,android.graphics.BitmapFactory.Options().apply{inSampleSize=2})}
+    val bitmap=remember(s,show,photo,writing,item,selected,currentPhoto,currentWriting) {
+        drawJourney(cardLines(s,show,item?.words("text") ?: if(writing) currentWriting else ""),if(item?.optBoolean("photo")==true) selected else if(photo) currentPhoto else null,landscape)
     }
     if (item?.optBoolean("photo")==true && selected==null) Text("收藏照片尚未载入或已丢失，当前仅显示文字。")
     Image(bitmap.asImageBitmap(),"故事卡预览",Modifier.fillMaxWidth())

@@ -10,6 +10,24 @@ def uid():
     return uuid4().hex
 
 
+def test_active_session_snapshot_survives_restart(tmp_path, monkeypatch):
+    monkeypatch.setattr(a8, "SESSION_DIR", tmp_path)
+    q = a8.Setup(theme="romance", role="scholar", start="duanqiao",
+                 end="leifeng_pagoda", minutes=90, hour=9, preference="故事")
+    item = a8.make(q, uid())
+    item.result = {"story_flags": ["f1"], "story_catalog": {"tasks": []}}
+    item.commands = {"cmd": b"digest"}
+    a8._save_session(item)
+    a8.sessions.pop(item.trip, None)
+    restored = a8._load_session(item.trip)
+    assert restored.trip == item.trip
+    assert restored.result["story_flags"] == ["f1"]
+    assert restored.commands["cmd"] == b"digest"
+    assert restored.proposal["rows"] == item.proposal["rows"]
+    assert restored.lock.acquire(timeout=1)
+    restored.lock.release()
+
+
 def offline(item):
     item.result=dict(context=a8.retrieve(item.proposal),practice=True,online=False)
     item.pending_generation=False
@@ -207,6 +225,32 @@ def test_bad_speaker_fallback_only_in_rehearsal(monkeypatch):
     result=model.review(dict(s,plan={"tour":True}))
     assert result["stage"]=="done" and not check_copy(ctx,ctx.chapters[0],result["speech"])
     assert result["speech"].line!="错误发言"
+
+
+def test_variant_changes_task_kinds():
+    def kinds(variant):
+        q=a8.Setup(theme="romance",role="bai_suzhen",start="qingbo_gate",end="leifeng_pagoda",
+                   minutes=36,hour=9,preference="故事",variant=variant)
+        item=a8.make(q,uid())
+        return sorted({x["kind"] for x in item.bindings.values()})
+    assert kinds("a") != kinds("b")
+    assert len(kinds("a")) >= 4 and len(kinds("b")) >= 4
+
+
+def test_opening_fallback_after_failed_checks(monkeypatch):
+    from backend.agents.t3_check import Opening, check_copy
+    send=begin(monkeypatch)
+    ctx=a8.sessions[send("resume")["trip"]].result["context"]
+    model=a8.Production(None)
+    model.trace.append({})
+    bad=Opening(title="断桥旧事",motive="你想听清这段旧话",goal="弄明白这件事",
+                introduction="先听清，再决定下一步",opening="清波门 许仙 刚才走过这里。",
+                factIds=[],choiceIds=[],completedIds=[],materialIds=list(ctx.chapters[0].culture)[:1])
+    result=model.review(dict(context=ctx,index=0,stage="opening",attempts=2,
+                             plan={"tour":True},draft=bad))
+    assert result["stage"]=="character"
+    assert not check_copy(ctx,ctx.chapters[0],result["opening"])
+    assert "眼前旧事" in result["opening"].title
 
 
 def test_repair_uses_bound_tasks_after_failed_model_correction(monkeypatch):

@@ -5,6 +5,7 @@ import android.util.Base64
 import androidx.compose.runtime.*
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.everlogue.app.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,8 +41,47 @@ private class A3HttpError(val status: Int, message: String) : IllegalStateExcept
 
 class A3ViewModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("everlogue-a3", Application.MODE_PRIVATE)
+    init { UserProfile.load(app) }
     private val session = java.util.UUID.randomUUID().toString().replace("-", "")
-    private val host = "http://127.0.0.1:8001/a3"
+    private val teamServer = runCatching { TourServer(BuildConfig.TEAM_ORIGIN, BuildConfig.TEAM_CODE) }.getOrNull()
+    internal var server by mutableStateOf(
+        prefs.getString("origin", null)?.let { origin ->
+            runCatching { TourServer(origin, prefs.getString("ticket", null).orEmpty()) }.getOrNull()
+        } ?: teamServer ?: TourServer(USB_ORIGIN, ""))
+        private set
+    var connectionNote by mutableStateOf("")
+        private set
+
+    internal fun connect(target:TourServer) {
+        if (busy) return
+        busy=true
+        connectionNote=""
+        viewModelScope.launch {
+            try {
+                val menu=if(target.origin==USB_ORIGIN) null else withContext(Dispatchers.IO) {
+                    request("/a4/tour/menu",target=target).also {
+                        require(it.rows("themes").isNotEmpty()) { "服务不支持入景旅程" }
+                    }
+                }
+                prefs.edit().putString("origin",target.origin).putString("ticket",target.ticket).apply()
+                server=target
+                tourMenu=menu
+                tour=null
+                tourId=tourPrefs.getString(activeKey,"").orEmpty()
+                tourPhoto=null
+                tourWriting=""
+                observation=null
+                official=null
+                retryAction=null
+                canRetry=false
+                error=""
+                connectionNote=if(menu==null) "已恢复本机联调" else "旅程服务已连接，请进入入景。"
+            } catch(e:kotlinx.coroutines.CancellationException) { throw e }
+            catch(e:Exception) {
+                connectionNote=if(e is A3HttpError && e.status==401) "访问码无效，原连接已保留。" else "连接失败，请核对域名、证书与后端状态。原连接已保留。"
+            } finally {busy=false}
+        }
+    }
     var catalog by mutableStateOf<JSONObject?>(null)
         private set
     var snapshot by mutableStateOf<JSONObject?>(null)
@@ -57,7 +97,8 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
     private var retryAction: (() -> Unit)? = null
 
     private val tourPrefs=app.getSharedPreferences("tour-v1",Application.MODE_PRIVATE)
-    var tourId by mutableStateOf(tourPrefs.getString("active","").orEmpty())
+    private val activeKey get()=if(server.origin==USB_ORIGIN) "active" else "active:"+server.origin
+    var tourId by mutableStateOf(tourPrefs.getString(activeKey,"").orEmpty())
         private set
     var tour by mutableStateOf<JSONObject?>(null)
         private set
@@ -67,10 +108,16 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var tourPhoto by mutableStateOf<android.graphics.Bitmap?>(null)
     var tourWriting by mutableStateOf("")
+    // Display-only bookmark. Never use this cache to advance a trip.
+    fun bookmark(field:String):String {
+        if(tourPrefs.getString(activeKey,null)!=tourId) return ""
+        return tourPrefs.getString("$activeKey/$field",null).orEmpty()
+    }
     fun loadTours()=run({ tourMenu=it }) {request("/a4/tour/menu")}
     fun leaveTour() {
         if(busy) return
-        tourPrefs.edit().remove("active").apply()
+        tourPrefs.edit().remove(activeKey).remove("$activeKey/page").remove("$activeKey/phase")
+            .remove("$activeKey/title").remove("$activeKey/count").apply()
         testDrafts.keys.removeAll { it.startsWith(tourId) }
         tourId=""
         tour=null
@@ -92,9 +139,12 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         data.remove("hour")
         run({official=it}) {request("/a4/v2/preview",data)}
     }
+    var lakeAction by mutableStateOf("")
+        private set
     fun operate(op:String, setup:JSONObject?=null, attempt:JSONObject?=null, text:String="",
                 image:android.graphics.Bitmap?=null, writing:String?=null) {
         if(busy) return
+        lakeAction=op
         fun id()=java.util.UUID.randomUUID().toString().replace("-","")
         val trip=if(op=="plan") id() else tourId
         val old=tour?.optJSONObject("card")?.optJSONObject("binding")
@@ -111,7 +161,21 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
                     official=null
                 }
                 tourId=trip
-                if(result.words("phase")!="end") tourPrefs.edit().putString("active",trip).apply()
+                if(result.words("phase")!="end") {
+                    val card=result.optJSONObject("card")
+                    val page=card?.words("station") ?: result.strings("route").firstOrNull().orEmpty()
+                    val prefs=tourPrefs.edit().putString(activeKey,trip)
+                        .putString("$activeKey/page",page)
+                        .putString("$activeKey/phase",result.words("phase"))
+                        .putString("$activeKey/count",if(card==null) "" else
+                            "互动 "+(result.optInt("cursor")+1)+" / "+result.strings("tasks").size)
+                    if(op=="plan"){
+                        val theme=tourMenu?.rows("themes")?.find{it.words("id")==setup?.words("theme")}
+                        val role=theme?.rows("roles")?.find{it.words("id")==setup?.words("role")}
+                        prefs.putString("$activeKey/title",listOfNotNull(theme?.words("name"),role?.words("name")).joinToString(" · "))
+                    }
+                    prefs.apply()
+                }
                 if(attempt?.words("status")=="SUBMITTED"){
                     if(image!=null) tourPhoto=image
                     if(writing!=null) tourWriting=writing
@@ -130,15 +194,18 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
                         retryAction = { operate("resume") }
                         return@run
                     }
-                    tourPrefs.edit().remove("active").apply()
+                    tourPrefs.edit().remove(activeKey).remove("$activeKey/page").remove("$activeKey/phase")
+            .remove("$activeKey/title").remove("$activeKey/count").apply()
                 }
                 tour=result
             }
         }) { request("/a4/tour/action",body) }
     }
 
-    internal fun request(path: String, body: JSONObject? = null): JSONObject {
+    internal fun request(path: String, body: JSONObject? = null, target:TourServer=server): JSONObject {
+        val host=target.origin+"/a3"
         val con = URL(if (path.startsWith("/a4/")) host.removeSuffix("/a3") + path else host + path).openConnection() as HttpURLConnection
+        if (target.ticket.isNotEmpty()) con.setRequestProperty("Authorization","Bearer "+target.ticket)
         if (path.startsWith("/a4/")) con.setRequestProperty("X-A4-Session", session)
         con.setRequestProperty("X-Request-ID",java.util.UUID.randomUUID().toString().replace("-",""))
         con.connectTimeout = 5000
@@ -179,7 +246,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
                 throw cancelled
             } catch (e: Exception) {
                 error = if (e is java.io.IOException)
-                    "连接或传输失败。请检查后端与 adb reverse，或重试。" else
+                    "连接失败，请在首页检查云端连接或本机联调设置，然后重试。" else
                     e.message ?: "操作未完成，请重试。"
                 // A 409 needs a fresh server revision. Replaying it cannot advance a journey.
                 if (e is java.io.IOException || (e is A3HttpError && e.status !in listOf(400, 409, 422, 504))) {

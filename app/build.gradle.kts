@@ -12,6 +12,8 @@ val localMap = Properties().apply {
     if (source.isFile) source.inputStream().use { load(it) }
 }
 fun mapString(name: String) = "\"" + localMap.getProperty(name, "").replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+fun settingString(name: String) = "\"" + (project.providers.gradleProperty(name).orNull
+    ?: localMap.getProperty(name, "")).replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 android {
     namespace = "com.everlogue.app"
@@ -24,6 +26,9 @@ android {
         targetSdk = 35
         buildConfigField("String", "AMAP_JS_KEY", mapString("amap.js.key"))
         buildConfigField("String", "AMAP_JS_SECURITY_CODE", mapString("amap.js.securityCode"))
+        // Optional team deployment defaults. Empty keeps the local USB mode.
+        buildConfigField("String", "TEAM_ORIGIN", settingString("teamOrigin"))
+        buildConfigField("String", "TEAM_CODE", settingString("teamCode"))
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = if (providers.gradleProperty("dynamicRoomAcceptance").orNull == "true")

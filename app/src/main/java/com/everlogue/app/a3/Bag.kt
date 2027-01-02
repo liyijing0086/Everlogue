@@ -20,10 +20,11 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 internal data class Observation(val call:ToolCall,val ref:String,val image:Bitmap,val visible:String)
 
 @Composable
-internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
+internal fun Bag(vm:A3ViewModel,call:ToolCall?,independentTool:String?,back:()->Unit) {
     val scope=rememberCoroutineScope()
     var places by remember { mutableStateOf(listOf<JSONObject>()) }
-    var tab by rememberSaveable { mutableStateOf(call?.tool ?: "听景") }
+    var selected by rememberSaveable { mutableStateOf(call?.tool ?: "听景") }
+    val tab = independentTool ?: selected
     var place by rememberSaveable { mutableStateOf(call?.place.orEmpty()) }
     var issue by remember { mutableStateOf("") }
     var retry by remember { mutableIntStateOf(0) }
@@ -34,11 +35,23 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
             issue=""
         } catch(e:Exception){issue="文化资料暂不可用，请连接联合后端"}
     }
-    Row {
-        listOf("听景","识景","拾遗").forEach { name ->
-            FilterChip(tab==name,{tab=name},{Text(name)})
+    val tabs=listOf("听景","识景","拾遗")
+    val top=ScrollToStart.current
+    if (independentTool == null) {
+        Banner("行囊","西湖随行    /    "+when(tab){"听景"->"听一段湖畔旧事";"识景"->"辨一处眼前风物";else->"藏一页沿途见闻"})
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
+            tabs.forEachIndexed{i,t->
+                val on=tab==t
+                Column(Modifier.weight(1f).background(if(on)Jade else Wash,androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                    .clickable{selected=t;top()}.padding(vertical=13.dp),horizontalAlignment=androidx.compose.ui.Alignment.CenterHorizontally){
+                    Mark(5+i,if(on)LakePaper else Jade)
+                    Spacer(Modifier.height(5.dp))
+                    Text(t,color=if(on)LakePaper else Jade)
+                }
+            }
         }
     }
+    if(places.isEmpty() && issue.isEmpty())LinearProgressIndicator(Modifier.fillMaxWidth())
     if(issue.isNotEmpty()) TextButton({retry++}) { Text(issue+" · 重试") }
     val current=places.find {it.words("id")==place}
     val name=current?.words("name").orEmpty()
@@ -55,10 +68,11 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
     var analysis by remember { mutableStateOf<JSONObject?>(null) }
     var busy by remember { mutableStateOf(false) }
     if(tab=="识景") {
-        Text("识景 · 仅观察，未经地理核验")
+        Heading("镜中所见",20)
+        Caption("识图结果仅供观察，未经地理核验。")
         PracticePhoto(busy,false) { id,img -> photo=img;ref=id;analysis=null;confirmed="";notice="" }
         photo?.let { image ->
-            Image(image.asImageBitmap(),"选定照片",Modifier.height(128.dp))
+            Image(image.asImageBitmap(),"选定照片",Modifier.fillMaxWidth().heightIn(max=270.dp))
             Button({
                 busy=true
                 scope.launch {
@@ -77,7 +91,7 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
         }
         analysis?.let { result ->
             val visible=result.words("visible")
-            Text("AI 可见特征 · "+visible)
+            Note(visible)
             Text("候选 · "+result.strings("candidates").joinToString()+" "+result.words("reason"))
         }
         val original=call?.formal
@@ -112,8 +126,8 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
     }
     if(notice.isNotBlank()) Text(notice)
     if(tab=="拾遗") {
-        var note by remember { mutableStateOf("") }
-        OutlinedTextField(note,{note=it.take(600)},label={Text("记下旅行感悟")})
+        var note by rememberSaveable { mutableStateOf("") }
+        OutlinedTextField(note,{note=it.take(600)},modifier=Modifier.fillMaxWidth(),minLines=3,label={Text("记下旅行感悟")})
         Button({keep("感悟",note,"本人");note=""},enabled=note.isNotBlank()) { Text("仅存本机") }
         Collection(vm.shelf,name)
         return
@@ -128,10 +142,11 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
     }
     if(current==null) return
     key(place,tab) {
-        Text(name+" · "+current.words("intro"),style=MaterialTheme.typography.titleLarge)
+        Heading(name,23)
+        Text(current.words("intro"))
         val notes=current.rows("notes")
         if(tab=="听景") Reading(notes.filter{it.words("kind")!="杭州话文字"}.joinToString("。"){it.words("kind")+"。"+it.words("text")})
-        var question by remember { mutableStateOf("") }
+        var question by rememberSaveable { mutableStateOf("") }
         var answer by remember { mutableStateOf<JSONObject?>(null) }
         var waiting by remember { mutableStateOf(false) }
         val local=rememberCoroutineScope()
@@ -140,7 +155,7 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
         if(call!=null && place==call.place && role.isNotBlank()) Row {
             Checkbox(character,{character=it}); Text("允许使用"+role+"口吻讲解")
         }
-        OutlinedTextField(question,{question=it.take(240)},label={Text("想了解什么？")})
+        OutlinedTextField(question,{question=it.take(240)},modifier=Modifier.fillMaxWidth(),label={Text("想了解什么？")})
         Button({
             waiting=true
             val body=JSONObject().put("place",place).put("question",question).put("character",if(character) role else "")
@@ -151,7 +166,7 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
             }
         },enabled=!waiting && question.isNotBlank()){Text("发送问题给 AI")}
         answer?.let {
-            Text(it.words("answer"))
+            Note(it.words("answer"))
             it.optJSONObject("note")?.let { n ->
                 Text(n.words("text")+" "+n.words("source"))
                 TextButton({keep("讲解依据",n.words("text"),n.words("source"))}) { Text("仅收藏参考原文") }
@@ -159,7 +174,9 @@ internal fun Bag(vm:A3ViewModel,call:ToolCall?,back:()->Unit) {
         }
         notes.forEach { n ->
             val text=n.words("title")+" · "+n.words("text")
-            Text(n.words("kind")+" ｜ "+text)
+            HorizontalDivider(color=Rule)
+            Stamp(n.words("kind"))
+            Text(text)
             Row {
                 var source by remember { mutableStateOf(false) }
                 TextButton({source=!source}){Text("来源")}
