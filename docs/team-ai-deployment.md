@@ -54,7 +54,27 @@ ssh -T -o ServerAliveInterval=30 -R 80:127.0.0.1:8008 serveo.net
 
 当前 App 的云端地址必须是 HTTPS 根地址，不能直接填 `http://局域网IP:8008`。
 
-### 方式 B：云服务器
+### 方式 B：Tailscale Funnel（免费稳定，无需域名）
+
+如果 Cloudflare Quick Tunnel 被限流，且不想购买域名，可在运行后端的电脑上使用 Tailscale Funnel：
+
+1. 安装并登录 Tailscale；
+2. 在 Tailscale 管理后台的 Funnel 引导页启用 HTTPS 证书和 Funnel 访问策略；
+3. 执行：
+
+```powershell
+tailscale funnel --bg --yes 8008
+```
+
+会得到固定的：
+
+```text
+https://<机器名>.<tailnet>.ts.net
+```
+
+队友好手机不需要安装 Tailscale；只要 APK 的 `teamOrigin` 填这个地址即可。电脑和 Tailscale 需要保持在线。当前演示地址是 `https://ice.tail9201b8.ts.net`，它只应搭配团队访问码使用。
+
+### 方式 C：云服务器
 
 把后端和 Python 环境放到一台长期在线的主机，使用反向代理（Caddy/Nginx）提供 HTTPS，然后把域名作为 `teamOrigin`。不要直接把 Uvicorn 端口用明文 HTTP 暴露到公网。
 

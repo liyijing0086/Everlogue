@@ -1,5 +1,12 @@
 # 代码修改日志
 
+## 2027-01-02 · Tailscale Funnel 稳定团队入口
+
+- Tailscale Funnel 已启用；团队后端 8008 通过固定 HTTPS `https://ice.tail9201b8.ts.net` 暴露，公网 `/health` 为 200，无团队码 401、带团队码 200。
+- 团队 APK 已用该地址重新构建，包含 360 秒读取超时；`TEAM_ORIGIN` 已确认指向 Tailscale 地址。之前的临时 Serveo APK 不再有效。
+- 后端 `.env` 使用阿里云百炼兼容接口；团队访问码保留在服务端与 APK 中，模型 Key 只在服务端。Tailscale 账号登录完成，Funnel 已启用。
+- 未在全新手机上做安装到 AI 生成的端到端验收。超时修复与本次文档改动提交到 `feat/a10-ui-design` 并推动已有 PR #32；此前 GitHub 网络曾失败。
+
 ## 2027-01-02 · 修复长生成被 App 提前超时
 
 - 百炼版 A8 一次完整生成实测约 198 秒，App 的 HTTP `readTimeout` 原为 150 秒，导致后端最终返回 200 但手机端已超时。`A3ViewModel` 读取超时改为 360 秒；本机百炼直连与 A8 生成验证成功，App 已重新构建并安装到 A0。
