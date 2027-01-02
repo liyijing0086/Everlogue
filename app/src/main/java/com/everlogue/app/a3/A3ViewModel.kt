@@ -209,7 +209,7 @@ class A3ViewModel(app: Application) : AndroidViewModel(app) {
         if (path.startsWith("/a4/")) con.setRequestProperty("X-A4-Session", session)
         con.setRequestProperty("X-Request-ID",java.util.UUID.randomUUID().toString().replace("-",""))
         con.connectTimeout = 5000
-        con.readTimeout = 150_000
+        con.readTimeout = 360_000
         con.instanceFollowRedirects = false
         try {
             if (body != null) {

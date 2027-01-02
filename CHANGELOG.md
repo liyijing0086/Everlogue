@@ -1,5 +1,11 @@
 # 代码修改日志
 
+## 2027-01-02 · 修复长生成被 App 提前超时
+
+- 百炼版 A8 一次完整生成实测约 198 秒，App 的 HTTP `readTimeout` 原为 150 秒，导致后端最终返回 200 但手机端已超时。`A3ViewModel` 读取超时改为 360 秒；本机百炼直连与 A8 生成验证成功，App 已重新构建并安装到 A0。
+- 团队仍需固定 HTTPS 公网入口：Cloudflare Quick Tunnel 返回 429、Serveo 匿名隧道 10 分钟过期；当前团队 APK 的临时地址不可继续使用。下一步用 Tailscale Funnel（免费、需要一次登录）或固定域名/VPS。
+- 验证：Android 构建成功；本机 `/a4/tour/menu` 3 个主题；本机换百炼后 A8 生成成功；未执行团队公网端到端验收。
+
 ## 2027-01-02 · 临时团队服务与团队 APK（方案一）
 
 - 本机 `backend/.env` 已设置随机 `EVERLOGUE_TEAM_CODE`（不写入仓库、不在输出中显示）；后端重启并验证：`/health` 公开 200，`/a4/tour/menu` 无码 401、带 Bearer 码 200。
